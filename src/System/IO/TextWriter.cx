@@ -1,0 +1,68 @@
+namespace System.IO;
+
+public abstract class TextWriter : System.IDisposable {
+    private string _newLine;
+
+    public string NewLine {
+        const get { return _newLine; }
+        set {
+            if (value == null) {
+                throw new System.ArgumentNullException("value");
+            }
+            _newLine = value;
+        }
+    }
+
+    public constructor() {
+        _newLine = System.Environment.NewLine;
+    }
+
+    public abstract void Write(char value);
+    public abstract void Dispose();
+
+    public virtual void Flush() { }
+
+    public virtual void Write(string value) {
+        if (value == null) {
+            return;
+        }
+        for (uint index = 0u; index < value.Length; index += 1u) {
+            Write(value.Item[index]);
+        }
+    }
+
+    public virtual void Write(char[] buffer, uint index, uint count) {
+        if (buffer == null) {
+            throw new System.ArgumentNullException("buffer");
+        }
+        if (index > buffer.Length) {
+            throw new System.ArgumentOutOfRangeException("index");
+        }
+        if (count > buffer.Length - index) {
+            throw new System.ArgumentOutOfRangeException("count");
+        }
+        uint end = index + count;
+        while (index < end) {
+            Write(buffer[index]);
+            index += 1u;
+        }
+    }
+
+    public virtual void WriteLine() {
+        Write(NewLine);
+    }
+
+    public virtual void WriteLine(string value) {
+        Write(value);
+        WriteLine();
+    }
+
+    public virtual void WriteLine(char[] buffer, uint index, uint count) {
+        Write(buffer, index, count);
+        WriteLine();
+    }
+
+    public virtual void Close() {
+        Dispose();
+    }
+}

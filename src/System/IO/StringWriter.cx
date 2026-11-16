@@ -1,0 +1,48 @@
+namespace System.IO;
+
+public final class StringWriter : TextWriter {
+    private System.StringBuilder _builder;
+    private bool _disposed;
+
+    public constructor() {
+        _builder = new System.StringBuilder();
+        _disposed = false;
+    }
+
+    public constructor(uint capacity) {
+        _builder = new System.StringBuilder(capacity);
+        _disposed = false;
+    }
+
+    private void EnsureOpen() {
+        if (_disposed) {
+            throw new System.ObjectDisposedException("StringWriter");
+        }
+    }
+
+    public override void Write(char value) {
+        EnsureOpen();
+        _builder.Append(value);
+    }
+
+    public override void Write(string value) {
+        EnsureOpen();
+        if (value != null) {
+            _builder.Append(value);
+        }
+    }
+
+    public override void Flush() {
+        EnsureOpen();
+    }
+
+    public string ToString() {
+        EnsureOpen();
+        return _builder.ToString();
+    }
+
+    public override void Dispose() {
+        _disposed = true;
+        _builder = null;
+    }
+}

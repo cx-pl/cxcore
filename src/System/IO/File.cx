@@ -1,0 +1,175 @@
+import System.Collections;
+
+namespace System.IO;
+
+public static class File {
+    public static extern bool Exists(string path);
+    public static extern void Delete(string path);
+    public static extern void Copy(string source, string destination);
+    public static extern void Copy(string source, string destination, bool overwrite);
+    public static extern void Move(string source, string destination);
+
+    public static FileStream Create(string path) {
+        return new FileStream(path, FileMode.Create, FileAccess.ReadWrite);
+    }
+
+    public static FileStream Open(string path, FileMode mode) {
+        return new FileStream(path, mode, FileAccess.ReadWrite);
+    }
+
+    public static FileStream Open(string path, FileMode mode, FileAccess access) {
+        return new FileStream(path, mode, access);
+    }
+
+    public static FileStream Open(
+        string path, FileMode mode, FileAccess access, FileShare share) {
+        return new FileStream(path, mode, access, share);
+    }
+
+    public static FileStream OpenRead(string path) {
+        return new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+    }
+
+    public static FileStream OpenWrite(string path) {
+        return new FileStream(path, FileMode.OpenOrCreate, FileAccess.Write);
+    }
+
+    public static byte[] ReadAllBytes(string path) {
+        FileStream stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        try {
+            long length = stream.Length;
+            if (length > 0xFFFFFFFFL) {
+                throw new System.IO.IOException("The file is too large to fit in a byte array.");
+            }
+            byte[] result = new byte[(uint)length];
+            stream.ReadExactly(result, 0u, result.Length);
+            return result;
+        } finally {
+            stream.Dispose();
+        }
+    }
+
+    public static void WriteAllBytes(string path, byte[] bytes) {
+        if (bytes == null) {
+            throw new System.ArgumentNullException("bytes");
+        }
+        FileStream stream = Create(path);
+        try {
+            stream.Write(bytes, 0u, bytes.Length);
+        } finally {
+            stream.Dispose();
+        }
+    }
+
+    public static string ReadAllText(string path) {
+        return Utf8FileCodec.Decode(ReadAllBytes(path));
+    }
+
+    public static void WriteAllText(string path, string contents) {
+        if (contents == null) {
+            throw new System.ArgumentNullException("contents");
+        }
+        WriteAllBytes(path, Utf8FileCodec.Encode(contents));
+    }
+
+    public static void AppendAllText(string path, string contents) {
+        if (contents == null) {
+            throw new System.ArgumentNullException("contents");
+        }
+        byte[] bytes = Utf8FileCodec.Encode(contents);
+        FileStream stream = Open(path, FileMode.Append, FileAccess.Write);
+        try {
+            stream.Write(bytes, 0u, bytes.Length);
+        } finally {
+            stream.Dispose();
+        }
+    }
+
+    public static string[] ReadAllLines(string path) {
+        string contents = ReadAllText(path);
+        if (contents.Length == 0u) {
+            return new string[0u];
+        }
+
+        uint lineCount = 1u;
+        for (uint index = 0u; index < contents.Length; index += 1u) {
+            char value = contents.Item[index];
+            if (value == '\r') {
+                lineCount += 1u;
+                if (index + 1u < contents.Length && contents.Item[index + 1u] == '\n') {
+                    index += 1u;
+                }
+            } else if (value == '\n') {
+                lineCount += 1u;
+            }
+        }
+        char last = contents.Item[contents.Length - 1u];
+        if (last == '\r' || last == '\n') {
+            lineCount -= 1u;
+        }
+
+        string[] lines = new string[lineCount];
+        uint lineStart = 0u;
+        uint line = 0u;
+        for (uint index = 0u; index < contents.Length; index += 1u) {
+            char value = contents.Item[index];
+            if (value != '\r' && value != '\n') {
+                continue;
+            }
+            lines[line] = SliceLine(contents, lineStart, index);
+            line += 1u;
+            if (value == '\r' && index + 1u < contents.Length &&
+                contents.Item[index + 1u] == '\n') {
+                index += 1u;
+            }
+            lineStart = index + 1u;
+        }
+        if (lineStart < contents.Length) {
+            lines[line] = SliceLine(contents, lineStart, contents.Length);
+        }
+        return lines;
+    }
+
+    private static string SliceLine(string value, uint start, uint end) {
+        System.StringBuilder result = new System.StringBuilder(end - start);
+        for (uint index = start; index < end; index += 1u) {
+            result.Append(value.Item[index]);
+        }
+        return result.ToString();
+    }
+
+    public static void WriteAllLines(string path, string[] lines) {
+        WriteLines(path, lines, false);
+    }
+
+    public static void AppendAllLines(string path, string[] lines) {
+        WriteLines(path, lines, true);
+    }
+
+    public static IEnumerable<string> ReadLines(string path) {
+        if (path == null) {
+            throw new System.ArgumentNullException("path");
+        }
+        return new FileLinesEnumerable(path);
+    }
+
+    private static void WriteLines(string path, string[] lines, bool append) {
+        if (lines == null) {
+            throw new System.ArgumentNullException("lines");
+        }
+        System.StringBuilder contents = new System.StringBuilder();
+        for (uint index = 0u; index < lines.Length; index += 1u) {
+            if (lines[index] == null) {
+                throw new System.ArgumentException("A line cannot be null.", "lines");
+            }
+            contents.Append(lines[index]);
+            contents.Append(System.Environment.NewLine);
+        }
+        string value = contents.ToString();
+        if (append) {
+            AppendAllText(path, value);
+        } else {
+            WriteAllText(path, value);
+        }
+    }
+}

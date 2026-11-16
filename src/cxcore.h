@@ -788,5 +788,6 @@ CX_API void cx_interop_registration_leave_logical(
 CX_API void cx_interop_registration_release(struct cx_native_registration_scope *scope);
 CX_API const void *cx_interop_registration_payload(void *context);
 CX_API void cx_interop_registration_failed(void *context, cx_ptr error);
+#include "cxio.api.h"
 
 #endif // __CXCORE_H__

@@ -1,0 +1,115 @@
+namespace System.IO;
+
+internal static class Utf8FileCodec {
+    public static string Decode(byte[] bytes) {
+        return Decode(bytes, true);
+    }
+
+    public static string Decode(byte[] bytes, bool consumeBom) {
+        System.StringBuilder result = new System.StringBuilder(bytes.Length);
+        uint offset = 0u;
+        if (consumeBom && bytes.Length >= 3u && bytes[0u] == 0xEFu &&
+            bytes[1u] == 0xBBu && bytes[2u] == 0xBFu) {
+            offset = 3u;
+        }
+        while (offset < bytes.Length) {
+            uint start = offset;
+            uint first = (uint)bytes[offset];
+            offset += 1u;
+            if (first < 0x80u) {
+                result.Append((char)first);
+                continue;
+            }
+
+            uint codePoint;
+            uint continuationCount;
+            uint minimum;
+            if ((first & 0xE0u) == 0xC0u) {
+                codePoint = first & 0x1Fu;
+                continuationCount = 1u;
+                minimum = 0x80u;
+            } else if ((first & 0xF0u) == 0xE0u) {
+                codePoint = first & 0x0Fu;
+                continuationCount = 2u;
+                minimum = 0x800u;
+            } else if ((first & 0xF8u) == 0xF0u) {
+                codePoint = first & 0x07u;
+                continuationCount = 3u;
+                minimum = 0x10000u;
+            } else {
+                throw new System.EncodingException("Invalid UTF-8 leading byte.", start);
+            }
+
+            for (uint index = 0u; index < continuationCount; index += 1u) {
+                if (offset >= bytes.Length) {
+                    throw new System.EncodingException("Incomplete UTF-8 sequence.", start);
+                }
+                uint next = (uint)bytes[offset];
+                if ((next & 0xC0u) != 0x80u) {
+                    throw new System.EncodingException("Invalid UTF-8 continuation byte.", offset);
+                }
+                codePoint = (codePoint << 6u) | (next & 0x3Fu);
+                offset += 1u;
+            }
+
+            if (codePoint < minimum || codePoint > 0x10FFFFu ||
+                (codePoint >= 0xD800u && codePoint <= 0xDFFFu)) {
+                throw new System.EncodingException("Invalid UTF-8 code point.", start);
+            }
+            result.Append((char)codePoint);
+        }
+        return result.ToString();
+    }
+
+    public static byte[] Encode(string value) {
+        if (value == null) {
+            throw new System.ArgumentNullException("value");
+        }
+        if (value.Length > 0x55555555u) {
+            throw new System.ArgumentOutOfRangeException("value");
+        }
+
+        uint length = 0u;
+        for (uint index = 0u; index < value.Length; index += 1u) {
+            uint codePoint = (uint)value.Item[index];
+            if (codePoint >= 0xD800u && codePoint <= 0xDFFFu) {
+                throw new System.EncodingException("Invalid Unicode scalar value.", index);
+            }
+            if (codePoint < 0x80u) {
+                length += 1u;
+            } else if (codePoint < 0x800u) {
+                length += 2u;
+            } else if (codePoint < 0x10000u) {
+                length += 3u;
+            } else {
+                length += 4u;
+            }
+        }
+
+        byte[] result = new byte[length];
+        uint output = 0u;
+        for (uint index = 0u; index < value.Length; index += 1u) {
+            uint codePoint = (uint)value.Item[index];
+            if (codePoint < 0x80u) {
+                result[output] = (byte)codePoint;
+                output += 1u;
+            } else if (codePoint < 0x800u) {
+                result[output] = (byte)(0xC0u | (codePoint >> 6u));
+                result[output + 1u] = (byte)(0x80u | (codePoint & 0x3Fu));
+                output += 2u;
+            } else if (codePoint < 0x10000u) {
+                result[output] = (byte)(0xE0u | (codePoint >> 12u));
+                result[output + 1u] = (byte)(0x80u | ((codePoint >> 6u) & 0x3Fu));
+                result[output + 2u] = (byte)(0x80u | (codePoint & 0x3Fu));
+                output += 3u;
+            } else {
+                result[output] = (byte)(0xF0u | (codePoint >> 18u));
+                result[output + 1u] = (byte)(0x80u | ((codePoint >> 12u) & 0x3Fu));
+                result[output + 2u] = (byte)(0x80u | ((codePoint >> 6u) & 0x3Fu));
+                result[output + 3u] = (byte)(0x80u | (codePoint & 0x3Fu));
+                output += 4u;
+            }
+        }
+        return result;
+    }
+}

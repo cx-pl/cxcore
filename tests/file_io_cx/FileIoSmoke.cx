@@ -1,0 +1,583 @@
+namespace FileIoSmoke;
+
+public static class FileIoSmoke {
+    public static int Run() {
+        System.IO.StringReader textReader =
+            new System.IO.StringReader("one\rtwo\r\n\nlast");
+        if (textReader.ReadLine() != "one" || textReader.ReadLine() != "two" ||
+            textReader.ReadLine() != "" || textReader.ReadLine() != "last" ||
+            textReader.ReadLine() != null) {
+            return 17;
+        }
+        textReader.Dispose();
+
+        char[] readCharacters = new char[4u];
+        System.StringBuilder characterInput = new System.StringBuilder();
+        characterInput.Append('A');
+        characterInput.Append((char)0x1F603u);
+        characterInput.Append('B');
+        System.IO.StringReader characterReader =
+            new System.IO.StringReader(characterInput.ToString());
+        if (characterReader.Read(readCharacters, 0u, readCharacters.Length) != 3 ||
+            readCharacters[0u] != 'A' || readCharacters[1u] != (char)0x1F603u ||
+            readCharacters[2u] != 'B' ||
+            characterReader.Read(readCharacters, 3u, 1u) != 0) {
+            return 54;
+        }
+        bool rejectedReaderRange = false;
+        try {
+            characterReader.Read(readCharacters, 3u, 2u);
+        } catch (System.ArgumentOutOfRangeException) {
+            rejectedReaderRange = true;
+        }
+        bool rejectedReaderNull = false;
+        try {
+            characterReader.Read(null, 0u, 0u);
+        } catch (System.ArgumentNullException) {
+            rejectedReaderNull = true;
+        }
+        characterReader.Dispose();
+        if (!rejectedReaderRange || !rejectedReaderNull) {
+            return 55;
+        }
+
+        System.IO.StringWriter textWriter = new System.IO.StringWriter();
+        textWriter.NewLine = "\n";
+        textWriter.Write("A");
+        textWriter.WriteLine("B");
+        textWriter.WriteLine();
+        if (textWriter.ToString() != "AB\n\n") {
+            return 18;
+        }
+        char[] writeCharacters = new char[3u];
+        writeCharacters[0u] = 'C';
+        writeCharacters[1u] = (char)0x1F603u;
+        writeCharacters[2u] = 'D';
+        textWriter.WriteLine(writeCharacters, 0u, writeCharacters.Length);
+        System.StringBuilder expectedWrittenText = new System.StringBuilder();
+        expectedWrittenText.Append("AB\n\n");
+        expectedWrittenText.Append('C');
+        expectedWrittenText.Append((char)0x1F603u);
+        expectedWrittenText.Append("D\n");
+        bool rejectedWriterRange = false;
+        try {
+            textWriter.Write(writeCharacters, 2u, 2u);
+        } catch (System.ArgumentOutOfRangeException) {
+            rejectedWriterRange = true;
+        }
+        bool rejectedWriterNull = false;
+        try {
+            textWriter.Write(null, 0u, 0u);
+        } catch (System.ArgumentNullException) {
+            rejectedWriterNull = true;
+        }
+        if (!rejectedWriterRange || !rejectedWriterNull ||
+            textWriter.ToString() != expectedWrittenText.ToString()) {
+            return 56;
+        }
+        textWriter.Dispose();
+
+        byte[] retainedData = new byte[8u];
+        retainedData[0u] = (byte)0x72u;
+        retainedData[1u] = (byte)0x65u;
+        retainedData[2u] = (byte)0x74u;
+        retainedData[3u] = (byte)0x61u;
+        retainedData[4u] = (byte)0x69u;
+        retainedData[5u] = (byte)0x6Eu;
+        retainedData[6u] = (byte)0x65u;
+        retainedData[7u] = (byte)0x64u;
+        System.IDisposable streamLease =
+            new System.IO.MemoryStream(retainedData);
+        System.GC.Collect();
+        System.IO.Stream retainedStream = (System.IO.Stream)streamLease;
+        System.IO.StreamReader retainedReader =
+            new System.IO.StreamReader(retainedStream);
+        streamLease = null;
+        retainedStream = null;
+        System.GC.Collect();
+        if (retainedReader.ReadToEnd() != "retained") {
+            return 31;
+        }
+        retainedReader.Dispose();
+
+        System.IO.MemoryStream textBytes = new System.IO.MemoryStream();
+        System.IO.Stream textStreamView = textBytes;
+        if (!textStreamView.CanRead || !textStreamView.CanWrite ||
+            !textStreamView.CanSeek || textStreamView.Length != 0) {
+            return 22;
+        }
+        System.IO.StreamWriter streamWriter =
+            new System.IO.StreamWriter(textBytes, true);
+        System.StringBuilder boundaryText = new System.StringBuilder(4100u);
+        for (uint index = 0u; index < 4095u; index += 1u) {
+            boundaryText.Append('x');
+        }
+        boundaryText.Append((char)0x1F603u);
+        boundaryText.Append("\r\nend");
+        string boundaryValue = boundaryText.ToString();
+        streamWriter.Write(boundaryValue);
+        streamWriter.Write(writeCharacters, 0u, writeCharacters.Length);
+        streamWriter.Flush();
+        textBytes.Position = 0;
+        System.IO.StreamReader streamReader =
+            new System.IO.StreamReader(textBytes, true);
+        System.StringBuilder expectedStreamText = new System.StringBuilder();
+        expectedStreamText.Append(boundaryValue);
+        expectedStreamText.Append('C');
+        expectedStreamText.Append((char)0x1F603u);
+        expectedStreamText.Append('D');
+        if (streamReader.ReadToEnd() != expectedStreamText.ToString()) {
+            return 19;
+        }
+        streamReader.Dispose();
+        if (!textBytes.CanRead) {
+            return 20;
+        }
+        streamWriter.Dispose();
+        textBytes.Dispose();
+
+        System.IO.MemoryStream arrayBytes = new System.IO.MemoryStream();
+        System.IO.StreamWriter arrayWriter = new System.IO.StreamWriter(arrayBytes, true);
+        arrayWriter.Write(writeCharacters, 0u, writeCharacters.Length);
+        arrayWriter.Flush();
+        arrayBytes.Position = 0;
+        System.IO.StreamReader arrayReader = new System.IO.StreamReader(arrayBytes, true);
+        if (arrayReader.Read(readCharacters, 0u, readCharacters.Length) != 3 ||
+            readCharacters[0u] != 'C' || readCharacters[1u] != (char)0x1F603u ||
+            readCharacters[2u] != 'D' ||
+            arrayReader.Read(readCharacters, 0u, readCharacters.Length) != 0) {
+            return 57;
+        }
+        arrayReader.Dispose();
+        arrayWriter.Dispose();
+        arrayBytes.Dispose();
+
+        byte[] invalidStreamUtf8 = new byte[1u];
+        invalidStreamUtf8[0u] = (byte)0xC0u;
+        System.IO.MemoryStream invalidStream =
+            new System.IO.MemoryStream(invalidStreamUtf8);
+        System.IO.StreamReader invalidReader =
+            new System.IO.StreamReader(invalidStream);
+        bool rejectedStreamUtf8 = false;
+        try {
+            invalidReader.Read();
+        } catch (System.EncodingException) {
+            rejectedStreamUtf8 = true;
+        }
+        invalidReader.Dispose();
+        if (!rejectedStreamUtf8 || invalidStream.CanRead) {
+            return 21;
+        }
+
+        string path = System.IO.Path.GetTempFileName();
+        try {
+            System.IO.DirectoryInfo parent = System.IO.Directory.GetParent(path);
+            if (parent == null || !parent.Exists ||
+                parent.Name != System.IO.Path.GetFileName(parent.FullName)) {
+                return 12;
+            }
+            System.IO.DirectoryInfo recreated =
+                System.IO.Directory.CreateDirectory(parent.FullName);
+            if (!recreated.Exists || recreated.FullName != parent.FullName) {
+                return 13;
+            }
+            System.IO.FileInfo fileInfo = new System.IO.FileInfo(path);
+            System.IO.FileSystemInfo fileSystemInfo = fileInfo;
+            System.DateTime initialWriteTime = fileInfo.LastWriteTimeUtc;
+            if (!fileInfo.Exists || !fileSystemInfo.Exists || fileInfo.Length != 0 ||
+                fileInfo.Name != System.IO.Path.GetFileName(path) ||
+                initialWriteTime.Milliseconds == 0) {
+                return 14;
+            }
+            System.IO.FileStream infoOpened = fileInfo.Open(
+                System.IO.FileMode.Open, System.IO.FileAccess.Read,
+                System.IO.FileShare.Read);
+            if (infoOpened.ReadByte() != -1) {
+                return 46;
+            }
+            infoOpened.Dispose();
+            infoOpened = fileInfo.Open(System.IO.FileMode.Open);
+            if (infoOpened.ReadByte() != -1) {
+                return 58;
+            }
+            infoOpened.Dispose();
+            infoOpened = fileInfo.OpenRead();
+            if (infoOpened.ReadByte() != -1) {
+                return 59;
+            }
+            infoOpened.Dispose();
+
+            string missingFilePath = path + ".metadata-missing";
+            System.IO.FileInfo missingFileInfo =
+                new System.IO.FileInfo(missingFilePath);
+            System.IO.FileSystemInfo missingFileSystemInfo = missingFileInfo;
+            if (missingFileInfo.Exists || missingFileSystemInfo.Exists) {
+                return 34;
+            }
+            bool missingFileAttributesMapped = false;
+            try {
+                System.IO.FileAttributes ignoredAttributes =
+                    missingFileSystemInfo.Attributes;
+                if (ignoredAttributes == System.IO.FileAttributes.ReadOnly) {
+                    return 35;
+                }
+            } catch (System.IO.FileNotFoundException error) {
+                missingFileAttributesMapped = error.FileName == missingFilePath &&
+                    error.Path == missingFilePath;
+            }
+            if (!missingFileAttributesMapped) {
+                return 35;
+            }
+            bool missingFileLengthMapped = false;
+            try {
+                long ignoredLength = missingFileInfo.Length;
+                if (ignoredLength == 0) {
+                    return 36;
+                }
+            } catch (System.IO.FileNotFoundException error) {
+                missingFileLengthMapped = error.FileName == missingFilePath &&
+                    error.Path == missingFilePath;
+            }
+            if (!missingFileLengthMapped) {
+                return 36;
+            }
+
+            string missingDirectoryPath = path + ".metadata-directory-missing";
+            System.IO.DirectoryInfo missingDirectoryInfo =
+                new System.IO.DirectoryInfo(missingDirectoryPath);
+            if (missingDirectoryInfo.Exists) {
+                return 37;
+            }
+            bool missingDirectoryAttributesMapped = false;
+            try {
+                System.IO.FileAttributes ignoredAttributes =
+                    missingDirectoryInfo.Attributes;
+                if (ignoredAttributes == System.IO.FileAttributes.ReadOnly) {
+                    return 38;
+                }
+            } catch (System.IO.DirectoryNotFoundException error) {
+                missingDirectoryAttributesMapped =
+                    error.Path == missingDirectoryPath;
+            }
+            if (!missingDirectoryAttributesMapped) {
+                return 38;
+            }
+
+            System.StringBuilder unicode = new System.StringBuilder();
+            unicode.Append('A');
+            unicode.Append((char)0x00E9u);
+            unicode.Append((char)0x1F603u);
+            string unicodeText = unicode.ToString();
+            string specialDirectory = path + ". space é";
+            string specialPath = System.IO.Path.Combine(
+                specialDirectory, "file space é.txt");
+            try {
+                System.IO.Directory.CreateDirectory(specialDirectory);
+                System.IO.File.WriteAllText(specialPath, unicodeText);
+                if (System.IO.File.ReadAllText(specialPath) != unicodeText) {
+                    return 42;
+                }
+                string[] specialFiles =
+                    System.IO.Directory.GetFiles(specialDirectory);
+                if (specialFiles.Length != 1u || specialFiles[0u] != specialPath) {
+                    return 43;
+                }
+            } finally {
+                System.IO.Directory.Delete(specialDirectory, true);
+            }
+            System.IO.File.WriteAllText(path, unicodeText);
+            if (System.IO.File.ReadAllText(path) != unicodeText) {
+                return 1;
+            }
+            if (fileInfo.Length != 0) {
+                return 29;
+            }
+            fileInfo.Refresh();
+            if (fileInfo.Length != 7) {
+                return 15;
+            }
+            System.DateTime currentWriteTime = fileInfo.LastWriteTimeUtc;
+            System.DateTime requestedWriteTime = new System.DateTime(
+                currentWriteTime.Milliseconds - 120000L, (short)0);
+            fileInfo.LastWriteTimeUtc = requestedWriteTime;
+            System.DateTime refreshedWriteTime = fileInfo.LastWriteTimeUtc;
+            if (refreshedWriteTime.Milliseconds != requestedWriteTime.Milliseconds) {
+                return 31;
+            }
+            fileInfo.SetReadOnly(true);
+            if (!fileInfo.IsReadOnly) {
+                return 32;
+            }
+            fileInfo.SetReadOnly(false);
+            if (fileInfo.IsReadOnly) {
+                return 33;
+            }
+
+            System.IO.FileInfo copyInfo = fileInfo.CopyTo(path + ".copy");
+            if (!copyInfo.Exists || copyInfo.Length != 7) {
+                return 16;
+            }
+            copyInfo.Delete();
+
+            string instancePath = path + ".instance";
+            System.IO.FileInfo instanceInfo = new System.IO.FileInfo(instancePath);
+            System.IO.FileStream instanceStream = instanceInfo.Create();
+            instanceStream.WriteByte((byte)0x41u);
+            instanceStream.Dispose();
+            instanceStream = instanceInfo.OpenWrite();
+            instanceStream.WriteByte((byte)0x42u);
+            instanceStream.Dispose();
+            if (System.IO.File.ReadAllText(instancePath) != "B") {
+                return 60;
+            }
+            System.IO.FileInfo instanceCopy =
+                instanceInfo.CopyTo(instancePath + ".copy", true);
+            instanceCopy.MoveTo(instancePath + ".moved");
+            if (instanceCopy.FullName != instancePath + ".moved" ||
+                !instanceCopy.Exists) {
+                return 61;
+            }
+            instanceCopy.Delete();
+            instanceInfo.Delete();
+
+            System.IO.File.AppendAllText(path, "!");
+            if (System.IO.File.ReadAllText(path) != unicodeText + "!") {
+                return 2;
+            }
+
+            byte[] bytes = System.IO.File.ReadAllBytes(path);
+            if (bytes.Length != 8u || bytes[0u] != 0x41u ||
+                bytes[1u] != 0xC3u || bytes[2u] != 0xA9u || bytes[7u] != 0x21u) {
+                return 3;
+            }
+
+            byte[] bomText = new byte[5u];
+            bomText[0u] = (byte)0xEFu;
+            bomText[1u] = (byte)0xBBu;
+            bomText[2u] = (byte)0xBFu;
+            bomText[3u] = (byte)0x6Fu;
+            bomText[4u] = (byte)0x6Bu;
+            System.IO.File.WriteAllBytes(path, bomText);
+            if (System.IO.File.ReadAllText(path) != "ok") {
+                return 7;
+            }
+            System.Collections.IEnumerator<string> iterator =
+                System.IO.File.ReadLines(path).GetEnumerator();
+            if (!iterator.MoveNext() || iterator.Current != "ok" || iterator.MoveNext()) {
+                return 10;
+            }
+            iterator.Dispose();
+
+            string[] inputLines = new string[3u];
+            inputLines[0u] = "first";
+            inputLines[1u] = "";
+            inputLines[2u] = "last";
+            System.IO.File.WriteAllLines(path, inputLines);
+            string[] lines = System.IO.File.ReadAllLines(path);
+            if (lines.Length != 3u || lines[0u] != "first" ||
+                lines[1u] != "" || lines[2u] != "last") {
+                return 4;
+            }
+
+            string[] extraLines = new string[1u];
+            extraLines[0u] = "tail";
+            System.IO.File.AppendAllLines(path, extraLines);
+            lines = System.IO.File.ReadAllLines(path);
+            if (lines.Length != 4u || lines[3u] != "tail") {
+                return 5;
+            }
+
+            iterator = System.IO.File.ReadLines(path).GetEnumerator();
+            if (!iterator.MoveNext() || iterator.Current != "first") {
+                return 8;
+            }
+            iterator.Dispose();
+            System.IO.FileStream exclusiveProbe = System.IO.File.Open(
+                path, System.IO.FileMode.Open, System.IO.FileAccess.Read,
+                System.IO.FileShare.None);
+            exclusiveProbe.Dispose();
+
+            iterator = System.IO.File.ReadLines(path).GetEnumerator();
+            uint lazyCount = 0u;
+            while (iterator.MoveNext()) {
+                lazyCount += 1u;
+            }
+            iterator.Dispose();
+            if (lazyCount != 4u) {
+                return 9;
+            }
+
+            bool mappedMissingFile = false;
+            try {
+                System.IO.File.OpenRead(path + ".missing");
+            } catch (System.IO.FileNotFoundException error) {
+                mappedMissingFile = error.FileName != null &&
+                    error.Operation == "FileStream.Open" &&
+                    error.NativeErrorDomain != null && error.NativeErrorCode != 0;
+            }
+            if (!mappedMissingFile) {
+                return 11;
+            }
+
+            byte[] invalidUtf8 = new byte[1u];
+            invalidUtf8[0u] = (byte)0xC0u;
+            System.IO.File.WriteAllBytes(path, invalidUtf8);
+            bool rejectedInvalidUtf8 = false;
+            try {
+                System.IO.File.ReadAllText(path);
+            } catch (System.EncodingException) {
+                rejectedInvalidUtf8 = true;
+            }
+            if (!rejectedInvalidUtf8) {
+                return 6;
+            }
+
+            string tree = path + ".tree";
+            string nested = System.IO.Path.Combine(tree, "subdir");
+            try {
+                System.IO.DirectoryInfo treeInfo =
+                    new System.IO.DirectoryInfo(tree);
+                treeInfo.Create();
+                System.IO.DirectoryInfo nestedInfo =
+                    new System.IO.DirectoryInfo(nested);
+                nestedInfo.Create();
+                if (!nestedInfo.Exists || nestedInfo.Parent.FullName != tree) {
+                    return 62;
+                }
+                System.IO.File.WriteAllText(
+                    System.IO.Path.Combine(tree, "file1.txt"), "one");
+                System.IO.File.WriteAllText(
+                    System.IO.Path.Combine(tree, "file2.log"), "two");
+                System.IO.File.WriteAllText(
+                    System.IO.Path.Combine(nested, "file3.txt"), "three");
+
+                string[] topFiles = System.IO.Directory.GetFiles(
+                    tree, "file?.txt");
+                if (topFiles.Length != 1u ||
+                    topFiles[0u] != System.IO.Path.Combine(tree, "file1.txt")) {
+                    return 23;
+                }
+                string[] recursiveFiles = System.IO.Directory.GetFiles(
+                    tree, "file?.txt", System.IO.SearchOption.AllDirectories);
+                if (recursiveFiles.Length != 2u) {
+                    return 24;
+                }
+                string[] topDirectories = System.IO.Directory.GetDirectories(
+                    tree, "sub*");
+                if (topDirectories.Length != 1u || topDirectories[0u] != nested) {
+                    return 25;
+                }
+
+                if (treeInfo.GetFiles("file?.txt",
+                        System.IO.SearchOption.AllDirectories).Length != 2u ||
+                    treeInfo.GetDirectories("sub*").Length != 1u) {
+                    return 63;
+                }
+                uint fileInfoEnumerated = 0u;
+                System.Collections.IEnumerator<string> fileInfoEntries =
+                    treeInfo.EnumerateFiles("*.txt",
+                        System.IO.SearchOption.AllDirectories).GetEnumerator();
+                while (fileInfoEntries.MoveNext()) {
+                    fileInfoEnumerated += 1u;
+                }
+                fileInfoEntries.Dispose();
+                uint directoryInfoEnumerated = 0u;
+                System.Collections.IEnumerator<string> directoryInfoEntries =
+                    treeInfo.EnumerateDirectories().GetEnumerator();
+                while (directoryInfoEntries.MoveNext()) {
+                    directoryInfoEnumerated += 1u;
+                }
+                directoryInfoEntries.Dispose();
+                if (fileInfoEnumerated != 2u || directoryInfoEnumerated != 1u) {
+                    return 64;
+                }
+                string[] infoEntries = treeInfo.GetFileSystemEntries(
+                    "file?.txt", System.IO.SearchOption.AllDirectories);
+                if (infoEntries.Length != 2u) {
+                    return 44;
+                }
+                System.Collections.IEnumerator<string> infoEnumerator =
+                    treeInfo.EnumerateFileSystemEntries().GetEnumerator();
+                uint infoEntryCount = 0u;
+                while (infoEnumerator.MoveNext()) {
+                    infoEntryCount += 1u;
+                }
+                infoEnumerator.Dispose();
+                if (infoEntryCount != 3u) {
+                    return 45;
+                }
+
+                System.Collections.IEnumerator<string> entries =
+                    System.IO.Directory.EnumerateFiles(
+                        tree, "*.txt", System.IO.SearchOption.AllDirectories)
+                        .GetEnumerator();
+                if (!entries.MoveNext()) {
+                    return 26;
+                }
+                entries.Dispose();
+                bool rejectedDisposedEnumerator = false;
+                try {
+                    entries.MoveNext();
+                } catch (System.ObjectDisposedException) {
+                    rejectedDisposedEnumerator = true;
+                }
+                if (!rejectedDisposedEnumerator) {
+                    return 27;
+                }
+
+                entries = System.IO.Directory.EnumerateFileSystemEntries(tree)
+                    .GetEnumerator();
+                uint entryCount = 0u;
+                while (entries.MoveNext()) {
+                    entryCount += 1u;
+                }
+                entries.Dispose();
+                if (entryCount != 3u) {
+                    return 28;
+                }
+
+                string movedTreePath = tree + ".moved";
+                treeInfo.MoveTo(movedTreePath);
+                tree = movedTreePath;
+                if (treeInfo.FullName != movedTreePath || !treeInfo.Exists) {
+                    return 65;
+                }
+                treeInfo.Delete(true);
+                treeInfo.Refresh();
+                if (treeInfo.Exists) {
+                    return 66;
+                }
+            } finally {
+                if (System.IO.Directory.Exists(tree)) {
+                    System.IO.Directory.Delete(tree, true);
+                }
+            }
+
+            System.IO.FileInfo externallyDeletedInfo =
+                new System.IO.FileInfo(path);
+            if (!externallyDeletedInfo.Exists) {
+                return 39;
+            }
+            System.IO.File.Delete(path);
+            if (!externallyDeletedInfo.Exists) {
+                return 40;
+            }
+            externallyDeletedInfo.Refresh();
+            if (externallyDeletedInfo.Exists) {
+                return 41;
+            }
+
+            fileInfo.Delete();
+            if (fileInfo.Exists) {
+                return 30;
+            }
+            return 0;
+        } finally {
+            System.IO.File.Delete(path);
+        }
+    }
+}
+
+public int Main() {
+    return FileIoSmoke.Run();
+}

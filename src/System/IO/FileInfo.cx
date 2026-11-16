@@ -1,0 +1,66 @@
+namespace System.IO;
+
+public class FileInfo : FileSystemInfo {
+    public constructor(string path) : base(path, false) {}
+    public string Extension { const get { return Path.GetExtension(_fullName); } }
+    public bool Exists {
+        get {
+            EnsureInitialized();
+            return _exists;
+        }
+    }
+
+    public long Length {
+        get {
+            EnsureInitialized();
+            if (!_exists) {
+                throw new FileNotFoundException(null, _fullName);
+            }
+            return _length;
+        }
+    }
+
+    public FileStream OpenRead() {
+        return File.OpenRead(_fullName);
+    }
+
+    public FileStream Open(FileMode mode) {
+        return File.Open(_fullName, mode);
+    }
+
+    public FileStream Open(FileMode mode, FileAccess access) {
+        return File.Open(_fullName, mode, access);
+    }
+
+    public FileStream Open(FileMode mode, FileAccess access, FileShare share) {
+        return File.Open(_fullName, mode, access, share);
+    }
+
+    public FileStream OpenWrite() {
+        return File.OpenWrite(_fullName);
+    }
+
+    public FileStream Create() {
+        return File.Create(_fullName);
+    }
+
+    public FileInfo CopyTo(string destination) {
+        File.Copy(_fullName, destination);
+        return new FileInfo(destination);
+    }
+
+    public FileInfo CopyTo(string destination, bool overwrite) {
+        File.Copy(_fullName, destination, overwrite);
+        return new FileInfo(destination);
+    }
+
+    public void MoveTo(string destination) {
+        File.Move(_fullName, destination);
+        SetFullName(destination);
+    }
+
+    public override void Delete() {
+        File.Delete(_fullName);
+        Refresh();
+    }
+}

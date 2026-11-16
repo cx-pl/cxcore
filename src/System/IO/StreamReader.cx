@@ -1,0 +1,136 @@
+namespace System.IO;
+
+public class StreamReader : TextReader {
+    private Stream _stream;
+    private bool _leaveOpen;
+    private byte[] _buffer;
+    private uint _bufferOffset;
+    private uint _bufferCount;
+    private uint _bytePosition;
+    private bool _initialized;
+    private bool _hasPrefetched;
+    private int _prefetched;
+    private bool _disposed;
+
+    public constructor(Stream stream) : this(stream, false) { }
+
+    public constructor(Stream stream, bool leaveOpen) {
+        if (stream == null) {
+            throw new System.ArgumentNullException("stream");
+        }
+        if (!stream.CanRead) {
+            throw new System.ArgumentException("The stream is not readable.", "stream");
+        }
+        _stream = stream;
+        _leaveOpen = leaveOpen;
+        _buffer = new byte[4096u];
+        _bufferOffset = 0u;
+        _bufferCount = 0u;
+        _bytePosition = 0u;
+        _initialized = false;
+        _hasPrefetched = false;
+        _prefetched = -1;
+        _disposed = false;
+    }
+
+    public Stream BaseStream { const get { return _stream; } }
+
+    private void EnsureOpen() {
+        if (_disposed) {
+            throw new System.ObjectDisposedException("StreamReader");
+        }
+    }
+
+    private int ReadByteCore() {
+        if (_bufferOffset >= _bufferCount) {
+            _bufferCount = (uint)_stream.Read(_buffer, 0u, _buffer.Length);
+            _bufferOffset = 0u;
+            if (_bufferCount == 0u) {
+                return -1;
+            }
+        }
+        int value = (int)_buffer[_bufferOffset];
+        _bufferOffset += 1u;
+        _bytePosition += 1u;
+        return value;
+    }
+
+    private int DecodeScalar() {
+        uint start = _bytePosition;
+        int first = ReadByteCore();
+        if (first < 0) {
+            return -1;
+        }
+        if (first < 0x80) {
+            return first;
+        }
+        uint codePoint;
+        uint continuationCount;
+        uint minimum;
+        if (((uint)first & 0xE0u) == 0xC0u) {
+            codePoint = (uint)first & 0x1Fu;
+            continuationCount = 1u;
+            minimum = 0x80u;
+        } else if (((uint)first & 0xF0u) == 0xE0u) {
+            codePoint = (uint)first & 0x0Fu;
+            continuationCount = 2u;
+            minimum = 0x800u;
+        } else if (((uint)first & 0xF8u) == 0xF0u) {
+            codePoint = (uint)first & 0x07u;
+            continuationCount = 3u;
+            minimum = 0x10000u;
+        } else {
+            throw new System.EncodingException("Invalid UTF-8 leading byte.", start);
+        }
+        for (uint index = 0u; index < continuationCount; index += 1u) {
+            int next = ReadByteCore();
+            if (next < 0) {
+                throw new System.EncodingException("Incomplete UTF-8 sequence.", start);
+            }
+            if (((uint)next & 0xC0u) != 0x80u) {
+                throw new System.EncodingException("Invalid UTF-8 continuation byte.",
+                    _bytePosition - 1u);
+            }
+            codePoint = (codePoint << 6u) | ((uint)next & 0x3Fu);
+        }
+        if (codePoint < minimum || codePoint > 0x10FFFFu ||
+            (codePoint >= 0xD800u && codePoint <= 0xDFFFu)) {
+            throw new System.EncodingException("Invalid UTF-8 code point.", start);
+        }
+        return (int)codePoint;
+    }
+
+    private void InitializeDecoder() {
+        if (_initialized) {
+            return;
+        }
+        _initialized = true;
+        int value = DecodeScalar();
+        if (value >= 0 && value != 0xFEFF) {
+            _prefetched = value;
+            _hasPrefetched = true;
+        }
+    }
+
+    public override int Read() {
+        EnsureOpen();
+        InitializeDecoder();
+        if (_hasPrefetched) {
+            _hasPrefetched = false;
+            return _prefetched;
+        }
+        return DecodeScalar();
+    }
+
+    public override void Dispose() {
+        if (_disposed) {
+            return;
+        }
+        _disposed = true;
+        _buffer = null;
+        if (!_leaveOpen) {
+            _stream.Dispose();
+        }
+        _stream = null;
+    }
+}

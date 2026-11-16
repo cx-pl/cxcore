@@ -10,6 +10,7 @@ else()
             cxcore.h
             cxcore.c
             cxtext.metadata.c
+            cxio.metadata.c
             cxstringbuilder.metadata.c
             cxmemoryarena.metadata.c
             cxthreading.h

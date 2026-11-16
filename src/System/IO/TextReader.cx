@@ -1,0 +1,83 @@
+namespace System.IO;
+
+public abstract class TextReader : System.IDisposable {
+    private bool _hasPendingCharacter;
+    private int _pendingCharacter;
+
+    public abstract int Read();
+    public abstract void Dispose();
+
+    public virtual int Read(char[] buffer, uint index, uint count) {
+        if (buffer == null) {
+            throw new System.ArgumentNullException("buffer");
+        }
+        if (index > buffer.Length) {
+            throw new System.ArgumentOutOfRangeException("index");
+        }
+        if (count > buffer.Length - index) {
+            throw new System.ArgumentOutOfRangeException("count");
+        }
+        uint readLimit = count;
+        if (readLimit > 0x7FFFFFFFu) {
+            readLimit = 0x7FFFFFFFu;
+        }
+        uint readCount = 0u;
+        while (readCount < readLimit) {
+            int value = ReadCore();
+            if (value < 0) {
+                break;
+            }
+            buffer[index + readCount] = (char)value;
+            readCount += 1u;
+        }
+        return (int)readCount;
+    }
+
+    private int ReadCore() {
+        if (_hasPendingCharacter) {
+            _hasPendingCharacter = false;
+            return _pendingCharacter;
+        }
+        return Read();
+    }
+
+    public virtual string ReadLine() {
+        System.StringBuilder result = new System.StringBuilder();
+        bool readAny = false;
+        int value = ReadCore();
+        while (value >= 0) {
+            readAny = true;
+            if (value == 0x0A) {
+                return result.ToString();
+            }
+            if (value == 0x0D) {
+                int next = ReadCore();
+                if (next >= 0 && next != 0x0A) {
+                    _pendingCharacter = next;
+                    _hasPendingCharacter = true;
+                }
+                return result.ToString();
+            }
+            result.Append((char)value);
+            value = ReadCore();
+        }
+        if (!readAny) {
+            return null;
+        }
+        return result.ToString();
+    }
+
+    public virtual string ReadToEnd() {
+        System.StringBuilder result = new System.StringBuilder();
+        int value = ReadCore();
+        while (value >= 0) {
+            result.Append((char)value);
+            value = ReadCore();
+        }
+        return result.ToString();
+    }
+
+    public virtual void Close() {
+        Dispose();
+    }
+}

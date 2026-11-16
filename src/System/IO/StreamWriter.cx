@@ -1,0 +1,93 @@
+namespace System.IO;
+
+public class StreamWriter : TextWriter {
+    private Stream _stream;
+    private bool _leaveOpen;
+    private byte[] _buffer;
+    private uint _bufferCount;
+    private bool _disposed;
+
+    public constructor(Stream stream) : this(stream, false) { }
+
+    public constructor(Stream stream, bool leaveOpen) {
+        if (stream == null) {
+            throw new System.ArgumentNullException("stream");
+        }
+        if (!stream.CanWrite) {
+            throw new System.ArgumentException("The stream is not writable.", "stream");
+        }
+        _stream = stream;
+        _leaveOpen = leaveOpen;
+        _buffer = new byte[4096u];
+        _bufferCount = 0u;
+        _disposed = false;
+    }
+
+    public Stream BaseStream { const get { return _stream; } }
+
+    private void EnsureOpen() {
+        if (_disposed) {
+            throw new System.ObjectDisposedException("StreamWriter");
+        }
+    }
+
+    private void FlushBuffer() {
+        if (_bufferCount != 0u) {
+            _stream.Write(_buffer, 0u, _bufferCount);
+            _bufferCount = 0u;
+        }
+    }
+
+    private void WriteByteCore(byte value) {
+        if (_bufferCount == _buffer.Length) {
+            FlushBuffer();
+        }
+        _buffer[_bufferCount] = value;
+        _bufferCount += 1u;
+    }
+
+    public override void Write(char value) {
+        EnsureOpen();
+        uint codePoint = (uint)value;
+        if (codePoint >= 0xD800u && codePoint <= 0xDFFFu) {
+            throw new System.EncodingException("Invalid Unicode scalar value.");
+        }
+        if (codePoint < 0x80u) {
+            WriteByteCore((byte)codePoint);
+        } else if (codePoint < 0x800u) {
+            WriteByteCore((byte)(0xC0u | (codePoint >> 6u)));
+            WriteByteCore((byte)(0x80u | (codePoint & 0x3Fu)));
+        } else if (codePoint < 0x10000u) {
+            WriteByteCore((byte)(0xE0u | (codePoint >> 12u)));
+            WriteByteCore((byte)(0x80u | ((codePoint >> 6u) & 0x3Fu)));
+            WriteByteCore((byte)(0x80u | (codePoint & 0x3Fu)));
+        } else {
+            WriteByteCore((byte)(0xF0u | (codePoint >> 18u)));
+            WriteByteCore((byte)(0x80u | ((codePoint >> 12u) & 0x3Fu)));
+            WriteByteCore((byte)(0x80u | ((codePoint >> 6u) & 0x3Fu)));
+            WriteByteCore((byte)(0x80u | (codePoint & 0x3Fu)));
+        }
+    }
+
+    public override void Flush() {
+        EnsureOpen();
+        FlushBuffer();
+        _stream.Flush();
+    }
+
+    public override void Dispose() {
+        if (_disposed) {
+            return;
+        }
+        try {
+            Flush();
+        } finally {
+            _disposed = true;
+            _buffer = null;
+            if (!_leaveOpen) {
+                _stream.Dispose();
+            }
+            _stream = null;
+        }
+    }
+}

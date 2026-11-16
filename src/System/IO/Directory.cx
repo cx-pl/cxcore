@@ -1,0 +1,136 @@
+import System.Collections;
+
+namespace System.IO;
+
+public static class Directory {
+    public static extern bool Exists(string path);
+    public static extern DirectoryInfo CreateDirectory(string path);
+    public static extern void Delete(string path);
+    public static extern void Delete(string path, bool recursive);
+    public static extern void Move(string source, string destination);
+    public static extern string GetCurrentDirectory();
+    public static extern void SetCurrentDirectory(string path);
+
+    private static bool IsRecursive(SearchOption option) {
+        if (option == SearchOption.TopDirectoryOnly) {
+            return false;
+        }
+        if (option == SearchOption.AllDirectories) {
+            return true;
+        }
+        throw new System.ArgumentOutOfRangeException("searchOption");
+    }
+
+    private static IEnumerable<string> Enumerate(
+        string path, string pattern, int kind, SearchOption option) {
+        DirectoryEntriesEnumerable enumerable = new DirectoryEntriesEnumerable(
+            path, pattern, kind, IsRecursive(option));
+        return (IEnumerable<string>)enumerable;
+    }
+
+    private static string[] GetEntries(
+        string path, string pattern, int kind, SearchOption option) {
+        System.Collections.List<string> result =
+            new System.Collections.List<string>();
+        System.Collections.IEnumerator<string> iterator =
+            Enumerate(path, pattern, kind, option).GetEnumerator();
+        try {
+            while (iterator.MoveNext()) {
+                result.Add(iterator.Current);
+            }
+        } finally {
+            iterator.Dispose();
+        }
+        return result.ToArray();
+    }
+
+    public static IEnumerable<string> EnumerateFiles(string path) {
+        return Enumerate(path, "*", 1, SearchOption.TopDirectoryOnly);
+    }
+
+    public static IEnumerable<string> EnumerateFiles(
+        string path, string searchPattern) {
+        return Enumerate(path, searchPattern, 1, SearchOption.TopDirectoryOnly);
+    }
+
+    public static IEnumerable<string> EnumerateFiles(
+        string path, string searchPattern, SearchOption searchOption) {
+        return Enumerate(path, searchPattern, 1, searchOption);
+    }
+
+    public static IEnumerable<string> EnumerateDirectories(string path) {
+        return Enumerate(path, "*", 2, SearchOption.TopDirectoryOnly);
+    }
+
+    public static IEnumerable<string> EnumerateDirectories(
+        string path, string searchPattern) {
+        return Enumerate(path, searchPattern, 2, SearchOption.TopDirectoryOnly);
+    }
+
+    public static IEnumerable<string> EnumerateDirectories(
+        string path, string searchPattern, SearchOption searchOption) {
+        return Enumerate(path, searchPattern, 2, searchOption);
+    }
+
+    public static IEnumerable<string> EnumerateFileSystemEntries(string path) {
+        return Enumerate(path, "*", 0, SearchOption.TopDirectoryOnly);
+    }
+
+    public static IEnumerable<string> EnumerateFileSystemEntries(
+        string path, string searchPattern) {
+        return Enumerate(path, searchPattern, 0, SearchOption.TopDirectoryOnly);
+    }
+
+    public static IEnumerable<string> EnumerateFileSystemEntries(
+        string path, string searchPattern, SearchOption searchOption) {
+        return Enumerate(path, searchPattern, 0, searchOption);
+    }
+
+    public static string[] GetFiles(string path) {
+        return GetEntries(path, "*", 1, SearchOption.TopDirectoryOnly);
+    }
+
+    public static string[] GetFiles(string path, string searchPattern) {
+        return GetEntries(path, searchPattern, 1, SearchOption.TopDirectoryOnly);
+    }
+
+    public static string[] GetFiles(
+        string path, string searchPattern, SearchOption searchOption) {
+        return GetEntries(path, searchPattern, 1, searchOption);
+    }
+
+    public static string[] GetDirectories(string path) {
+        return GetEntries(path, "*", 2, SearchOption.TopDirectoryOnly);
+    }
+
+    public static string[] GetDirectories(string path, string searchPattern) {
+        return GetEntries(path, searchPattern, 2, SearchOption.TopDirectoryOnly);
+    }
+
+    public static string[] GetDirectories(
+        string path, string searchPattern, SearchOption searchOption) {
+        return GetEntries(path, searchPattern, 2, searchOption);
+    }
+
+    public static string[] GetFileSystemEntries(string path) {
+        return GetEntries(path, "*", 0, SearchOption.TopDirectoryOnly);
+    }
+
+    public static string[] GetFileSystemEntries(string path, string searchPattern) {
+        return GetEntries(path, searchPattern, 0, SearchOption.TopDirectoryOnly);
+    }
+
+    public static string[] GetFileSystemEntries(
+        string path, string searchPattern, SearchOption searchOption) {
+        return GetEntries(path, searchPattern, 0, searchOption);
+    }
+
+    public static DirectoryInfo GetParent(string path) {
+        string fullPath = Path.GetFullPath(path);
+        string parent = Path.GetDirectoryName(fullPath);
+        if (parent == null) {
+            return null;
+        }
+        return new DirectoryInfo(parent);
+    }
+}

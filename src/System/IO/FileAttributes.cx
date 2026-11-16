@@ -1,0 +1,17 @@
+namespace System.IO;
+
+public enum FileAttributes {
+    ReadOnly = 1,
+    Hidden = 2,
+    System = 4,
+    Device = 64,
+    Directory = 16,
+    Archive = 32,
+    Normal = 128,
+    Temporary = 256,
+    ReparsePoint = 1024,
+    Compressed = 2048,
+    Offline = 4096,
+    NotContentIndexed = 8192,
+    Encrypted = 16384
+}

@@ -33,4 +33,5 @@ target_sources(cxcore
 
 add_subdirectory(Collections)
 add_subdirectory(Interop)
+add_subdirectory(IO)
 add_subdirectory(Threading)

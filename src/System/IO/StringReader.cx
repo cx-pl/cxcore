@@ -1,0 +1,47 @@
+namespace System.IO;
+
+public final class StringReader : TextReader {
+    private string _text;
+    private uint _position;
+    private bool _disposed;
+
+    public constructor(string text) {
+        if (text == null) {
+            throw new System.ArgumentNullException("text");
+        }
+        _text = text;
+        _position = 0u;
+        _disposed = false;
+    }
+
+    private void EnsureOpen() {
+        if (_disposed) {
+            throw new System.ObjectDisposedException("StringReader");
+        }
+    }
+
+    public override int Read() {
+        EnsureOpen();
+        if (_position >= _text.Length) {
+            return -1;
+        }
+        int value = (int)_text.Item[_position];
+        _position += 1u;
+        return value;
+    }
+
+    public override string ReadToEnd() {
+        EnsureOpen();
+        System.StringBuilder result = new System.StringBuilder();
+        while (_position < _text.Length) {
+            result.Append(_text.Item[_position]);
+            _position += 1u;
+        }
+        return result.ToString();
+    }
+
+    public override void Dispose() {
+        _disposed = true;
+        _text = null;
+    }
+}

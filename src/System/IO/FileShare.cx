@@ -1,0 +1,12 @@
+namespace System.IO;
+
+public enum FileShare {
+    None = 0,
+    Read = 1,
+    Write = 2,
+    Delete = 4,
+    ReadWrite = 3,
+    ReadDelete = 5,
+    WriteDelete = 6,
+    ReadWriteDelete = 7
+}

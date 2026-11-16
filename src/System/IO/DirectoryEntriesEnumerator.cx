@@ -1,0 +1,127 @@
+namespace System.IO;
+
+internal final class DirectoryEntriesEnumerator : System.Collections.IEnumerator<string> {
+    private System.Collections.Stack<DirectoryEnumerator> _directories;
+    private string _rootPath;
+    private string _pattern;
+    private int _kind;
+    private bool _recursive;
+    private bool _started;
+    private bool _finished;
+    private bool _disposed;
+    private string _current;
+
+    private static extern bool IsCaseSensitiveNative();
+
+    public constructor(string path, string pattern, int kind, bool recursive) {
+        _directories = new System.Collections.Stack<DirectoryEnumerator>();
+        _rootPath = path;
+        _pattern = pattern;
+        _kind = kind;
+        _recursive = recursive;
+        _started = false;
+        _finished = false;
+        _disposed = false;
+        _current = null;
+    }
+
+    public string Current { const get { return _current; } }
+
+    private static char FoldAscii(char value) {
+        if (value >= 'a' && value <= 'z') {
+            return value - 'a' + 'A';
+        }
+        return value;
+    }
+
+    private static bool MatchesPattern(string value, string pattern) {
+        uint valueIndex = 0u;
+        uint patternIndex = 0u;
+        uint starIndex = 0xFFFFFFFFu;
+        uint retryValueIndex = 0u;
+        bool caseSensitive = IsCaseSensitiveNative();
+        while (valueIndex < value.Length) {
+            char valueCharacter = value.Item[valueIndex];
+            char patternCharacter = patternIndex < pattern.Length
+                ? pattern.Item[patternIndex] : '\0';
+            if (!caseSensitive) {
+                valueCharacter = FoldAscii(valueCharacter);
+                patternCharacter = FoldAscii(patternCharacter);
+            }
+            if (patternIndex < pattern.Length &&
+                (pattern.Item[patternIndex] == '?' ||
+                 patternCharacter == valueCharacter)) {
+                patternIndex += 1u;
+                valueIndex += 1u;
+            } else if (patternIndex < pattern.Length &&
+                       pattern.Item[patternIndex] == '*') {
+                starIndex = patternIndex;
+                patternIndex += 1u;
+                retryValueIndex = valueIndex;
+            } else if (starIndex != 0xFFFFFFFFu) {
+                patternIndex = starIndex + 1u;
+                retryValueIndex += 1u;
+                valueIndex = retryValueIndex;
+            } else {
+                return false;
+            }
+        }
+        while (patternIndex < pattern.Length && pattern.Item[patternIndex] == '*') {
+            patternIndex += 1u;
+        }
+        return patternIndex == pattern.Length;
+    }
+
+    public bool MoveNext() {
+        if (_finished) {
+            return false;
+        }
+        if (_disposed) {
+            throw new System.ObjectDisposedException("DirectoryEntriesEnumerator");
+        }
+        try {
+            if (!_started) {
+                _started = true;
+                _directories.Push(new DirectoryEnumerator(_rootPath));
+                _rootPath = null;
+            }
+            while (_directories.Count != 0u) {
+                DirectoryEnumerator directory = _directories.Peek();
+                if (!directory.MoveNext()) {
+                    directory.Dispose();
+                    _directories.Pop();
+                    continue;
+                }
+                string name = directory.CurrentName;
+                string fullPath = System.IO.Path.Combine(directory.PathValue, name);
+                bool isDirectory = directory.CurrentIsDirectory;
+                bool isLink = directory.CurrentIsLink;
+                if (_recursive && isDirectory && !isLink) {
+                    _directories.Push(new DirectoryEnumerator(fullPath));
+                }
+                if ((_kind == 0 || (_kind == 1 && !isDirectory) ||
+                     (_kind == 2 && isDirectory)) && MatchesPattern(name, _pattern)) {
+                    _current = fullPath;
+                    return true;
+                }
+            }
+            _finished = true;
+            Dispose();
+            return false;
+        } catch (System.Exception) {
+            Dispose();
+            throw;
+        }
+    }
+
+    public void Dispose() {
+        if (_disposed) {
+            return;
+        }
+        _disposed = true;
+        while (_directories.Count != 0u) {
+            _directories.Pop().Dispose();
+        }
+        _current = null;
+    }
+}

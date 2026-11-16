@@ -50,6 +50,8 @@ CX_API size_t cx_memory_benchmark_collection_count_get(void);
 CX_API size_t cx_memory_benchmark_collected_bytes_get(void);
 CX_API uint64_t cx_memory_benchmark_collection_pause_ns_get(void);
 CX_API size_t cx_memory_benchmark_heap_bytes_get(void);
+CX_API size_t cx_memory_benchmark_allocation_count_get(void);
+CX_API size_t cx_memory_benchmark_allocation_bytes_get(void);
 #endif
 
 #endif // __CX_GC_INTERNAL_H__

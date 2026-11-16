@@ -1,0 +1,4 @@
+name: FileIoSmoke
+type: Executable
+project_references:
+- ../../src/cxcore.cxproj

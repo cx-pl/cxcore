@@ -8,12 +8,19 @@ public class FileNotFoundException : IOException {
     public constructor(const string message, const System.Exception innerException)
         : base(message ?? "The specified file was not found.", innerException) { }
     public constructor(const string message, const string fileName)
-        : base(message ?? "The specified file was not found.") {
+        : base(message ?? "The specified file was not found.", null,
+            fileName, null, 0) {
         _fileName = fileName;
     }
     public constructor(const string message, const string fileName,
         const System.Exception innerException)
         : base(message ?? "The specified file was not found.", innerException) {
+        _fileName = fileName;
+    }
+    public constructor(const string message, const string fileName,
+        const string operation, const string nativeErrorDomain, int nativeErrorCode)
+        : base(message ?? "The specified file was not found.", operation, fileName,
+            nativeErrorDomain, nativeErrorCode) {
         _fileName = fileName;
     }
 }

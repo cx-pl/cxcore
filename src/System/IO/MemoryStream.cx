@@ -1,0 +1,197 @@
+namespace System.IO;
+
+public class MemoryStream : Stream {
+    private byte[] _buffer;
+    private uint _length;
+    private uint _position;
+    private bool _disposed;
+
+    public constructor() : this(0u) { }
+
+    public constructor(uint capacity) {
+        _buffer = new byte[capacity];
+        _length = 0u;
+        _position = 0u;
+        _disposed = false;
+    }
+
+    public constructor(byte[] buffer) {
+        if (buffer == null) {
+            throw new System.ArgumentNullException("buffer");
+        }
+        _buffer = new byte[buffer.Length];
+        for (uint index = 0u; index < buffer.Length; index += 1u) {
+            _buffer[index] = buffer[index];
+        }
+        _length = buffer.Length;
+        _position = 0u;
+        _disposed = false;
+    }
+
+    public override bool CanRead { get { return !_disposed; } }
+    public override bool CanWrite { get { return !_disposed; } }
+    public override bool CanSeek { get { return !_disposed; } }
+
+    public override long Length {
+        get {
+            EnsureOpen();
+            return (long)_length;
+        }
+    }
+
+    public override long Position {
+        get {
+            EnsureOpen();
+            return (long)_position;
+        }
+        set {
+            Seek(value, SeekOrigin.Begin);
+        }
+    }
+
+    private void EnsureOpen() {
+        if (_disposed) {
+            throw new System.ObjectDisposedException("MemoryStream");
+        }
+    }
+
+    private void EnsureCapacity(uint minimum) {
+        if (minimum <= _buffer.Length) {
+            return;
+        }
+        uint capacity = _buffer.Length;
+        if (capacity == 0u) {
+            capacity = 256u;
+        }
+        while (capacity < minimum) {
+            if (capacity > 0x7FFFFFFFu) {
+                capacity = minimum;
+                break;
+            }
+            capacity *= 2u;
+        }
+        byte[] replacement = new byte[capacity];
+        for (uint index = 0u; index < _length; index += 1u) {
+            replacement[index] = _buffer[index];
+        }
+        _buffer = replacement;
+    }
+
+    public override void Flush() {
+        EnsureOpen();
+    }
+
+    public override int Read(byte[] buffer, uint offset, uint count) {
+        EnsureOpen();
+        ValidateBufferRange(buffer, offset, count);
+        uint available = _position >= _length ? 0u : _length - _position;
+        uint copied = count < available ? count : available;
+        if (copied > 0x7FFFFFFFu) {
+            copied = 0x7FFFFFFFu;
+        }
+        for (uint index = 0u; index < copied; index += 1u) {
+            buffer[offset + index] = _buffer[_position + index];
+        }
+        _position += copied;
+        return (int)copied;
+    }
+
+    public override int ReadByte() {
+        EnsureOpen();
+        if (_position >= _length) {
+            return -1;
+        }
+        int value = (int)_buffer[_position];
+        _position += 1u;
+        return value;
+    }
+
+    public override void Write(byte[] buffer, uint offset, uint count) {
+        EnsureOpen();
+        ValidateBufferRange(buffer, offset, count);
+        if (count == 0u) {
+            return;
+        }
+        if (count > 0xFFFFFFFFu - _position) {
+            throw new System.ArgumentOutOfRangeException("count");
+        }
+        uint end = _position + count;
+        EnsureCapacity(end);
+        for (uint index = _length; index < _position; index += 1u) {
+            _buffer[index] = (byte)0;
+        }
+        for (uint index = 0u; index < count; index += 1u) {
+            _buffer[_position + index] = buffer[offset + index];
+        }
+        _position = end;
+        if (end > _length) {
+            _length = end;
+        }
+    }
+
+    public override void WriteByte(byte value) {
+        EnsureOpen();
+        if (_position == 0xFFFFFFFFu) {
+            throw new System.ArgumentOutOfRangeException("position");
+        }
+        uint end = _position + 1u;
+        EnsureCapacity(end);
+        for (uint index = _length; index < _position; index += 1u) {
+            _buffer[index] = (byte)0;
+        }
+        _buffer[_position] = value;
+        _position = end;
+        if (end > _length) {
+            _length = end;
+        }
+    }
+
+    public override long Seek(long offset, SeekOrigin origin) {
+        EnsureOpen();
+        long basis;
+        if (origin == SeekOrigin.Begin) {
+            basis = 0;
+        } else if (origin == SeekOrigin.Current) {
+            basis = (long)_position;
+        } else if (origin == SeekOrigin.End) {
+            basis = (long)_length;
+        } else {
+            throw new System.ArgumentOutOfRangeException("origin");
+        }
+        if (offset > 0xFFFFFFFFL - basis || offset < -basis) {
+            throw new System.ArgumentOutOfRangeException("offset");
+        }
+        long target = basis + offset;
+        _position = (uint)target;
+        return target;
+    }
+
+    public override void SetLength(long value) {
+        EnsureOpen();
+        if (value < 0 || value > 0xFFFFFFFFL) {
+            throw new System.ArgumentOutOfRangeException("value");
+        }
+        uint newLength = (uint)value;
+        EnsureCapacity(newLength);
+        for (uint index = _length; index < newLength; index += 1u) {
+            _buffer[index] = (byte)0;
+        }
+        _length = newLength;
+        if (_position > newLength) {
+            _position = newLength;
+        }
+    }
+
+    public byte[] ToArray() {
+        EnsureOpen();
+        byte[] result = new byte[_length];
+        for (uint index = 0u; index < _length; index += 1u) {
+            result[index] = _buffer[index];
+        }
+        return result;
+    }
+
+    public override void Dispose() {
+        _disposed = true;
+    }
+}

@@ -37,6 +37,65 @@ the desired CMake executable is not the default.
 Both runners require CMake 3.31 or newer. They write CSV samples and an
 environment report under `results/`.
 
+## Synchronous I/O throughput
+
+Build the benchmark target with the same CMake tree. Run a single payload size
+in bytes and a sample count (at least three):
+
+```sh
+cmake --build out/linux-x64-static --target cxcore_io_benchmarks
+out/linux-x64-static/bin/cxcore_io_benchmarks 65536 5
+```
+
+It compares one-byte `FileStream.WriteByte` calls, 4096-byte and one large
+`FileStream.Write`, and one-character-at-a-time `StreamWriter` output. Rows
+report transfer call counts, throughput, CX managed allocation count/bytes,
+collections, and open-handle counts around the operation. Two warmup passes run
+before the reported samples. The byte-at-a-time case runs only through 4 KiB;
+the character writer runs through 1 MiB so large transfer measurements remain
+bounded.
+
+For the standard small/medium/large profile, run:
+
+```sh
+out/linux-x64-static/bin/cxcore_io_benchmarks --matrix 5
+```
+
+The matrix measures 4 KiB, 1 MiB, and 64 MiB payloads. At 4 KiB it compares
+byte-at-a-time, 512-byte, and whole-buffer writes, buffered character output,
+and 512-byte/whole-buffer reads. The 1 MiB and 64 MiB profiles compare
+4096-byte and whole-buffer transfers, plus buffered character output at 1 MiB.
+Run static and shared builds on an otherwise idle machine and retain the raw
+output with the environment details.
+
+## Directory traversal
+
+Build the directory benchmark target in the same CMake tree and run it with
+the number of files and sample count:
+
+```sh
+cmake --build out/linux-x64-static --target cxcore_directory_benchmarks
+out/linux-x64-static/bin/cxcore_directory_benchmarks 1000 5
+```
+
+It creates an isolated flat directory, warms eager and lazy enumeration twice,
+then reports eager `GetFiles`, full lazy enumeration, and early lazy enumeration
+of up to ten results. Rows include entries per second, managed allocations,
+collections, and handle counts before and after enumeration. Eager enumeration
+is checked to return the expected number of files; the full lazy case is checked
+against the same count. The benchmark removes its temporary tree after sampling.
+
+To measure recursive traversal over a three-level, four-way tree containing 512
+files, run:
+
+```sh
+out/linux-x64-static/bin/cxcore_directory_benchmarks --nested 5
+```
+
+This uses `SearchOption.AllDirectories` for eager, full-lazy, and ten-result
+prefix cases. The CSV includes the topology name so flat and nested results can
+be compared directly. Both layouts receive two warmups before timed samples.
+
 ## Interpret the output
 
 Two warmup passes run before timed samples. Reports record machine, CPU, OS,

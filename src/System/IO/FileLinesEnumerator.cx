@@ -1,0 +1,105 @@
+import System.Collections;
+
+namespace System.IO;
+
+internal final class FileLinesEnumerator : IEnumerator<string> {
+    private string _path;
+    private FileStream _stream;
+    private MemoryStream _lineBytes;
+    private string _current;
+    private bool _started;
+    private bool _firstLine;
+    private bool _disposed;
+    private int _pending;
+
+    internal constructor(string path) {
+        _path = path;
+        _stream = null;
+        _lineBytes = null;
+        _current = null;
+        _started = false;
+        _firstLine = true;
+        _disposed = false;
+        _pending = -1;
+    }
+
+    public string Current { const get { return _current; } }
+
+    public bool MoveNext() {
+        if (_disposed) {
+            return false;
+        }
+        try {
+            if (!_started) {
+                _stream = new FileStream(
+                    _path, FileMode.Open, FileAccess.Read, FileShare.Read);
+                _lineBytes = new MemoryStream();
+                _started = true;
+            }
+            string line = ReadLine();
+            if (line != null) {
+                _current = line;
+                return true;
+            }
+            Dispose();
+            return false;
+        } catch (System.Exception) {
+            Dispose();
+            throw;
+        }
+    }
+
+    private string ReadLine() {
+        while (true) {
+            int value;
+            if (_pending >= 0) {
+                value = _pending;
+                _pending = -1;
+            } else {
+                value = _stream.ReadByte();
+            }
+            if (value < 0) {
+                if (_lineBytes.Length == 0) {
+                    return null;
+                }
+                return DecodeLine();
+            }
+            if (value == 0x0A || value == 0x0D) {
+                if (value == 0x0D) {
+                    int next = _stream.ReadByte();
+                    if (next >= 0 && next != 0x0A) {
+                        _pending = next;
+                    }
+                }
+                return DecodeLine();
+            }
+            _lineBytes.WriteByte((byte)value);
+        }
+        return null;
+    }
+
+    private string DecodeLine() {
+        string result = Utf8FileCodec.Decode(_lineBytes.ToArray(), _firstLine);
+        _firstLine = false;
+        _lineBytes.SetLength(0);
+        _lineBytes.Position = 0;
+        return result;
+    }
+
+    public void Dispose() {
+        if (_disposed) {
+            return;
+        }
+        _disposed = true;
+        _current = null;
+        _path = null;
+        if (_stream != null) {
+            _stream.Dispose();
+            _stream = null;
+        }
+        if (_lineBytes != null) {
+            _lineBytes.Dispose();
+            _lineBytes = null;
+        }
+    }
+}

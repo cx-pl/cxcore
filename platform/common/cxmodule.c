@@ -66,6 +66,9 @@ extern CX_API struct cxcore_System_Reflection_TypeInfo cxcore_System_IDisposable
 extern CX_API struct cxcore_System_Reflection_TypeInfo cxcore_System_IReader___typeinfo;
 extern CX_API struct cxcore_System_Reflection_TypeInfo cxcore_System_IWriter___typeinfo;
 extern CX_API struct cxcore_System_Reflection_TypeInfo cxcore_System_Int___typeinfo;
+extern CX_API struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_Path___typeinfo;
+extern CX_API struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_File___typeinfo;
+extern CX_API struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_Directory___typeinfo;
 extern CX_API struct cxcore_System_Reflection_TypeInfo cxcore_System_Interop_NativeBuffer___typeinfo;
 extern CX_API struct cxcore_System_Reflection_TypeInfo cxcore_System_Interop_NativeCallbackRegistration___typeinfo;
 extern CX_API struct cxcore_System_Reflection_TypeInfo cxcore_System_Interop_NativeLibrary___typeinfo;
@@ -130,6 +133,9 @@ static const struct cxcore_System_Reflection_TypeInfo *const cx_core_types[] = {
     &cxcore_System_Exception___typeinfo,
     &cxcore_System_Float___typeinfo,
     &cxcore_System_GC___typeinfo,
+    &cxcore_System_IO_Path___typeinfo,
+    &cxcore_System_IO_File___typeinfo,
+    &cxcore_System_IO_Directory___typeinfo,
     &cxcore_System_IDateTimeProvider___typeinfo,
     &cxcore_System_IDisposable___typeinfo,
     &cxcore_System_IReader___typeinfo,

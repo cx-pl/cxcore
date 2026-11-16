@@ -5,4 +5,5 @@ target_sources(cxcore
 		SystemDateTimeProvider.c)
 
 add_subdirectory(Interop)
+add_subdirectory(IO)
 add_subdirectory(Threading)

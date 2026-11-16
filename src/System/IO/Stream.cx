@@ -1,0 +1,74 @@
+namespace System.IO;
+
+public abstract class Stream : System.IDisposable {
+    public virtual bool CanRead { get { return false; } }
+    public virtual bool CanWrite { get { return false; } }
+    public virtual bool CanSeek { get { return false; } }
+    public virtual long Length { get { throw new System.NotSupportedException(); } }
+    public virtual long Position {
+        get { throw new System.NotSupportedException(); }
+        set { throw new System.NotSupportedException(); }
+    }
+
+    public abstract void Flush();
+    public abstract int Read(byte[] buffer, uint offset, uint count);
+    public abstract void Write(byte[] buffer, uint offset, uint count);
+    public abstract long Seek(long offset, SeekOrigin origin);
+    public abstract void SetLength(long value);
+    public abstract void Dispose();
+
+    protected void ValidateBufferRange(byte[] buffer, uint offset, uint count) {
+        if (buffer == null) {
+            throw new System.ArgumentNullException("buffer");
+        }
+        if (offset > buffer.Length || count > buffer.Length - offset) {
+            throw new System.ArgumentOutOfRangeException("offset");
+        }
+    }
+
+    public virtual int ReadByte() {
+        byte[] one = new byte[1u];
+        int count = Read(one, 0u, 1u);
+        if (count == 0) {
+            return -1;
+        }
+        return (int)one[0];
+    }
+
+    public virtual void ReadExactly(byte[] buffer, uint offset, uint count) {
+        ValidateBufferRange(buffer, offset, count);
+        uint total = 0u;
+        while (total < count) {
+            int read = Read(buffer, offset + total, count - total);
+            if (read <= 0) {
+                throw new EndOfStreamException();
+            }
+            total += (uint)read;
+        }
+    }
+
+    public virtual void WriteByte(byte value) {
+        byte[] one = new byte[1u];
+        one[0u] = value;
+        Write(one, 0u, 1u);
+    }
+
+    public virtual void CopyTo(Stream destination) {
+        if (destination == null) {
+            throw new System.ArgumentNullException("destination");
+        }
+        if (!destination.CanWrite) {
+            throw new System.ArgumentException("Destination stream is not writable.", "destination");
+        }
+        byte[] buffer = new byte[81920u];
+        int read = Read(buffer, 0u, buffer.Length);
+        while (read != 0) {
+            destination.Write(buffer, 0u, (uint)read);
+            read = Read(buffer, 0u, buffer.Length);
+        }
+    }
+
+    public virtual void Close() {
+        Dispose();
+    }
+}

@@ -138,8 +138,7 @@ and the correct interface dispatch table.
 Checked casts preserve null. A failed non-null checked cast raises
 `System.InvalidCastException` at the managed boundary; type tests return false
 for null. Safe casts use the separate helpers described below and return null
-on failure. This checked-cast behavior is part of Milestone 24's source
-migration; it does not recover from arbitrary native memory faults.
+on failure. This behavior does not recover from arbitrary native memory faults.
 
 The canonical `TypeInfo` address, hash, flags, size, base-type link, and generic
 arity form the read-only identity layer. Type hashes derive from the

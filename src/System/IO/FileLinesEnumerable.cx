@@ -1,0 +1,15 @@
+import System.Collections;
+
+namespace System.IO;
+
+internal final class FileLinesEnumerable : IEnumerable<string> {
+    private string _path;
+
+    internal constructor(string path) {
+        _path = path;
+    }
+
+    public IEnumerator<string> GetEnumerator() const {
+        return new FileLinesEnumerator(_path);
+    }
+}

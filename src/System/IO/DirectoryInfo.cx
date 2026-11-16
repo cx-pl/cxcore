@@ -1,0 +1,84 @@
+namespace System.IO;
+
+public class DirectoryInfo : FileSystemInfo {
+    public constructor(string path) : base(path, true) {}
+    public DirectoryInfo Parent { const get { return Directory.GetParent(_fullName); } }
+
+    public DirectoryInfo Create() {
+        return Directory.CreateDirectory(_fullName);
+    }
+
+    public override void Delete() {
+        Directory.Delete(_fullName);
+        Refresh();
+    }
+
+    public void Delete(bool recursive) {
+        Directory.Delete(_fullName, recursive);
+    }
+
+    public void MoveTo(string destination) {
+        Directory.Move(_fullName, destination);
+        SetFullName(destination);
+    }
+
+    public string[] GetFiles() { return Directory.GetFiles(_fullName); }
+    public string[] GetFiles(string searchPattern) {
+        return Directory.GetFiles(_fullName, searchPattern);
+    }
+    public string[] GetFiles(string searchPattern, SearchOption searchOption) {
+        return Directory.GetFiles(_fullName, searchPattern, searchOption);
+    }
+    public string[] GetDirectories() {
+        return Directory.GetDirectories(_fullName);
+    }
+    public string[] GetDirectories(string searchPattern) {
+        return Directory.GetDirectories(_fullName, searchPattern);
+    }
+    public string[] GetDirectories(string searchPattern, SearchOption searchOption) {
+        return Directory.GetDirectories(_fullName, searchPattern, searchOption);
+    }
+    public string[] GetFileSystemEntries() {
+        return Directory.GetFileSystemEntries(_fullName);
+    }
+    public string[] GetFileSystemEntries(string searchPattern) {
+        return Directory.GetFileSystemEntries(_fullName, searchPattern);
+    }
+    public string[] GetFileSystemEntries(
+        string searchPattern, SearchOption searchOption) {
+        return Directory.GetFileSystemEntries(
+            _fullName, searchPattern, searchOption);
+    }
+    public System.Collections.IEnumerable<string> EnumerateFiles() {
+        return Directory.EnumerateFiles(_fullName);
+    }
+    public System.Collections.IEnumerable<string> EnumerateFiles(string searchPattern) {
+        return Directory.EnumerateFiles(_fullName, searchPattern);
+    }
+    public System.Collections.IEnumerable<string> EnumerateFiles(
+        string searchPattern, SearchOption searchOption) {
+        return Directory.EnumerateFiles(_fullName, searchPattern, searchOption);
+    }
+    public System.Collections.IEnumerable<string> EnumerateDirectories() {
+        return Directory.EnumerateDirectories(_fullName);
+    }
+    public System.Collections.IEnumerable<string> EnumerateDirectories(string searchPattern) {
+        return Directory.EnumerateDirectories(_fullName, searchPattern);
+    }
+    public System.Collections.IEnumerable<string> EnumerateDirectories(
+        string searchPattern, SearchOption searchOption) {
+        return Directory.EnumerateDirectories(_fullName, searchPattern, searchOption);
+    }
+    public System.Collections.IEnumerable<string> EnumerateFileSystemEntries() {
+        return Directory.EnumerateFileSystemEntries(_fullName);
+    }
+    public System.Collections.IEnumerable<string> EnumerateFileSystemEntries(
+        string searchPattern) {
+        return Directory.EnumerateFileSystemEntries(_fullName, searchPattern);
+    }
+    public System.Collections.IEnumerable<string> EnumerateFileSystemEntries(
+        string searchPattern, SearchOption searchOption) {
+        return Directory.EnumerateFileSystemEntries(
+            _fullName, searchPattern, searchOption);
+    }
+}

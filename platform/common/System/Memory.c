@@ -115,6 +115,8 @@ static void cx_memory_fail(const char *message);
 static size_t cx_memory_benchmark_collection_count;
 static size_t cx_memory_benchmark_collected_bytes;
 static uint64_t cx_memory_benchmark_collection_pause_ns;
+static size_t cx_memory_benchmark_allocation_count;
+static size_t cx_memory_benchmark_allocation_bytes;
 
 CX_API size_t cx_memory_benchmark_collection_count_get(void) {
     size_t result;
@@ -144,6 +146,22 @@ CX_API size_t cx_memory_benchmark_heap_bytes_get(void) {
     size_t result;
     cx_gc_lock();
     result = cx_gc_heap_bytes;
+    cx_gc_unlock();
+    return result;
+}
+
+CX_API size_t cx_memory_benchmark_allocation_count_get(void) {
+    size_t result;
+    cx_gc_lock();
+    result = cx_memory_benchmark_allocation_count;
+    cx_gc_unlock();
+    return result;
+}
+
+CX_API size_t cx_memory_benchmark_allocation_bytes_get(void) {
+    size_t result;
+    cx_gc_lock();
+    result = cx_memory_benchmark_allocation_bytes;
     cx_gc_unlock();
     return result;
 }
@@ -697,6 +715,8 @@ static size_t cx_memory_test_allocation_size_counts[CX_MEMORY_TEST_ALLOCATION_SI
 typedef void (*cx_memory_test_hook)(void *context);
 static CX_THREAD_LOCAL cx_memory_test_hook cx_memory_test_native_pending_hook;
 static CX_THREAD_LOCAL void *cx_memory_test_native_pending_context;
+static CX_THREAD_LOCAL cx_memory_test_hook cx_memory_test_blocking_callback_hook;
+static CX_THREAD_LOCAL void *cx_memory_test_blocking_callback_context;
 static cx_memory_test_hook cx_memory_test_collection_started_hook;
 static void *cx_memory_test_collection_started_context;
 
@@ -704,6 +724,12 @@ CX_API void cx_memory_test_set_native_call_pending_hook(
     cx_memory_test_hook hook, void *context) {
     cx_memory_test_native_pending_context = context;
     cx_memory_test_native_pending_hook = hook;
+}
+
+CX_API void cx_memory_test_set_blocking_callback_hook(
+    cx_memory_test_hook hook, void *context) {
+    cx_memory_test_blocking_callback_context = context;
+    cx_memory_test_blocking_callback_hook = hook;
 }
 
 CX_API void cx_memory_test_set_collection_started_hook(
@@ -1201,6 +1227,12 @@ void cx_gc_run_blocking(cx_gc_blocking_callback callback, void *context) {
     thread->parked = CX_TRUE;
     cx_gc_wake();
     cx_gc_unlock();
+#ifdef CXCORE_TESTING
+    if (cx_memory_test_blocking_callback_hook != NULL) {
+        cx_memory_test_blocking_callback_hook(
+            cx_memory_test_blocking_callback_context);
+    }
+#endif
     callback(context);
     cx_gc_lock();
     while (cx_gc_stop_requested) {
@@ -2183,6 +2215,10 @@ cx_ptr cxcore_System_Memory_Alloc(cx_uint size) {
     record->next = cx_gc_allocations;
     cx_gc_allocations = record;
     cx_gc_heap_bytes += allocation_size;
+#ifdef CXCORE_ARENA_BENCHMARK
+    ++cx_memory_benchmark_allocation_count;
+    cx_memory_benchmark_allocation_bytes += allocation_size;
+#endif
 #ifdef CXCORE_TESTING
     if (cx_memory_test_track_allocations) {
         size_t index;
@@ -2291,6 +2327,10 @@ cx_ptr cxcore_System_Memory_Realloc(cx_ptr block, cx_uint size) {
     record->address = resized;
     record->size = new_size;
     cx_gc_heap_bytes += new_size;
+#ifdef CXCORE_ARENA_BENCHMARK
+    ++cx_memory_benchmark_allocation_count;
+    cx_memory_benchmark_allocation_bytes += new_size;
+#endif
     if (cx_gc_heap_bytes > cx_gc_next_collection) {
         cx_gc_next_collection = cx_gc_heap_bytes > SIZE_MAX / 2
             ? SIZE_MAX : cx_gc_heap_bytes * 2;

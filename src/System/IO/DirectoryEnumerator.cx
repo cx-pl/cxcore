@@ -1,0 +1,59 @@
+namespace System.IO;
+
+internal class DirectoryEnumerator {
+    private ptr _handle;
+    private string _path;
+    private string _currentName;
+    private bool _currentIsDirectory;
+    private bool _currentIsLink;
+    private bool _finished;
+    private bool _disposed;
+
+    public constructor(string path) {
+        _path = path;
+        _handle = OpenNative(path);
+        _currentName = null;
+        _currentIsDirectory = false;
+        _currentIsLink = false;
+        _finished = false;
+        _disposed = false;
+    }
+
+    private static extern ptr OpenNative(string path);
+    private static extern bool MoveNextNative(
+        ptr handle, string path, DirectoryEnumerator owner);
+    private static extern void CloseNative(ptr handle, string path);
+
+    public string PathValue { const get { return _path; } }
+    public string CurrentName { const get { return _currentName; } }
+    public bool CurrentIsDirectory { const get { return _currentIsDirectory; } }
+    public bool CurrentIsLink { const get { return _currentIsLink; } }
+
+    public bool MoveNext() {
+        if (_finished) {
+            return false;
+        }
+        if (_disposed) {
+            throw new System.ObjectDisposedException("DirectoryEnumerator");
+        }
+        if (MoveNextNative(_handle, _path, this)) {
+            return true;
+        }
+        _finished = true;
+        Dispose();
+        return false;
+    }
+
+    public void Dispose() {
+        if (_disposed) {
+            return;
+        }
+        _disposed = true;
+        if (_handle != null) {
+            ptr handle = _handle;
+            _handle = null;
+            CloseNative(handle, _path);
+        }
+        _currentName = null;
+    }
+}

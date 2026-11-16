@@ -1,0 +1,49 @@
+namespace IoDirectoryTree;
+
+public static class DirectoryTree {
+    public static int Run() {
+        string seed = System.IO.Path.GetTempFileName();
+        string root = seed + ".tree";
+        try {
+            System.IO.File.Delete(seed);
+            System.IO.Directory.CreateDirectory(
+                System.IO.Path.Combine(root, "nested"));
+            string nested = System.IO.Path.Combine(root, "nested");
+            string original = System.IO.Path.Combine(nested, "item.txt");
+            string moved = System.IO.Path.Combine(nested, "renamed.txt");
+            System.IO.File.WriteAllText(original, "tree item");
+
+            System.Collections.IEnumerator<string> entries =
+                System.IO.Directory.EnumerateFiles(root, "*.txt",
+                    System.IO.SearchOption.AllDirectories).GetEnumerator();
+            uint count = 0u;
+            try {
+                while (entries.MoveNext()) {
+                    System.Console.WriteLine(entries.Current);
+                    count += 1u;
+                }
+            } finally {
+                entries.Dispose();
+            }
+            if (count != 1u) {
+                return 1;
+            }
+
+            System.IO.File.Move(original, moved);
+            if (!System.IO.File.Exists(moved)) {
+                return 2;
+            }
+            System.IO.Directory.Delete(root, true);
+            return System.IO.Directory.Exists(root) ? 3 : 0;
+        } finally {
+            if (System.IO.Directory.Exists(root)) {
+                System.IO.Directory.Delete(root, true);
+            }
+            System.IO.File.Delete(seed);
+        }
+    }
+}
+
+public int Main() {
+    return DirectoryTree.Run();
+}

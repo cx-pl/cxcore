@@ -95,6 +95,16 @@ On Windows with the Visual Studio generator, run
 `examples/arena-scopes/.bin/Release/ArenaScopes.exe`. With a single-configuration
 Linux generator, run `examples/arena-scopes/.bin/ArenaScopes`.
 
+The `examples/io` projects demonstrate a UTF-8 text round trip, a bounded-buffer
+binary copy, and recursive directory listing followed by a move and cleanup.
+Build each from the `cxcore` directory:
+
+```sh
+cxc --compile --cxcore-dir . examples/io/text-round-trip/TextRoundTrip.cxproj
+cxc --compile --cxcore-dir . examples/io/buffered-binary-copy/BufferedBinaryCopy.cxproj
+cxc --compile --cxcore-dir . examples/io/directory-tree/DirectoryTree.cxproj
+```
+
 ## Build and test the runtime
 
 Run these commands from the `cxcore` directory.

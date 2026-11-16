@@ -8,4 +8,8 @@ public class DirectoryNotFoundException : IOException {
     public constructor(const string message, const string path)
         : base(message ?? "The specified directory was not found.", null,
             path, null, 0) { }
+    public constructor(const string message, const string path,
+        const string operation, const string nativeErrorDomain, int nativeErrorCode)
+        : base(message ?? "The specified directory was not found.", operation,
+            path, nativeErrorDomain, nativeErrorCode) { }
 }

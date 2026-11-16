@@ -1,0 +1,18 @@
+namespace IoTextRoundTrip;
+
+public static class TextRoundTrip {
+    public static int Run() {
+        string path = System.IO.Path.GetTempFileName();
+        try {
+            string expected = "CX UTF-8 text round trip: café 🌱";
+            System.IO.File.WriteAllText(path, expected);
+            return System.IO.File.ReadAllText(path) == expected ? 0 : 1;
+        } finally {
+            System.IO.File.Delete(path);
+        }
+    }
+}
+
+public int Main() {
+    return TextRoundTrip.Run();
+}

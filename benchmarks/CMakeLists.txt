@@ -31,3 +31,44 @@ add_custom_command(TARGET cxcore_benchmarks POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         $<TARGET_FILE:cxcore>
         $<TARGET_FILE_DIR:cxcore_benchmarks>)
+
+add_executable(cxcore_io_benchmarks io-benchmarks.c)
+target_link_libraries(cxcore_io_benchmarks PRIVATE cxcore)
+target_include_directories(cxcore_io_benchmarks PRIVATE
+    "${CXCORE_SOURCE_DIR}/includelude"
+    "${CXCORE_SOURCE_DIR}/src"
+    "${CXCORE_SOURCE_DIR}/platform/common")
+target_compile_features(cxcore_io_benchmarks PRIVATE c_std_11)
+target_compile_definitions(cxcore_io_benchmarks PRIVATE
+    CXCORE_ARENA_BENCHMARK)
+if(MSVC)
+    target_compile_options(cxcore_io_benchmarks PRIVATE /W4 /WX /wd4100)
+endif()
+set_target_properties(cxcore_io_benchmarks PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bin")
+add_custom_command(TARGET cxcore_io_benchmarks POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        $<TARGET_FILE:cxcore>
+        $<TARGET_FILE_DIR:cxcore_io_benchmarks>)
+
+add_executable(cxcore_directory_benchmarks directory-benchmarks.c)
+target_link_libraries(cxcore_directory_benchmarks PRIVATE cxcore)
+target_include_directories(cxcore_directory_benchmarks PRIVATE
+    "${CXCORE_SOURCE_DIR}/includelude"
+    "${CXCORE_SOURCE_DIR}/src"
+    "${CXCORE_SOURCE_DIR}/platform/common")
+target_compile_features(cxcore_directory_benchmarks PRIVATE c_std_11)
+target_compile_definitions(cxcore_directory_benchmarks PRIVATE
+    CXCORE_ARENA_BENCHMARK)
+if(MSVC)
+    target_compile_options(cxcore_directory_benchmarks PRIVATE /W4 /WX /wd4100)
+else()
+    target_compile_options(cxcore_directory_benchmarks PRIVATE
+        -Wall -Wextra -Werror -Wno-unused-function)
+endif()
+set_target_properties(cxcore_directory_benchmarks PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+add_custom_command(TARGET cxcore_directory_benchmarks POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        $<TARGET_FILE:cxcore>
+        $<TARGET_FILE_DIR:cxcore_directory_benchmarks>)

@@ -1,0 +1,44 @@
+import System.Collections;
+
+namespace System.IO;
+
+internal final class DirectoryEntriesEnumerable : IEnumerable<string> {
+    private string _path;
+    private string _pattern;
+    private int _kind;
+    private bool _recursive;
+
+    private static bool HasOnlyFileNameCharacters(string pattern) {
+        for (uint index = 0u; index < pattern.Length; index += 1u) {
+            if (pattern.Item[index] == '/' || pattern.Item[index] == '\\') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public constructor(string path, string pattern, int kind, bool recursive) {
+        if (path == null) {
+            throw new System.ArgumentNullException("path");
+        }
+        if (pattern == null) {
+            throw new System.ArgumentNullException("searchPattern");
+        }
+        if (pattern.Length == 0u || !HasOnlyFileNameCharacters(pattern)) {
+            throw new System.ArgumentException(
+                "The search pattern must be a non-empty file-name pattern.",
+                "searchPattern");
+        }
+        if (kind < 0 || kind > 2) {
+            throw new System.ArgumentOutOfRangeException("kind");
+        }
+        _path = path;
+        _pattern = pattern;
+        _kind = kind;
+        _recursive = recursive;
+    }
+
+    public IEnumerator<string> GetEnumerator() const {
+        return new DirectoryEntriesEnumerator(_path, _pattern, _kind, _recursive);
+    }
+}

@@ -1,0 +1,54 @@
+namespace IoBufferedBinaryCopy;
+
+public static class BufferedBinaryCopy {
+    public static int Run() {
+        string sourcePath = System.IO.Path.GetTempFileName();
+        string destinationPath = System.IO.Path.GetTempFileName();
+        try {
+            byte[] expected = new byte[7u];
+            expected[0u] = (byte)0u;
+            expected[1u] = (byte)1u;
+            expected[2u] = (byte)2u;
+            expected[3u] = (byte)127u;
+            expected[4u] = (byte)128u;
+            expected[5u] = (byte)254u;
+            expected[6u] = (byte)255u;
+            System.IO.File.WriteAllBytes(sourcePath, expected);
+
+            System.IO.FileStream source = System.IO.File.OpenRead(sourcePath);
+            System.IO.FileStream destination = System.IO.File.Create(destinationPath);
+            byte[] buffer = new byte[65536u];
+            try {
+                while (true) {
+                    int count = source.Read(buffer, 0u, buffer.Length);
+                    if (count == 0) {
+                        break;
+                    }
+                    destination.Write(buffer, 0u, (uint)count);
+                }
+                destination.Flush();
+            } finally {
+                destination.Dispose();
+                source.Dispose();
+            }
+
+            byte[] actual = System.IO.File.ReadAllBytes(destinationPath);
+            if (actual.Length != expected.Length) {
+                return 1;
+            }
+            for (uint index = 0u; index < expected.Length; index += 1u) {
+                if (actual[index] != expected[index]) {
+                    return 2;
+                }
+            }
+            return 0;
+        } finally {
+            System.IO.File.Delete(sourcePath);
+            System.IO.File.Delete(destinationPath);
+        }
+    }
+}
+
+public int Main() {
+    return BufferedBinaryCopy.Run();
+}

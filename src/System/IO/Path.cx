@@ -1,0 +1,22 @@
+namespace System.IO;
+
+public static class Path {
+    public static const char DirectorySeparatorChar { extern const get; }
+    public static const char AltDirectorySeparatorChar { extern const get; }
+    public static const char PathSeparator { extern const get; }
+    public static const char VolumeSeparatorChar { extern const get; }
+
+    public static extern string Combine(string path1, string path2);
+    public static extern string Join(string path1, string path2);
+    public static extern string GetFullPath(string path);
+    public static extern string GetFullPath(string path, string basePath);
+    public static extern bool IsPathRooted(string path);
+    public static extern bool IsPathFullyQualified(string path);
+    public static extern string GetFileName(string path);
+    public static extern string GetFileNameWithoutExtension(string path);
+    public static extern string GetDirectoryName(string path);
+    public static extern string GetExtension(string path);
+    public static extern string ChangeExtension(string path, string newExtension);
+    public static extern string GetTempPath();
+    public static extern string GetTempFileName();
+}
