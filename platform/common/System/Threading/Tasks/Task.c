@@ -18,6 +18,10 @@ CX_STRING_DEF(cx_task_scoped_suspend, "A synchronous allocation arena cannot ret
 CX_STRING_DEF(cx_task_scoped_cancellation, "Cancellation callback registration requires a durable or retained arena");
 CX_STRING_DEF(cx_task_null_durable_action, "TaskRuntime.WithDurable requires a non-null action");
 CX_STRING_DEF(cx_task_action_parameter, "action");
+#ifdef CXCORE_TESTING
+CX_STRING_DEF(cx_task_test_cancellation_registration, "Injected cancellation registration failure");
+CX_STRING_DEF(cx_task_test_continuation_registration, "Injected task continuation registration failure");
+#endif
 
 extern cx_ptr cx_array_at(
     struct cxcore_System_Collections_Array *array,
@@ -30,6 +34,21 @@ static void cx_task_require_async_use_allowed(void) {
     }
 }
 
+#ifdef CXCORE_TESTING
+static cx_uint cx_task_test_cancellation_registration_countdown;
+static cx_uint cx_task_test_continuation_registration_countdown = (cx_uint)-1;
+
+CX_API void cxcore_System_Threading_Tasks_TaskRuntime_TestFailCancellationRegistrationAfter(
+    cx_uint successful_registrations) {
+    cx_task_test_cancellation_registration_countdown = successful_registrations;
+}
+
+CX_API void cxcore_System_Threading_Tasks_TaskRuntime_TestFailContinuationRegistrationAfter(
+    cx_uint successful_registrations) {
+    cx_task_test_continuation_registration_countdown = successful_registrations;
+}
+#endif
+
 CX_API void cxcore_System_Threading_Tasks_TaskRuntime_RequireAsyncUseAllowed(void) {
     cx_task_require_async_use_allowed();
 }
@@ -38,6 +57,14 @@ CX_API void cxcore_System_Threading_Tasks_TaskRuntime_RequireCancellationRegistr
     if (!cx_arena_scheduler_use_allowed()) {
         cx_threading_raise(&cx_task_scoped_cancellation);
     }
+#ifdef CXCORE_TESTING
+    if (cx_task_test_cancellation_registration_countdown != 0u) {
+        cx_task_test_cancellation_registration_countdown -= 1u;
+        if (cx_task_test_cancellation_registration_countdown == 0u) {
+            cx_threading_raise(&cx_task_test_cancellation_registration);
+        }
+    }
+#endif
 }
 
 CX_API cx_ptr cxcore_System_Threading_Tasks_TaskRuntime_CaptureCancellationCallbackArena(void) {
@@ -154,7 +181,10 @@ CX_API void cxcore_System_Threading_Tasks_TaskRuntime_WithDurable(
 CX_API void cxcore_System_Threading_Tasks_TaskRuntime_InvokeCancellationCallback(
     cx_action callback,
     cx_ptr logical_arena) {
-    if (logical_arena == NULL) {
+    if (cx_task_scheduler_should_marshal_cancellation()) {
+        cx_task_scheduler_post_cancellation_from_thread(
+            callback, (struct cx_arena *)logical_arena);
+    } else if (logical_arena == NULL) {
         cx_task_invoke_cancellation_action(&callback);
     } else {
         cx_arena_run_callback(
@@ -348,6 +378,17 @@ static void cx_task_on_completed(
     struct cx_task_continuation_queue *queue;
     struct cx_task_continuation *item;
     cx_bool new_queue = CX_FALSE;
+#ifdef CXCORE_TESTING
+    if (cx_task_test_continuation_registration_countdown == 0u) {
+        // Zero means fail the next registration. Reset first so exception
+        // handling and cleanup can safely register their own continuations.
+        cx_task_test_continuation_registration_countdown = (cx_uint)-1;
+        cx_threading_raise(&cx_task_test_continuation_registration);
+    }
+    if (cx_task_test_continuation_registration_countdown != (cx_uint)-1) {
+        cx_task_test_continuation_registration_countdown -= 1u;
+    }
+#endif
     struct cx_arena *logical_arena;
     cx_gc_check_thread();
     if (action.__function == NULL) {

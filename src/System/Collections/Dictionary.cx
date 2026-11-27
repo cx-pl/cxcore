@@ -16,6 +16,12 @@ public final class Dictionary<TKey, TValue> where TKey : class
         return new DictionaryEnumerator<TKey, TValue>(_keys, _values, _count);
     }
 
+    public KeyValuePair<TKey, TValue> GetEntryAt(uint index) const {
+        if (index >= _count) throw new ArgumentOutOfRangeException("index");
+        return new KeyValuePair<TKey, TValue>(
+            _keys.Get(index), _values.Get(index));
+    }
+
     public constructor(IEqualityComparer<TKey> comparer = null) {
         _keys = new Array<TKey>(4u);
         _values = new Array<TValue>(4u);

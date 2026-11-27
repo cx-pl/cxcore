@@ -1,9 +1,17 @@
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/.obj/cxcore.c")
+set(_cxcore_generated_dir "${CMAKE_CURRENT_SOURCE_DIR}/.obj")
+if(NOT EXISTS "${_cxcore_generated_dir}/cxcore.c" AND
+   EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../../.obj/cxcore.c")
+    # cxpm keeps generated package output beside source/, while this file is
+    # loaded from source/src/.
+    set(_cxcore_generated_dir "${CMAKE_CURRENT_SOURCE_DIR}/../../.obj")
+endif()
+
+if(EXISTS "${_cxcore_generated_dir}/cxcore.c")
     target_compile_definitions(cxcore PRIVATE CX_USE_GENERATED_CORE)
     target_sources(cxcore
         PRIVATE
-            cxcore.h
-            .obj/cxcore.c)
+            "${_cxcore_generated_dir}/cxcore.h"
+            "${_cxcore_generated_dir}/cxcore.c")
 else()
     target_sources(cxcore
         PRIVATE
@@ -15,17 +23,18 @@ else()
             cxmemoryarena.metadata.c
             cxthreading.h
             cxthreading.metadata.c)
-    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/.obj/cxcore.generated.c")
-        target_sources(cxcore PRIVATE .obj/cxcore.generated.c)
+    if(EXISTS "${_cxcore_generated_dir}/cxcore.generated.c")
+        target_sources(cxcore PRIVATE
+            "${_cxcore_generated_dir}/cxcore.generated.c")
     endif()
 endif()
 
 target_include_directories(cxcore
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR})
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/.obj/cxcore.h")
+if(EXISTS "${_cxcore_generated_dir}/cxcore.h")
     # Generated clients need the complete public declarations for CX-defined
     # core APIs (including newly added exception properties and constructors).
     target_include_directories(cxcore BEFORE INTERFACE
-        "${CMAKE_CURRENT_SOURCE_DIR}/.obj")
+        "${_cxcore_generated_dir}")
 endif()

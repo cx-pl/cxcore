@@ -1,5 +1,6 @@
-#include "cxcore.h"
+#include "../src/cxcore.h"
 #include "../platform/common/cxarena.h"
+#include "../platform/common/System/Threading/Tasks/TaskScheduler.internal.h"
 // Scheduler calls inside assertions must execute in Release acceptance builds.
 #ifdef NDEBUG
 #undef NDEBUG
@@ -90,6 +91,20 @@ int main(void) {
     assert(cx_task_scheduler_cancel_event_wait(first_id));
     assert(!cx_task_scheduler_cancel_event_wait(first_id));
     assert(!cxcore_System_Threading_Tasks_TaskScheduler_RunOne());
+    {
+        uint64_t timer_id = cx_task_scheduler_post_after_cancellable(
+            3600000u, timer);
+        assert(timer_id != 0u);
+        assert(cx_task_scheduler_cancel_timer(timer_id));
+        assert(!cx_task_scheduler_cancel_timer(timer_id));
+        assert(!cxcore_System_Threading_Tasks_TaskScheduler_RunOne());
+    }
+    {
+        uint64_t timer_id = cx_task_scheduler_post_after_cancellable(0u, timer);
+        assert(timer_id != 0u);
+        assert(cx_task_scheduler_cancel_timer(timer_id));
+        assert(!cxcore_System_Threading_Tasks_TaskScheduler_RunOne());
+    }
 
     first_event.ready = 1;
     cx_task_scheduler_post_on_event_reusable(&first_event, first_provider,
@@ -171,6 +186,15 @@ int main(void) {
         cx_gc_collect();
         assert(cxcore_System_Threading_Tasks_TaskScheduler_RunOne());
         assert(logical_event_closure_observed);
+        cx_arena_get_statistics(arena, &statistics);
+        assert(statistics.logical_reference_count == 1u);
+
+        cx_arena_enter(arena, &scope);
+        first_id = cx_task_scheduler_post_after_cancellable(3600000u, timer);
+        cx_arena_leave(&scope);
+        cx_arena_get_statistics(arena, &statistics);
+        assert(statistics.logical_reference_count == 2u);
+        assert(cx_task_scheduler_cancel_timer(first_id));
         cx_arena_get_statistics(arena, &statistics);
         assert(statistics.logical_reference_count == 1u);
 

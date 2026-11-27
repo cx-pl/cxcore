@@ -2,6 +2,7 @@
 #include "../Thread.internal.h"
 #include "TaskScheduler.internal.h"
 #include "../../../cxarena.h"
+#include "../../../cxgc.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -42,6 +43,8 @@ static struct cx_task_scheduler_item *cx_task_scheduler_head;
 static struct cx_task_scheduler_item *cx_task_scheduler_tail;
 static struct cx_task_scheduler_item *cx_task_scheduler_timer_head;
 static struct cx_task_scheduler_item *cx_task_scheduler_wait_head;
+static struct cx_task_scheduler_item *cx_task_scheduler_external_head;
+static struct cx_task_scheduler_item *cx_task_scheduler_external_tail;
 static uint64_t cx_task_scheduler_next_wait_registration_id = 1;
 static cx_bool cx_task_scheduler_roots_registered;
 static cx_platform_atomic_thread_id cx_task_scheduler_owner;
@@ -49,6 +52,8 @@ static cx_ptr cx_task_scheduler_run_until_fault_owner;
 static cx_bool cx_task_scheduler_dispatching;
 static cx_bool cx_task_scheduler_shutting_down;
 static cx_bool cx_task_scheduler_shutdown_complete;
+
+static void cx_task_scheduler_queue_ready(struct cx_task_scheduler_item *item);
 
 static uint64_t cx_task_scheduler_allocate_wait_registration_id(void) {
     uint64_t registration_id = cx_task_scheduler_next_wait_registration_id;
@@ -66,6 +71,19 @@ static uint64_t cx_task_scheduler_allocate_wait_registration_id(void) {
 }
 #ifdef CXCORE_TESTING
 static size_t cx_task_scheduler_test_post_allocation_count;
+static cx_bool cx_task_scheduler_test_post_failure_pending;
+static cx_bool cx_task_scheduler_test_post_failure_consumed;
+CX_STRING_DEF(cx_task_scheduler_test_post_failure,
+    "Injected TaskScheduler.Post failure");
+
+CX_API void cx_task_scheduler_test_fail_next_post(void) {
+    cx_task_scheduler_test_post_failure_pending = CX_TRUE;
+    cx_task_scheduler_test_post_failure_consumed = CX_FALSE;
+}
+
+CX_API cx_bool cx_task_scheduler_test_post_failure_was_consumed(void) {
+    return cx_task_scheduler_test_post_failure_consumed;
+}
 
 CX_API void cx_task_scheduler_test_post_allocation_count_reset(void) {
     cx_task_scheduler_test_post_allocation_count = 0;
@@ -85,7 +103,18 @@ static const struct cx_gc_root_region cx_task_scheduler_roots[] = {
     {&cx_task_scheduler_head, (cx_uint)sizeof(cx_task_scheduler_head)},
     {&cx_task_scheduler_timer_head, (cx_uint)sizeof(cx_task_scheduler_timer_head)},
     {&cx_task_scheduler_wait_head, (cx_uint)sizeof(cx_task_scheduler_wait_head)},
+    {&cx_task_scheduler_external_head, (cx_uint)sizeof(cx_task_scheduler_external_head)},
+    {&cx_task_scheduler_external_tail, (cx_uint)sizeof(cx_task_scheduler_external_tail)},
 };
+
+static void cx_task_scheduler_ensure_roots_registered(void) {
+    if (cx_task_scheduler_roots_registered) return;
+    cx_gc_register_static_roots(
+        cx_task_scheduler_roots,
+        (cx_uint)(sizeof(cx_task_scheduler_roots) /
+            sizeof(cx_task_scheduler_roots[0])));
+    cx_task_scheduler_roots_registered = CX_TRUE;
+}
 
 CX_STRING_DEF(cx_task_scheduler_null, "TaskScheduler.Post requires a non-null continuation");
 CX_STRING_DEF(cx_task_scheduler_continuation_parameter, "continuation");
@@ -259,6 +288,22 @@ static struct cx_task_scheduler_item *cx_task_scheduler_allocate_item(void) {
     return item;
 }
 
+static void cx_task_scheduler_promote_external_work(void) {
+    struct cx_task_scheduler_item *item;
+    cx_gc_runtime_lock();
+    item = cx_task_scheduler_external_head;
+    (void)cx_gc_store_reference_locked(
+        (cx_ptr *)&cx_task_scheduler_external_head, NULL);
+    (void)cx_gc_store_reference_locked(
+        (cx_ptr *)&cx_task_scheduler_external_tail, NULL);
+    cx_gc_runtime_unlock();
+    while (item != NULL) {
+        struct cx_task_scheduler_item *next = item->next;
+        cx_task_scheduler_queue_ready(item);
+        item = next;
+    }
+}
+
 static void cx_task_scheduler_capture_logical_arena(
     struct cx_task_scheduler_item *item) {
     (void)cx_gc_store_native_pointer(
@@ -330,13 +375,14 @@ static void cx_task_scheduler_post_ready(
         cx_threading_raise_argument_null(
             &cx_task_scheduler_null, &cx_task_scheduler_continuation_parameter);
     }
-    if (!cx_task_scheduler_roots_registered) {
-        cx_gc_register_static_roots(
-            cx_task_scheduler_roots,
-            (cx_uint)(sizeof(cx_task_scheduler_roots) /
-                sizeof(cx_task_scheduler_roots[0])));
-        cx_task_scheduler_roots_registered = CX_TRUE;
+#ifdef CXCORE_TESTING
+    if (cx_task_scheduler_test_post_failure_pending) {
+        cx_task_scheduler_test_post_failure_pending = CX_FALSE;
+        cx_task_scheduler_test_post_failure_consumed = CX_TRUE;
+        cx_threading_raise(&cx_task_scheduler_test_post_failure);
     }
+#endif
+    cx_task_scheduler_ensure_roots_registered();
     item = cx_task_scheduler_allocate_item();
 #ifdef CXCORE_TESTING
     ++cx_task_scheduler_test_post_allocation_count;
@@ -369,6 +415,18 @@ void cxcore_System_Threading_Tasks_TaskScheduler_Post(
         continuation, NULL, NULL, NULL, CX_TRUE);
 }
 
+CX_API cx_bool cxcore_System_Threading_Tasks_TaskScheduler_CanRunContinuationsOnCurrentThread(
+    void) {
+    return (cx_bool)!cx_task_scheduler_should_marshal_cancellation();
+}
+
+CX_API void cxcore_System_Threading_Tasks_TaskScheduler_PostFromThread(
+    cx_action continuation) {
+    struct cx_arena *logical_arena = cx_arena_capture_logical_context();
+    cx_task_scheduler_post_cancellation_from_thread(
+        continuation, logical_arena);
+}
+
 CX_API void cx_task_scheduler_post_with_completion(
     cx_action continuation,
     void (*completion)(void *environment),
@@ -390,6 +448,50 @@ CX_API void cx_task_scheduler_post_with_logical_context(
     }
     cx_task_scheduler_post_ready(
         continuation, completion, environment, logical_arena, CX_FALSE);
+}
+
+CX_API cx_bool cx_task_scheduler_should_marshal_cancellation(void) {
+    cx_platform_thread_id owner =
+        cx_platform_owner_thread_load(&cx_task_scheduler_owner);
+    return owner != 0 && owner != cx_platform_current_thread_id();
+}
+
+CX_API void cx_task_scheduler_post_cancellation_from_thread(
+    cx_action continuation, struct cx_arena *logical_arena) {
+    struct cx_task_scheduler_item *item;
+    cx_gc_check_thread();
+    if (continuation.__function == NULL) {
+        cx_threading_raise_argument_null(
+            &cx_task_scheduler_null, &cx_task_scheduler_continuation_parameter);
+    }
+    if (cx_task_scheduler_shutdown_complete) {
+        cx_threading_raise(&cx_task_scheduler_shutdown);
+    }
+    if (logical_arena == NULL) {
+        cx_task_scheduler_require_durable_context();
+    }
+    item = cx_task_scheduler_allocate_item();
+    if (logical_arena != NULL) cx_arena_retain_logical(logical_arena);
+    (void)cx_gc_store_native_pointer(
+        (cx_ptr *)&item->logical_arena, (cx_ptr)logical_arena);
+    item->payload_kind = CX_TASK_SCHEDULER_PAYLOAD_NONE;
+    item->registration_id = 0;
+    if (!cx_task_scheduler_store_action_for_arena(
+            &item->continuation, continuation, logical_arena)) {
+        cx_task_scheduler_release_logical_arena(item);
+        cx_threading_raise(&cx_task_scheduler_scoped_async);
+    }
+    cx_gc_runtime_lock();
+    if (cx_task_scheduler_external_tail == NULL) {
+        (void)cx_gc_store_reference_locked(
+            (cx_ptr *)&cx_task_scheduler_external_head, (cx_ptr)item);
+    } else {
+        (void)cx_gc_store_reference_locked(
+            (cx_ptr *)&cx_task_scheduler_external_tail->next, (cx_ptr)item);
+    }
+    (void)cx_gc_store_reference_locked(
+        (cx_ptr *)&cx_task_scheduler_external_tail, (cx_ptr)item);
+    cx_gc_runtime_unlock();
 }
 
 static void cx_task_scheduler_post_reusable(
@@ -471,9 +573,10 @@ CX_API void cx_task_scheduler_post_reusable_with_logical_context(
         logical_arena, CX_FALSE);
 }
 
-void cxcore_System_Threading_Tasks_TaskScheduler_PostAfter(
+static uint64_t cx_task_scheduler_post_after_cancellable_impl(
     uint32_t milliseconds,
-    cx_action continuation) {
+    cx_action continuation,
+    cx_action shutdown_continuation) {
     struct cx_task_scheduler_item *item;
     struct cx_task_scheduler_item **cursor;
     uint64_t now;
@@ -485,16 +588,6 @@ void cxcore_System_Threading_Tasks_TaskScheduler_PostAfter(
     }
     if (continuation.__function == NULL) {
         cx_threading_raise(&cx_task_scheduler_null);
-    }
-    if (milliseconds == 0) {
-        cxcore_System_Threading_Tasks_TaskScheduler_Post(
-            continuation);
-        return;
-    }
-    if (cx_task_scheduler_shutting_down) {
-        cxcore_System_Threading_Tasks_TaskScheduler_Post(
-            continuation);
-        return;
     }
     if (!cx_task_scheduler_roots_registered) {
         cx_gc_register_static_roots(
@@ -515,23 +608,59 @@ void cxcore_System_Threading_Tasks_TaskScheduler_PostAfter(
         if (failed_arena != NULL) cx_arena_release_logical(failed_arena);
         cx_threading_raise(&cx_task_scheduler_scoped_async);
     }
-    cx_task_scheduler_store_action(&item->shutdown_continuation, (cx_action){0});
+    if (!cx_task_scheduler_store_action_for_arena(
+            &item->shutdown_continuation, shutdown_continuation,
+            item->logical_arena)) {
+        struct cx_arena *failed_arena = item->logical_arena;
+        (void)cx_gc_store_native_pointer(
+            (cx_ptr *)&item->logical_arena, NULL);
+        if (failed_arena != NULL) cx_arena_release_logical(failed_arena);
+        cx_threading_raise(&cx_task_scheduler_scoped_async);
+    }
     item->payload.completion.function = NULL;
     cx_task_scheduler_store_reference(
         (cx_ptr *)&item->payload.completion.environment, NULL);
     item->payload.due_time_milliseconds = now > UINT64_MAX - milliseconds
         ? UINT64_MAX
         : now + milliseconds;
-    item->registration_id = 0;
+    item->registration_id = cx_task_scheduler_allocate_wait_registration_id();
     cx_task_scheduler_store_reference((cx_ptr *)&item->next, NULL);
-    cursor = &cx_task_scheduler_timer_head;
-    while (*cursor != NULL &&
-        (*cursor)->payload.due_time_milliseconds <=
-            item->payload.due_time_milliseconds) {
-        cursor = &(*cursor)->next;
+    if (milliseconds == 0 || cx_task_scheduler_shutting_down) {
+        cx_task_scheduler_store_action(
+            &item->shutdown_continuation, (cx_action){0});
+        cx_task_scheduler_clear_payload(item);
+        cx_task_scheduler_queue_ready(item);
+    } else {
+        cursor = &cx_task_scheduler_timer_head;
+        while (*cursor != NULL &&
+            (*cursor)->payload.due_time_milliseconds <=
+                item->payload.due_time_milliseconds) {
+            cursor = &(*cursor)->next;
+        }
+        cx_task_scheduler_store_reference((cx_ptr *)&item->next, (cx_ptr)*cursor);
+        cx_task_scheduler_store_reference((cx_ptr *)cursor, (cx_ptr)item);
     }
-    cx_task_scheduler_store_reference((cx_ptr *)&item->next, (cx_ptr)*cursor);
-    cx_task_scheduler_store_reference((cx_ptr *)cursor, (cx_ptr)item);
+    return item->registration_id;
+}
+
+CX_API uint64_t cx_task_scheduler_post_after_cancellable(
+    uint32_t milliseconds, cx_action continuation) {
+    return cx_task_scheduler_post_after_cancellable_impl(
+        milliseconds, continuation, (cx_action){0});
+}
+
+CX_API uint64_t cx_task_scheduler_post_after_cancellable_with_shutdown(
+    uint32_t milliseconds,
+    cx_action continuation,
+    cx_action shutdown_continuation) {
+    return cx_task_scheduler_post_after_cancellable_impl(
+        milliseconds, continuation, shutdown_continuation);
+}
+
+void cxcore_System_Threading_Tasks_TaskScheduler_PostAfter(
+    uint32_t milliseconds,
+    cx_action continuation) {
+    (void)cx_task_scheduler_post_after_cancellable(milliseconds, continuation);
 }
 
 CX_API uint64_t cx_task_scheduler_post_on_event(
@@ -731,6 +860,17 @@ CX_API int cx_task_scheduler_cancel_event_wait(uint64_t registration_id) {
             &cx_task_scheduler_head, &cx_task_scheduler_tail, registration_id);
 }
 
+CX_API cx_bool cx_task_scheduler_cancel_timer(uint64_t registration_id) {
+    cx_gc_check_thread();
+    cx_task_scheduler_require_owner();
+    if (registration_id == 0u) return CX_FALSE;
+    return cx_task_scheduler_remove_registration(
+        &cx_task_scheduler_timer_head, NULL, registration_id) ||
+        cx_task_scheduler_remove_registration(
+            &cx_task_scheduler_head, &cx_task_scheduler_tail, registration_id)
+        ? CX_TRUE : CX_FALSE;
+}
+
 static void cx_task_scheduler_promote_due_timers(uint64_t now) {
     while (cx_task_scheduler_timer_head != NULL &&
         cx_task_scheduler_timer_head->payload.due_time_milliseconds <= now) {
@@ -811,6 +951,10 @@ static int cx_task_scheduler_wait_for_work(uint32_t timeout_milliseconds) {
     struct cx_task_scheduler_wait_call call = {0};
     size_t count = 0, provider_count = 0, index = 0;
     int result = 0;
+    // Cross-thread cancellation posts have no provider-specific wake handle.
+    // Bound waits so cancellation reaches the owner without waiting for an
+    // unrelated socket or long timer deadline.
+    if (timeout_milliseconds > 10u) timeout_milliseconds = 10u;
     for (item = cx_task_scheduler_wait_head; item != NULL; item = item->next) ++count;
     if (count == 0) {
         call.timeout = timeout_milliseconds > INT32_MAX ? INT32_MAX : timeout_milliseconds;
@@ -886,11 +1030,16 @@ static int cx_task_scheduler_wait_for_work(uint32_t timeout_milliseconds) {
 cx_bool cxcore_System_Threading_Tasks_TaskScheduler_RunOne(void) {
     struct cx_task_scheduler_item *item;
     cx_gc_check_thread();
+    // Publish the external cancellation queue roots before the owner ID so a
+    // worker that observes the owner can safely enqueue its first callback.
+    cx_task_scheduler_ensure_roots_registered();
     cx_task_scheduler_require_owner();
     if (cx_task_scheduler_dispatching) {
         cx_threading_raise_invalid_operation(&cx_task_scheduler_reentrant);
     }
     while (cx_task_scheduler_head == NULL) {
+        cx_task_scheduler_promote_external_work();
+        if (cx_task_scheduler_head != NULL) break;
         uint64_t now = cx_platform_monotonic_time_milliseconds();
         uint64_t wait_milliseconds;
         uint32_t wait_timeout;
@@ -973,17 +1122,30 @@ CX_CXCORE_API void cxcore_System_Threading_Tasks_TaskScheduler_Shutdown(void) {
         return;
     }
     cx_task_scheduler_shutting_down = CX_TRUE;
-    // Drop future timers and their GC roots rather than delaying process exit
-    // until an arbitrary deadline. New delays complete inline during the drain.
+    // Drop future timers unless they registered shutdown cleanup. Never delay
+    // process exit until an arbitrary deadline.
     while ((item = cx_task_scheduler_timer_head) != NULL) {
         cx_task_scheduler_store_reference(
             (cx_ptr *)&cx_task_scheduler_timer_head, (cx_ptr)item->next);
         cx_task_scheduler_store_reference((cx_ptr *)&item->next, NULL);
-        cx_task_scheduler_store_action(&item->continuation, (cx_action){0});
+        if (item->shutdown_continuation.__function != NULL) {
+            if (!cx_task_scheduler_store_action_for_arena(
+                    &item->continuation, item->shutdown_continuation,
+                    item->logical_arena)) {
+                cx_task_scheduler_release_logical_arena(item);
+                cx_threading_raise(&cx_task_scheduler_scoped_async);
+            }
+        } else {
+            cx_task_scheduler_store_action(&item->continuation, (cx_action){0});
+        }
         cx_task_scheduler_store_action(
             &item->shutdown_continuation, (cx_action){0});
         cx_task_scheduler_clear_payload(item);
-        cx_task_scheduler_release_logical_arena(item);
+        if (item->continuation.__function != NULL) {
+            cx_task_scheduler_queue_ready(item);
+        } else {
+            cx_task_scheduler_release_logical_arena(item);
+        }
     }
     while ((item = cx_task_scheduler_wait_head) != NULL) {
         cx_task_scheduler_store_reference(
@@ -1016,7 +1178,16 @@ struct cx_task_scheduler_task_owner {
     struct cxcore_System_Threading_Tasks_TaskState *_state;
 };
 
-static cx_bool *cx_task_scheduler_generic_task_completion(cx_ptr task) {
+#if defined(_MSC_VER)
+#define CX_TASK_SCHEDULER_NOINLINE __declspec(noinline)
+#elif defined(__GNUC__) || defined(__clang__)
+#define CX_TASK_SCHEDULER_NOINLINE __attribute__((noinline))
+#else
+#define CX_TASK_SCHEDULER_NOINLINE
+#endif
+
+static CX_TASK_SCHEDULER_NOINLINE cx_bool *
+cx_task_scheduler_generic_task_completion(cx_ptr task) {
     const struct cxcore_System_Reflection_TypeInfo *typeInfo =
         (const struct cxcore_System_Reflection_TypeInfo *)
             ((union cx_vtable_entry *)CX_GET_VTABLE(task))[0].data;
@@ -1036,6 +1207,8 @@ static cx_bool *cx_task_scheduler_generic_task_completion(cx_ptr task) {
     }
     return NULL;
 }
+
+#undef CX_TASK_SCHEDULER_NOINLINE
 
 CX_API void cxcore_System_Threading_Tasks_TaskScheduler_RunUntil(
     cx_ptr task) {

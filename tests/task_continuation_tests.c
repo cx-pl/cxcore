@@ -26,6 +26,8 @@ struct task_continuation_context {
 
 static cx_uint observed_value;
 static cx_uint timer_fired;
+static cx_uint shutdown_timer_continuation_fired;
+static cx_uint shutdown_timer_shutdown_fired;
 static struct cx_arena *logical_scheduler_arena;
 static cx_bool logical_scheduler_allocation_observed;
 static cx_bool logical_scheduler_current_arena_observed;
@@ -34,9 +36,19 @@ static cx_bool logical_scheduler_stack_store_observed;
 static cx_uint canceled_continuation_fired;
 static cx_ptr scheduler_callback_exception;
 static struct cxcore_System_Threading_Tasks_TaskState *reentrant_state;
+static struct cxcore_System_Threading_Tasks_CancellationTokenSource *
+    cross_thread_cancellation_source;
+static cx_uint cross_thread_cancellation_callback_count;
+static cx_bool cross_thread_cancellation_worker_returned;
+static cx_bool cross_thread_cancellation_arena_observed;
+struct cross_thread_cancellation_context {
+    cx_uint marker;
+};
 static const struct cx_gc_root_region task_test_roots[] = {
     {&reentrant_state, (cx_uint)sizeof(reentrant_state)},
     {&scheduler_callback_exception, (cx_uint)sizeof(scheduler_callback_exception)},
+    {&cross_thread_cancellation_source,
+        (cx_uint)sizeof(cross_thread_cancellation_source)},
 };
 static cx_uint reentrant_order[4];
 static cx_uint reentrant_count;
@@ -193,6 +205,17 @@ static void allocate_in_logical_scheduler_arena(void *environment) {
         allocation != NULL && cx_arena_owns(logical_scheduler_arena, allocation);
 }
 
+static void record_shutdown_timer_continuation(void *environment) {
+    (void)environment;
+    ++shutdown_timer_continuation_fired;
+}
+
+static void record_shutdown_timer_cleanup(void *environment) {
+    (void)environment;
+    ++shutdown_timer_shutdown_fired;
+    allocate_in_logical_scheduler_arena(NULL);
+}
+
 static void throw_scheduler_callback(void *environment) {
     (void)environment;
     scheduler_completion_order[scheduler_completion_count++] = 1u;
@@ -273,6 +296,21 @@ static void cross_thread_scheduler_post(void *environment) {
     (void)environment;
     continuation.__function = record_scheduler_callback;
     cxcore_System_Threading_Tasks_TaskScheduler_Post(continuation);
+}
+
+static void record_cross_thread_cancellation(void *environment) {
+    struct cross_thread_cancellation_context *context =
+        (struct cross_thread_cancellation_context *)environment;
+    cross_thread_cancellation_arena_observed = context != NULL &&
+        context->marker == 0x26cafeu && cx_arena_current_owns(context);
+    ++cross_thread_cancellation_callback_count;
+}
+
+static void cancel_source_from_worker(void *environment) {
+    (void)environment;
+    cxcore_System_Threading_Tasks_CancellationTokenSource_Cancel(
+        cross_thread_cancellation_source);
+    cross_thread_cancellation_worker_returned = CX_TRUE;
 }
 
 static void record_reentrant(cx_uint value) {
@@ -622,6 +660,7 @@ int main(int argc, char **argv) {
         callback = (cx_action){0};
         cxcore_System_Threading_Tasks_CancellationTokenRegistration_Dispose(
             &registration);
+        if (source->_callbackCount != 0u) return 40;
         cx_arena_get_statistics(logical_scheduler_arena, &statistics);
         if (statistics.logical_reference_count != 1u) return 35;
         cx_gc_collect();
@@ -1136,6 +1175,42 @@ int main(int argc, char **argv) {
         logical_scheduler_arena = NULL;
         return 0;
     }
+    if (argc == 2 && strcmp(argv[1], "scheduler-timer-shutdown-callback") == 0) {
+        struct cx_arena_scope scope;
+        struct cx_arena_statistics statistics;
+        cx_action continuation = {0};
+        cx_action shutdown_continuation = {0};
+        uint64_t registration_id;
+        logical_scheduler_arena = cx_arena_create(256u, 0u, 0);
+        if (logical_scheduler_arena == NULL) return 10;
+        cx_arena_retain_logical(logical_scheduler_arena);
+        logical_scheduler_current_arena_observed = CX_FALSE;
+        logical_scheduler_allocation_observed = CX_FALSE;
+        shutdown_timer_continuation_fired = 0u;
+        shutdown_timer_shutdown_fired = 0u;
+        continuation.__function = record_shutdown_timer_continuation;
+        shutdown_continuation.__function = record_shutdown_timer_cleanup;
+        cx_arena_enter(logical_scheduler_arena, &scope);
+        registration_id =
+            cx_task_scheduler_post_after_cancellable_with_shutdown(
+                60000u, continuation, shutdown_continuation);
+        cx_arena_leave(&scope);
+        cx_arena_get_statistics(logical_scheduler_arena, &statistics);
+        if (registration_id == 0u ||
+            statistics.logical_reference_count != 2u) return 11;
+        cxcore_System_Threading_Tasks_TaskScheduler_Shutdown();
+        cx_arena_get_statistics(logical_scheduler_arena, &statistics);
+        if (shutdown_timer_continuation_fired != 0u ||
+            shutdown_timer_shutdown_fired != 1u ||
+            !logical_scheduler_current_arena_observed ||
+            !logical_scheduler_allocation_observed ||
+            statistics.logical_reference_count != 1u) return 12;
+        cx_arena_release_logical(logical_scheduler_arena);
+        cx_arena_reset(logical_scheduler_arena);
+        cx_arena_destroy(logical_scheduler_arena);
+        logical_scheduler_arena = NULL;
+        return 0;
+    }
     if (argc == 2 && strcmp(argv[1], "nested-run-unhandled") == 0) {
         cx_action callback = {0};
         callback.__function = nested_run_callback;
@@ -1630,6 +1705,43 @@ int main(int argc, char **argv) {
         }
     }
     {
+        struct cxcore_System_Threading_Tasks_CancellationTokenSource *source =
+            (struct cxcore_System_Threading_Tasks_CancellationTokenSource *)
+            cxcore_System_Memory_Alloc((cx_uint)sizeof(*source));
+        struct seeded_cancellation_callback_context *contexts =
+            (struct seeded_cancellation_callback_context *)
+            cxcore_System_Memory_Alloc(
+                (cx_uint)(sizeof(*contexts) * 3u));
+        cxcore_System_Threading_Tasks_CancellationTokenSource___constructor(source);
+        seeded_cancellation_count = 0u;
+        for (cx_uint index = 0u; index < 3u; ++index) {
+            cx_action callback = {0};
+            contexts[index].value = index + 1u;
+            contexts[index].registration_to_dispose = 4u;
+            callback.__function = seeded_cancellation_callback;
+            callback.__environment = &contexts[index];
+            callback.__target = (cx_ptr)&contexts[index];
+            seeded_cancellation_registrations[index] =
+                cxcore_System_Threading_Tasks_CancellationTokenSource_Register(
+                    source, callback);
+        }
+        cxcore_System_Threading_Tasks_CancellationTokenRegistration_Dispose(
+            &seeded_cancellation_registrations[1]);
+        if (source->_callbackCount != 2u) {
+            fputs("disposing a middle cancellation registration did not compact the active list\n",
+                stderr);
+            return 1;
+        }
+        cxcore_System_Threading_Tasks_CancellationTokenSource_Cancel(source);
+        if (source->_callbackCount != 0u || seeded_cancellation_count != 2u ||
+            seeded_cancellation_order[0] != 1u ||
+            seeded_cancellation_order[1] != 3u) {
+            fputs("compacted cancellation registrations changed retained callback order\n",
+                stderr);
+            return 1;
+        }
+    }
+    {
         struct cx_exception_frame frame;
         cx_action failing = {0};
         cx_action followup = {0};
@@ -1761,6 +1873,70 @@ int main(int argc, char **argv) {
             fputs("scheduler access from a non-owner thread was not rejected\n", stderr);
             return 1;
         }
+    }
+    {
+        struct cxcore_System_Threading_Thread worker;
+        struct cx_arena *arena = cx_arena_create(256u, 0u, 0);
+        struct cx_arena_scope scope;
+        struct cx_arena_durable_scope durable_scope;
+        struct cx_arena_statistics statistics;
+        struct cross_thread_cancellation_context *context;
+        cx_action cancel_action = {0};
+        cx_action callback = {0};
+        cx_arena_retain_logical(arena);
+        cx_arena_enter_durable(&durable_scope);
+        cross_thread_cancellation_source =
+            (struct cxcore_System_Threading_Tasks_CancellationTokenSource *)
+                cxcore_System_Memory_Alloc((cx_uint)sizeof(
+                    *cross_thread_cancellation_source));
+        cxcore_System_Threading_Tasks_CancellationTokenSource___constructor(
+            cross_thread_cancellation_source);
+        cx_arena_leave_durable(&durable_scope);
+        cx_arena_enter(arena, &scope);
+        context = (struct cross_thread_cancellation_context *)
+            cxcore_System_Memory_Alloc((cx_uint)sizeof(*context));
+        context->marker = 0x26cafeu;
+        callback.__function = record_cross_thread_cancellation;
+        callback.__environment = context;
+        callback.__target = (cx_ptr)context;
+        (void)cxcore_System_Threading_Tasks_CancellationTokenSource_Register(
+            cross_thread_cancellation_source, callback);
+        cx_arena_leave(&scope);
+        cx_arena_get_statistics(arena, &statistics);
+        if (statistics.logical_reference_count != 2u) {
+            fputs("cross-thread cancellation did not retain its callback arena\n",
+                stderr);
+            return 1;
+        }
+        cross_thread_cancellation_callback_count = 0u;
+        cross_thread_cancellation_worker_returned = CX_FALSE;
+        cross_thread_cancellation_arena_observed = CX_FALSE;
+        cancel_action.__function = cancel_source_from_worker;
+        worker = cxcore_System_Threading_Thread_Start(cancel_action);
+        cxcore_System_Threading_Thread_Join(&worker);
+        if (!cross_thread_cancellation_worker_returned ||
+            cross_thread_cancellation_callback_count != 0u) {
+            fputs("cross-thread cancellation callback did not return to the scheduler owner\n",
+                stderr);
+            return 1;
+        }
+        if (!cxcore_System_Threading_Tasks_TaskScheduler_RunOne() ||
+            cross_thread_cancellation_callback_count != 1u ||
+            !cross_thread_cancellation_arena_observed) {
+            fputs("cross-thread cancellation callback was not dispatched by the owner\n",
+                stderr);
+            return 1;
+        }
+        cross_thread_cancellation_source = NULL;
+        cx_arena_get_statistics(arena, &statistics);
+        if (statistics.logical_reference_count != 1u) {
+            fputs("cross-thread cancellation did not release its callback arena\n",
+                stderr);
+            return 1;
+        }
+        cx_arena_release_logical(arena);
+        cx_arena_reset(arena);
+        cx_arena_destroy(arena);
     }
     {
         struct cx_exception_frame frame;

@@ -23,6 +23,7 @@ guaranteed.
 | Execution | Exceptions, OS threads, mutexes, atomic integers, tasks, cancellation, and a cooperative task scheduler |
 | Reflection | Type and module metadata, annotation metadata, and invocation and construction through supported compiled adapters |
 | Services | Dependency injection with transient, scoped, and singleton lifetimes and explicit disposal |
+| Networking primitives | Generic hierarchical `System.Uri` parsing and formatting, with the current supported subset described in [URI design](docs/uri-design.md) |
 | Platform and interop | Environment access, dates and times, monotonic timing, UUIDs, native buffers, library loading, and callbacks |
 
 Individual APIs have implementation limits. See the [runtime contracts](docs/standard-library-contracts.md)

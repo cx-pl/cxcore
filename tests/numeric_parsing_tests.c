@@ -7,7 +7,9 @@
 
 typedef struct cxcore_System_String string;
 typedef struct cxcore_System_Nullable nullable;
-typedef nullable (*parser)(const string *);
+typedef nullable (*parser)(string *);
+extern void cxcore_System_String___constructor__2(
+    string *value, cx_uint length, cx_ptr data);
 static string input(const char *text) {
     string result;
     cxcore_System_String___constructor__2(&result, (cx_uint)strlen(text), (cx_ptr)text);

@@ -17,6 +17,7 @@ public class Task<T> {
 
     public bool IsCompleted { const get => _isCompleted; }
     public bool IsCanceled { const get => _isCanceled; }
+    public bool IsFaulted { const get => _isFaulted; }
     public T GetResult() const {
         TaskState.ThrowIfNotCompleted(_isCompleted);
         TaskRuntime.MarkFaultObserved(this);

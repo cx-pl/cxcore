@@ -6,6 +6,7 @@ public final class TaskHandle {
 
     public bool IsCompleted { const get => _state.IsCompleted; }
     public bool IsCanceled { const get => _state.IsCanceled; }
+    public bool IsFaulted { const get => _state.IsFaulted; }
     public void GetResult() const {
         TaskState.ThrowIfNotCompleted(_state.IsCompleted);
         _state.MarkFaultObserved();

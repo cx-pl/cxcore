@@ -24,7 +24,7 @@ its native implementation is
 | `Stack<T>` | `Count`, `Push`, `Peek`, `Pop`, `Clear` |
 | `Queue<T>` | `Count`, `Enqueue`, `Peek`, `Dequeue`, `Clear` |
 | `LinkedList<T>` | `Count`, `AddFirst`, `AddLast`, `RemoveFirst`, `RemoveLast`, `Clear` |
-| `Dictionary<TKey, TValue>` | `Count`, `Set`, `GetValueOrDefault`, `ContainsKey`, `TryAdd`, `Remove`, `Clear`, insertion-order enumeration |
+| `Dictionary<TKey, TValue>` | `Count`, `Set`, `GetValueOrDefault`, `GetEntryAt`, `ContainsKey`, `TryAdd`, `Remove`, `Clear`, insertion-order enumeration |
 
 Collection indices, destination ranges passed to `CopyTo`, and non-`Try`
 removal/peek operations require valid ranges or non-empty containers.
@@ -51,6 +51,8 @@ hashes. Value-type keys are unsupported.
 
 Lookup uses open-addressed buckets with a power-of-two bucket count.
 Enumeration preserves insertion order through a separate entry array.
+`GetEntryAt` returns a `KeyValuePair<TKey, TValue>` from that order and throws
+`ArgumentOutOfRangeException` when the index is outside `Count`.
 Removal and capacity growth rebuild the bucket index.
 `KeyValuePair<TKey, TValue>` exposes the `Key` and `Value` of each entry.
 

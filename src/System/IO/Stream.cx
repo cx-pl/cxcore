@@ -1,6 +1,11 @@
+import System.Threading;
+import System.Threading.Tasks;
+
 namespace System.IO;
 
 public abstract class Stream : System.IDisposable {
+    public constructor() { }
+
     public virtual bool CanRead { get { return false; } }
     public virtual bool CanWrite { get { return false; } }
     public virtual bool CanSeek { get { return false; } }
@@ -13,6 +18,74 @@ public abstract class Stream : System.IDisposable {
     public abstract void Flush();
     public abstract int Read(byte[] buffer, uint offset, uint count);
     public abstract void Write(byte[] buffer, uint offset, uint count);
+    // Synchronous stream implementations inherit a completed-task adapter.
+    // Asynchronous transports should override these methods and avoid blocking
+    // the executor while waiting for I/O.
+    public virtual Task<uint> ReadAsync(
+        byte[] buffer, uint offset, uint count,
+        CancellationToken cancellationToken) {
+        ValidateBufferRange(buffer, offset, count);
+        Task<uint> completion = new Task<uint>();
+        try {
+            cancellationToken.ThrowIfCancellationRequested();
+            completion.SetResult((uint)Read(buffer, offset, count));
+        } catch (System.Threading.Tasks.OperationCanceledException) {
+            completion.SetCanceled();
+        } catch (System.Exception exception) {
+            completion.SetFault(exception);
+        }
+        return completion;
+    }
+    public Task<uint> ReadAsync(byte[] buffer, uint offset, uint count) {
+        return ReadAsync(buffer, offset, count, CancellationToken.None);
+    }
+    public virtual Task WriteAsync(
+        byte[] buffer, uint offset, uint count,
+        CancellationToken cancellationToken) {
+        ValidateBufferRange(buffer, offset, count);
+        Task completion = new Task(false);
+        try {
+            cancellationToken.ThrowIfCancellationRequested();
+            Write(buffer, offset, count);
+            completion.SetResult();
+        } catch (System.Threading.Tasks.OperationCanceledException) {
+            completion.SetCanceled();
+        } catch (System.Exception exception) {
+            completion.SetFault(exception);
+        }
+        return completion;
+    }
+    public Task WriteAsync(byte[] buffer, uint offset, uint count) {
+        return WriteAsync(buffer, offset, count, CancellationToken.None);
+    }
+
+    public Task CopyToAsync(Stream destination) {
+        return CopyToAsync(destination, CancellationToken.None);
+    }
+
+    public virtual Task CopyToAsync(Stream destination,
+        CancellationToken cancellationToken) {
+        try {
+            if (destination == null) {
+                throw new System.ArgumentNullException("destination");
+            }
+            if (!destination.CanWrite) {
+                throw new System.ArgumentException(
+                    "Destination stream is not writable.", "destination");
+            }
+            if (!CanRead) {
+                throw new System.NotSupportedException(
+                    "Source stream is not readable.");
+            }
+            cancellationToken.ThrowIfCancellationRequested();
+            return StreamCopyOperation.Start(this, destination,
+                cancellationToken);
+        } catch (System.Threading.Tasks.OperationCanceledException) {
+            return StreamCopyOperation.CreateCanceledTask();
+        } catch (System.Exception exception) {
+            return StreamCopyOperation.CreateFaultedTask(exception);
+        }
+    }
     public abstract long Seek(long offset, SeekOrigin origin);
     public abstract void SetLength(long value);
     public abstract void Dispose();
@@ -40,7 +113,11 @@ public abstract class Stream : System.IDisposable {
         uint total = 0u;
         while (total < count) {
             int read = Read(buffer, offset + total, count - total);
-            if (read <= 0) {
+            if (read < 0 || (uint)read > count - total) {
+                throw new System.InvalidOperationException(
+                    "The source stream returned an invalid byte count.");
+            }
+            if (read == 0) {
                 throw new EndOfStreamException();
             }
             total += (uint)read;
@@ -60,9 +137,16 @@ public abstract class Stream : System.IDisposable {
         if (!destination.CanWrite) {
             throw new System.ArgumentException("Destination stream is not writable.", "destination");
         }
+        if (!CanRead) {
+            throw new System.NotSupportedException("Source stream is not readable.");
+        }
         byte[] buffer = new byte[81920u];
         int read = Read(buffer, 0u, buffer.Length);
         while (read != 0) {
+            if (read < 0 || (uint)read > buffer.Length) {
+                throw new System.InvalidOperationException(
+                    "The source stream returned an invalid byte count.");
+            }
             destination.Write(buffer, 0u, (uint)read);
             read = Read(buffer, 0u, buffer.Length);
         }
@@ -70,5 +154,156 @@ public abstract class Stream : System.IDisposable {
 
     public virtual void Close() {
         Dispose();
+    }
+}
+
+internal final class StreamCopyOperation {
+    private Stream _source;
+    private Stream _destination;
+    private byte[] _buffer;
+    private CancellationToken _cancellationToken;
+    private Task _completion;
+
+    private constructor(Stream source, Stream destination,
+        CancellationToken cancellationToken) {
+        _source = source;
+        _destination = destination;
+        _buffer = new byte[81920u];
+        _cancellationToken = cancellationToken;
+        _completion = new Task(false);
+    }
+
+    public static Task Start(Stream source, Stream destination,
+        CancellationToken cancellationToken) {
+        StreamCopyOperation operation = new StreamCopyOperation(
+            source, destination, cancellationToken);
+        operation.ReadNext();
+        return operation._completion;
+    }
+
+    public static Task CreateCanceledTask() {
+        Task completion = new Task(false);
+        completion.SetCanceled();
+        return completion;
+    }
+
+    public static Task CreateFaultedTask(System.Exception exception) {
+        Task completion = new Task(false);
+        completion.SetFault(exception);
+        return completion;
+    }
+
+    private void ReadNext() {
+        if (_completion.IsCompleted) return;
+        Task<uint> pending = null;
+        try {
+            _cancellationToken.ThrowIfCancellationRequested();
+            pending = _source.ReadAsync(_buffer, 0u, _buffer.Length,
+                _cancellationToken);
+            if (pending == null) {
+                throw new System.InvalidOperationException(
+                    "The source stream returned no read task.");
+            }
+        } catch (System.Threading.Tasks.OperationCanceledException) {
+            _completion.SetCanceled();
+            Finish();
+            return;
+        } catch (System.Exception exception) {
+            _completion.SetFault(exception);
+            Finish();
+            return;
+        }
+        StreamCopyOperation operation = this;
+        try {
+            pending.OnCompleted(() => operation.CompleteRead(pending));
+        } catch (System.Threading.Tasks.OperationCanceledException) {
+            _completion.SetCanceled();
+            Finish();
+        } catch (System.Exception exception) {
+            _completion.SetFault(exception);
+            Finish();
+        }
+    }
+
+    private void CompleteRead(Task<uint> pending) {
+        if (_completion.IsCompleted) return;
+        uint count = 0u;
+        try {
+            count = pending.GetResult();
+        } catch (System.Threading.Tasks.OperationCanceledException) {
+            _completion.SetCanceled();
+            Finish();
+            return;
+        } catch (System.Exception exception) {
+            _completion.SetFault(exception);
+            Finish();
+            return;
+        }
+        if (count > _buffer.Length) {
+            _completion.SetFault(new System.InvalidOperationException(
+                "The source stream returned more bytes than requested."));
+            Finish();
+            return;
+        }
+        if (count == 0u) {
+            if (_cancellationToken.IsCancellationRequested) {
+                _completion.SetCanceled();
+            } else {
+                _completion.SetResult();
+            }
+            Finish();
+            return;
+        }
+
+        Task write = null;
+        try {
+            _cancellationToken.ThrowIfCancellationRequested();
+            write = _destination.WriteAsync(_buffer, 0u, count,
+                _cancellationToken);
+            if (write == null) {
+                throw new System.InvalidOperationException(
+                    "The destination stream returned no write task.");
+            }
+        } catch (System.Threading.Tasks.OperationCanceledException) {
+            _completion.SetCanceled();
+            Finish();
+            return;
+        } catch (System.Exception exception) {
+            _completion.SetFault(exception);
+            Finish();
+            return;
+        }
+        StreamCopyOperation operation = this;
+        try {
+            write.OnCompleted(() => operation.CompleteWrite(write));
+        } catch (System.Threading.Tasks.OperationCanceledException) {
+            _completion.SetCanceled();
+            Finish();
+        } catch (System.Exception exception) {
+            _completion.SetFault(exception);
+            Finish();
+        }
+    }
+
+    private void CompleteWrite(Task write) {
+        if (_completion.IsCompleted) return;
+        try {
+            write.GetResult();
+        } catch (System.Threading.Tasks.OperationCanceledException) {
+            _completion.SetCanceled();
+            Finish();
+            return;
+        } catch (System.Exception exception) {
+            _completion.SetFault(exception);
+            Finish();
+            return;
+        }
+        ReadNext();
+    }
+
+    private void Finish() {
+        _source = null;
+        _destination = null;
+        _buffer = null;
     }
 }

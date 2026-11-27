@@ -163,7 +163,7 @@ static void throw_arena_owned_delegate_exception_with_scoped_environment(
 
 int main(void) {
     struct cx_exception_frame outer_frame;
-    struct cx_arena *arena;
+    struct cx_arena * volatile arena;
     struct cxcore_System_Exception *durable_inner_exception;
     volatile int reached_handler = 0;
 

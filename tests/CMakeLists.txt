@@ -36,6 +36,15 @@ add_test(NAME cxcore_math_tests COMMAND cxcore_math_tests)
 
 cxcore_add_test_executable(cxcore_uuid_tests uuid_tests.c)
 add_test(NAME cxcore_uuid_tests COMMAND cxcore_uuid_tests)
+cxcore_add_test_executable(cxcore_uri_tests uri_tests.c)
+add_test(NAME cxcore_uri_tests COMMAND cxcore_uri_tests)
+add_test(NAME cxcore_uri_idna_dns_vectors
+    COMMAND cxcore_uri_tests
+        "${PROJECT_SOURCE_DIR}/tools/data/IdnaTestV2-18.0.0.txt")
+add_test(NAME cxcore_uri_idna_leading_mark_properties
+    COMMAND cxcore_uri_tests --idna-leading-mark-properties
+        "${PROJECT_SOURCE_DIR}/tools/data/UnicodeData-18.0.0.txt"
+        "${PROJECT_SOURCE_DIR}/tools/data/IdnaMappingTable-18.0.0.txt")
 cxcore_add_test_executable(cxcore_numeric_parsing_tests numeric_parsing_tests.c)
 add_test(NAME cxcore_numeric_parsing_tests COMMAND cxcore_numeric_parsing_tests)
 cxcore_add_test_executable(cxcore_string_builder_tests string_builder_tests.c)
@@ -467,6 +476,9 @@ add_test(NAME cxcore_managed_memory_second_thread
 cxcore_add_test_executable(cxcore_threading_gc_tests threading_gc_tests.c)
 cxcore_add_test_executable(cxcore_native_call_gc_tests native_call_gc_tests.c)
 cxcore_add_test_executable(cxcore_task_continuation_tests task_continuation_tests.c)
+if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+    target_compile_options(cxcore_task_continuation_tests PRIVATE -Wno-clobbered)
+endif()
 add_test(NAME cxcore_task_continuation_tests COMMAND cxcore_task_continuation_tests)
 add_test(NAME cxcore_reusable_source_native_wait_state_store_barrier
     COMMAND ${CMAKE_COMMAND}
@@ -492,6 +504,8 @@ add_test(NAME cxcore_task_scheduler_releases_logical_arena_after_fault
     COMMAND cxcore_task_continuation_tests logical-arena-scheduler-exception-releases)
 add_test(NAME cxcore_task_scheduler_shutdown_releases_timer_arena
     COMMAND cxcore_task_continuation_tests logical-arena-scheduler-shutdown-releases)
+add_test(NAME cxcore_task_scheduler_timer_shutdown_callback
+    COMMAND cxcore_task_continuation_tests scheduler-timer-shutdown-callback)
 cxcore_add_test_executable(cxcore_task_event_scheduler_tests task_event_scheduler_tests.c)
 add_test(NAME cxcore_task_event_scheduler_tests COMMAND cxcore_task_event_scheduler_tests)
 

@@ -1,4 +1,5 @@
 #include "cxcore.h"
+#include "cxruntime.h"
 #include "cxgc.h"
 #include "../../platform.h"
 #include "../cxarena.h"
@@ -80,6 +81,23 @@ void cx_exception_restore(const struct cx_exception *state) {
                           state->exceptionObject);
     cx_current_exception.thrownFileName = state->thrownFileName;
     cx_current_exception.thrownLine = state->thrownLine;
+}
+
+void cx_exception_suspend(struct cx_exception *state) {
+    if (state == NULL) return;
+    (void)cx_gc_store_reference(
+        (cx_ptr *)&state->exceptionObject,
+        cx_current_exception.exceptionObject);
+    state->thrownFileName = cx_current_exception.thrownFileName;
+    state->thrownLine = cx_current_exception.thrownLine;
+    cx_exception_clear();
+}
+
+void cx_exception_restore_if_clear(const struct cx_exception *state) {
+    if (state != NULL && state->exceptionObject != NULL &&
+        !cx_exception_pending()) {
+        cx_exception_restore(state);
+    }
 }
 
 cx_bool cx_exception_thread_detach(void) {

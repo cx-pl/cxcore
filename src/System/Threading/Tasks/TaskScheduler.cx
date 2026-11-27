@@ -1,16 +1,21 @@
 namespace System.Threading.Tasks;
 
 // The executor is a cooperative, single-thread ready queue with one-shot timers.
-// Its owner is the first thread to access the scheduler. All later scheduler
-// access must use that thread. Callbacks may post work, but may not call Run or
-// RunOne recursively; nested loop entry raises System.Exception.
+// Its owner is the first thread to access the scheduler. Owner-only scheduler
+// operations must use that thread; an attached worker may use PostFromThread
+// to enqueue work for the owner. Callbacks may post work, but may not call Run
+// or RunOne recursively; nested loop entry raises System.Exception.
 public static class TaskScheduler {
     public static extern void Post(delegate() => void continuation);
     public static extern void PostAfter(uint milliseconds, delegate() => void continuation);
+    // Check whether task completion can run directly on this thread. Otherwise,
+    // PostFromThread queues it for the owner and retains its logical context.
+    public static extern bool CanRunContinuationsOnCurrentThread();
+    public static extern void PostFromThread(delegate() => void continuation);
     public static extern bool RunOne();
     public static extern uint Run();
-    // Cancel pending external waits, discard future timers, drain ready callbacks,
-    // then report the first task fault whose result was never observed.
+    // Cancel pending external waits and future timers, invoke registered
+    // shutdown callbacks, drain ready work, then report the first unobserved fault.
     public static extern void Shutdown();
 
     // Retain and drive one explicitly owned task on the scheduler owner thread.

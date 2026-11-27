@@ -4,3 +4,19 @@ type: Library
 description: CX Core System Library
 licence: MIT
 website: https://github.com/cx-pl/cxcore
+targets: [win-x86, win-x64, linux-x64]
+package:
+  root: ..
+  sources:
+  - 'src/**/*.cx'
+  - 'src/**/*.c'
+  - 'src/**/*.h'
+  - './CMakeLists.txt'
+  - 'cmake/**/*.cmake'
+  - 'include/**/*.c'
+  - 'include/**/*.h'
+  - 'include/CMakeLists.txt'
+  - 'platform/**/*.c'
+  - 'platform/**/*.h'
+  - 'platform/**/CMakeLists.txt'
+  - 'src/CMakeLists.txt'

@@ -67,7 +67,7 @@ The following matrix records the .NET reference and the intentional CX limits:
 |---|---|---|
 | `System.IO.Path` | `Path` with lexical combine, rooted/full-qualified checks, component/extension helpers, full path, and temp path/file | Windows and Linux path grammars follow their native conventions; no symlink resolution. Linux invalid UTF-8 names and Windows unpaired UTF-16 results fail explicitly. |
 | `System.IO.File` / `Directory` | Synchronous file operations, whole-file helpers, current directory, and eager/lazy search | UTF-8 is the built-in text encoding. `Exists` is a false-returning probe. Recursive traversal does not follow links. Cross-volume move is not emulated. |
-| `System.IO.Stream` / `FileStream` / `MemoryStream` | 64-bit seekable stream contract with checked `uint` byte ranges | Streams are synchronous and not safe for concurrent operations. Linux `FileShare` cannot promise Windows-style deny sharing and unsupported guarantees are rejected. |
+| `System.IO.Stream` / `FileStream` / `MemoryStream` | 64-bit seekable stream contract with checked `uint` byte ranges and asynchronous copy | Stream instances are not safe for concurrent operations. Synchronous streams adapt async reads/writes through completed tasks; asynchronous transports override them. Linux `FileShare` cannot promise Windows-style deny sharing and unsupported guarantees are rejected. |
 | `System.IO.TextReader` / `TextWriter` and stream/string variants | UTF-8 readers/writers and string-backed implementations | UTF-8 strict decode, optional input BOM consumption, no output BOM, and CR/LF/CRLF line endings. Other encodings wait for an encoding API. |
 | `System.IO.FileSystemInfo` / `FileInfo` / `DirectoryInfo` | Refreshable metadata objects and file/directory operations | Metadata is not a snapshot; queries can race with outside changes. Only portable attributes and supported timestamps are surfaced. |
 
@@ -191,15 +191,35 @@ deleting a link removes that link and never traverses its target.
 
 `Stream` is an abstract `IDisposable` base exposing `bool CanRead`, `bool
 CanWrite`, `bool CanSeek`, `long Length`, `long Position`, `void Flush()`, `int
-Read(byte[] buffer, uint offset, uint count)`, `int ReadByte()`, `void
-ReadExactly(byte[] buffer, uint offset, uint count)`, `void Write(byte[] buffer,
-uint offset, uint count)`, `void WriteByte(byte value)`, `long Seek(long offset,
-SeekOrigin origin)`, `void SetLength(long value)`, `void CopyTo(Stream
-destination)`, `void Close()`, and `void Dispose()`.
-Read may return fewer than `count` bytes, including zero only at end of stream;
-`ReadExactly` throws `EndOfStreamException` if the requested range is not
-filled. Writes either complete the requested range or throw. Stream methods
-validate the entire array range before I/O.
+Read(byte[] buffer, uint offset, uint count)`, `Task<uint> ReadAsync(byte[]
+buffer, uint offset, uint count, CancellationToken cancellationToken)`, `int
+ReadByte()`, `void ReadExactly(byte[] buffer, uint offset, uint count)`, `void
+Write(byte[] buffer, uint offset, uint count)`, `Task WriteAsync(byte[] buffer,
+uint offset, uint count, CancellationToken cancellationToken)`, `void WriteByte(byte
+value)`, `long Seek(long offset, SeekOrigin origin)`, `void SetLength(long
+value)`, `void CopyTo(Stream destination)`, `Task CopyToAsync(Stream
+destination)`, `Task CopyToAsync(Stream destination, CancellationToken
+cancellationToken)`, `void Close()`, and `void Dispose()`.
+Read may return fewer than `count` bytes, including zero only at end of stream,
+and must never return more than requested;
+`ReadExactly` throws `EndOfStreamException` if the source returns zero before
+the requested range is filled, and rejects negative or over-reported counts.
+Synchronous `CopyTo` rejects negative or over-reported read counts before
+passing the count to the destination. Writes either complete the requested
+range or throw. Stream methods
+validate the entire array range before I/O. Async read/write methods also have
+no-token overloads that use `CancellationToken.None`; their base implementations
+adapt synchronous streams, while asynchronous transports can override them.
+The base adapters validate buffer ranges synchronously, then capture
+cancellation and I/O failures in canceled or faulted tasks; successful
+synchronous transfers return completed tasks.
+`CopyToAsync` validates that the source is readable and the destination is
+writable, then copies through an 81,920-byte buffer using read/write task
+continuations. Cancellation and faults propagate through its returned task.
+If cancellation is requested before the final read continuation handles EOF,
+the copy completes as canceled instead of reporting success.
+Async transports can keep the caller thread free while transfers are pending;
+synchronous streams complete each adapted transfer inline.
 
 `FileStream` is constructed from a path, `FileMode`, `FileAccess`, and optional
 `FileShare`; it owns its OS handle. `MemoryStream` owns a growable byte buffer
@@ -271,8 +291,9 @@ are populated for native failures whenever the failing path is known.
 | Permission or ACL denial | `UnauthorizedAccessException` | Preserves native error domain and code. |
 | Overlong path component | `PathTooLongException` | Preserves the native code, including Windows path-not-found codes used for overlong components. |
 | `ReadExactly` reaches EOF before filling the requested range | `EndOfStreamException` | Position reflects bytes already read. |
+| A stream returns a negative or over-reported byte count, or returns no async task | `InvalidOperationException` | `ReadExactly`, synchronous/asynchronous copy, and content materialization reject a broken stream contract. |
 | Stream operation after close/disposal | `ObjectDisposedException` | `Close` and `Dispose` themselves remain idempotent. |
-| Unsupported platform sharing or operation | `NotSupportedException` | For example, unsupported Linux `FileShare` combinations. |
+| Unsupported platform sharing or operation | `NotSupportedException` | For example, unsupported Linux `FileShare` combinations or copying from a stream that reports `CanRead == false`. |
 | Existing destination without overwrite, sharing collision, nonempty nonrecursive directory deletion, or other generic native I/O failure | `IOException` | Native operation, failing path, domain, and code are retained when available. |
 | Invalid UTF-8 input or an OS-returned path that cannot be represented as CX text | `System.Text.EncodingException` | No replacement characters are silently introduced. |
 

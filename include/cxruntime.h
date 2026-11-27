@@ -87,6 +87,8 @@ CX_API cx_decimal cx_decimal_remainder_assign(cx_decimal *location, cx_decimal v
 
 CX_API void cx_exception_push(struct cx_exception_frame *frame);
 CX_API void cx_exception_pop(struct cx_exception_frame *frame);
+CX_API void cx_exception_suspend(struct cx_exception *state);
+CX_API void cx_exception_restore_if_clear(const struct cx_exception *state);
 CX_API cx_ptr cx_exception_allocate_durable(cx_uint size);
 CX_API cx_ptr cx_exception_copy_durable(cx_ptr exception);
 CX_API CX_NORETURN void cx_exception_raise_message(

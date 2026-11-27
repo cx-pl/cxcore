@@ -4,6 +4,22 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#ifndef EXIT_SUCCESS
+#define EXIT_SUCCESS 0
+#endif
+#ifndef EXIT_FAILURE
+#define EXIT_FAILURE 1
+#endif
+
+#if defined(_MSC_VER)
+#include <corecrt_malloc.h>
+#else
+// This compatibility header shadows the CRT header on generated-C include
+// paths. Keep the allocation declarations used by native integrations visible.
+void *malloc(size_t size);
+void free(void *memory);
+#endif
+
 // Generated delegate invocation helpers use abort for a null delegate. This
 // platform compatibility header shadows the system stdlib.h in CX consumers,
 // so keep the CRT declaration visible when generated C includes it.

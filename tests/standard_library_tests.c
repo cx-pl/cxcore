@@ -133,7 +133,7 @@ static void test_string_utf8_indexing(void) {
 }
 
 static void test_math_typed_failures(void) {
-    int mode;
+    volatile int mode;
     for (mode = 0; mode < 4; ++mode) {
         struct cx_exception_frame frame;
         cx_exception_push(&frame);

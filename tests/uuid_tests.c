@@ -3,6 +3,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include "uuid_name_vectors.h"
+extern void cxcore_System_String___constructor__2(
+    struct cxcore_System_String *value, cx_uint length, cx_ptr data);
 #if defined(_WIN32)
 #include <windows.h>
 #else

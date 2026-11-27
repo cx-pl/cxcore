@@ -3,7 +3,7 @@
 #include "../../../src/cxcore.h"
 
 cx_ulong cxcore_System_ULong_MinValue = 0;
-cx_ulong cxcore_System_ULong_MaxValue = ULONG_MAX;
+cx_ulong cxcore_System_ULong_MaxValue = ULLONG_MAX;
 
 struct cxcore_System_Nullable cxcore_System_ULong_TryParse(
     const struct cxcore_System_String *text) {

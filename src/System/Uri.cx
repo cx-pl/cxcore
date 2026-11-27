@@ -1,0 +1,1124 @@
+namespace System;
+
+// Generic URI reference with hierarchical and opaque absolute forms, plus
+// HTTP/HTTPS default-port handling. Unicode DNS labels are encoded as Punycode.
+public final class Uri : Object {
+    private string _originalString;
+    private string _scheme;
+    private string _userInfo;
+    private string _host;
+    private string _path;
+    private string _query;
+    private string _fragment;
+    private string _opaquePart;
+    private int _explicitPort;
+    private bool _isAbsoluteUri;
+    private bool _isOpaqueUri;
+    private bool _isIpv6Literal;
+
+    public string OriginalString { const get { return _originalString; } }
+    public bool IsAbsoluteUri { const get { return _isAbsoluteUri; } }
+    public bool IsOpaqueUri { const get { return _isOpaqueUri; } }
+    public string OpaquePart { const get { EnsureOpaque(); return _opaquePart; } }
+    public string Scheme { const get { EnsureAbsolute(); return _scheme; } }
+    public string UserInfo { const get { EnsureHierarchical(); return _userInfo; } }
+    public string Host { const get { EnsureHierarchical(); return _host; } }
+    public string AbsolutePath { const get { EnsureHierarchical(); return _path; } }
+    public string Query { const get { return _query; } }
+    public string Fragment { const get { return _fragment; } }
+    public int Port {
+        const get {
+            EnsureHierarchical();
+            return _explicitPort >= 0 ? _explicitPort : DefaultPort(_scheme);
+        }
+    }
+    public bool IsDefaultPort {
+        const get {
+            EnsureHierarchical();
+            return _explicitPort < 0 || _explicitPort == DefaultPort(_scheme);
+        }
+    }
+    public string AbsoluteUri {
+        const get {
+            EnsureAbsolute();
+            return ToString();
+        }
+    }
+
+    public constructor(string uriString) {
+        if (uriString == null) throw new ArgumentNullException("uriString");
+        if (uriString.Length == 0u) {
+            throw new ArgumentException("The URI cannot be empty.", "uriString");
+        }
+        _originalString = uriString;
+        _scheme = "";
+        _userInfo = "";
+        _host = "";
+        _path = "";
+        _query = "";
+        _fragment = "";
+        _opaquePart = "";
+        _explicitPort = -1;
+        _isAbsoluteUri = false;
+        _isOpaqueUri = false;
+        _isIpv6Literal = false;
+        Parse(uriString);
+    }
+
+    public constructor(Uri baseUri, string relativeUri)
+        : this(ResolveReference(baseUri, relativeUri)) { }
+
+    private void Parse(string value) {
+        uint length = value.Length;
+        uint colon = FindChar(value, ':', 0u, length);
+        uint firstDelimiter = FindFirstDelimiter(value, 0u, length);
+        if (colon == length || colon > firstDelimiter ||
+            !IsValidScheme(value, colon)) {
+            if (colon < firstDelimiter) {
+                throw new ArgumentException("The URI has an invalid scheme.", "uriString");
+            }
+            ParseRelative(value);
+            return;
+        }
+
+        _scheme = LowerAscii(Slice(value, 0u, colon));
+        _isAbsoluteUri = true;
+        if (colon + 2u >= length || value.Item[colon + 1u] != '/' ||
+            value.Item[colon + 2u] != '/') {
+            ParseOpaque(value, colon + 1u, length);
+            return;
+        }
+
+        uint authorityStart = colon + 3u;
+        uint authorityEnd = authorityStart;
+        while (authorityEnd < length && value.Item[authorityEnd] != '/' &&
+            value.Item[authorityEnd] != '?' && value.Item[authorityEnd] != '#') {
+            authorityEnd += 1u;
+        }
+        ParseAuthority(Slice(value, authorityStart, authorityEnd - authorityStart));
+
+        uint fragmentIndex = FindChar(value, '#', authorityEnd, length);
+        uint componentEnd = fragmentIndex == length ? length : fragmentIndex;
+        uint queryIndex = FindChar(value, '?', authorityEnd, componentEnd);
+        bool hasQuery = queryIndex < componentEnd;
+        uint pathEnd = hasQuery ? queryIndex : componentEnd;
+        string rawPath = Slice(value, authorityEnd, pathEnd - authorityEnd);
+        if (rawPath.Length == 0u) rawPath = "/";
+        if (rawPath.Item[0u] != '/') {
+            throw new ArgumentException("The URI path after an authority must be absolute.", "uriString");
+        }
+        _path = NormalizePath(EscapeComponent(rawPath, 1u));
+        if (hasQuery) {
+            _query = "?" + EscapeComponent(
+                Slice(value, queryIndex + 1u, componentEnd - queryIndex - 1u), 2u);
+        }
+        if (fragmentIndex != length) {
+            _fragment = "#" + EscapeComponent(
+                Slice(value, fragmentIndex + 1u, length - fragmentIndex - 1u), 2u);
+        }
+    }
+
+    private void ParseOpaque(string value, uint partStart, uint end) {
+        uint fragmentIndex = FindChar(value, '#', partStart, end);
+        uint componentEnd = fragmentIndex == end ? end : fragmentIndex;
+        uint queryIndex = FindChar(value, '?', partStart, componentEnd);
+        uint partEnd = queryIndex == componentEnd ? componentEnd : queryIndex;
+        if (partEnd == partStart) {
+            throw new ArgumentException("An opaque URI requires a scheme-specific part.", "uriString");
+        }
+        _isOpaqueUri = true;
+        _opaquePart = EscapeComponent(
+            Slice(value, partStart, partEnd - partStart), 4u);
+        if (queryIndex != componentEnd) {
+            _query = "?" + EscapeComponent(
+                Slice(value, queryIndex + 1u, componentEnd - queryIndex - 1u), 2u);
+        }
+        if (fragmentIndex != end) {
+            _fragment = "#" + EscapeComponent(
+                Slice(value, fragmentIndex + 1u, end - fragmentIndex - 1u), 2u);
+        }
+    }
+
+    private void ParseRelative(string value) {
+        uint length = value.Length;
+        uint fragmentIndex = FindChar(value, '#', 0u, length);
+        uint componentEnd = fragmentIndex == length ? length : fragmentIndex;
+        uint queryIndex = FindChar(value, '?', 0u, componentEnd);
+        bool hasQuery = queryIndex < componentEnd;
+        uint pathEnd = hasQuery ? queryIndex : componentEnd;
+        string rawPath = Slice(value, 0u, pathEnd);
+        if (rawPath.Length > 0u && rawPath.Item[0u] != '/' &&
+            FindChar(rawPath, ':', 0u, rawPath.Length) <
+                FindFirstDelimiter(rawPath, 0u, rawPath.Length)) {
+            throw new ArgumentException("A relative URI path cannot contain a colon in its first segment.", "uriString");
+        }
+        _path = EscapeComponent(rawPath, 1u);
+        if (hasQuery) {
+            _query = "?" + EscapeComponent(
+                Slice(value, queryIndex + 1u, componentEnd - queryIndex - 1u), 2u);
+        }
+        if (fragmentIndex != length) {
+            _fragment = "#" + EscapeComponent(
+                Slice(value, fragmentIndex + 1u, length - fragmentIndex - 1u), 2u);
+        }
+    }
+
+    private void ParseAuthority(string authority) {
+        if (authority.Length == 0u) {
+            throw new ArgumentException("An absolute URI requires a host.", "uriString");
+        }
+        uint length = authority.Length;
+        uint at = FindLastChar(authority, '@', 0u, length);
+        string hostPort = authority;
+        if (at < length) {
+            string rawUserInfo = Slice(authority, 0u, at);
+            _userInfo = EscapeComponent(rawUserInfo, 3u);
+            hostPort = Slice(authority, at + 1u, length - at - 1u);
+        }
+        if (hostPort.Length == 0u) {
+            throw new ArgumentException("An absolute URI requires a host.", "uriString");
+        }
+
+        uint hostLength = hostPort.Length;
+        if (hostPort.Item[0u] == '[') {
+            uint close = FindChar(hostPort, ']', 1u, hostLength);
+            if (close == hostLength || !IsValidIpv6Literal(hostPort, 1u, close)) {
+                throw new ArgumentException("The URI contains an invalid IPv6 authority.", "uriString");
+            }
+            _host = NormalizeIpv6Host(hostPort, close);
+            _isIpv6Literal = true;
+            if (close + 1u < hostLength) {
+                if (hostPort.Item[close + 1u] != ':') {
+                    throw new ArgumentException("Invalid text follows the IPv6 host.", "uriString");
+                }
+                _explicitPort = ParsePort(hostPort, close + 2u, hostLength);
+            }
+            return;
+        }
+
+        uint colon = FindLastChar(hostPort, ':', 0u, hostLength);
+        uint nameLength = hostLength;
+        if (colon < hostLength) {
+            if (FindChar(hostPort, ':', 0u, colon) < colon) {
+                throw new ArgumentException("IPv6 URI hosts must be enclosed in brackets.", "uriString");
+            }
+            nameLength = colon;
+            _explicitPort = ParsePort(hostPort, colon + 1u, hostLength);
+        }
+        if (nameLength == 0u) {
+            throw new ArgumentException("An absolute URI requires a host.", "uriString");
+        }
+        string rawHost = Slice(hostPort, 0u, nameLength);
+        bool hasUnicode = false;
+        for (uint index = 0u; index < rawHost.Length; index += 1u) {
+            if (rawHost.Item[index] > 127) hasUnicode = true;
+        }
+        bool hasEscapedUnicode = HasPercentEncodedNonAscii(rawHost);
+        if (hasUnicode || hasEscapedUnicode) {
+            string mappedHost = MapIdnaMappings(UnescapeDataString(rawHost));
+            if (mappedHost == null) {
+                throw new ArgumentException(
+                    "The internationalized host contains a disallowed code point.",
+                    "uriString");
+            }
+            _host = ToAsciiHost(mappedHost);
+        } else {
+            ValidateRegName(rawHost);
+            _host = NormalizeAsciiIdnLabels(NormalizeAsciiHost(rawHost));
+        }
+    }
+
+    private static extern string MapIdnaMappings(string host);
+
+    private static string NormalizeAsciiIdnLabels(string host) {
+        StringBuilder result = new StringBuilder(host.Length);
+        StringBuilder validationHost = new StringBuilder(host.Length);
+        uint labelStart = 0u;
+        bool hasIdnLabel = false;
+        bool isDnsHost = true;
+        for (uint index = 0u; index < host.Length; index += 1u) {
+            char value = host.Item[index];
+            if (value != '.' && !IsAsciiLetter(value) &&
+                !IsAsciiDigit(value) && value != '-') {
+                isDnsHost = false;
+                break;
+            }
+        }
+        for (uint index = 0u; index <= host.Length; index += 1u) {
+            if (index < host.Length && host.Item[index] != '.') continue;
+            if (labelStart > 0u) result.Append('.');
+            string label = Slice(host, labelStart, index - labelStart);
+            if (IsAsciiIdnLabel(label)) {
+                string canonicalLabel = ValidateAsciiIdnLabel(label);
+                hasIdnLabel = true;
+                result.Append(canonicalLabel);
+                validationHost.Append(DecodePunycodeLabel(
+                    Slice(canonicalLabel, 4u, canonicalLabel.Length - 4u)));
+            } else {
+                result.Append(label);
+                validationHost.Append(label);
+            }
+            if (index < host.Length) validationHost.Append('.');
+            labelStart = index + 1u;
+        }
+        string normalized = result.ToString();
+        if (hasIdnLabel) {
+            ValidateAsciiIdnHostLength(normalized);
+            ValidateAsciiIdnHostLabels(normalized);
+            if (MapIdnaMappings(validationHost.ToString()) == null) {
+                throw new ArgumentException(
+                    "The internationalized host fails IDNA validation.",
+                    "uriString");
+            }
+        } else if (isDnsHost) {
+            ValidateAsciiIdnHostLength(normalized);
+            ValidateAsciiIdnHostLabels(normalized);
+        }
+        return normalized;
+    }
+
+    private static void ValidateAsciiIdnHostLabels(string host) {
+        uint labelStart = 0u;
+        for (uint index = 0u; index <= host.Length; index += 1u) {
+            if (index < host.Length && host.Item[index] != '.') continue;
+            if (index > labelStart) {
+                string label = Slice(host, labelStart, index - labelStart);
+                if (!IsAsciiIdnLabel(label)) ValidateIdnLabelHyphens(label);
+            }
+            labelStart = index + 1u;
+        }
+    }
+
+    private static void ValidateIdnLabelHyphens(string label) {
+        if (label.Length == 0u || label.Item[0u] == '-' ||
+            label.Item[label.Length - 1u] == '-' ||
+            (label.Length >= 4u && label.Item[2u] == '-' &&
+                label.Item[3u] == '-')) {
+            throw new ArgumentException(
+                "The internationalized host label has invalid hyphen positions.",
+                "uriString");
+        }
+        for (uint index = 0u; index < label.Length; index += 1u) {
+            char value = label.Item[index];
+            if (value < 128 && !(IsAsciiLetter(value) || IsAsciiDigit(value) ||
+                    value == '-')) {
+                throw new ArgumentException(
+                    "The internationalized host label contains an invalid ASCII character.",
+                    "uriString");
+            }
+        }
+    }
+
+    private static void ValidateAsciiIdnHostLength(string host) {
+        uint maximumLength = 253u;
+        if (host.Length > 0u && host.Item[host.Length - 1u] == '.') {
+            maximumLength = 254u;
+        }
+        if (host.Length > maximumLength) {
+            throw new ArgumentException(
+                "The internationalized host name is too long.", "uriString");
+        }
+        uint labelStart = 0u;
+        for (uint index = 0u; index <= host.Length; index += 1u) {
+            if (index < host.Length && host.Item[index] != '.') continue;
+            if (index == labelStart &&
+                !(index == host.Length && index > 0u &&
+                    host.Item[index - 1u] == '.')) {
+                throw new ArgumentException(
+                    "The internationalized host contains an empty label.",
+                    "uriString");
+            }
+            if (index - labelStart > 63u) {
+                throw new ArgumentException(
+                    "The internationalized host label is too long.", "uriString");
+            }
+            labelStart = index + 1u;
+        }
+    }
+
+    private static string ValidateAsciiIdnLabel(string label) {
+        if (label.Length < 4u || LowerChar(label.Item[0u]) != 'x' ||
+            LowerChar(label.Item[1u]) != 'n' || label.Item[2u] != '-' ||
+            label.Item[3u] != '-') return label;
+        if (label.Length == 4u || label.Length > 63u) {
+            throw new ArgumentException("The URI contains an invalid Punycode host label.", "uriString");
+        }
+
+        string payload = Slice(label, 4u, label.Length - 4u);
+        string decoded = MapIdnaMappings(DecodePunycodeLabel(payload));
+        string canonical = PunycodeLabel(decoded);
+        if (!EqualsAsciiIgnoreCase(canonical, label)) {
+            throw new ArgumentException("The URI contains a non-canonical Punycode host label.", "uriString");
+        }
+        return LowerAscii(label);
+    }
+
+    private static bool IsAsciiIdnLabel(string label) {
+        if (label.Length < 4u) return false;
+        for (uint index = 0u; index < label.Length; index += 1u) {
+            if (label.Item[index] > (char)127) return false;
+        }
+        return LowerChar(label.Item[0u]) == 'x' &&
+            LowerChar(label.Item[1u]) == 'n' && label.Item[2u] == '-' &&
+            label.Item[3u] == '-';
+    }
+
+    private static string DecodePunycodeLabel(string payload) {
+        uint[] points = new uint[payload.Length];
+        uint pointCount = 0u;
+        uint delimiter = FindLastChar(payload, '-', 0u, payload.Length);
+        uint index = 0u;
+        if (delimiter < payload.Length) {
+            for (uint basicIndex = 0u; basicIndex < delimiter; basicIndex += 1u) {
+                char current = payload.Item[basicIndex];
+                if (current > (char)127 || !(IsAsciiLetter(current) ||
+                    IsAsciiDigit(current) || current == '-')) {
+                    throw new ArgumentException("The URI contains an invalid Punycode host label.", "uriString");
+                }
+                points[pointCount] = (uint)LowerChar(current);
+                pointCount += 1u;
+            }
+            index = delimiter + 1u;
+            if (index == payload.Length) {
+                throw new ArgumentException("The URI contains an invalid Punycode host label.", "uriString");
+            }
+        }
+
+        ulong n = 128u;
+        ulong insertion = 0u;
+        ulong bias = 72u;
+        while (index < payload.Length) {
+            ulong oldInsertion = insertion;
+            ulong weight = 1u;
+            ulong k = 36u;
+            while (true) {
+                if (index >= payload.Length) {
+                    throw new ArgumentException("The URI contains an incomplete Punycode host label.", "uriString");
+                }
+                uint digit = DecodePunycodeDigit(payload.Item[index]);
+                index += 1u;
+                if (digit != 0u && weight > ULong.MaxValue / (ulong)digit) {
+                    throw new ArgumentException("The URI contains an overflowing Punycode host label.", "uriString");
+                }
+                ulong product = (ulong)digit * weight;
+                if (insertion > ULong.MaxValue - product) {
+                    throw new ArgumentException("The URI contains an overflowing Punycode host label.", "uriString");
+                }
+                insertion += product;
+
+                ulong threshold = k <= bias ? 1u :
+                    k >= bias + 26u ? 26u : k - bias;
+                if ((ulong)digit < threshold) break;
+                ulong multiplier = 36u - threshold;
+                if (weight > ULong.MaxValue / multiplier) {
+                    throw new ArgumentException("The URI contains an overflowing Punycode host label.", "uriString");
+                }
+                weight *= multiplier;
+                k += 36u;
+            }
+
+            ulong count = (ulong)pointCount + 1u;
+            bias = AdaptPunycodeBias(insertion - oldInsertion, count,
+                oldInsertion == 0u);
+            ulong next = insertion / count;
+            if (next > 0x10FFFFu - n) {
+                throw new ArgumentException("The URI contains an invalid Unicode scalar in its Punycode host label.", "uriString");
+            }
+            n += next;
+            insertion %= count;
+            if (n >= 0xD800u && n <= 0xDFFFu) {
+                throw new ArgumentException("The URI contains an invalid Unicode scalar in its Punycode host label.", "uriString");
+            }
+
+            uint insertionIndex = (uint)insertion;
+            for (uint moveIndex = pointCount; moveIndex > insertionIndex; moveIndex -= 1u) {
+                points[moveIndex] = points[moveIndex - 1u];
+            }
+            points[insertionIndex] = (uint)n;
+            pointCount += 1u;
+            insertion += 1u;
+        }
+
+        if (pointCount == 0u) {
+            throw new ArgumentException("The URI contains an empty Punycode host label.", "uriString");
+        }
+        StringBuilder result = new StringBuilder(pointCount);
+        for (uint pointIndex = 0u; pointIndex < pointCount; pointIndex += 1u) {
+            result.Append((char)points[pointIndex]);
+        }
+        return result.ToString();
+    }
+
+    private static uint DecodePunycodeDigit(char value) {
+        if (value >= 'a' && value <= 'z') return (uint)(value - 'a');
+        if (value >= 'A' && value <= 'Z') return (uint)(value - 'A');
+        if (value >= '0' && value <= '9') return (uint)(value - '0') + 26u;
+        throw new ArgumentException("The URI contains an invalid Punycode digit.", "uriString");
+    }
+
+    private static bool EqualsAsciiIgnoreCase(string left, string right) {
+        if (left.Length != right.Length) return false;
+        for (uint index = 0u; index < left.Length; index += 1u) {
+            if (LowerChar(left.Item[index]) != LowerChar(right.Item[index])) return false;
+        }
+        return true;
+    }
+
+    private static string NormalizeAsciiHost(string host) {
+        StringBuilder result = new StringBuilder(host.Length);
+        for (uint index = 0u; index < host.Length; index += 1u) {
+            char current = host.Item[index];
+            if (current == '%') {
+                uint value = (HexValue(host.Item[index + 1u]) << 4u) |
+                    HexValue(host.Item[index + 2u]);
+                char decoded = (char)value;
+                if (IsUnreserved(decoded)) {
+                    result.Append(LowerChar(decoded));
+                } else {
+                    result.Append('%').Append(HexDigit(value >> 4u))
+                        .Append(HexDigit(value & 0x0Fu));
+                }
+                index += 2u;
+            } else {
+                result.Append(LowerChar(current));
+            }
+        }
+        return result.ToString();
+    }
+
+    private static string NormalizeIpv6Host(string host, uint close) {
+        uint zone = FindChar(host, '%', 1u, close);
+        if (zone == close) return LowerAscii(Slice(host, 0u, close + 1u));
+        StringBuilder result = new StringBuilder(close + 1u);
+        result.Append(LowerAscii(Slice(host, 0u, zone)));
+        result.Append("%25");
+        result.Append(Slice(host, zone + 3u, close - zone - 3u));
+        result.Append(']');
+        return result.ToString();
+    }
+
+    private static bool HasPercentEncodedNonAscii(string value) {
+        for (uint index = 0u; index + 2u < value.Length; index += 1u) {
+            if (value.Item[index] != '%' || !IsHex(value.Item[index + 1u]) ||
+                !IsHex(value.Item[index + 2u])) continue;
+            uint first = (HexValue(value.Item[index + 1u]) << 4u) |
+                HexValue(value.Item[index + 2u]);
+            if (first >= 0x80u) return true;
+            index += 2u;
+        }
+        return false;
+    }
+
+    private static string ToAsciiHost(string host) {
+        StringBuilder result = new StringBuilder();
+        uint labelStart = 0u;
+        for (uint index = 0u; index <= host.Length; index += 1u) {
+            if (index < host.Length && host.Item[index] != '.') continue;
+            if (index == host.Length && index == labelStart && index > 0u) {
+                result.Append('.');
+                break;
+            }
+            if (index == labelStart) {
+                throw new ArgumentException("The URI contains an empty internationalized host label.", "uriString");
+            }
+            if (labelStart > 0u) result.Append('.');
+            string label = Slice(host, labelStart, index - labelStart);
+            result.Append(IsAsciiIdnLabel(label)
+                ? ValidateAsciiIdnLabel(LowerAscii(label))
+                : PunycodeLabel(label));
+            labelStart = index + 1u;
+        }
+        string asciiHost = result.ToString();
+        ValidateAsciiIdnHostLength(asciiHost);
+        return asciiHost;
+    }
+
+    private static string PunycodeLabel(string label) {
+        uint[] points = new uint[label.Length];
+        uint pointCount = 0u;
+        uint basicCount = 0u;
+        ValidateIdnLabelHyphens(label);
+        for (uint index = 0u; index < label.Length; index += 1u) {
+            uint point = (uint)label.Item[index];
+            if (point > 0x10FFFFu ||
+                (point >= 0xD800u && point <= 0xDFFFu)) {
+                throw new ArgumentException("The URI host contains an invalid Unicode scalar.", "uriString");
+            }
+            if (IsKnownProhibitedIdnaScalar(point)) {
+                throw new ArgumentException(
+                    "The URI host contains a prohibited IDNA scalar.", "uriString");
+            }
+            points[pointCount] = point;
+            pointCount += 1u;
+            if (point < 0x80u) {
+                char basic = (char)point;
+                if (!(IsAsciiLetter(basic) || IsAsciiDigit(basic) || basic == '-')) {
+                    throw new ArgumentException("The internationalized host label contains an invalid ASCII character.", "uriString");
+                }
+                basicCount += 1u;
+            }
+        }
+        if (basicCount == pointCount) {
+            string asciiLabel = LowerAscii(label);
+            if (asciiLabel.Length > 63u || asciiLabel.Item[0u] == '-' ||
+                asciiLabel.Item[asciiLabel.Length - 1u] == '-') {
+                throw new ArgumentException("The internationalized host label is invalid.", "uriString");
+            }
+            return asciiLabel;
+        }
+
+        StringBuilder output = new StringBuilder();
+        for (uint index = 0u; index < pointCount; index += 1u) {
+            uint point = points[index];
+            if (point < 0x80u) output.Append(LowerChar((char)point));
+        }
+        if (basicCount > 0u) output.Append('-');
+
+        ulong n = 128u;
+        ulong delta = 0u;
+        ulong bias = 72u;
+        uint handled = basicCount;
+        while (handled < pointCount) {
+            ulong next = 0x10FFFFu;
+            for (uint index = 0u; index < pointCount; index += 1u) {
+                if (points[index] >= n && points[index] < next) next = points[index];
+            }
+            delta += (next - n) * (handled + 1u);
+            n = next;
+            for (uint index = 0u; index < pointCount; index += 1u) {
+                ulong point = points[index];
+                if (point < n) {
+                    delta += 1u;
+                } else if (point == n) {
+                    ulong q = delta;
+                    ulong k = 36u;
+                    while (true) {
+                        ulong threshold = k <= bias ? 1u : k >= bias + 26u ? 26u : k - bias;
+                        if (q < threshold) break;
+                        ulong code = threshold + ((q - threshold) % (36u - threshold));
+                        output.Append(PunycodeDigit((uint)code));
+                        q = (q - threshold) / (36u - threshold);
+                        k += 36u;
+                    }
+                    output.Append(PunycodeDigit((uint)q));
+                    bias = AdaptPunycodeBias(delta, handled + 1u, handled == basicCount);
+                    delta = 0u;
+                    handled += 1u;
+                }
+            }
+            delta += 1u;
+            n += 1u;
+        }
+        string encoded = "xn--" + output.ToString();
+        if (encoded.Length > 63u ||
+            encoded.Item[encoded.Length - 1u] == '-') {
+            throw new ArgumentException("The internationalized host label is invalid or too long.", "uriString");
+        }
+        return encoded;
+    }
+
+    private static bool IsKnownProhibitedIdnaScalar(uint scalar) {
+        if (scalar <= 0x20u || (scalar >= 0x7Fu && scalar <= 0x9Fu)) {
+            return true;
+        }
+        if ((scalar >= 0xE000u && scalar <= 0xF8FFu) ||
+            (scalar >= 0xF0000u && scalar <= 0xFFFFDu) ||
+            (scalar >= 0x100000u && scalar <= 0x10FFFDu)) {
+            return true;
+        }
+        if ((scalar >= 0xFDD0u && scalar <= 0xFDEFu) ||
+            (scalar & 0xFFFEu) == 0xFFFEu) {
+            return true;
+        }
+        return scalar == 0x0085u || scalar == 0x00A0u ||
+            scalar == 0x1680u || (scalar >= 0x2000u && scalar <= 0x200Au) ||
+            scalar == 0x2028u || scalar == 0x2029u || scalar == 0x202Fu ||
+            scalar == 0x205Fu || scalar == 0x3000u;
+    }
+
+    private static ulong AdaptPunycodeBias(ulong delta, ulong points, bool firstTime) {
+        delta = firstTime ? delta / 700u : delta / 2u;
+        delta += delta / points;
+        ulong k = 0u;
+        while (delta > 455u) {
+            delta /= 35u;
+            k += 36u;
+        }
+        return k + (36u * delta) / (delta + 38u);
+    }
+
+    private static char PunycodeDigit(uint value) {
+        return value < 26u ? (char)('a' + value) : (char)('0' + value - 26u);
+    }
+
+    private static int ParsePort(string value, uint start, uint end) {
+        if (start == end) throw new ArgumentException("A URI port cannot be empty.", "uriString");
+        uint result = 0u;
+        for (uint index = start; index < end; index += 1u) {
+            char digit = value.Item[index];
+            if (!IsAsciiDigit(digit)) throw new ArgumentException("A URI port must contain decimal digits.", "uriString");
+            uint next = (uint)(digit - '0');
+            if (result > 6553u || (result == 6553u && next > 5u)) {
+                throw new ArgumentOutOfRangeException("port");
+            }
+            result = result * 10u + next;
+        }
+        return (int)result;
+    }
+
+    private static void ValidateRegName(string value) {
+        for (uint index = 0u; index < value.Length; index += 1u) {
+            char current = value.Item[index];
+            if (current > 127 || !(IsUnreserved(current) || IsSubDelimiter(current) || current == '.')) {
+                if (current == '%' && index + 2u < value.Length &&
+                    IsHex(value.Item[index + 1u]) && IsHex(value.Item[index + 2u])) {
+                    index += 2u;
+                    continue;
+                }
+                throw new ArgumentException("The URI host contains an unsupported character.", "uriString");
+            }
+        }
+    }
+
+    private static bool IsValidIpv6Literal(string value, uint start, uint end) {
+        uint addressEnd = end;
+        uint zone = FindChar(value, '%', start, end);
+        if (zone < end) {
+            if (zone + 2u >= end || value.Item[zone + 1u] != '2' ||
+                value.Item[zone + 2u] != '5' || zone + 3u >= end) return false;
+            addressEnd = zone;
+            uint zoneIndex = zone + 3u;
+            while (zoneIndex < end) {
+                char zoneChar = value.Item[zoneIndex];
+                if (zoneChar == '%') {
+                    if (zoneIndex + 2u >= end || !IsHex(value.Item[zoneIndex + 1u]) ||
+                        !IsHex(value.Item[zoneIndex + 2u])) return false;
+                    zoneIndex += 3u;
+                    continue;
+                }
+                if (!(IsUnreserved(zoneChar) || IsSubDelimiter(zoneChar))) return false;
+                zoneIndex += 1u;
+            }
+        }
+        if (addressEnd == start) return false;
+
+        bool compressed = false;
+        uint groupCount = 0u;
+        uint index = start;
+        if (value.Item[index] == ':') {
+            if (index + 1u >= addressEnd || value.Item[index + 1u] != ':') return false;
+            compressed = true;
+            index += 2u;
+            if (index == addressEnd) return true;
+        }
+        while (index < addressEnd) {
+            uint groupStart = index;
+            while (index < addressEnd && value.Item[index] != ':') index += 1u;
+            uint groupLength = index - groupStart;
+            if (groupLength == 0u) return false;
+            if (FindChar(value, '.', groupStart, index) < index) {
+                if (index != addressEnd || !IsValidIPv4Tail(value, groupStart, index)) return false;
+                groupCount += 2u;
+                break;
+            }
+            if (groupLength > 4u) return false;
+            for (uint digitIndex = groupStart; digitIndex < index; digitIndex += 1u) {
+                if (!IsHex(value.Item[digitIndex])) return false;
+            }
+            groupCount += 1u;
+            if (index == addressEnd) break;
+            if (index + 1u < addressEnd && value.Item[index + 1u] == ':') {
+                if (compressed) return false;
+                compressed = true;
+                index += 2u;
+                if (index == addressEnd) break;
+            } else {
+                index += 1u;
+                if (index == addressEnd) return false;
+            }
+        }
+        return compressed ? groupCount < 8u : groupCount == 8u;
+    }
+
+    private static bool IsValidIPv4Tail(string value, uint start, uint end) {
+        uint parts = 0u;
+        uint partStart = start;
+        while (partStart < end) {
+            uint partEnd = FindChar(value, '.', partStart, end);
+            uint digits = partEnd - partStart;
+            if (digits == 0u || digits > 3u ||
+                (digits > 1u && value.Item[partStart] == '0')) return false;
+            uint octet = 0u;
+            for (uint index = partStart; index < partEnd; index += 1u) {
+                if (!IsAsciiDigit(value.Item[index])) return false;
+                octet = octet * 10u + (uint)(value.Item[index] - '0');
+            }
+            if (octet > 255u) return false;
+            parts += 1u;
+            if (partEnd == end) break;
+            partStart = partEnd + 1u;
+        }
+        return parts == 4u && value.Item[end - 1u] != '.';
+    }
+
+    private void EnsureAbsolute() const {
+        if (!_isAbsoluteUri) throw new InvalidOperationException("The URI is relative.");
+    }
+
+    private void EnsureHierarchical() const {
+        EnsureAbsolute();
+        if (_isOpaqueUri) {
+            throw new InvalidOperationException("The URI does not have a hierarchical authority.");
+        }
+    }
+
+    private void EnsureOpaque() const {
+        EnsureAbsolute();
+        if (!_isOpaqueUri) {
+            throw new InvalidOperationException("The URI is not opaque.");
+        }
+    }
+
+    public override string ToString() const {
+        StringBuilder result = new StringBuilder();
+        if (!_isAbsoluteUri) {
+            result.Append(_path).Append(_query).Append(_fragment);
+            return result.ToString();
+        }
+        if (_isOpaqueUri) {
+            result.Append(_scheme).Append(':').Append(_opaquePart)
+                .Append(_query).Append(_fragment);
+            return result.ToString();
+        }
+        result.Append(_scheme).Append("://");
+        if (_userInfo.Length > 0u) result.Append(_userInfo).Append('@');
+        result.Append(_host);
+        if (_explicitPort >= 0 && _explicitPort != DefaultPort(_scheme)) {
+            result.Append(':').Append(_explicitPort);
+        }
+        result.Append(_path).Append(_query).Append(_fragment);
+        return result.ToString();
+    }
+
+    public static int DefaultPort(string scheme) {
+        if (scheme == "http") return 80;
+        if (scheme == "https") return 443;
+        return -1;
+    }
+
+    public static string EscapeDataString(string value) {
+        if (value == null) throw new ArgumentNullException("value");
+        StringBuilder result = new StringBuilder();
+        for (uint index = 0u; index < value.Length; index += 1u) {
+            AppendEscapedScalar(result, (uint)value.Item[index]);
+        }
+        return result.ToString();
+    }
+
+    public static string EscapeUriString(string value) {
+        if (value == null) throw new ArgumentNullException("value");
+        return EscapeComponent(value, 4u);
+    }
+
+    public static string UnescapeDataString(string value) {
+        if (value == null) throw new ArgumentNullException("value");
+        StringBuilder result = new StringBuilder();
+        uint index = 0u;
+        while (index < value.Length) {
+            if (value.Item[index] != '%') {
+                result.Append(value.Item[index]);
+                index += 1u;
+                continue;
+            }
+            if (index + 2u >= value.Length || !IsHex(value.Item[index + 1u]) ||
+                !IsHex(value.Item[index + 2u])) {
+                throw new ArgumentException("The string contains an invalid percent escape.", "value");
+            }
+            uint first = (HexValue(value.Item[index + 1u]) << 4u) | HexValue(value.Item[index + 2u]);
+            if (first < 0x80u) {
+                result.Append((char)first);
+                index += 3u;
+                continue;
+            }
+            uint byteCount = first >= 0xF0u ? 4u : first >= 0xE0u ? 3u : first >= 0xC2u ? 2u : 0u;
+            if (byteCount == 0u || index + byteCount * 3u > value.Length) {
+                throw new ArgumentException("The string contains invalid UTF-8 percent escapes.", "value");
+            }
+            uint scalar = first & (byteCount == 2u ? 0x1Fu : byteCount == 3u ? 0x0Fu : 0x07u);
+            for (uint continuation = 1u; continuation < byteCount; continuation += 1u) {
+                uint escape = index + continuation * 3u;
+                if (value.Item[escape] != '%' || !IsHex(value.Item[escape + 1u]) ||
+                    !IsHex(value.Item[escape + 2u])) {
+                    throw new ArgumentException("The string contains invalid UTF-8 percent escapes.", "value");
+                }
+                uint next = (HexValue(value.Item[escape + 1u]) << 4u) | HexValue(value.Item[escape + 2u]);
+                if ((next & 0xC0u) != 0x80u) {
+                    throw new ArgumentException("The string contains invalid UTF-8 percent escapes.", "value");
+                }
+                scalar = (scalar << 6u) | (next & 0x3Fu);
+            }
+            if ((byteCount == 2u && scalar < 0x80u) ||
+                (byteCount == 3u && scalar < 0x800u) ||
+                (byteCount == 4u && (scalar < 0x10000u || scalar > 0x10FFFFu)) ||
+                (scalar >= 0xD800u && scalar <= 0xDFFFu)) {
+                throw new ArgumentException("The string contains invalid UTF-8 percent escapes.", "value");
+            }
+            result.Append((char)scalar);
+            index += byteCount * 3u;
+        }
+        return result.ToString();
+    }
+
+    private static string EscapeComponent(string value, uint mode) {
+        StringBuilder result = new StringBuilder();
+        for (uint index = 0u; index < value.Length; index += 1u) {
+            char current = value.Item[index];
+            if (IsUnreserved(current) ||
+                (mode == 4u && IsReserved(current)) ||
+                (mode == 1u && (current == '/' || IsPathReserved(current))) ||
+                (mode == 2u && (current == '/' || current == '?' || IsPathReserved(current))) ||
+                (mode == 3u && (current == ':' || IsSubDelimiter(current)))) {
+                result.Append(current);
+                continue;
+            }
+            if (current == '%') {
+                if (index + 2u >= value.Length || !IsHex(value.Item[index + 1u]) ||
+                    !IsHex(value.Item[index + 2u])) {
+                    throw new ArgumentException("The URI contains an invalid percent escape.", "uriString");
+                }
+                result.Append('%').Append(HexDigit(HexValue(value.Item[index + 1u])));
+                result.Append(HexDigit(HexValue(value.Item[index + 2u])));
+                index += 2u;
+                continue;
+            }
+            AppendEscapedScalar(result, (uint)current);
+        }
+        return result.ToString();
+    }
+
+    private static void AppendEscapedScalar(StringBuilder result, uint scalar) {
+        if (scalar < 0x80u) {
+            AppendEscapedByte(result, (byte)scalar);
+        } else if (scalar < 0x800u) {
+            AppendEscapedByte(result, (byte)(0xC0u | (scalar >> 6u)));
+            AppendEscapedByte(result, (byte)(0x80u | (scalar & 0x3Fu)));
+        } else if (scalar < 0x10000u) {
+            AppendEscapedByte(result, (byte)(0xE0u | (scalar >> 12u)));
+            AppendEscapedByte(result, (byte)(0x80u | ((scalar >> 6u) & 0x3Fu)));
+            AppendEscapedByte(result, (byte)(0x80u | (scalar & 0x3Fu)));
+        } else {
+            AppendEscapedByte(result, (byte)(0xF0u | (scalar >> 18u)));
+            AppendEscapedByte(result, (byte)(0x80u | ((scalar >> 12u) & 0x3Fu)));
+            AppendEscapedByte(result, (byte)(0x80u | ((scalar >> 6u) & 0x3Fu)));
+            AppendEscapedByte(result, (byte)(0x80u | (scalar & 0x3Fu)));
+        }
+    }
+
+    private static void AppendEscapedByte(StringBuilder result, byte value) {
+        if (IsUnreserved((char)value)) {
+            result.Append((char)value);
+            return;
+        }
+        result.Append('%').Append(HexDigit((uint)value >> 4u));
+        result.Append(HexDigit((uint)value & 0x0Fu));
+    }
+
+    private static bool IsPathReserved(char value) {
+        return value == ':' || value == '@' || IsSubDelimiter(value);
+    }
+
+    private static bool IsReserved(char value) {
+        return value == ':' || value == '/' || value == '?' || value == '#' ||
+            value == '[' || value == ']' || value == '@' || IsSubDelimiter(value);
+    }
+
+    private static bool IsSubDelimiter(char value) {
+        return value == '!' || value == '$' || value == '&' || value == '\'' ||
+            value == '(' || value == ')' || value == '*' || value == '+' ||
+            value == ',' || value == ';' || value == '=';
+    }
+
+    private static bool IsUnreserved(char value) {
+        return IsAsciiLetter(value) || IsAsciiDigit(value) || value == '-' || value == '.' ||
+            value == '_' || value == '~';
+    }
+
+    private static string NormalizePath(string path) {
+        string[] segments = new string[path.Length + 1u];
+        uint segmentCount = 0u;
+        uint index = 1u;
+        bool trailingSlash = path.Length == 1u || path.Item[path.Length - 1u] == '/';
+        while (index <= path.Length) {
+            uint start = index;
+            while (index < path.Length && path.Item[index] != '/') index += 1u;
+            string segment = Slice(path, start, index - start);
+            if (segment == ".") {
+                trailingSlash = true;
+            } else if (segment == "..") {
+                if (segmentCount > 0u) segmentCount -= 1u;
+                trailingSlash = true;
+            } else if (segment.Length > 0u || index < path.Length ||
+                (index == path.Length && path.Item[path.Length - 1u] == '/')) {
+                segments[segmentCount] = segment;
+                segmentCount += 1u;
+                trailingSlash = false;
+            }
+            if (index >= path.Length) break;
+            index += 1u;
+        }
+        StringBuilder result = new StringBuilder();
+        result.Append('/');
+        for (uint part = 0u; part < segmentCount; part += 1u) {
+            if (part > 0u) result.Append('/');
+            result.Append(segments[part]);
+        }
+        string normalized = result.ToString();
+        if (trailingSlash && (segmentCount > 0u || path.Length > 1u) &&
+            normalized.Item[normalized.Length - 1u] != '/') {
+            result.Append('/');
+        }
+        return result.ToString();
+    }
+
+    private static string ResolveReference(Uri baseUri, string relativeUri) {
+        if (baseUri == null) throw new ArgumentNullException("baseUri");
+        if (relativeUri == null) throw new ArgumentNullException("relativeUri");
+        if (!baseUri._isAbsoluteUri) {
+            throw new ArgumentException("The base URI must be absolute.", "baseUri");
+        }
+        if (relativeUri.Length == 0u) {
+            if (baseUri._isOpaqueUri) {
+                throw new ArgumentException("A relative URI cannot be resolved against an opaque base URI.", "baseUri");
+            }
+            StringBuilder emptyResult = new StringBuilder();
+            emptyResult.Append(baseUri._scheme).Append("://");
+            if (baseUri._userInfo.Length > 0u) {
+                emptyResult.Append(baseUri._userInfo).Append('@');
+            }
+            emptyResult.Append(baseUri._host);
+            if (baseUri._explicitPort >= 0 &&
+                baseUri._explicitPort != DefaultPort(baseUri._scheme)) {
+                emptyResult.Append(':').Append(baseUri._explicitPort);
+            }
+            emptyResult.Append(baseUri._path).Append(baseUri._query);
+            return emptyResult.ToString();
+        }
+        Uri reference = new Uri(relativeUri);
+        if (reference._isAbsoluteUri) return reference.ToString();
+        if (baseUri._isOpaqueUri) {
+            throw new ArgumentException("A relative URI cannot be resolved against an opaque base URI.", "baseUri");
+        }
+        StringBuilder prefix = new StringBuilder();
+        prefix.Append(baseUri._scheme).Append("://");
+        if (baseUri._userInfo.Length > 0u) prefix.Append(baseUri._userInfo).Append('@');
+        prefix.Append(baseUri._host);
+        if (baseUri._explicitPort >= 0 && baseUri._explicitPort != DefaultPort(baseUri._scheme)) {
+            prefix.Append(':').Append(baseUri._explicitPort);
+        }
+        string authority = prefix.ToString();
+        if (relativeUri.Length >= 2u && relativeUri.Item[0u] == '/' && relativeUri.Item[1u] == '/') {
+            return baseUri._scheme + ":" + relativeUri;
+        }
+        if (relativeUri.Item[0u] == '#') {
+            return authority + baseUri._path + baseUri._query + relativeUri;
+        }
+        if (relativeUri.Item[0u] == '?') {
+            return authority + baseUri._path + relativeUri;
+        }
+
+        uint endPath = FindQueryOrFragment(relativeUri, 0u, relativeUri.Length);
+        string relativePath = Slice(relativeUri, 0u, endPath);
+        string suffix = Slice(relativeUri, endPath, relativeUri.Length - endPath);
+        string merged;
+        if (relativePath.Length > 0u && relativePath.Item[0u] == '/') {
+            merged = relativePath;
+        } else {
+            uint lastSlash = FindLastChar(baseUri._path, '/', 0u, baseUri._path.Length);
+            merged = Slice(baseUri._path, 0u, lastSlash + 1u) + relativePath;
+        }
+        return authority + merged + suffix;
+    }
+
+    private static uint FindFirstDelimiter(string value, uint start, uint end) {
+        for (uint index = start; index < end; index += 1u) {
+            if (value.Item[index] == '/' || value.Item[index] == '?' || value.Item[index] == '#') return index;
+        }
+        return end;
+    }
+
+    private static uint FindQueryOrFragment(string value, uint start, uint end) {
+        for (uint index = start; index < end; index += 1u) {
+            if (value.Item[index] == '?' || value.Item[index] == '#') return index;
+        }
+        return end;
+    }
+
+    private static uint FindChar(string value, char target, uint start, uint end) {
+        for (uint index = start; index < end; index += 1u) {
+            if (value.Item[index] == target) return index;
+        }
+        return end;
+    }
+
+    private static uint FindLastChar(string value, char target, uint start, uint end) {
+        uint found = end;
+        for (uint index = start; index < end; index += 1u) {
+            if (value.Item[index] == target) found = index;
+        }
+        return found;
+    }
+
+    private static bool IsValidScheme(string value, uint colon) {
+        if (colon == 0u || !IsAsciiLetter(value.Item[0u])) return false;
+        for (uint index = 1u; index < colon; index += 1u) {
+            char current = value.Item[index];
+            if (!(IsAsciiLetter(current) || IsAsciiDigit(current) || current == '+' ||
+                current == '-' || current == '.') || current > 127) return false;
+        }
+        return true;
+    }
+
+    private static string LowerAscii(string value) {
+        StringBuilder result = new StringBuilder(value.Length);
+        for (uint index = 0u; index < value.Length; index += 1u) {
+            char current = value.Item[index];
+            result.Append(LowerChar(current));
+        }
+        return result.ToString();
+    }
+
+    private static string Slice(string value, uint start, uint count) {
+        StringBuilder result = new StringBuilder(count);
+        for (uint index = 0u; index < count; index += 1u) {
+            result.Append(value.Item[start + index]);
+        }
+        return result.ToString();
+    }
+
+    private static bool IsHex(char value) {
+        return IsAsciiDigit(value) || (value >= 'a' && value <= 'f') ||
+            (value >= 'A' && value <= 'F');
+    }
+
+    private static uint HexValue(char value) {
+        if (IsAsciiDigit(value)) return (uint)(value - '0');
+        if (value >= 'a' && value <= 'f') return (uint)(value - 'a') + 10u;
+        return (uint)(value - 'A') + 10u;
+    }
+
+    private static char HexDigit(uint value) {
+        return value < 10u ? (char)('0' + value) : (char)('A' + value - 10u);
+    }
+
+    private static bool IsAsciiDigit(char value) {
+        return value >= '0' && value <= '9';
+    }
+
+    private static bool IsAsciiLetter(char value) {
+        return (value >= 'a' && value <= 'z') || (value >= 'A' && value <= 'Z');
+    }
+
+    private static char LowerChar(char value) {
+        return value >= 'A' && value <= 'Z' ? value + ('a' - 'A') : value;
+    }
+}

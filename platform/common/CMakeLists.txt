@@ -5,6 +5,7 @@ target_sources(cxcore PRIVATE
     cxmodule.c
     cxnumeric.c
     cxnumeric.h
+    UriIdnaMapping.c
     cxgc.h
     cxinterop.c
     cxtext.c

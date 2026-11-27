@@ -9,7 +9,7 @@ static void equal(cx_decimal value, const char *expected) {
     assert(cx_decimal_compare(value, cx_decimal_parse(expected)) == 0);
 }
 static void check_vectors(void) {
-    for (size_t i = 0; i < sizeof(decimal_vectors) / sizeof(decimal_vectors[0]); ++i) {
+    for (volatile size_t i = 0; i < sizeof(decimal_vectors) / sizeof(decimal_vectors[0]); ++i) {
         const struct decimal_vector *v = &decimal_vectors[i];
         cx_decimal a = cx_decimal_parse(v->left), b = cx_decimal_parse(v->right);
         struct cx_exception_frame frame;

@@ -73,11 +73,22 @@ public final class CancellationTokenSource {
             ptr callbackArena = _callbackArenas[index];
             TaskRuntime.StoreCancellationCallback(
                 _callbacks, index, null, callbackArena);
-            _callbackIds[index] = 0u;
-            _callbackArenas[index] = null;
             if (callbackArena != null) {
                 TaskRuntime.ReleaseCancellationCallbackArena(callbackArena);
             }
+            for (uint next = index + 1u; next < _callbackCount; next += 1u) {
+                TaskRuntime.StoreCancellationCallback(
+                    _callbacks, next - 1u, _callbacks[next],
+                    _callbackArenas[next]);
+                _callbackIds[next - 1u] = _callbackIds[next];
+                _callbackArenas[next - 1u] = _callbackArenas[next];
+            }
+            uint last = _callbackCount - 1u;
+            TaskRuntime.StoreCancellationCallback(
+                _callbacks, last, null, _callbackArenas[last]);
+            _callbackIds[last] = 0u;
+            _callbackArenas[last] = null;
+            _callbackCount -= 1u;
             return;
         }
     }
