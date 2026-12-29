@@ -1,3 +1,11 @@
 namespace System.IO;
 
-public enum SeekOrigin { Begin, Current, End }
+/// summary: "Specifies the position used as the reference point for a seek."
+public enum SeekOrigin {
+    /// summary: "The beginning of the stream."
+    Begin,
+    /// summary: "The current position in the stream."
+    Current,
+    /// summary: "The end of the stream."
+    End
+}

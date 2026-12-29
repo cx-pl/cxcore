@@ -3,24 +3,49 @@ import System.Threading.Tasks;
 
 namespace System.IO;
 
+/// summary: Abstract byte stream with synchronous and asynchronous read, write, seek, and copy operations.
 public abstract class Stream : System.IDisposable {
+    /// summary: Creates a stream base instance.
     public constructor() { }
 
+    /// summary: Reports whether the stream supports reading.
     public virtual bool CanRead { get { return false; } }
+    /// summary: Reports whether the stream supports writing.
     public virtual bool CanWrite { get { return false; } }
+    /// summary: Reports whether the stream supports seeking.
     public virtual bool CanSeek { get { return false; } }
+    /// summary: Gets the stream length in bytes, when supported.
     public virtual long Length { get { throw new System.NotSupportedException(); } }
+    /// summary: Gets or sets the current stream position in bytes, when supported.
     public virtual long Position {
         get { throw new System.NotSupportedException(); }
         set { throw new System.NotSupportedException(); }
     }
 
+    /// summary: Flushes buffered data to the underlying destination.
     public abstract void Flush();
+    /// summary: Reads up to the requested number of bytes into a buffer.
+    /// params:
+    ///   buffer: The destination buffer.
+    ///   offset: The buffer index where bytes are stored.
+    ///   count: The maximum number of bytes to read.
     public abstract int Read(byte[] buffer, uint offset, uint count);
+    /// summary: Writes bytes from a buffer to the stream.
+    /// params:
+    ///   buffer: The source buffer.
+    ///   offset: The buffer index where writing begins.
+    ///   count: The number of bytes to write.
     public abstract void Write(byte[] buffer, uint offset, uint count);
     // Synchronous stream implementations inherit a completed-task adapter.
     // Asynchronous transports should override these methods and avoid blocking
     // the executor while waiting for I/O.
+    /// summary: Reads bytes asynchronously, observing cancellation and completing with the byte count.
+    /// remarks: The default implementation adapts synchronous Read into a completed task; I/O implementations can override it.
+    /// params:
+    ///   buffer: The destination buffer.
+    ///   offset: The buffer index where bytes are stored.
+    ///   count: The maximum number of bytes to read.
+    ///   cancellationToken: A token that can cancel the operation.
     public virtual Task<uint> ReadAsync(
         byte[] buffer, uint offset, uint count,
         CancellationToken cancellationToken) {
@@ -36,9 +61,21 @@ public abstract class Stream : System.IDisposable {
         }
         return completion;
     }
+    /// summary: Reads bytes asynchronously without a cancellation token.
+    /// params:
+    ///   buffer: The destination buffer.
+    ///   offset: The buffer index where bytes are stored.
+    ///   count: The maximum number of bytes to read.
     public Task<uint> ReadAsync(byte[] buffer, uint offset, uint count) {
         return ReadAsync(buffer, offset, count, CancellationToken.None);
     }
+    /// summary: Writes bytes asynchronously, observing cancellation.
+    /// remarks: The default implementation adapts synchronous Write into a completed task; I/O implementations can override it.
+    /// params:
+    ///   buffer: The source buffer.
+    ///   offset: The buffer index where writing begins.
+    ///   count: The number of bytes to write.
+    ///   cancellationToken: A token that can cancel the operation.
     public virtual Task WriteAsync(
         byte[] buffer, uint offset, uint count,
         CancellationToken cancellationToken) {
@@ -55,14 +92,26 @@ public abstract class Stream : System.IDisposable {
         }
         return completion;
     }
+    /// summary: Writes bytes asynchronously without a cancellation token.
+    /// params:
+    ///   buffer: The source buffer.
+    ///   offset: The buffer index where writing begins.
+    ///   count: The number of bytes to write.
     public Task WriteAsync(byte[] buffer, uint offset, uint count) {
         return WriteAsync(buffer, offset, count, CancellationToken.None);
     }
 
+    /// summary: Copies the readable contents to a writable destination asynchronously without a cancellation token.
+    /// params:
+    ///   destination: The stream that receives the bytes.
     public Task CopyToAsync(Stream destination) {
         return CopyToAsync(destination, CancellationToken.None);
     }
 
+    /// summary: Copies the readable contents to a writable destination asynchronously.
+    /// params:
+    ///   destination: The stream that receives the bytes.
+    ///   cancellationToken: A token that can cancel the copy operation.
     public virtual Task CopyToAsync(Stream destination,
         CancellationToken cancellationToken) {
         try {
@@ -86,10 +135,23 @@ public abstract class Stream : System.IDisposable {
             return StreamCopyOperation.CreateFaultedTask(exception);
         }
     }
+    /// summary: Changes the stream position relative to the selected origin.
+    /// params:
+    ///   offset: The signed byte offset from the origin.
+    ///   origin: The point from which the offset is applied.
     public abstract long Seek(long offset, SeekOrigin origin);
+    /// summary: Changes the stream length in bytes.
+    /// params:
+    ///   value: The new stream length.
     public abstract void SetLength(long value);
+    /// summary: Releases the stream and its owned resources.
     public abstract void Dispose();
 
+    /// summary: Validates that a buffer range fits within the supplied byte array.
+    /// params:
+    ///   buffer: The byte array to validate.
+    ///   offset: The starting index within the array.
+    ///   count: The number of bytes in the range.
     protected void ValidateBufferRange(byte[] buffer, uint offset, uint count) {
         if (buffer == null) {
             throw new System.ArgumentNullException("buffer");
@@ -99,8 +161,9 @@ public abstract class Stream : System.IDisposable {
         }
     }
 
+    /// summary: Reads one byte and returns -1 when the stream is at the end.
     public virtual int ReadByte() {
-        byte[] one = new byte[1u];
+        byte[] one = new byte[1u](index => default);
         int count = Read(one, 0u, 1u);
         if (count == 0) {
             return -1;
@@ -108,6 +171,11 @@ public abstract class Stream : System.IDisposable {
         return (int)one[0];
     }
 
+    /// summary: Reads the requested number of bytes or throws when the stream ends first.
+    /// params:
+    ///   buffer: The destination buffer.
+    ///   offset: The buffer index where bytes are stored.
+    ///   count: The number of bytes to read.
     public virtual void ReadExactly(byte[] buffer, uint offset, uint count) {
         ValidateBufferRange(buffer, offset, count);
         uint total = 0u;
@@ -124,12 +192,18 @@ public abstract class Stream : System.IDisposable {
         }
     }
 
+    /// summary: Writes one byte to the stream.
+    /// params:
+    ///   value: The byte to write.
     public virtual void WriteByte(byte value) {
-        byte[] one = new byte[1u];
+        byte[] one = new byte[1u](index => default);
         one[0u] = value;
         Write(one, 0u, 1u);
     }
 
+    /// summary: Copies the readable contents to a writable destination using a synchronous buffer loop.
+    /// params:
+    ///   destination: The stream that receives the bytes.
     public virtual void CopyTo(Stream destination) {
         if (destination == null) {
             throw new System.ArgumentNullException("destination");
@@ -140,7 +214,7 @@ public abstract class Stream : System.IDisposable {
         if (!CanRead) {
             throw new System.NotSupportedException("Source stream is not readable.");
         }
-        byte[] buffer = new byte[81920u];
+        byte[] buffer = new byte[81920u](index => default);
         int read = Read(buffer, 0u, buffer.Length);
         while (read != 0) {
             if (read < 0 || (uint)read > buffer.Length) {
@@ -152,15 +226,16 @@ public abstract class Stream : System.IDisposable {
         }
     }
 
+    /// summary: Closes the stream by disposing it.
     public virtual void Close() {
         Dispose();
     }
 }
 
 internal final class StreamCopyOperation {
-    private Stream _source;
-    private Stream _destination;
-    private byte[] _buffer;
+    private Stream? _source;
+    private Stream? _destination;
+    private byte[]? _buffer;
     private CancellationToken _cancellationToken;
     private Task _completion;
 
@@ -168,7 +243,7 @@ internal final class StreamCopyOperation {
         CancellationToken cancellationToken) {
         _source = source;
         _destination = destination;
-        _buffer = new byte[81920u];
+        _buffer = new byte[81920u](index => default);
         _cancellationToken = cancellationToken;
         _completion = new Task(false);
     }
@@ -195,33 +270,36 @@ internal final class StreamCopyOperation {
 
     private void ReadNext() {
         if (_completion.IsCompleted) return;
-        Task<uint> pending = null;
+        if (!_source.HasValue || !_buffer.HasValue) {
+            CompleteFaulted(new System.InvalidOperationException(
+                "The stream copy operation has no active read state."));
+            return;
+        }
+        Stream source = _source.Value;
+        byte[] buffer = _buffer.Value;
+        Task<uint>? pending = null;
         try {
             _cancellationToken.ThrowIfCancellationRequested();
-            pending = _source.ReadAsync(_buffer, 0u, _buffer.Length,
+            pending = source.ReadAsync(buffer, 0u, buffer.Length,
                 _cancellationToken);
-            if (pending == null) {
+            if (!pending.HasValue) {
                 throw new System.InvalidOperationException(
                     "The source stream returned no read task.");
             }
         } catch (System.Threading.Tasks.OperationCanceledException) {
-            _completion.SetCanceled();
-            Finish();
+            CompleteCanceled();
             return;
         } catch (System.Exception exception) {
-            _completion.SetFault(exception);
-            Finish();
+            CompleteFaulted(exception);
             return;
         }
         StreamCopyOperation operation = this;
         try {
-            pending.OnCompleted(() => operation.CompleteRead(pending));
+            pending.Value.OnCompleted(() => operation.CompleteRead(pending.Value));
         } catch (System.Threading.Tasks.OperationCanceledException) {
-            _completion.SetCanceled();
-            Finish();
+            CompleteCanceled();
         } catch (System.Exception exception) {
-            _completion.SetFault(exception);
-            Finish();
+            CompleteFaulted(exception);
         }
     }
 
@@ -231,57 +309,57 @@ internal final class StreamCopyOperation {
         try {
             count = pending.GetResult();
         } catch (System.Threading.Tasks.OperationCanceledException) {
-            _completion.SetCanceled();
-            Finish();
+            CompleteCanceled();
             return;
         } catch (System.Exception exception) {
-            _completion.SetFault(exception);
-            Finish();
+            CompleteFaulted(exception);
             return;
         }
-        if (count > _buffer.Length) {
-            _completion.SetFault(new System.InvalidOperationException(
+        if (!_buffer.HasValue) return;
+        byte[] buffer = _buffer.Value;
+        if (count > buffer.Length) {
+            CompleteFaulted(new System.InvalidOperationException(
                 "The source stream returned more bytes than requested."));
-            Finish();
             return;
         }
         if (count == 0u) {
             if (_cancellationToken.IsCancellationRequested) {
-                _completion.SetCanceled();
+                CompleteCanceled();
             } else {
-                _completion.SetResult();
+                CompleteSuccessfully();
             }
-            Finish();
             return;
         }
 
-        Task write = null;
+        if (!_destination.HasValue) {
+            CompleteFaulted(new System.InvalidOperationException(
+                "The stream copy operation has no active destination."));
+            return;
+        }
+        Stream destination = _destination.Value;
+        Task? write = null;
         try {
             _cancellationToken.ThrowIfCancellationRequested();
-            write = _destination.WriteAsync(_buffer, 0u, count,
+            write = destination.WriteAsync(buffer, 0u, count,
                 _cancellationToken);
-            if (write == null) {
+            if (!write.HasValue) {
                 throw new System.InvalidOperationException(
                     "The destination stream returned no write task.");
             }
         } catch (System.Threading.Tasks.OperationCanceledException) {
-            _completion.SetCanceled();
-            Finish();
+            CompleteCanceled();
             return;
         } catch (System.Exception exception) {
-            _completion.SetFault(exception);
-            Finish();
+            CompleteFaulted(exception);
             return;
         }
         StreamCopyOperation operation = this;
         try {
-            write.OnCompleted(() => operation.CompleteWrite(write));
+            write.Value.OnCompleted(() => operation.CompleteWrite(write.Value));
         } catch (System.Threading.Tasks.OperationCanceledException) {
-            _completion.SetCanceled();
-            Finish();
+            CompleteCanceled();
         } catch (System.Exception exception) {
-            _completion.SetFault(exception);
-            Finish();
+            CompleteFaulted(exception);
         }
     }
 
@@ -290,15 +368,28 @@ internal final class StreamCopyOperation {
         try {
             write.GetResult();
         } catch (System.Threading.Tasks.OperationCanceledException) {
-            _completion.SetCanceled();
-            Finish();
+            CompleteCanceled();
             return;
         } catch (System.Exception exception) {
-            _completion.SetFault(exception);
-            Finish();
+            CompleteFaulted(exception);
             return;
         }
         ReadNext();
+    }
+
+    private void CompleteCanceled() {
+        Finish();
+        _completion.SetCanceled();
+    }
+
+    private void CompleteFaulted(System.Exception exception) {
+        Finish();
+        _completion.SetFault(exception);
+    }
+
+    private void CompleteSuccessfully() {
+        Finish();
+        _completion.SetResult();
     }
 
     private void Finish() {

@@ -1,6 +1,7 @@
 namespace System;
 
 // A UTF-16 code unit, including surrogate values, independently of C wchar_t.
+/// summary: "Stores one UTF-16 code unit, including surrogate values."
 public struct WChar {
     private wchar _value;
 }

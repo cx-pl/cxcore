@@ -95,7 +95,10 @@ struct cx_reflection_field {
     cx_ptr typeInfo;
     const char *name;
     cx_uint size;
+    cx_uint genericParameterIndex;
 };
+
+#define CX_REFLECTION_NO_GENERIC_PARAMETER ((cx_uint)-1)
 
 struct cx_reflection_parameter {
     cx_uint flags;

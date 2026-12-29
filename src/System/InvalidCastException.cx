@@ -1,8 +1,16 @@
 namespace System;
+/** summary: Reports that a requested value conversion is not valid. */
 public class InvalidCastException : Exception {
+    /// summary: Creates an invalid-cast exception with the default message.
     public constructor() : this(null) { }
-    public constructor(const string message)
-        : base(message ?? "The requested cast is not valid.") { }
-    public constructor(const string message, const Exception innerException)
-        : base(message ?? "The requested cast is not valid.", innerException) { }
+    /// summary: Creates an invalid-cast exception with a message.
+    /// params: { message: Description of the invalid cast; null selects the default message. }
+    public constructor(const string? message)
+        : base(System.Exception.NormalizeMessage(message, "The requested cast is not valid.")) { }
+    /// summary: Creates an invalid-cast exception with an inner cause.
+    /// params:
+    ///   message: Description of the invalid cast; null selects the default message.
+    ///   innerException: Exception that caused this error, when available.
+    public constructor(const string? message, const Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "The requested cast is not valid."), innerException) { }
 }

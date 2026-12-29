@@ -1,7 +1,13 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "Adds projection to a deferred list filter query."
+/// typeparams: { T: "The list element type." }
 public extension ListWhereMapExtensions<T> : ListWhereEnumerable<T> {
+    /// summary: "Projects each list value accepted by the source predicate."
+    /// typeparams: { TResult: "The projected result type." }
+    /// params: { selector: "The function that converts each accepted value." }
+    /// returns: "A deferred filtered and projected list sequence."
     public ListWhereMapEnumerable<T, TResult> Map<TResult>(
         delegate(T) => TResult selector) const {
         if (this == null) {

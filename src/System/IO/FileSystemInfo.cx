@@ -1,17 +1,26 @@
 namespace System.IO;
 
+/// summary: Exposes refreshed metadata and common operations for a file-system path.
+/// remarks: Metadata is loaded lazily and cached until Refresh is called or a property setter updates the entry. FullName is normalized when the instance is created.
 public abstract class FileSystemInfo {
+    /// summary: Stores the normalized absolute path for this instance.
     protected string _fullName;
     private bool _directoryKind;
     private bool _initialized;
+    /// summary: Stores whether the represented path exists in the most recent metadata snapshot.
     protected bool _exists;
     private bool _isReadOnly;
     private FileAttributes _attributes;
+    /// summary: Stores the file length in bytes in the most recent metadata snapshot.
     protected long _length;
     private System.DateTime _creationTimeUtc;
     private System.DateTime _lastAccessTimeUtc;
     private System.DateTime _lastWriteTimeUtc;
 
+    /// summary: Initializes metadata access for a normalized file-system path.
+    /// params:
+    ///   path: The file or directory path to inspect.
+    ///   directoryKind: Whether the path represents a directory.
     protected constructor(string path, bool directoryKind) {
         if (path == null) {
             throw new System.ArgumentNullException("path");
@@ -32,6 +41,7 @@ public abstract class FileSystemInfo {
     private static extern void SetReadOnlyNative(
         string path, bool directoryKind, bool readOnly);
 
+    /// summary: Loads metadata when this instance has no current snapshot.
     protected void EnsureInitialized() {
         if (!_initialized) {
             Refresh();
@@ -48,37 +58,51 @@ public abstract class FileSystemInfo {
         }
     }
 
+    /// summary: Replaces the represented path and invalidates the cached metadata.
+    /// params:
+    ///   path: The new file or directory path.
     protected void SetFullName(string path) {
         _fullName = Path.GetFullPath(path);
         _initialized = false;
     }
 
+    /// summary: Gets the normalized absolute path represented by this instance.
     public string FullName { const get { return _fullName; } }
+    /// summary: Gets the final component of the normalized path.
     public string Name { const get { return Path.GetFileName(_fullName); } }
+    /// summary: Gets whether the represented file or directory currently exists.
     public bool Exists {
         get {
             EnsureInitialized();
             return _exists;
         }
     }
+    /// summary: Gets the file-system attributes, refreshing metadata on first access.
+    /// remarks: Throws DirectoryNotFoundException or FileNotFoundException when the path does not exist.
     public FileAttributes Attributes {
         get {
             EnsureExists();
             return _attributes;
         }
     }
+    /// summary: Gets whether the existing file or directory is marked read-only.
+    /// remarks: Throws DirectoryNotFoundException or FileNotFoundException when the path does not exist.
     public bool IsReadOnly {
         get {
             EnsureExists();
             return _isReadOnly;
         }
     }
+    /// summary: Gets the creation timestamp in UTC for the existing file or directory.
+    /// remarks: Throws DirectoryNotFoundException or FileNotFoundException when the path does not exist.
     public System.DateTime CreationTimeUtc {
         get {
             EnsureExists();
             return _creationTimeUtc;
         }
     }
+    /// summary: Gets or sets the last-access timestamp in UTC.
+    /// remarks: Setting the timestamp updates the file-system entry and refreshes the cached metadata. The path must exist.
     public System.DateTime LastAccessTimeUtc {
         get {
             EnsureExists();
@@ -91,6 +115,8 @@ public abstract class FileSystemInfo {
             Refresh();
         }
     }
+    /// summary: Gets or sets the last-write timestamp in UTC.
+    /// remarks: Setting the timestamp updates the file-system entry and refreshes the cached metadata. The path must exist.
     public System.DateTime LastWriteTimeUtc {
         get {
             EnsureExists();
@@ -104,16 +130,22 @@ public abstract class FileSystemInfo {
         }
     }
 
+    /// summary: Reloads the cached metadata from the file system.
     public void Refresh() {
         RefreshNative(_fullName, this);
         _initialized = true;
     }
 
+    /// summary: Sets or clears the read-only attribute on the existing path.
+    /// params:
+    ///   value: True to mark the path read-only; false to clear the attribute.
+    /// remarks: Throws DirectoryNotFoundException or FileNotFoundException when the path does not exist.
     public void SetReadOnly(bool value) {
         EnsureExists();
         SetReadOnlyNative(_fullName, _directoryKind, value);
         Refresh();
     }
 
+    /// summary: Deletes the represented file or directory.
     public abstract void Delete();
 }

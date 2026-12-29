@@ -3,19 +3,25 @@ import System.Threading.Tasks;
 
 namespace System.Collections.Query;
 internal final class AsyncPositionOperation<T, TLayout> {
-    private IAsyncEnumerable<T> _source;
+    private IAsyncEnumerable<T>? _source;
     private string _kind;
     private uint _index;
     private bool _orDefault;
     private delegate(T) => bool _predicate;
+    private bool _hasPredicate;
     private CancellationToken _cancellationToken;
-    private IAsyncEnumerator<T> _enumerator;
+    private IAsyncEnumerator<T>? _enumerator;
     private bool _hasValue;
-    private T _value;
+    private T? _value;
     private bool _isDisposing;
-    private Task<T> _completion;
+    private Task<T>? _completion;
+    private Task<T?>? _nullableCompletion;
 
-    internal constructor() { }
+    private IAsyncEnumerator<T> CreateEnumerator(
+        IAsyncEnumerable<T> source,
+        CancellationToken cancellationToken) {
+        return source.GetAsyncEnumerator(cancellationToken);
+    }
 
     internal constructor(
         IAsyncEnumerable<T> source,
@@ -23,42 +29,58 @@ internal final class AsyncPositionOperation<T, TLayout> {
         uint index,
         bool orDefault,
         delegate(T) => bool predicate,
+        bool hasPredicate,
         CancellationToken cancellationToken,
-        IAsyncEnumerator<T> enumerator,
-        bool hasValue,
-        Task<T> completion) {
+        Task<T>? completion,
+        Task<T?>? nullableCompletion) {
         _source = source;
         _kind = kind;
         _index = index;
         _orDefault = orDefault;
         _predicate = predicate;
+        _hasPredicate = hasPredicate;
         _cancellationToken = cancellationToken;
-        _enumerator = enumerator;
-        _hasValue = hasValue;
         _completion = completion;
+        _nullableCompletion = nullableCompletion;
     }
 
     internal Task<T> Start() {
+        Begin();
+        return _completion.Value;
+    }
+
+    internal Task<T?> StartNullable() {
+        Begin();
+        return _nullableCompletion.Value;
+    }
+
+    private void Begin() {
+        if (!_source.HasValue) {
+            Complete(new System.InvalidOperationException(
+                "The async position operation has no active source."));
+            return;
+        }
         try {
-            _enumerator = _source.GetAsyncEnumerator(_cancellationToken);
-            if (_enumerator == null) {
+            _enumerator = CreateEnumerator(
+                _source.Value, _cancellationToken);
+            if (!_enumerator.HasValue) {
                 Complete(new System.InvalidOperationException(
                     "The async source returned a null enumerator."));
-                return _completion;
+                return;
             }
         } catch (System.Exception exception) {
             Complete(exception);
-            return _completion;
+            return;
         }
         Advance();
-        return _completion;
     }
 
     private void Advance() {
+        if (!_enumerator.HasValue) { return; }
         while (true) {
             Task<bool> moveTask;
             try {
-                moveTask = _enumerator.MoveNextAsync().AsTask();
+                moveTask = _enumerator.Value.MoveNextAsync().AsTask();
             } catch (System.Exception exception) {
                 BeginDispose(exception);
                 return;
@@ -101,12 +123,12 @@ internal final class AsyncPositionOperation<T, TLayout> {
     private bool ProcessCurrent() {
         T current;
         try {
-            current = _enumerator.Current;
+            current = _enumerator.Value.Current;
         } catch (System.Exception exception) {
             BeginDispose(exception);
             return true;
         }
-        if (_predicate != null) {
+        if (_hasPredicate) {
             bool matches;
             try {
                 matches = _predicate(current);
@@ -164,12 +186,16 @@ internal final class AsyncPositionOperation<T, TLayout> {
         }
     }
 
-    private void BeginDispose(System.Exception failure) {
+    private void BeginDispose(System.Exception? failure) {
         if (_isDisposing) { return; }
+        if (!_enumerator.HasValue) {
+            Complete(failure);
+            return;
+        }
         _isDisposing = true;
         TaskHandle disposeTask;
         try {
-            disposeTask = _enumerator.DisposeAsync().AsTask();
+            disposeTask = _enumerator.Value.DisposeAsync().AsTask();
         } catch (System.Exception exception) {
             Complete(exception);
             return;
@@ -185,7 +211,7 @@ internal final class AsyncPositionOperation<T, TLayout> {
 
     private void CompleteDispose(
         TaskHandle disposeTask,
-        System.Exception failure) {
+        System.Exception? failure) {
         try {
             disposeTask.GetResult();
         } catch (System.Exception disposeException) {
@@ -194,19 +220,43 @@ internal final class AsyncPositionOperation<T, TLayout> {
         Complete(failure);
     }
 
-    private void Complete(System.Exception failure) {
-        if (failure is OperationCanceledException) {
-            _completion.SetCanceled();
-        } else if (failure != null) {
-            _completion.SetFault(failure);
+    private void Complete(System.Exception? failure) {
+        if (failure.HasValue && failure.Value is OperationCanceledException) {
+            if (_nullableCompletion.HasValue) {
+                _nullableCompletion.Value.SetCanceled();
+            } else {
+                _completion.Value.SetCanceled();
+            }
+        } else if (failure.HasValue) {
+            if (_nullableCompletion.HasValue) {
+                _nullableCompletion.Value.SetFault(failure.Value);
+            } else {
+                _completion.Value.SetFault(failure.Value);
+            }
+        } else if (_hasValue) {
+            if (_nullableCompletion.HasValue) {
+                _nullableCompletion.Value.SetResult(_value.Value);
+            } else {
+                _completion.Value.SetResult(_value.Value);
+            }
+        } else if (_orDefault) {
+            _nullableCompletion.Value.SetResult(null);
         } else {
-            _completion.SetResult(_value);
+            if (_nullableCompletion.HasValue) {
+                _nullableCompletion.Value.SetFault(
+                    new System.InvalidOperationException(
+                        "Async position operation completed without a result."));
+            } else {
+                _completion.Value.SetFault(new System.InvalidOperationException(
+                    "Async position operation completed without a result."));
+            }
         }
-        _source = default;
-        _kind = default;
-        _predicate = null;
+        _source = null;
+        _hasPredicate = false;
+        _predicate = default;
         _cancellationToken = default;
-        _enumerator = default;
-        _value = default;
+        _enumerator = null;
+        _value = null;
+        _hasValue = false;
     }
 }

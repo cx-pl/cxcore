@@ -2,18 +2,21 @@ import System.Collections;
 import System.Threading.Tasks;
 
 namespace System.Collections.Query;
-/// <summary>
-/// A typed captured-value cell. Providers snapshot Value once at the start of
-/// each execution and bind that snapshot as a parameter.
-/// </summary>
+/// summary: "A typed captured-value cell. Providers snapshot Value once at the start of each execution and bind that snapshot as a parameter."
+/// typeparams: { T: "The captured value type." }
 public final class QueryCapture<T> {
+    /// summary: "Gets or sets the value that providers snapshot for each execution."
     public T Value;
 
+    /// summary: "Creates a capture cell containing the initial value."
+    /// params: { value: "The value to store in the capture cell." }
     public constructor(T value) {
         Value = value;
     }
 
-    /// <summary>Creates a typed expression that refers to this live capture cell.</summary>
+    /// summary: "Creates a typed expression that refers to this live capture cell."
+    /// params: { name: "The name assigned to the captured expression." }
+    /// returns: "An expression that refers to this capture cell."
     public QueryExpression<T> AsExpression(string name) const {
         if (name == null) {
             throw new System.ArgumentNullException("name");

@@ -1,8 +1,16 @@
 namespace System;
+/** summary: Reports that access to a requested resource was denied. */
 public class UnauthorizedAccessException : Exception {
+    /// summary: Creates an access-denied exception with the default message.
     public constructor() : this(null) { }
-    public constructor(const string message)
-        : base(message ?? "Access to the requested resource was denied.") { }
-    public constructor(const string message, const Exception innerException)
-        : base(message ?? "Access to the requested resource was denied.", innerException) { }
+    /// summary: Creates an access-denied exception with a message.
+    /// params: { message: Description of the denied access; null selects the default message. }
+    public constructor(const string? message)
+        : base(System.Exception.NormalizeMessage(message, "Access to the requested resource was denied.")) { }
+    /// summary: Creates an access-denied exception with an inner cause.
+    /// params:
+    ///   message: Description of the denied access; null selects the default message.
+    ///   innerException: Exception that caused this error, when available.
+    public constructor(const string? message, const Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "Access to the requested resource was denied."), innerException) { }
 }

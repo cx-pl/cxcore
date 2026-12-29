@@ -1,63 +1,108 @@
 import System;
 
 namespace System.Collections;
+/// summary: "Stores values associated with unique reference-type keys."
+/// typeparams:
+///   TKey: "The reference type used for dictionary keys."
+///   TValue: "The type of values stored for each key."
+/// remarks: |
+///   Keys are compared with the supplied comparer, or with their default
+///   equality and hash-code behavior when no comparer is provided.
 public final class Dictionary<TKey, TValue> where TKey : class
     : ICollection<KeyValuePair<TKey, TValue>> {
-    private Array<TKey> _keys;
-    private Array<TValue> _values;
+    private Array<TKey?> _keys;
+    private Array<TValue?> _values;
     private uint[] _buckets;
     private int _bucketMask;
-    private IEqualityComparer<TKey> _comparer;
+    private IEqualityComparer<TKey>? _comparer;
     private uint _count;
 
+    /// summary: "Gets the number of key and value pairs in the dictionary."
     public uint Count { const get { return _count; } }
 
+    /// summary: "Creates an enumerator over the dictionary's current entries."
+    /// returns: "An enumerator that visits each key and value pair."
     public IEnumerator<KeyValuePair<TKey, TValue>> GetEnumerator() const {
         return new DictionaryEnumerator<TKey, TValue>(_keys, _values, _count);
     }
 
+    /// summary: "Gets the entry stored at an internal dictionary index."
+    /// params: { index: "The zero-based entry index, less than Count." }
+    /// returns: "The key and value pair at the requested index."
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The index is greater than or equal to Count.
     public KeyValuePair<TKey, TValue> GetEntryAt(uint index) const {
         if (index >= _count) throw new ArgumentOutOfRangeException("index");
         return new KeyValuePair<TKey, TValue>(
-            _keys.Get(index), _values.Get(index));
+            GetKeyAt(index), GetValueAt(index));
     }
 
-    public constructor(IEqualityComparer<TKey> comparer = null) {
-        _keys = new Array<TKey>(4u);
-        _values = new Array<TValue>(4u);
-        _buckets = new uint[8u];
+    /// summary: "Creates an empty dictionary with an optional key comparer."
+    /// params: { comparer: "The comparer used to hash and compare keys, or null for default behavior." }
+    public constructor(IEqualityComparer<TKey>? comparer = null) {
+        _keys = new Array<TKey?>(4u);
+        _values = new Array<TValue?>(4u);
+        _buckets = new uint[8u](index => 0u);
         _bucketMask = 7;
         _comparer = comparer;
         _count = 0u;
     }
 
-    public TValue GetValueOrDefault(TKey key) const {
+    /// summary: "Gets the value for a key, or the default value when the key is absent."
+    /// params: { key: "The key whose value is requested." }
+    /// returns: "The associated value, or the default value of TValue when no entry matches."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The key is null.
+    public TValue? GetValueOrDefault(TKey key) const {
         uint index = FindKey(key, GetKeyHash(key));
         if (index == 0xFFFFFFFFu) {
             return default;
         }
-        return _values.Get(index);
+        return GetValueAt(index);
     }
 
+    /// summary: "Checks whether the dictionary contains a key."
+    /// params: { key: "The key to find." }
+    /// returns: "True when the key is present; otherwise false."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The key is null.
     public bool ContainsKey(TKey key) const {
         return FindKey(key, GetKeyHash(key)) != 0xFFFFFFFFu;
     }
 
+    /// summary: "Adds a key and value pair or replaces the value for an existing key."
+    /// params:
+    ///   key: "The non-null key to add or update."
+    ///   value: "The value associated with the key."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The key is null.
     public void Set(TKey key, TValue value) {
         int hash = GetKeyHash(key);
         uint index = FindKey(key, hash);
         if (index != 0xFFFFFFFFu) {
-            _values.Set(index, value);
+            StoreValue(index, value);
             return;
         }
 
         EnsureCapacity(_count + 1u);
-        _keys.Set(_count, key);
-        _values.Set(_count, value);
+        StoreKey(_count, key);
+        StoreValue(_count, value);
         _count += 1u;
         InsertBucket(_count - 1u);
     }
 
+    /// summary: "Adds a key and value pair only when the key is absent."
+    /// params:
+    ///   key: "The non-null key to add."
+    ///   value: "The value associated with the key."
+    /// returns: "True when the pair was added; otherwise false because the key already exists."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The key is null.
     public bool TryAdd(TKey key, TValue value) {
         int hash = GetKeyHash(key);
         if (FindKey(key, hash) != 0xFFFFFFFFu) {
@@ -65,38 +110,41 @@ public final class Dictionary<TKey, TValue> where TKey : class
         }
 
         EnsureCapacity(_count + 1u);
-        _keys.Set(_count, key);
-        _values.Set(_count, value);
+        StoreKey(_count, key);
+        StoreValue(_count, value);
         _count += 1u;
         InsertBucket(_count - 1u);
         return true;
     }
 
+    /// summary: "Removes the entry associated with a key."
+    /// params: { key: "The key to remove." }
+    /// returns: "True when an entry was removed; otherwise false."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The key is null.
     public bool Remove(TKey key) {
         uint index = FindKey(key, GetKeyHash(key));
         if (index == 0xFFFFFFFFu) {
             return false;
         }
         for (uint current = index; current + 1u < _count; current += 1u) {
-            _keys.Set(current, _keys.Get(current + 1u));
-            _values.Set(current, _values.Get(current + 1u));
+            StoreKey(current, GetKeyAt(current + 1u));
+            StoreValue(current, GetValueAt(current + 1u));
         }
         _count -= 1u;
-        TKey emptyKey = default;
-        TValue emptyValue = default;
-        _keys.Set(_count, emptyKey);
-        _values.Set(_count, emptyValue);
+        ClearKey(_count);
+        ClearValue(_count);
         RebuildBuckets();
         return true;
     }
 
+    /// summary: "Removes all entries from the dictionary."
     public void Clear() {
-        TKey emptyKey = default;
-        TValue emptyValue = default;
         while (_count > 0u) {
             _count -= 1u;
-            _keys.Set(_count, emptyKey);
-            _values.Set(_count, emptyValue);
+            ClearKey(_count);
+            ClearValue(_count);
         }
         for (uint bucket = 0u; bucket < _buckets.Length; bucket += 1u) {
             _buckets[bucket] = 0u;
@@ -111,7 +159,8 @@ public final class Dictionary<TKey, TValue> where TKey : class
                 return 0xFFFFFFFFu;
             }
             uint index = entry - 1u;
-            if (GetKeyHash(_keys.Get(index)) == hash && KeysEqual(_keys.Get(index), key)) {
+            if (GetKeyHash(GetKeyAt(index)) == hash &&
+                KeysEqual(GetKeyAt(index), key)) {
                 return index;
             }
             bucket = (bucket + 1) & _bucketMask;
@@ -120,30 +169,24 @@ public final class Dictionary<TKey, TValue> where TKey : class
     }
 
     private int GetKeyHash(TKey key) const {
-        if (_comparer != null) {
-            return _comparer.GetHashCode(key);
-        }
         object target = key;
-        if (target == null) {
-            return 0;
+        if (target == null) throw new ArgumentNullException("key");
+        if (_comparer.HasValue) {
+            return _comparer.Value.GetHashCode(key);
         }
         return target.GetHashCode();
     }
 
     private bool KeysEqual(TKey first, TKey second) const {
-        if (_comparer != null) {
-            return _comparer.Equals(first, second);
+        if (_comparer.HasValue) {
+            return _comparer.Value.Equals(first, second);
         }
         object left = first;
-        object right = second;
-        if (left == null) {
-            return right == null;
-        }
-        return left.Equals(right);
+        return left.Equals(second);
     }
 
     private void InsertBucket(uint index) {
-        int bucket = GetKeyHash(_keys.Get(index)) & _bucketMask;
+        int bucket = GetKeyHash(GetKeyAt(index)) & _bucketMask;
         while (_buckets[bucket] != 0u) {
             bucket = (bucket + 1) & _bucketMask;
         }
@@ -169,8 +212,8 @@ public final class Dictionary<TKey, TValue> where TKey : class
             capacity *= 2u;
             bucketMask = (bucketMask * 2) + 1;
         }
-        Array<TKey> expandedKeys = _keys.CreateForOwner(capacity);
-        Array<TValue> expandedValues = _values.CreateForOwner(capacity);
+        Array<TKey?> expandedKeys = _keys.CreateForOwner(capacity);
+        Array<TValue?> expandedValues = _values.CreateForOwner(capacity);
         for (uint index = 0u; index < _count; index += 1u) {
             expandedKeys.Set(index, _keys.Get(index));
             expandedValues.Set(index, _values.Get(index));
@@ -180,5 +223,33 @@ public final class Dictionary<TKey, TValue> where TKey : class
         _buckets = _buckets.CreateForOwner(capacity * 2u);
         _bucketMask = bucketMask;
         RebuildBuckets();
+    }
+
+    private TKey GetKeyAt(uint index) const {
+        TKey? key = _keys.Get(index);
+        if (!key.HasValue) throw new System.InvalidOperationException();
+        return key.Value;
+    }
+
+    private TValue GetValueAt(uint index) const {
+        TValue? value = _values.Get(index);
+        if (!value.HasValue) throw new System.InvalidOperationException();
+        return value.Value;
+    }
+
+    private void StoreKey(uint index, TKey key) {
+        _keys.Set(index, key);
+    }
+
+    private void StoreValue(uint index, const TValue value) {
+        _values.Set(index, value);
+    }
+
+    private void ClearKey(uint index) {
+        _keys.Set(index, null);
+    }
+
+    private void ClearValue(uint index) {
+        _values.Set(index, null);
     }
 }

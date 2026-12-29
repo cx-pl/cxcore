@@ -403,7 +403,7 @@ static const struct cx_uri_idna_mapping_entry *cx_uri_idna_lookup(
     return NULL;
 }
 
-CX_API struct cxcore_System_String *cxcore_System_Uri_MapIdnaMappings(
+CX_API struct cxcore_System_Nullable cxcore_System_Uri_MapIdnaMappings(
     const struct cxcore_System_String *host) {
     cx_uint input_length;
     cx_uint index;
@@ -415,20 +415,20 @@ CX_API struct cxcore_System_String *cxcore_System_Uri_MapIdnaMappings(
     cx_byte *managed_bytes = NULL;
     struct cxcore_System_String *result;
 
-    if (host == NULL) return NULL;
+    if (host == NULL) return (struct cxcore_System_Nullable){0};
     input_length = cxcore_System_String_Length___const_get(host);
     if (input_length == 0u) {
-        return (struct cxcore_System_String *)
-            cxcore_System_String_Empty___const_get();
+        return cx_nullable_wrap_payload((cx_ptr)
+            cxcore_System_String_Empty___const_get());
     }
 #if SIZE_MAX <= UINT32_MAX
     if ((size_t)input_length > SIZE_MAX / sizeof(uint32_t)) {
-        return NULL;
+        return (struct cxcore_System_Nullable){0};
     }
 #endif
     point_capacity = input_length > 255u ? 255u : (size_t)input_length;
     points = (uint32_t *)malloc(point_capacity * sizeof(uint32_t));
-    if (points == NULL) return NULL;
+    if (points == NULL) return (struct cxcore_System_Nullable){0};
 
     for (index = 0u; index < input_length; ++index) {
         cx_uint scalar = (cx_uint)cxcore_System_String_Item___const_get(
@@ -440,12 +440,12 @@ CX_API struct cxcore_System_String *cxcore_System_Uri_MapIdnaMappings(
             if (!cx_uri_points_reserve(&points, &point_capacity,
                     point_count + 1u)) {
                 free(points);
-                return NULL;
+                return (struct cxcore_System_Nullable){0};
             }
             points[point_count++] = (uint32_t)scalar;
         } else if (entry->status == CX_URI_IDNA_DISALLOWED) {
             free(points);
-            return NULL;
+            return (struct cxcore_System_Nullable){0};
         } else if (entry->status == CX_URI_IDNA_IGNORED) {
             continue;
         } else if (entry->status == CX_URI_IDNA_MAPPED) {
@@ -454,7 +454,7 @@ CX_API struct cxcore_System_String *cxcore_System_Uri_MapIdnaMappings(
                 !cx_uri_points_reserve(&points, &point_capacity,
                     point_count + mapping_length)) {
                 free(points);
-                return NULL;
+                return (struct cxcore_System_Nullable){0};
             }
             memcpy(points + point_count,
                 cx_uri_idna_mapping_points + entry->mapping_offset,
@@ -465,7 +465,7 @@ CX_API struct cxcore_System_String *cxcore_System_Uri_MapIdnaMappings(
             if (!cx_uri_points_reserve(&points, &point_capacity,
                     point_count + 1u)) {
                 free(points);
-                return NULL;
+                return (struct cxcore_System_Nullable){0};
             }
             points[point_count++] = (uint32_t)scalar;
         }
@@ -473,17 +473,17 @@ CX_API struct cxcore_System_String *cxcore_System_Uri_MapIdnaMappings(
 
     if (!cx_uri_nfc_normalize(&points, &point_count, &point_capacity)) {
         free(points);
-        return NULL;
+        return (struct cxcore_System_Nullable){0};
     }
     // Every normalized scalar needs at least one ASCII output byte. Punycode
     // adds a prefix for non-ASCII labels, so larger domains cannot fit.
     if (point_count > 254u) {
         free(points);
-        return NULL;
+        return (struct cxcore_System_Nullable){0};
     }
     if (!cx_uri_idna_validate_labels(points, point_count)) {
         free(points);
-        return NULL;
+        return (struct cxcore_System_Nullable){0};
     }
 
     for (size_t point_index = 0u; point_index < point_count; ++point_index) {
@@ -491,19 +491,19 @@ CX_API struct cxcore_System_String *cxcore_System_Uri_MapIdnaMappings(
         size_t encoded_length = cx_utf8_encode(points[point_index], encoded);
         if (encoded_length == 0u || encoded_length > SIZE_MAX - byte_length) {
             free(points);
-            return NULL;
+            return (struct cxcore_System_Nullable){0};
         }
         byte_length += encoded_length;
     }
     if (byte_length > UINT_MAX) {
         free(points);
-        return NULL;
+        return (struct cxcore_System_Nullable){0};
     }
     if (byte_length != 0u) {
         temporary_bytes = (cx_byte *)malloc(byte_length);
         if (temporary_bytes == NULL) {
             free(points);
-            return NULL;
+            return (struct cxcore_System_Nullable){0};
         }
     }
 
@@ -518,8 +518,8 @@ CX_API struct cxcore_System_String *cxcore_System_Uri_MapIdnaMappings(
 
     if (byte_length == 0u) {
         free(temporary_bytes);
-        return (struct cxcore_System_String *)
-            cxcore_System_String_Empty___const_get();
+        return cx_nullable_wrap_payload((cx_ptr)
+            cxcore_System_String_Empty___const_get());
     }
     managed_bytes = (cx_byte *)cxcore_System_Memory_Alloc((cx_uint)byte_length);
     memcpy(managed_bytes, temporary_bytes, byte_length);
@@ -528,5 +528,5 @@ CX_API struct cxcore_System_String *cxcore_System_Uri_MapIdnaMappings(
         (cx_uint)sizeof(*result));
     cxcore_System_String___constructor__2(result, (cx_uint)byte_length,
         managed_bytes);
-    return result;
+    return cx_nullable_wrap_payload((cx_ptr)result);
 }

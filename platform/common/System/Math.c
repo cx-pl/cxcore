@@ -18,7 +18,8 @@ CX_STRING_DEF(cx_math_decimals_parameter, "decimals");
 static CX_NORETURN void fail_overflow(const struct cxcore_System_String *message) {
     struct cxcore_System_OverflowException *error =
         cx_exception_allocate_durable(cxcore_System_OverflowException___typeinfo.Size);
-    cxcore_System_OverflowException___constructor__2(error, message);
+    cxcore_System_OverflowException___constructor__2(
+        error, cx_nullable_wrap_payload((cx_ptr)message));
     cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
 }
 
@@ -29,7 +30,8 @@ static CX_NORETURN void fail_argument(
         cx_exception_allocate_durable(
             cxcore_System_ArgumentOutOfRangeException___typeinfo.Size);
     cxcore_System_ArgumentOutOfRangeException___constructor__3(
-        error, message, parameter);
+        error, cx_nullable_wrap_payload((cx_ptr)message),
+        cx_nullable_wrap_payload((cx_ptr)parameter));
     cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
 }
 

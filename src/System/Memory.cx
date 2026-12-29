@@ -3,47 +3,111 @@ import System.Threading.Tasks;
 
 namespace System;
 
+/// summary: Low-level allocation, memory-copy, and managed allocation-scope helpers.
 public static class Memory {
+    /// summary: Allocates a block of the requested size in the managed memory system.
+    /// params:
+    ///   size: The number of bytes to allocate.
     public extern static ptr Alloc(uint size);
+    /// summary: Resizes a raw allocation and returns its resulting address.
+    /// params:
+    ///   block: The block to resize, or null to allocate a new block.
+    ///   size: The requested byte size.
     public static unsafe extern ptr Realloc(ptr block, uint size);
+    /// summary: Releases a raw allocation.
+    /// params:
+    ///   block: The allocation to release.
     public static unsafe extern void Free(ptr block);
+    /// summary: Copies bytes between raw memory regions while applying managed reference lifetime barriers.
+    /// params:
+    ///   dest: The destination memory address.
+    ///   src: The source memory address.
+    ///   size: The number of bytes to copy.
     @NoEscape public static unsafe extern void Copy(ptr dest, ptr src, uint size);
     // Copies one reflected value through the reference lifetime barriers. This
     // intrinsic requires raw pointers, so call it only from unsafe code. Both
     // pointers must cover sizeof(T) bytes; partially overlapping regions and
     // types without a supported runtime layout are invalid. Use it when raw
     // byte scanning is unsuitable.
+    /// summary: Copies one supported reflected value while applying typed reference lifetime barriers.
+    /// params:
+    ///   dest: The destination address, covering the full value.
+    ///   src: The source address, covering the full value.
+    /// typeparams:
+    ///   T: The struct type whose runtime layout describes the copied value.
     public static unsafe extern void CopyValue<T>(ptr dest, ptr src) where T : struct;
+    /// summary: Clears a reflected function-valued field on an object.
+    /// params:
+    ///   target: The object containing the field.
+    ///   fieldName: The name of the function-valued field to clear.
+    public extern static void ClearField(
+        object target,
+        string fieldName);
+    /// summary: Clears a reflected field using its supplied type metadata.
+    /// params:
+    ///   target: The object containing the field.
+    ///   fieldName: The name of the field to clear.
+    ///   fieldType: The reflected type used to validate and clear the field storage.
+    public extern static void ClearField(
+        object target,
+        string fieldName,
+        System.Reflection.TypeInfo fieldType);
+    /// summary: Sets or removes the process-wide managed memory budget.
+    /// params:
+    ///   maximumBytes: The maximum managed memory budget in bytes; zero removes the limit.
     public extern static bool SetProcessMemoryBudget(ulong maximumBytes);
 
     // A synchronous scope. Arena-allocated references are valid only until the
     // callback returns. The fixed-capacity overload throws if its preallocated
     // arena cannot satisfy an allocation.
+    /// summary: Runs an action in a temporary allocation arena.
+    /// remarks: Arena-allocated references are valid only until the action returns.
+    /// params:
+    ///   action: The synchronous action executed inside the arena.
     public extern static void WithArena(delegate() => void action);
+    /// summary: Runs an action in a fixed-capacity temporary allocation arena.
+    /// remarks: The call fails if the arena cannot satisfy an allocation.
+    /// params:
+    ///   capacity: The arena capacity in bytes.
+    ///   action: The synchronous action executed inside the arena.
     public extern static void WithArena(uint capacity, delegate() => void action);
     // Retains the arena across suspensions and completes after the returned
     // task. A multicast action is rejected.
+    /// summary: Runs an asynchronous action while retaining its allocation arena until the returned task completes.
+    /// params:
+    ///   action: The action that returns the task representing asynchronous work.
     public extern static System.Threading.Tasks.Task WithArenaAsync(
         delegate() => System.Threading.Tasks.Task action);
+    /// summary: Runs an asynchronous action in a fixed-capacity arena until its returned task completes.
+    /// params:
+    ///   capacity: The arena capacity in bytes.
+    ///   action: The action that returns the task representing asynchronous work.
     public extern static System.Threading.Tasks.Task WithArenaAsync(
         uint capacity, delegate() => System.Threading.Tasks.Task action);
     // Generic results complete only after the retained arena has closed. The
     // The erased object callback is checked against the closed Task<T> runtime
     // type before casting. The typed result store rejects references into the
     // closing arena.
+    /// summary: Runs asynchronous work in an arena and returns its typed result after the arena closes.
+    /// remarks: The callback must return a Task<T> as an object; references into the closing arena cannot escape as the result.
+    /// params:
+    ///   action: The callback that returns the task whose result is retained.
+    /// typeparams:
+    ///   T: The result type returned by the task.
     public static Task<T> WithArenaAsync<T>(delegate() => object action) {
-        Task<T> result;
-        WithDurable(() => { result = new Task<T>(); });
+        Task<T>? resultSlot = null;
+        WithDurable(() => { resultSlot = new Task<T>(); });
+        Task<T> result = resultSlot.Value;
         delegate() => Task joinedAction = () => {
             object pendingOperation = action();
             if (pendingOperation == null ||
                 pendingOperation.Type.Hash != typeof(Task<T>).Hash) {
-                Exception mismatch;
+                Exception? mismatch = null;
                 delegate() => void createMismatch = () => {
                     mismatch = new InvalidCastException();
                 };
                 WithDurable(createMismatch);
-                return TaskHandle.Faulted(mismatch);
+                return TaskHandle.Faulted(mismatch.Value);
             }
             Task<T> operation = (Task<T>)pendingOperation;
             TaskCompletionSourceVoid joined = new TaskCompletionSourceVoid();
@@ -72,20 +136,28 @@ public static class Memory {
         });
         return result;
     }
+    /// summary: Runs asynchronous work in a fixed-capacity arena and returns its typed result after the arena closes.
+    /// remarks: The callback must return a Task<T> as an object; references into the closing arena cannot escape as the result.
+    /// params:
+    ///   capacity: The arena capacity in bytes.
+    ///   action: The callback that returns the task whose result is retained.
+    /// typeparams:
+    ///   T: The result type returned by the task.
     public static Task<T> WithArenaAsync<T>(
         uint capacity, delegate() => object action) {
-        Task<T> result;
-        WithDurable(() => { result = new Task<T>(); });
+        Task<T>? resultSlot = null;
+        WithDurable(() => { resultSlot = new Task<T>(); });
+        Task<T> result = resultSlot.Value;
         delegate() => Task joinedAction = () => {
             object pendingOperation = action();
             if (pendingOperation == null ||
                 pendingOperation.Type.Hash != typeof(Task<T>).Hash) {
-                Exception mismatch;
+                Exception? mismatch = null;
                 delegate() => void createMismatch = () => {
                     mismatch = new InvalidCastException();
                 };
                 WithDurable(createMismatch);
-                return TaskHandle.Faulted(mismatch);
+                return TaskHandle.Faulted(mismatch.Value);
             }
             Task<T> operation = (Task<T>)pendingOperation;
             TaskCompletionSourceVoid joined = new TaskCompletionSourceVoid();
@@ -115,8 +187,11 @@ public static class Memory {
         return result;
     }
     // Temporarily route new managed allocations to the normal GC heap.
+    /// summary: Runs an action with new managed allocations routed to the normal garbage-collected heap.
+    /// params:
+    ///   action: The synchronous action executed with durable allocation routing.
     public extern static void WithDurable(delegate() => void action);
 
-    internal extern static ptr AddObjectRoot(object value);
+    @DurablePointerReturn internal extern static ptr AddObjectRoot(object value);
     internal extern static void RemoveObjectRoot(ptr handle);
 }

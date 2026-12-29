@@ -1,14 +1,40 @@
+import System.Interop;
+
 namespace System.IO;
 
+/// summary: "Provides read, write, and seek access to a file."
+/// remarks: |
+///   The stream owns its native file handle and closes it when disposed.
+///   Read and write capability depends on the access mode used to open it.
 public class FileStream : Stream {
     private ptr _handle;
     private string _path;
     private FileAccess _access;
     private bool _disposed;
 
+    /// summary: "Opens a file with exclusive sharing."
+    /// params:
+    ///   path: "The path of the file to open."
+    ///   mode: "How the file is opened or created."
+    ///   access: "The requested read and write access."
     public constructor(string path, FileMode mode, FileAccess access)
         : this(path, mode, access, FileShare.None) { }
 
+    /// summary: "Opens a file with the specified access and sharing modes."
+    /// params:
+    ///   path: "The path of the file to open."
+    ///   mode: "How the file is opened or created."
+    ///   access: "The requested read and write access."
+    ///   share: "The access other file handles may have while this stream is open."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The path is null.
+    ///   - type: System.ArgumentException
+    ///     when: The selected mode and access combination is invalid.
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: A mode, access, or sharing value is unsupported.
+    ///   - type: System.IO.IOException
+    ///     when: The file cannot be opened or created.
     public constructor(string path, FileMode mode, FileAccess access, FileShare share) {
         ValidateOpenArguments(mode, access, share);
         _handle = OpenNative(path, mode, access, share);
@@ -46,7 +72,7 @@ public class FileStream : Stream {
         }
     }
 
-    private static extern ptr OpenNative(
+    @DurablePointerReturn private static extern ptr OpenNative(
         string path, FileMode mode, FileAccess access, FileShare share);
     private static extern void CloseNative(ptr handle, string path);
     private static extern long GetLengthNative(ptr handle, string path);
@@ -66,10 +92,17 @@ public class FileStream : Stream {
         }
     }
 
+    /// summary: "Gets whether the open stream can read."
     public override bool CanRead { get { return !_disposed && _access != FileAccess.Write; } }
+    /// summary: "Gets whether the open stream can write."
     public override bool CanWrite { get { return !_disposed && _access != FileAccess.Read; } }
+    /// summary: "Gets whether the open stream can seek."
     public override bool CanSeek { get { return !_disposed; } }
 
+    /// summary: "Gets the current length of the file in bytes."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
     public override long Length {
         get {
             EnsureOpen();
@@ -77,6 +110,10 @@ public class FileStream : Stream {
         }
     }
 
+    /// summary: "Gets or sets the current file position in bytes."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
     public override long Position {
         get {
             EnsureOpen();
@@ -87,6 +124,12 @@ public class FileStream : Stream {
         }
     }
 
+    /// summary: "Flushes pending file writes to the underlying file."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
+    ///   - type: System.IO.IOException
+    ///     when: The underlying file reports a flush error.
     public override void Flush() {
         EnsureOpen();
         if (_access != FileAccess.Read) {
@@ -94,6 +137,21 @@ public class FileStream : Stream {
         }
     }
 
+    /// summary: "Reads up to the requested number of bytes into a buffer."
+    /// params:
+    ///   buffer: "The array that receives the bytes."
+    ///   offset: "The zero-based index to start writing in the array."
+    ///   count: "The maximum number of bytes to read."
+    /// returns: "The number of bytes read, or zero when no more bytes are available."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The buffer is null.
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The requested buffer range is invalid.
+    ///   - type: System.NotSupportedException
+    ///     when: The stream was opened without read access.
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
     public override int Read(byte[] buffer, uint offset, uint count) {
         EnsureOpen();
         ValidateBufferRange(buffer, offset, count);
@@ -103,6 +161,20 @@ public class FileStream : Stream {
         return ReadNative(_handle, _path, buffer, offset, count);
     }
 
+    /// summary: "Writes bytes from a buffer to the file."
+    /// params:
+    ///   buffer: "The array containing the bytes to write."
+    ///   offset: "The zero-based index of the first byte to write."
+    ///   count: "The number of bytes to write."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The buffer is null.
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The requested buffer range is invalid.
+    ///   - type: System.NotSupportedException
+    ///     when: The stream was opened without write access.
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
     public override void Write(byte[] buffer, uint offset, uint count) {
         EnsureOpen();
         ValidateBufferRange(buffer, offset, count);
@@ -112,11 +184,30 @@ public class FileStream : Stream {
         WriteNative(_handle, _path, buffer, offset, count);
     }
 
+    /// summary: "Moves the file position relative to the beginning, current position, or end."
+    /// params:
+    ///   offset: "The signed byte offset from the selected origin."
+    ///   origin: "The position used as the offset origin."
+    /// returns: "The new file position in bytes."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
+    ///   - type: System.IO.IOException
+    ///     when: The underlying file cannot seek to the requested position.
     public override long Seek(long offset, SeekOrigin origin) {
         EnsureOpen();
         return SeekNative(_handle, offset, origin, _path);
     }
 
+    /// summary: "Changes the length of the file in bytes."
+    /// params: { value: "The new non-negative file length." }
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The requested length is negative.
+    ///   - type: System.NotSupportedException
+    ///     when: The stream was opened without write access.
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
     public override void SetLength(long value) {
         EnsureOpen();
         if (!CanWrite) {
@@ -128,6 +219,13 @@ public class FileStream : Stream {
         SetLengthNative(_handle, value, _path);
     }
 
+    /// summary: "Reads one byte from the file, or returns -1 at the end."
+    /// returns: "The byte value, or -1 when no byte remains."
+    /// exceptions:
+    ///   - type: System.NotSupportedException
+    ///     when: The stream was opened without read access.
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
     public override int ReadByte() {
         EnsureOpen();
         if (!CanRead) {
@@ -138,6 +236,13 @@ public class FileStream : Stream {
 
     private static extern int ReadByteNative(ptr handle, string path);
 
+    /// summary: "Writes one byte to the file."
+    /// params: { value: "The byte to write." }
+    /// exceptions:
+    ///   - type: System.NotSupportedException
+    ///     when: The stream was opened without write access.
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
     public override void WriteByte(byte value) {
         EnsureOpen();
         if (!CanWrite) {
@@ -148,11 +253,15 @@ public class FileStream : Stream {
 
     private static extern void WriteByteNative(ptr handle, byte value, string path);
 
+    /// summary: "Closes the file handle and releases stream resources."
     public override void Dispose() {
         if (!_disposed) {
             _disposed = true;
-            CloseNative(_handle, _path);
+            ptr handle = _handle;
+            string path = _path;
             _handle = null;
+            _path = "";
+            CloseNative(handle, path);
         }
     }
 }

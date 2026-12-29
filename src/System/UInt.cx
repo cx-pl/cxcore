@@ -1,10 +1,16 @@
 namespace System;
 
+/** summary: Represents an unsigned 32-bit integer. */
 public struct UInt {
+    /// summary: Parses an unsigned 32-bit integer from decimal text.
+    /// params: { text: Text containing the integer to parse. }
+    /// returns: The parsed value, or null when the text is invalid or outside the type's range.
     public static extern uint? TryParse(string text);
 
     private uint _value;
 
+    /// summary: Gets the smallest value of the unsigned 32-bit integer type.
     public static extern uint MinValue;
+    /// summary: Gets the largest value of the unsigned 32-bit integer type.
     public static extern uint MaxValue;
 }

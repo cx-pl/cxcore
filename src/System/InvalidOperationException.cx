@@ -1,7 +1,15 @@
 namespace System;
+/** summary: Reports that an operation is invalid in the object's current state. */
 public class InvalidOperationException : Exception {
+    /// summary: Creates an invalid-operation exception with the default message.
     public constructor() : this(null) { }
-    public constructor(const string message) : base(message ?? "The operation is invalid in the current state.") { }
-    public constructor(const string message, const Exception innerException)
+    /// summary: Creates an invalid-operation exception with a message.
+    /// params: { message: Description of the invalid state; null selects the default message. }
+    public constructor(const string? message) : base(message ?? "The operation is invalid in the current state.") { }
+    /// summary: Creates an invalid-operation exception with an inner cause.
+    /// params:
+    ///   message: Description of the invalid state; null selects the default message.
+    ///   innerException: Exception that caused this error, when available.
+    public constructor(const string? message, const Exception? innerException)
         : base(message ?? "The operation is invalid in the current state.", innerException) { }
 }

@@ -1,46 +1,180 @@
 namespace System;
 
+/// summary: Mathematical constants and operations for integer and floating-point values.
 public static class Math {
+    /// summary: Euler's number, the base of the natural logarithm.
     public static extern const double E; // 2.7182818284590452354
+    /// summary: The ratio of a circle's circumference to its diameter.
     public static extern const double Pi; // 3.14159265358979323846
+    /// summary: One full turn in radians, equal to two times Pi.
     public static extern const double Tau; // 6.283185307179586476925
+    /// summary: The square root of two.
     public static extern const double Sqrt2; // 1.41421356237
+    /// summary: The square root of three.
     public static extern const double Sqrt3; // 1.73205080757
 
+    /// summary: Returns the absolute magnitude of an integer value.
+    /// params:
+    ///   value: The signed integer to measure.
     public extern static int Abs(int value);
+    /// summary: Returns the absolute magnitude of a long integer value.
+    /// params:
+    ///   value: The signed long integer to measure.
     public extern static long Abs(long value);
+    /// summary: Returns the absolute magnitude of a single-precision value.
+    /// params:
+    ///   value: The floating-point value to measure.
     public extern static float Abs(float value);
+    /// summary: Returns the absolute magnitude of a double-precision value.
+    /// params:
+    ///   value: The floating-point value to measure.
     public extern static double Abs(double value);
+    /// summary: Restricts an integer value to an inclusive range.
+    /// params:
+    ///   value: The value to restrict.
+    ///   min: The inclusive lower bound.
+    ///   max: The inclusive upper bound.
     public extern static int Clamp(int value, int min, int max);
+    /// summary: Restricts a long integer value to an inclusive range.
+    /// params:
+    ///   value: The value to restrict.
+    ///   min: The inclusive lower bound.
+    ///   max: The inclusive upper bound.
     public extern static long Clamp(long value, long min, long max);
+    /// summary: Restricts a single-precision value to an inclusive range.
+    /// params:
+    ///   value: The value to restrict.
+    ///   min: The inclusive lower bound.
+    ///   max: The inclusive upper bound.
     public extern static float Clamp(float value, float min, float max);
+    /// summary: Restricts a double-precision value to an inclusive range.
+    /// params:
+    ///   value: The value to restrict.
+    ///   min: The inclusive lower bound.
+    ///   max: The inclusive upper bound.
     public extern static double Clamp(double value, double min, double max);
+    /// summary: Returns an integer value unchanged because it is already integral.
+    /// params:
+    ///   value: The integer value.
     public extern static int Floor(int value);
+    /// summary: Returns a long integer value unchanged because it is already integral.
+    /// params:
+    ///   value: The long integer value.
     public extern static long Floor(long value);
+    /// summary: Rounds a single-precision value down to the greatest integral value not above it.
+    /// params:
+    ///   value: The value to round down.
     public extern static float Floor(float value);
+    /// summary: Rounds a double-precision value down to the greatest integral value not above it.
+    /// params:
+    ///   value: The value to round down.
     public extern static double Floor(double value);
+    /// summary: Returns an integer value unchanged because it is already integral.
+    /// params:
+    ///   value: The integer value.
     public extern static int Ceiling(int value);
+    /// summary: Returns a long integer value unchanged because it is already integral.
+    /// params:
+    ///   value: The long integer value.
     public extern static long Ceiling(long value);
+    /// summary: Rounds a single-precision value up to the least integral value not below it.
+    /// params:
+    ///   value: The value to round up.
     public extern static float Ceiling(float value);
+    /// summary: Rounds a double-precision value up to the least integral value not below it.
+    /// params:
+    ///   value: The value to round up.
     public extern static double Ceiling(double value);
+    /// summary: Returns the smaller of two integer values.
+    /// params:
+    ///   value1: The first value to compare.
+    ///   value2: The second value to compare.
     public extern static int Min(int value1, int value2);
+    /// summary: Returns the smaller of two long integer values.
+    /// params:
+    ///   value1: The first value to compare.
+    ///   value2: The second value to compare.
     public extern static long Min(long value1, long value2);
+    /// summary: Returns the smaller of two single-precision values.
+    /// params:
+    ///   value1: The first value to compare.
+    ///   value2: The second value to compare.
     public extern static float Min(float value1, float value2);
+    /// summary: Returns the smaller of two double-precision values.
+    /// params:
+    ///   value1: The first value to compare.
+    ///   value2: The second value to compare.
     public extern static double Min(double value1, double value2);
+    /// summary: Returns the larger of two integer values.
+    /// params:
+    ///   value1: The first value to compare.
+    ///   value2: The second value to compare.
     public extern static int Max(int value1, int value2);
+    /// summary: Returns the larger of two long integer values.
+    /// params:
+    ///   value1: The first value to compare.
+    ///   value2: The second value to compare.
     public extern static long Max(long value1, long value2);
+    /// summary: Returns the larger of two single-precision values.
+    /// params:
+    ///   value1: The first value to compare.
+    ///   value2: The second value to compare.
     public extern static float Max(float value1, float value2);
+    /// summary: Returns the larger of two double-precision values.
+    /// params:
+    ///   value1: The first value to compare.
+    ///   value2: The second value to compare.
     public extern static double Max(double value1, double value2);
+    /// summary: Rounds a single-precision value to the nearest integer, using ties to even.
+    /// params:
+    ///   value: The value to round.
     public extern static float Round(float value);
+    /// summary: Rounds a single-precision value to the requested number of decimal places, using ties to even.
+    /// params:
+    ///   value: The value to round.
+    ///   decimals: The number of decimal places, from zero through six.
     public extern static float Round(float value, int decimals);
+    /// summary: Rounds a double-precision value to the nearest integer, using ties to even.
+    /// params:
+    ///   value: The value to round.
     public extern static double Round(double value);
+    /// summary: Rounds a double-precision value to the requested number of decimal places, using ties to even.
+    /// params:
+    ///   value: The value to round.
+    ///   decimals: The number of decimal places, from zero through fifteen.
     public extern static double Round(double value, int decimals);
+    /// summary: Returns the natural logarithm of a single-precision value.
+    /// params:
+    ///   value: The value whose natural logarithm is requested.
     public extern static float Log(float value);
+    /// summary: Returns the natural logarithm of a double-precision value.
+    /// params:
+    ///   value: The value whose natural logarithm is requested.
     public extern static double Log(double value);
+    /// summary: Returns the logarithm of a single-precision value in the specified base.
+    /// params:
+    ///   value: The value whose logarithm is requested.
+    ///   newBase: The logarithm base.
     public extern static float Log(float value, float newBase);
+    /// summary: Returns the logarithm of a double-precision value in the specified base.
+    /// params:
+    ///   value: The value whose logarithm is requested.
+    ///   newBase: The logarithm base.
     public extern static double Log(double value, double newBase);
+    /// summary: Returns the reciprocal of a single-precision value.
+    /// params:
+    ///   value: The value whose reciprocal is requested.
     public extern static float ReciprocalEstimate(float value);
+    /// summary: Returns the reciprocal of a double-precision value.
+    /// params:
+    ///   value: The value whose reciprocal is requested.
     public extern static double ReciprocalEstimate(double value);
+    /// summary: Returns the reciprocal square root of a single-precision value.
+    /// params:
+    ///   value: The value whose reciprocal square root is requested.
     public extern static float ReciprocalSqrtEstimate(float value);
+    /// summary: Returns the reciprocal square root of a double-precision value.
+    /// params:
+    ///   value: The value whose reciprocal square root is requested.
     public extern static double ReciprocalSqrtEstimate(double value);
 }

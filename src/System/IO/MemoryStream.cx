@@ -1,25 +1,37 @@
 namespace System.IO;
 
+/// summary: "Provides a seekable stream backed by an expandable byte array."
+/// remarks: |
+///   Constructing from a byte array copies its contents. ToArray returns a
+///   separate copy of the bytes currently in the stream.
 public class MemoryStream : Stream {
     private byte[] _buffer;
     private uint _length;
     private uint _position;
     private bool _disposed;
 
+    /// summary: "Creates an empty memory stream."
     public constructor() : this(0u) { }
 
+    /// summary: "Creates an empty memory stream with an initial capacity."
+    /// params: { capacity: "The initial number of bytes reserved for writing." }
     public constructor(uint capacity) {
-        _buffer = new byte[capacity];
+        _buffer = new byte[capacity](index => default);
         _length = 0u;
         _position = 0u;
         _disposed = false;
     }
 
+    /// summary: "Creates a memory stream containing a copy of an existing byte array."
+    /// params: { buffer: "The bytes copied into the stream." }
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The buffer is null.
     public constructor(byte[] buffer) {
         if (buffer == null) {
             throw new System.ArgumentNullException("buffer");
         }
-        _buffer = new byte[buffer.Length];
+        _buffer = new byte[buffer.Length](index => default);
         for (uint index = 0u; index < buffer.Length; index += 1u) {
             _buffer[index] = buffer[index];
         }
@@ -28,10 +40,17 @@ public class MemoryStream : Stream {
         _disposed = false;
     }
 
+    /// summary: "Gets whether the stream can read."
     public override bool CanRead { get { return !_disposed; } }
+    /// summary: "Gets whether the stream can write."
     public override bool CanWrite { get { return !_disposed; } }
+    /// summary: "Gets whether the stream can seek."
     public override bool CanSeek { get { return !_disposed; } }
 
+    /// summary: "Gets the number of bytes currently stored in the stream."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
     public override long Length {
         get {
             EnsureOpen();
@@ -39,6 +58,10 @@ public class MemoryStream : Stream {
         }
     }
 
+    /// summary: "Gets or sets the current position in the stream."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
     public override long Position {
         get {
             EnsureOpen();
@@ -70,17 +93,34 @@ public class MemoryStream : Stream {
             }
             capacity *= 2u;
         }
-        byte[] replacement = new byte[capacity];
+        byte[] replacement = new byte[capacity](index => default);
         for (uint index = 0u; index < _length; index += 1u) {
             replacement[index] = _buffer[index];
         }
         _buffer = replacement;
     }
 
+    /// summary: "Completes the flush operation for the in-memory stream."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
     public override void Flush() {
         EnsureOpen();
     }
 
+    /// summary: "Reads up to the requested number of bytes into a buffer."
+    /// params:
+    ///   buffer: "The array that receives the bytes."
+    ///   offset: "The zero-based index to start writing in the array."
+    ///   count: "The maximum number of bytes to read."
+    /// returns: "The number of bytes read, or zero when the end is reached."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The buffer is null.
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The requested buffer range is invalid.
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
     public override int Read(byte[] buffer, uint offset, uint count) {
         EnsureOpen();
         ValidateBufferRange(buffer, offset, count);
@@ -96,6 +136,11 @@ public class MemoryStream : Stream {
         return (int)copied;
     }
 
+    /// summary: "Reads one byte from the stream, or returns -1 at the end."
+    /// returns: "The byte value, or -1 when no byte remains."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
     public override int ReadByte() {
         EnsureOpen();
         if (_position >= _length) {
@@ -106,6 +151,18 @@ public class MemoryStream : Stream {
         return value;
     }
 
+    /// summary: "Writes bytes from a buffer, expanding the stream when needed."
+    /// params:
+    ///   buffer: "The array containing the bytes to write."
+    ///   offset: "The zero-based index of the first byte to write."
+    ///   count: "The number of bytes to write."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The buffer is null.
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The buffer range or resulting stream position exceeds the supported range.
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
     public override void Write(byte[] buffer, uint offset, uint count) {
         EnsureOpen();
         ValidateBufferRange(buffer, offset, count);
@@ -129,6 +186,13 @@ public class MemoryStream : Stream {
         }
     }
 
+    /// summary: "Writes one byte at the current position, expanding the stream when needed."
+    /// params: { value: "The byte to write." }
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The stream position cannot be advanced by one byte.
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
     public override void WriteByte(byte value) {
         EnsureOpen();
         if (_position == 0xFFFFFFFFu) {
@@ -146,6 +210,16 @@ public class MemoryStream : Stream {
         }
     }
 
+    /// summary: "Moves the stream position relative to the beginning, current position, or end."
+    /// params:
+    ///   offset: "The signed byte offset from the selected origin."
+    ///   origin: "The position used as the offset origin."
+    /// returns: "The new stream position in bytes."
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The origin is invalid or the resulting position is outside the supported range.
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
     public override long Seek(long offset, SeekOrigin origin) {
         EnsureOpen();
         long basis;
@@ -166,6 +240,13 @@ public class MemoryStream : Stream {
         return target;
     }
 
+    /// summary: "Changes the stream length, zero-filling any newly exposed bytes."
+    /// params: { value: "The new stream length in bytes." }
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The requested length is negative or exceeds the supported range.
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
     public override void SetLength(long value) {
         EnsureOpen();
         if (value < 0 || value > 0xFFFFFFFFL) {
@@ -182,16 +263,23 @@ public class MemoryStream : Stream {
         }
     }
 
+    /// summary: "Copies the current stream contents into a new byte array."
+    /// returns: "A new array containing the bytes from the beginning through Length."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The stream has been disposed.
     public byte[] ToArray() {
         EnsureOpen();
-        byte[] result = new byte[_length];
+        byte[] result = new byte[_length](index => default);
         for (uint index = 0u; index < _length; index += 1u) {
             result[index] = _buffer[index];
         }
         return result;
     }
 
+    /// summary: "Marks the stream as disposed."
     public override void Dispose() {
         _disposed = true;
     }
 }
+

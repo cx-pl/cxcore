@@ -2,10 +2,14 @@ import System.Collections;
 import System.Threading.Tasks;
 
 namespace System.Collections.Query;
-/// <summary>Non-generic view used to inspect plan ancestry across projections.</summary>
+/// summary: "Non-generic view used to inspect plan ancestry across projections."
 public interface IQueryPlanNode {
+    /// summary: "Gets the kind of operation represented by this plan node."
     public string Kind { const get; }
-    public string SourceName { const get; }
-    public object Source { const get; }
-    public object Expression { const get; }
+    /// summary: "Gets the optional name of the source represented by this node."
+    public string? SourceName { const get; }
+    /// summary: "Gets the source object represented by this node, when available."
+    public object? Source { const get; }
+    /// summary: "Gets the expression represented by this node, when available."
+    public object? Expression { const get; }
 }

@@ -2,12 +2,23 @@ namespace System.Interop;
 
 // Create through NativeCallback.Register<T>. Unregister runs the library's
 // unregistration action, waits for in-flight callbacks, then releases roots.
+/// summary: "Owns the native registration and managed roots for a callback."
+/// remarks: |
+///   Unregister invokes the supplied native cleanup action, waits for callbacks
+///   already in flight, then releases the callback roots.
 public final class NativeCallbackRegistration {
     private ptr _state;
-    private System.Exception _lastException;
+    private System.Exception? _lastException;
     private extern constructor();
+    /// summary: "Gets the native context pointer associated with the callback."
     public ptr Context { extern const get; }
-    public System.Exception LastException { extern const get; }
+    /// summary: "Gets the most recent exception captured from a callback, when present."
+    public System.Exception? LastException { extern const get; }
+    /// summary: "Gets the native function pointer for the registered callback."
+    /// typeparams: { T: "The function pointer type matching the native callback signature." }
+    /// returns: "The function pointer that native code can invoke."
     public unsafe extern T Function<T>() const;
+    /// summary: "Unregisters the native callback and releases its managed roots after in-flight calls finish."
+    /// params: { unregister: "The native action that removes the callback registration." }
     public extern void Unregister(delegate() => void unregister);
 }

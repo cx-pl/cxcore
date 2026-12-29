@@ -2,32 +2,43 @@ import System.Collections;
 import System.Threading.Tasks;
 
 namespace System.Collections.Query;
-/// <summary>
-/// A provider query plan. It is deliberately not IEnumerable; executing it or
-/// converting it to a local sequence must be an explicit provider operation.
-/// Source contains the provider-owned input payload on a source node and the
-/// preceding plan node on an operator node.
-/// </summary>
+/// summary: "A provider query plan. It is deliberately not IEnumerable; executing it or converting it to a local sequence must be an explicit provider operation. Source contains the provider-owned input payload on a source node and the preceding plan node on an operator node."
+/// typeparams:
+///   T: The element type produced by this plan.
 public final class QueryPlan<T> : IQueryPlanNode {
     private string _kind;
-    private string _sourceName;
-    private object _source;
-    private object _expression;
+    private string? _sourceName;
+    private object? _source;
+    private object? _expression;
     private uint _count;
     private uint _secondCount;
 
+    /// summary: Gets the provider operation represented by this node.
     public string Kind { const get { return _kind; } }
-    public string SourceName { const get { return _sourceName; } }
-    public object Source { const get { return _source; } }
-    public object Expression { const get { return _expression; } }
+    /// summary: Gets the name of the provider-owned source for a source node.
+    public string? SourceName { const get { return _sourceName; } }
+    /// summary: Gets the provider-owned source payload or preceding plan node.
+    public object? Source { const get { return _source; } }
+    /// summary: Gets the expression payload associated with this node, when present.
+    public object? Expression { const get { return _expression; } }
+    /// summary: Gets the first numeric operand stored by this plan node.
     public uint Count { const get { return _count; } }
+    /// summary: Gets the second numeric operand stored by this plan node.
     public uint SecondCount { const get { return _secondCount; } }
 
+    /// summary: Creates a plan node from its provider operation and payload fields.
+    /// params:
+    ///   kind: The operation name represented by the node.
+    ///   sourceName: The source name, when the node is a source.
+    ///   source: The source payload or preceding plan node.
+    ///   expression: The provider expression payload, when used by the operation.
+    ///   count: The operation's first numeric operand.
+    ///   secondCount: The operation's second numeric operand.
     public constructor(
         string kind,
-        string sourceName,
-        object source,
-        object expression,
+        string? sourceName,
+        object? source,
+        object? expression,
         uint count,
         uint secondCount) {
         _kind = kind;
@@ -38,84 +49,142 @@ public final class QueryPlan<T> : IQueryPlanNode {
         _secondCount = secondCount;
     }
 
+    /// summary: Adds a deferred provider filter operation.
+    /// params:
+    ///   predicate: The provider expression that selects retained elements.
     public QueryPlan<T> Filter(QueryLambda<T, bool> predicate) {
         return new QueryPlan<T>(
             "Filter", null, this, predicate, 0u, 0u);
     }
 
+    /// summary: Adds a deferred provider projection operation.
+    /// params:
+    ///   selector: The provider expression that creates each result element.
+    /// typeparams:
+    ///   TResult: The projected element type.
     public QueryPlan<TResult> Select<TResult>(
         QueryLambda<T, TResult> selector) {
         return new QueryPlan<TResult>(
             "Select", null, this, selector, 0u, 0u);
     }
 
+    /// summary: Adds a primary ascending ordering operation.
+    /// params:
+    ///   keySelector: The provider expression that selects each sort key.
+    /// typeparams:
+    ///   TKey: The type of the selected sort key.
     public QueryPlan<T> OrderBy<TKey>(
         QueryLambda<T, TKey> keySelector) {
         return new QueryPlan<T>(
             "OrderBy", null, this, keySelector, 0u, 0u);
     }
 
+    /// summary: Adds a primary descending ordering operation.
+    /// params:
+    ///   keySelector: The provider expression that selects each sort key.
+    /// typeparams:
+    ///   TKey: The type of the selected sort key.
     public QueryPlan<T> OrderByDescending<TKey>(
         QueryLambda<T, TKey> keySelector) {
         return new QueryPlan<T>(
             "OrderByDescending", null, this, keySelector, 0u, 0u);
     }
 
+    /// summary: Adds an ascending secondary ordering operation.
+    /// params:
+    ///   keySelector: The provider expression that selects each secondary sort key.
+    /// typeparams:
+    ///   TKey: The type of the selected sort key.
     public QueryPlan<T> ThenOrderBy<TKey>(
         QueryLambda<T, TKey> keySelector) {
         return new QueryPlan<T>(
             "ThenOrderBy", null, this, keySelector, 0u, 0u);
     }
 
+    /// summary: Adds a descending secondary ordering operation.
+    /// params:
+    ///   keySelector: The provider expression that selects each secondary sort key.
+    /// typeparams:
+    ///   TKey: The type of the selected sort key.
     public QueryPlan<T> ThenOrderByDescending<TKey>(
         QueryLambda<T, TKey> keySelector) {
         return new QueryPlan<T>(
             "ThenOrderByDescending", null, this, keySelector, 0u, 0u);
     }
 
-    /// <summary>Provider-expression counterpart to local Map.</summary>
+    /// summary: "Provider-expression counterpart to local Map."
+    /// params:
+    ///   selector: The provider expression that creates each result element.
+    /// typeparams:
+    ///   TResult: The projected element type.
     public QueryPlan<TResult> Map<TResult>(
         QueryLambda<T, TResult> selector) {
         return new QueryPlan<TResult>(
             "Select", null, this, selector, 0u, 0u);
     }
 
-    /// <summary>Provider-expression counterpart to local Sort.</summary>
+    /// summary: "Provider-expression counterpart to local Sort."
+    /// params:
+    ///   keySelector: The provider expression that selects each sort key.
+    /// typeparams:
+    ///   TKey: The type of the selected sort key.
     public QueryPlan<T> Sort<TKey>(QueryLambda<T, TKey> keySelector) {
         return new QueryPlan<T>(
             "OrderBy", null, this, keySelector, 0u, 0u);
     }
 
-    /// <summary>Provider-expression counterpart to local SortDescending.</summary>
+    /// summary: "Provider-expression counterpart to local SortDescending."
+    /// params:
+    ///   keySelector: The provider expression that selects each sort key.
+    /// typeparams:
+    ///   TKey: The type of the selected sort key.
     public QueryPlan<T> SortDescending<TKey>(
         QueryLambda<T, TKey> keySelector) {
         return new QueryPlan<T>(
             "OrderByDescending", null, this, keySelector, 0u, 0u);
     }
 
-    /// <summary>Provider-expression counterpart to local ThenSort.</summary>
+    /// summary: "Provider-expression counterpart to local ThenSort."
+    /// params:
+    ///   keySelector: The provider expression that selects each secondary sort key.
+    /// typeparams:
+    ///   TKey: The type of the selected sort key.
     public QueryPlan<T> ThenSort<TKey>(QueryLambda<T, TKey> keySelector) {
         return new QueryPlan<T>(
             "ThenOrderBy", null, this, keySelector, 0u, 0u);
     }
 
-    /// <summary>Provider-expression counterpart to local ThenSortDescending.</summary>
+    /// summary: "Provider-expression counterpart to local ThenSortDescending."
+    /// params:
+    ///   keySelector: The provider expression that selects each secondary sort key.
+    /// typeparams:
+    ///   TKey: The type of the selected sort key.
     public QueryPlan<T> ThenSortDescending<TKey>(
         QueryLambda<T, TKey> keySelector) {
         return new QueryPlan<T>(
             "ThenOrderByDescending", null, this, keySelector, 0u, 0u);
     }
 
+    /// summary: Adds a provider operation that skips the requested number of leading elements.
+    /// params:
+    ///   count: The number of elements to skip.
     public QueryPlan<T> Skip(uint count) {
         return new QueryPlan<T>(
             "Skip", null, this, null, count, 0u);
     }
 
+    /// summary: Adds a provider operation that takes at most the requested number of leading elements.
+    /// params:
+    ///   count: The maximum number of elements to take.
     public QueryPlan<T> Take(uint count) {
         return new QueryPlan<T>(
             "Take", null, this, null, count, 0u);
     }
 
+    /// summary: Adds a checked page operation using a zero-based page index.
+    /// params:
+    ///   pageIndex: The zero-based page number.
+    ///   pageSize: The maximum number of elements in the page.
     public QueryPlan<T> Page(uint pageIndex, uint pageSize) {
         if (pageSize != 0u && pageIndex > 4294967295u / pageSize) {
             throw new System.ArgumentOutOfRangeException("pageIndex");
@@ -125,12 +194,15 @@ public final class QueryPlan<T> : IQueryPlanNode {
             "Page", null, this, null, offset, pageSize);
     }
 
-    /// <summary>Creates an external-provider scalar terminal.</summary>
+    /// summary: "Creates an external-provider scalar terminal."
+    /// remarks: This creates a plan node; a provider must execute it to obtain a result.
     public QueryScalarPlan<bool> Any() {
         return new QueryScalarPlan<bool>("Any", this, 0u);
     }
 
-    /// <summary>Creates an external-provider scalar terminal with a predicate.</summary>
+    /// summary: "Creates an external-provider scalar terminal with a predicate."
+    /// params:
+    ///   predicate: The provider expression that selects elements to test.
     public QueryScalarPlan<bool> Any(QueryLambda<T, bool> predicate) {
         if (predicate == null) {
             throw new System.ArgumentNullException("predicate");
@@ -138,12 +210,15 @@ public final class QueryPlan<T> : IQueryPlanNode {
         return Filter(predicate).Any();
     }
 
-    /// <summary>Creates an external-provider scalar terminal.</summary>
+    /// summary: "Creates an external-provider scalar terminal."
+    /// remarks: This creates a plan node; a provider must execute it to obtain a result.
     public QueryScalarPlan<uint> Count() {
         return new QueryScalarPlan<uint>("Count", this, 0u);
     }
 
-    /// <summary>Creates an external-provider scalar terminal with a predicate.</summary>
+    /// summary: "Creates an external-provider scalar terminal with a predicate."
+    /// params:
+    ///   predicate: The provider expression that selects elements to count.
     public QueryScalarPlan<uint> Count(QueryLambda<T, bool> predicate) {
         if (predicate == null) {
             throw new System.ArgumentNullException("predicate");
@@ -151,34 +226,46 @@ public final class QueryPlan<T> : IQueryPlanNode {
         return Filter(predicate).Count();
     }
 
+    /// summary: Creates a provider terminal that returns the first element.
     public QueryScalarPlan<T> First() {
         return new QueryScalarPlan<T>("First", this, 0u);
     }
 
+    /// summary: Creates a provider terminal that returns the first element or its default value.
     public QueryScalarPlan<T> FirstOrDefault() {
         return new QueryScalarPlan<T>("FirstOrDefault", this, 0u);
     }
 
+    /// summary: Creates a provider terminal that returns the last element.
     public QueryScalarPlan<T> Last() {
         return new QueryScalarPlan<T>("Last", this, 0u);
     }
 
+    /// summary: Creates a provider terminal that returns the last element or its default value.
     public QueryScalarPlan<T> LastOrDefault() {
         return new QueryScalarPlan<T>("LastOrDefault", this, 0u);
     }
 
+    /// summary: Creates a provider terminal that requires exactly one element.
     public QueryScalarPlan<T> Single() {
         return new QueryScalarPlan<T>("Single", this, 0u);
     }
 
+    /// summary: Creates a provider terminal that returns the sole element, returns default when empty, and faults when multiple elements exist.
     public QueryScalarPlan<T> SingleOrDefault() {
         return new QueryScalarPlan<T>("SingleOrDefault", this, 0u);
     }
 
+    /// summary: Creates a provider terminal that returns an element at a zero-based index.
+    /// params:
+    ///   index: The zero-based element position.
     public QueryScalarPlan<T> ElementAt(uint index) {
         return new QueryScalarPlan<T>("ElementAt", this, index);
     }
 
+    /// summary: Creates a provider terminal that returns an element at an index or the default value.
+    /// params:
+    ///   index: The zero-based element position.
     public QueryScalarPlan<T> ElementAtOrDefault(uint index) {
         return new QueryScalarPlan<T>("ElementAtOrDefault", this, index);
     }

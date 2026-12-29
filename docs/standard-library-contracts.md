@@ -69,10 +69,46 @@ rules remain experimental.
   constructing a new durable graph synchronously. Runtime barriers still reject
   storing an arena reference into that durable graph. The callback cannot return a
   value; copy or construct the values needed by the durable graph inside it.
-- `Nullable` is a one-pointer value. Its constructor and `Value` setter store a
-  non-owning pointer; compiler-generated lifts call `Nullable<T>.CreateValueStorage`,
-  which allocates a copy of the supplied bytes through `Memory.Alloc`; the payload is
-  traced conservatively with the rest of the managed heap.
+- Current implementation: `Nullable<T>` now has an explicit presence byte and
+  payload pointer under ABI 5. Compiler lowering checks the tag and generated
+  value lifts allocate copied payload storage; GC-aware copies validate the tag
+  and clear absent payloads. The borrowed-pointer constructor and `Value` setter
+  were removed from the public API. The untyped byte-copy helper was replaced
+  by `CreateTypedValueStorage`, which copies according to `TypeInfo`, and value
+  unboxing now uses that typed helper.
+  Compiler-bound `Nullable<T>.Value` reads now use
+  `cxcore_System_Nullable_GetValueChecked`, which receives the nullable value
+  by address; absence raises
+  `InvalidOperationException` before the payload is accessed. Native callers
+  that call the generic `Value` accessor receive the erased payload pointer in
+  the ABI return cell; the accessor performs the same checked extraction.
+  Native callers that construct wrappers must use the typed storage helpers
+  and set the tag only after storage is ready. `cx_nullable_assign` snapshots
+  the source tag and payload before clearing the destination, so self-assignment
+  preserves a present value and absent assignment clears the payload. GC-aware
+  nullable value copies use the same source-snapshot rule before resetting the
+  destination tag. The full contract is specified in
+  [`null-safety-design.md`](../../cxc/docs/null-safety-design.md).
+  Generated nullable delegate stores call the GC-aware
+  `cx_nullable_assign_delegate` helper; its exported prototype is declared in
+  `cxruntime.h` so generated module C sees the pointer-sized return type.
+- Compiler safe casts between nullable managed references use a runtime adapter
+  that preserves absence and failed-cast state, carries class identity, and
+  copies interface values into owned GC-aware storage. Nullable-to-value safe
+  unboxing returns an absent wrapper for an absent source or a type mismatch.
+  Object boxing and safe unboxing preserve the three nested optional states in
+  the native compiler fixture across Windows x86/x64 and Linux x64 GCC/Clang,
+  static/shared. Reflection conversion, cross-module boundaries, and broader
+  nullable conformance still require coverage.
+- Reflection invocation adapts parameters declared as closed `Nullable<T>` by
+  converting boxed `T` values or a null object slot into a boxed nullable
+  wrapper before invoking the generated method. Nonnullable parameters still
+  reject null object slots, and `TypeInfo.ConvertValue` rejects null for
+  nonnullable targets. Reflected non-void results, including value, nullable,
+  class, interface, and delegate results, are checked before returning to CX;
+  constructors must also return their created instance. Void calls may return an
+  absent result. Nested generic and cross-module nullable reflection
+  behavior still needs runtime conformance coverage.
 - `Object` initializes its runtime vtable. Ordinary objects leave `_box` null;
   boxed value objects use it to retain their managed box header and payload.
   No finalizers run. The non-moving collector may retain unreachable blocks when stale
@@ -92,6 +128,10 @@ rules remain experimental.
   equal byte sequences compare equal and produce the same hash. `ToString()` returns
   the same string instance. String constructors initialize the `String` vtable after
   the base `Object` constructor initializes the base object state.
+- `String` implements `IEnumerable<char>`. Its enumerator yields the same Unicode
+  scalar positions exposed by `Length` and `Item`, retains the source string while
+  active, clears that reference on `Dispose`, and rejects `MoveNext` after disposal.
+  `Current` is valid only after a successful move and before exhaustion or disposal.
 - `String <`, `<=`, `>`, and `>=` compare UTF-8 byte sequences lexicographically.
   For valid UTF-8, this gives Unicode scalar value ordering. A null string sorts
   before a non-null string when the comparison is made through typed string values.
@@ -105,10 +145,14 @@ rules remain experimental.
 - `Char` is a Unicode scalar value in a 32-bit integer. `Char.NumBytes` returns its
   UTF-8 encoded width, or `-1` for a surrogate or value above U+10FFFF. Current
   `IsDigit`, `IsLetter`, case conversion, and whitespace helpers are ASCII-only.
-- `Console.Read(length)` reads at most `length` bytes. `ReadLine()` reads through a
-  newline or EOF and grows its buffer as needed. Both return a heap-allocated String
-  object with heap-allocated contents; those allocations are traced. Callers may
-  release them with `Memory.Free` when no live reference can use them. `Console.Write`
+- `Console.Read(length)` reads at most `length` bytes and returns `string?`:
+  length zero returns a present empty string, EOF before any requested bytes is
+  absent, and one or more bytes returns a present string. `ReadLine()` reads
+  through a newline or EOF and grows its buffer as needed. EOF before any
+  characters is absent, an empty line terminated by a newline is a present empty
+  string, and EOF after characters returns the final present line. Non-empty
+  contents are heap allocated and traced. Callers may release heap-backed results
+  with `Memory.Free` when no live reference can use them. `Console.Write`
   writes the stored UTF-8 bytes
   unchanged and returns the number of bytes written.
 
@@ -150,6 +194,15 @@ and does not retain it. Compatible reference conversions may return the same
 object, so the result keeps the input's lifetime; numeric conversions allocate
 a boxed value in the active allocation context. The annotation permits a
 scoped input to be converted, but does not make the returned object durable.
+
+`TypeInfo.GetFields()` returns copied field names and type descriptors. A
+`FieldInfo.Type` is present for CX-managed fields, including closed generic
+fields. It is absent for native-layout fields because their descriptor is a
+`cx_native_value_layout`, not a CX `TypeInfo`. Missing or malformed metadata for
+a managed field throws `InvalidOperationException`; callers must check
+`FieldInfo.Type` before inspecting the descriptor. This contract changes the
+`FieldInfo` layout in CXCore ABI 5, so CXCore and dependent modules/packages must
+be rebuilt together.
 
 ## UUID generation
 
@@ -277,8 +330,9 @@ are preserved. String.ToWideString and the Object.ToString override on WideStrin
 transcode explicitly, without normalization or implicit conversion. Malformed UTF-8
 or unpaired UTF-16 throws EncodingException with a byte/unit Position.
 
-System.Interop.NativeBuffer owns malloc storage. AllocateAligned takes a power-of-two
-alignment for stronger SDK layouts. FromUtf8/FromUtf16 copy input with optional
+System.Interop.NativeBuffer owns malloc storage. Allocate and AllocateAligned throw
+OutOfMemoryException when native storage allocation fails, allowing CX `finally`
+cleanup to run. AllocateAligned takes a power-of-two alignment for stronger SDK layouts. FromUtf8/FromUtf16 copy input with optional
 termination; ByteLength includes that terminator. ToUtf8String/ToWideString copy
 explicit output lengths without scanning for zero. Dispose is explicit/idempotent;
 never dispose while native code retains Data. SDK objects and buffers require their
@@ -293,3 +347,23 @@ survives close, and late callbacks receive their configured failure result. Smal
 context tombstones stay until process exit; managed payloads are freed on close.
 Callbacks catch CX exceptions before foreign frames and restore native TLS state.
 See [native-interop-design.md](native-interop-design.md) for ABI and lifetime rules.
+
+The nullable-lift emitter uses a dedicated GC-aware interface storage helper when an open generic interface signature has no closed TypeInfo descriptor; it validates the interface pair and retains owner through the normal interface-reference barrier.
+
+When nullable GC copying encounters a constructed descriptor without an inline generic-argument array, it resolves arguments through the owning module registry; unresolved/open layouts fail fast instead of guessing a payload layout.
+
+The GC interface-reference barrier rejects partial instance/vtable pairs and orphan owners while preserving the all-zero clear value. A nullable interface marked present must contain a nonzero instance/vtable pair at payload creation and GC copy.
+
+Dictionary<TKey,TValue> uses nullable private key/value capacity slots. Active entries are checked before extraction; removal and clear mark the slots absent to release references held beyond the logical count. Its enumerator retains nullable storage and reads only initialized entries.
+
+Dictionary<TKey,TValue> rejects null keys before invoking either its configured comparer or the default hash path; null is not a key value for the non-null TKey : class contract.
+
+List<T> uses nullable private capacity slots and checked extraction for active values. Remove and clear mark the slot absent to release retained references; public snapshots contain only active, checked non-null values.
+
+Collection enumerators clear cached current values after exhaustion/disposal and throw `InvalidOperationException` when `Current` is read before a successful move or after the current value is invalidated. ArrayEnumerator releases its backing array on disposal. Query enumerators keep their explicit `_hasCurrent` state tag and clear the private cached value when that state is invalidated. FileLinesEnumerator and DirectoryEntriesEnumerator store `Current` as `string?` plus an explicit validity tag, so an empty line is distinct from the absent state and no placeholder/default string escapes. DirectoryEnumerator applies the same validity tag to its internal name and metadata accessors; a successful native move establishes the tag before managed code reads them.
+
+Async query enumerators with a cached current value clear that private slot as DisposeAsync starts, before pending/upstream disposal completes.
+
+Async query enumerators also clear the cached current slot at the start of each MoveNextAsync, before opening or advancing the source.
+
+`Console.Read(length)` and `Console.ReadLine()` return nullable strings so EOF is distinct from valid empty input. A zero-length read is present and empty; a positive-length read that encounters EOF before receiving bytes is absent. `ReadLine` returns a present empty string for a newline-terminated empty line, a present final partial line at EOF, and absent only when EOF occurs before any line characters.

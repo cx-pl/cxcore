@@ -4,7 +4,9 @@ namespace System.Interop;
 
 // Marks a pointer-returning boundary whose result remains valid independently
 // of the current CX allocation arena and all borrowed call arguments.
+/// summary: "Marks a native function whose returned pointer outlives the current arena and borrowed arguments."
 @AnnotationUsage(targets = "function")
 public final class DurablePointerReturn : System.Annotation {
+    /// summary: "Creates the durable pointer return annotation."
     public constructor() {}
 }

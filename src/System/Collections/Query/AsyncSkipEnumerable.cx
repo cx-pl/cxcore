@@ -2,7 +2,8 @@ import System.Collections;
 import System.Threading.Tasks;
 
 namespace System.Collections.Query;
-/// <summary>A replayable asynchronous Skip query.</summary>
+/// summary: "A replayable asynchronous Skip query."
+/// typeparams: { T: "The source and result element type." }
 public final class AsyncSkipEnumerable<T> : IAsyncEnumerable<T> {
     private IAsyncEnumerable<T> _source;
     private uint _count;
@@ -12,6 +13,9 @@ public final class AsyncSkipEnumerable<T> : IAsyncEnumerable<T> {
         _count = count;
     }
 
+    /// summary: "Creates an asynchronous enumerator that skips the configured prefix."
+    /// params: { cancellationToken: "The token passed to the source enumerator." }
+    /// returns: "An asynchronous enumerator over values after the skipped prefix."
     public IAsyncEnumerator<T> GetAsyncEnumerator(
         CancellationToken cancellationToken) {
         return new AsyncSkipEnumerator<T>(

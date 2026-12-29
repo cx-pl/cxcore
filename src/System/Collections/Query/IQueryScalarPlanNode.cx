@@ -2,9 +2,12 @@ import System.Collections;
 import System.Threading.Tasks;
 
 namespace System.Collections.Query;
-/// <summary>Non-generic view of a scalar provider terminal.</summary>
+/// summary: "Non-generic view of a scalar provider terminal."
 public interface IQueryScalarPlanNode {
+    /// summary: "Gets the scalar terminal represented by this node."
     public string Kind { const get; }
-    public IQueryPlanNode Source { const get; }
+    /// summary: "Gets the source plan for the scalar terminal, when available."
+    public IQueryPlanNode? Source { const get; }
+    /// summary: "Gets the zero-based position used by a positional terminal."
     public uint Index { const get; }
 }

@@ -1,20 +1,29 @@
 namespace System.Reflection;
 
-/// An annotation application; reading metadata does not construct annotation objects.
+/// summary: "An annotation application; reading metadata does not construct annotation objects."
 public struct AnnotationInfo {
+    /// summary: "Gets the type that declares the annotated member."
     public const TypeInfo DeclaringType;
+    /// summary: "Gets the index of the annotated function in its declaring type."
     public const int FunctionIndex;
+    /// summary: "Gets the annotated parameter index, or the sentinel for a non-parameter target."
     public const int ParameterIndex;
+    /// summary: "Gets the annotation target kind."
     public const string Target;
+    /// summary: "Gets the annotated member name."
     public const string MemberName;
+    /// summary: "Gets the annotation type name."
     public const string TypeName;
+    /// summary: "Gets the names of explicitly supplied annotation arguments."
     public const string[] ArgumentNames;
-    /// Bound constant expressions, including constructor defaults.
+    /// summary: "Bound constant expressions, including constructor defaults."
     public const string[] ArgumentExpressions;
-    /// Typed, boxed constant values. Null for legacy format-2 descriptors.
-    public const object[] ArgumentValues;
-    /// Location of the annotation application, or an empty file/zero coordinates.
+    /// summary: "Typed, boxed constant values; null entries represent null constants or unavailable legacy values."
+    public const object?[] ArgumentValues;
+    /// summary: "Location of the annotation application, or an empty file/zero coordinates."
     public const string SourceFile;
+    /// summary: "Gets the source line where the annotation is applied."
     public const uint SourceLine;
+    /// summary: "Gets the source column where the annotation is applied."
     public const uint SourceColumn;
 }

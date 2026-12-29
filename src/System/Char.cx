@@ -1,32 +1,38 @@
 namespace System;
 
+/** summary: Represents one Unicode scalar value. */
 public struct Char {
     private char _value;
 
+    /// summary: Gets whether the value is an ASCII decimal digit from zero through nine.
     public bool IsDigit {
         const get {
             return IsBetween(_value, '0', '9');
         }
     }
 
+    /// summary: Gets whether the value is a lowercase ASCII letter.
     public bool IsLower {
         const get {
             return IsBetween(_value, 'a', 'z');
         }
     }
 
+    /// summary: Gets whether the value is an uppercase ASCII letter.
     public bool IsUpper{
         const get {
             return IsBetween(_value, 'A', 'Z');
         }
     }
 
+    /// summary: Gets whether the value is an ASCII letter.
     public bool IsLetter {
         const get {
             return IsLower || IsUpper;
         }
     }
 
+    /// summary: Gets whether the value is an ASCII space, tab, carriage return, or line feed.
     public bool IsWhiteSpace {
         const get {
             return
@@ -37,20 +43,31 @@ public struct Char {
         }
     }
 
+    /// summary: Gets the UTF-8 encoded byte count, or negative one when the value is not a valid Unicode scalar.
     public int NumBytes {
         extern const get;
     }
 
+    /// summary: Tests whether a character lies within an inclusive character range.
+    /// params:
+    ///   c: Character value to test.
+    ///   min: Inclusive lower bound.
+    ///   max: Inclusive upper bound.
+    /// returns: True when c is greater than or equal to min and less than or equal to max.
     public static bool IsBetween(char c, char min, char max) {
         return c >= min && c <= max;
     }
 
+    /// summary: Converts an uppercase ASCII letter to lowercase.
+    /// returns: The lowercase form for an uppercase ASCII letter; otherwise the original value.
     public char ToLower() const {
         return this.IsUpper
             ? _value + 'a' - 'A'
             : _value;
     }
 
+    /// summary: Converts a lowercase ASCII letter to uppercase.
+    /// returns: The uppercase form for a lowercase ASCII letter; otherwise the original value.
     public char ToUpper() const {
         return this.IsLower
             ? _value + 'A' - 'a'

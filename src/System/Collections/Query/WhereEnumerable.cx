@@ -1,18 +1,29 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>A deferred filter over an enumerable source.</summary>
+/// summary: "A deferred filter over an enumerable source."
+/// typeparams: { T: "The source and result element type." }
 public final class WhereEnumerable<T> : IEnumerable<T> {
     internal IEnumerable<T> Source;
+    internal IIndexedEnumerable<T>? IndexedSource;
     internal delegate(T) => bool Predicate;
 
-    internal constructor(IEnumerable<T> source, delegate(T) => bool predicate) {
+    internal constructor(
+        IEnumerable<T> source,
+        delegate(T) => bool predicate,
+        IIndexedEnumerable<T>? indexedSource) {
         Source = source;
+        IndexedSource = indexedSource;
         Predicate = predicate;
     }
 
+    /// summary: "Creates an enumerator that yields values accepted by the predicate."
     public IEnumerator<T> GetEnumerator() const {
         return new WhereEnumerator<T>(Source.GetEnumerator(), Predicate);
+    }
+
+    internal bool Test(T value) const {
+        return Predicate(value);
     }
 
 }

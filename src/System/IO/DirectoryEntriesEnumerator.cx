@@ -9,7 +9,8 @@ internal final class DirectoryEntriesEnumerator : System.Collections.IEnumerator
     private bool _started;
     private bool _finished;
     private bool _disposed;
-    private string _current;
+    private string? _current;
+    private bool _hasCurrent;
 
     private static extern bool IsCaseSensitiveNative();
 
@@ -23,9 +24,17 @@ internal final class DirectoryEntriesEnumerator : System.Collections.IEnumerator
         _finished = false;
         _disposed = false;
         _current = null;
+        _hasCurrent = false;
     }
 
-    public string Current { const get { return _current; } }
+    public string Current {
+        const get {
+            if (!_hasCurrent) {
+                throw new System.InvalidOperationException();
+            }
+            return _current.Value;
+        }
+    }
 
     private static char FoldAscii(char value) {
         if (value >= 'a' && value <= 'z') {
@@ -79,11 +88,12 @@ internal final class DirectoryEntriesEnumerator : System.Collections.IEnumerator
         if (_disposed) {
             throw new System.ObjectDisposedException("DirectoryEntriesEnumerator");
         }
+        _hasCurrent = false;
+        _current = null;
         try {
             if (!_started) {
                 _started = true;
                 _directories.Push(new DirectoryEnumerator(_rootPath));
-                _rootPath = null;
             }
             while (_directories.Count != 0u) {
                 DirectoryEnumerator directory = _directories.Peek();
@@ -102,6 +112,7 @@ internal final class DirectoryEntriesEnumerator : System.Collections.IEnumerator
                 if ((_kind == 0 || (_kind == 1 && !isDirectory) ||
                      (_kind == 2 && isDirectory)) && MatchesPattern(name, _pattern)) {
                     _current = fullPath;
+                    _hasCurrent = true;
                     return true;
                 }
             }
@@ -109,7 +120,12 @@ internal final class DirectoryEntriesEnumerator : System.Collections.IEnumerator
             Dispose();
             return false;
         } catch (System.Exception) {
-            Dispose();
+            // Cleanup can fail while reporting a read/enumeration error. Keep
+            // the operation failure primary after attempting every close.
+            try {
+                Dispose();
+            } catch (System.Exception) {
+            }
             throw;
         }
     }
@@ -119,9 +135,23 @@ internal final class DirectoryEntriesEnumerator : System.Collections.IEnumerator
             return;
         }
         _disposed = true;
-        while (_directories.Count != 0u) {
-            _directories.Pop().Dispose();
-        }
+        _hasCurrent = false;
         _current = null;
+        _rootPath = "";
+        _pattern = "";
+        System.Exception? firstException = null;
+        while (_directories.Count != 0u) {
+            DirectoryEnumerator directory = _directories.Pop();
+            try {
+                directory.Dispose();
+            } catch (System.Exception exception) {
+                if (!firstException.HasValue) {
+                    firstException = exception;
+                }
+            }
+        }
+        if (firstException.HasValue) {
+            throw firstException.Value;
+        }
     }
 }

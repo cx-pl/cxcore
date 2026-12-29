@@ -17,6 +17,7 @@ cx_uint cx_interop_last_error(void) { return cx_saved_last_error; }
 cx_int cx_interop_errno(void) { return cx_saved_errno; }
 
 CX_STRING_DEF(cx_native_null_function, "Native function symbol is null");
+CX_STRING_DEF(cx_native_null_result, "A native function returned null for a non-null result.");
 CX_STRING_DEF(cx_native_stack_failure, "Native stack allocation count is invalid or exceeds 1 MiB");
 CX_STRING_DEF(cx_native_argument_parameter, "function");
 CX_STRING_DEF(cx_native_count_parameter, "count");
@@ -27,9 +28,42 @@ void cx_interop_require_function(cx_bool nonnull) {
         struct cxcore_System_ArgumentException *error =
             cx_exception_allocate_durable(cxcore_System_ArgumentException___typeinfo.Size);
         cxcore_System_ArgumentException___constructor__3(
-            error, &cx_native_null_function, &cx_native_argument_parameter);
+            error, cx_nullable_wrap_payload((cx_ptr)&cx_native_null_function),
+            cx_nullable_wrap_payload((cx_ptr)&cx_native_argument_parameter));
         cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
     }
+}
+
+void cx_interop_require_nonnull_argument(cx_bool nonnull) {
+    if (!nonnull) {
+        struct cxcore_System_ArgumentNullException *error =
+            cx_exception_allocate_durable(
+                cxcore_System_ArgumentNullException___typeinfo.Size);
+        cxcore_System_ArgumentNullException___constructor(error);
+        cx_exception_throw((struct cxcore_System_Exception *)error,
+                           __FILE__, __LINE__);
+    }
+}
+
+cx_ptr cx_interop_require_nonnull_result(cx_ptr result) {
+    if (result == CX_NULL) {
+        struct cxcore_System_InvalidOperationException *error =
+            cx_exception_allocate_durable(
+                cxcore_System_InvalidOperationException___typeinfo.Size);
+        cxcore_System_InvalidOperationException___constructor__2(
+            error, cx_nullable_wrap_payload((cx_ptr)&cx_native_null_result));
+        cx_exception_throw((struct cxcore_System_Exception *)error,
+                           __FILE__, __LINE__);
+    }
+    return result;
+}
+
+struct cx_iface_ref cx_interop_require_nonnull_interface_result(
+    struct cx_iface_ref result) {
+    if (result.vtable == CX_NULL || result.instance == CX_NULL) {
+        (void)cx_interop_require_nonnull_result(CX_NULL);
+    }
+    return result;
 }
 
 void cx_interop_symbol_require(const void *symbol, size_t size) {
@@ -70,7 +104,8 @@ cx_ulong cx_interop_stack_size(cx_long count, cx_ulong elementSize) {
             cx_exception_allocate_durable(
                 cxcore_System_ArgumentOutOfRangeException___typeinfo.Size);
         cxcore_System_ArgumentOutOfRangeException___constructor__3(
-            error, &cx_native_stack_failure, &cx_native_count_parameter);
+            error, cx_nullable_wrap_payload((cx_ptr)&cx_native_stack_failure),
+            cx_nullable_wrap_payload((cx_ptr)&cx_native_count_parameter));
         cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
     }
     if (elementSize == 0u) {
@@ -78,7 +113,8 @@ cx_ulong cx_interop_stack_size(cx_long count, cx_ulong elementSize) {
             cx_exception_allocate_durable(
                 cxcore_System_ArgumentOutOfRangeException___typeinfo.Size);
         cxcore_System_ArgumentOutOfRangeException___constructor__3(
-            error, &cx_native_stack_failure, &cx_native_element_size_parameter);
+            error, cx_nullable_wrap_payload((cx_ptr)&cx_native_stack_failure),
+            cx_nullable_wrap_payload((cx_ptr)&cx_native_element_size_parameter));
         cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
     }
     return count == 0 ? 1 : (cx_ulong)count * elementSize;

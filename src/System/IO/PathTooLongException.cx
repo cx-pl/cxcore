@@ -1,15 +1,34 @@
 namespace System.IO;
+/// summary: "Represents a path that exceeds the supported length."
 public class PathTooLongException : IOException {
+    /// summary: "Creates a path-too-long exception with the default message."
     public constructor() : this(null) { }
-    public constructor(const string message)
-        : base(message ?? "The specified path is too long.") { }
-    public constructor(const string message, const System.Exception innerException)
-        : base(message ?? "The specified path is too long.", innerException) { }
-    public constructor(const string message, const string path)
-        : base(message ?? "The specified path is too long.", null,
+    /// summary: "Creates a path-too-long exception with a message."
+    /// params: { message: "The error message, or null to use the default message." }
+    public constructor(const string? message)
+        : base(System.Exception.NormalizeMessage(message, "The specified path is too long.")) { }
+    /// summary: "Creates a path-too-long exception with a message and inner exception."
+    /// params:
+    ///   message: "The error message, or null to use the default message."
+    ///   innerException: "The exception that caused this error, when available."
+    public constructor(const string? message, const System.Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "The specified path is too long."), innerException) { }
+    /// summary: "Creates a path-too-long exception with the affected path."
+    /// params:
+    ///   message: "The error message, or null to use the default message."
+    ///   path: "The path whose length exceeds the supported limit."
+    public constructor(const string? message, const string path)
+        : base(System.Exception.NormalizeMessage(message, "The specified path is too long."), null,
             path, null, 0) { }
-    public constructor(const string message, const string path,
+    /// summary: "Creates a path-too-long exception with operation and native error details."
+    /// params:
+    ///   message: "The error message, or null to use the default message."
+    ///   path: "The path whose length exceeds the supported limit."
+    ///   operation: "The operation that failed, when known."
+    ///   nativeErrorDomain: "The platform or subsystem that produced the native error, when known."
+    ///   nativeErrorCode: "The native error code."
+    public constructor(const string? message, const string path,
         const string operation, const string nativeErrorDomain, int nativeErrorCode)
-        : base(message ?? "The specified path is too long.", operation,
+        : base(System.Exception.NormalizeMessage(message, "The specified path is too long."), operation,
             path, nativeErrorDomain, nativeErrorCode) { }
 }

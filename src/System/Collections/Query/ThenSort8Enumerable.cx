@@ -1,7 +1,17 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>A deferred stable eight-key ordering.</summary>
+/// summary: "A deferred stable eight-key ordering."
+/// typeparams:
+///   T: "The element type in the ordered sequence."
+///   TKey: "The first ordering key type."
+///   TNextKey: "The second ordering key type."
+///   TThirdKey: "The third ordering key type."
+///   TFourthKey: "The fourth ordering key type."
+///   TFifthKey: "The fifth ordering key type."
+///   TSixthKey: "The sixth ordering key type."
+///   TSeventhKey: "The seventh ordering key type."
+///   TEighthKey: "The eighth ordering key type."
 public final class ThenSort8Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey, TFifthKey, TSixthKey, TSeventhKey, TEighthKey>
     : IEnumerable<T> {
     private ThenSort7Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey, TFifthKey, TSixthKey, TSeventhKey> _source;
@@ -20,6 +30,8 @@ public final class ThenSort8Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey,
         _eighthDescending = eighthDescending;
     }
 
+    /// summary: "Creates an enumerator that orders elements by all eight keys."
+    /// returns: "An enumerator over the ordered elements."
     public IEnumerator<T> GetEnumerator() const {
         return new ThenSort8Enumerator<T, TKey, TNextKey, TThirdKey, TFourthKey, TFifthKey, TSixthKey, TSeventhKey, TEighthKey>(
             _source._source._source._source._source,

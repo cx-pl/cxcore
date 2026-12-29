@@ -1,8 +1,16 @@
 namespace System.IO;
+/// summary: "Represents data that does not conform to the expected format."
 public class InvalidDataException : System.Exception {
+    /// summary: "Creates an invalid-data exception with the default message."
     public constructor() : this(null) { }
-    public constructor(const string message)
-        : base(message ?? "The data is invalid.") { }
-    public constructor(const string message, const System.Exception innerException)
-        : base(message ?? "The data is invalid.", innerException) { }
+    /// summary: "Creates an invalid-data exception with a message."
+    /// params: { message: "The error message, or null to use the default message." }
+    public constructor(const string? message)
+        : base(System.Exception.NormalizeMessage(message, "The data is invalid.")) { }
+    /// summary: "Creates an invalid-data exception with a message and inner exception."
+    /// params:
+    ///   message: "The error message, or null to use the default message."
+    ///   innerException: "The exception that caused this error, when available."
+    public constructor(const string? message, const System.Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "The data is invalid."), innerException) { }
 }

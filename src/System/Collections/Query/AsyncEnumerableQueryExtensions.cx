@@ -2,8 +2,15 @@ import System.Collections;
 import System.Threading.Tasks;
 
 namespace System.Collections.Query;
-/// <summary>Deferred, pull-based query operators for async sequences.</summary>
+/// summary: "Deferred, pull-based query operators for async sequences."
+/// typeparams:
+///   T: The element type of the asynchronous source sequence.
 public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
+    /// summary: Projects each asynchronous source element into a result value.
+    /// params:
+    ///   selector: The synchronous projection applied to each element.
+    /// typeparams:
+    ///   TResult: The projected element type.
     public AsyncSelectEnumerable<T, TResult> Map<TResult>(
         delegate(T) => TResult selector) const {
         if (this == null) {
@@ -15,6 +22,11 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
         return new AsyncSelectEnumerable<T, TResult>(this, selector);
     }
 
+    /// summary: Projects each asynchronous source element with an asynchronous selector.
+    /// params:
+    ///   selector: The asynchronous projection applied to each element.
+    /// typeparams:
+    ///   TResult: The projected element type.
     public AsyncMapAsyncEnumerable<T, TResult> MapAsync<TResult>(
         delegate(T) => Task<TResult> selector) const {
         if (this == null) {
@@ -26,6 +38,9 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
         return new AsyncMapAsyncEnumerable<T, TResult>(this, selector);
     }
 
+    /// summary: Returns a deferred sequence containing at most the requested number of leading elements.
+    /// params:
+    ///   count: The maximum number of elements to retain.
     public AsyncTakeEnumerable<T> Take(uint count) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -33,6 +48,9 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
         return new AsyncTakeEnumerable<T>(this, count);
     }
 
+    /// summary: Returns a deferred sequence that skips the requested number of leading elements.
+    /// params:
+    ///   count: The number of elements to skip.
     public AsyncSkipEnumerable<T> Skip(uint count) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -40,7 +58,10 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
         return new AsyncSkipEnumerable<T>(this, count);
     }
 
-    /// <summary>Returns a deferred, checked page of an asynchronous sequence.</summary>
+    /// summary: "Returns a deferred, checked page of an asynchronous sequence."
+    /// params:
+    ///   pageIndex: The zero-based page number.
+    ///   pageSize: The maximum number of elements in each page.
     public AsyncTakeEnumerable<T> Page(
         uint pageIndex,
         uint pageSize) const {
@@ -57,6 +78,9 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
         return this.Skip(offset).Take(pageSize);
     }
 
+    /// summary: Returns a deferred sequence containing elements that satisfy a predicate.
+    /// params:
+    ///   predicate: The synchronous condition tested for each element.
     public AsyncFilterEnumerable<T> Filter(
         delegate(T) => bool predicate) const {
         if (this == null) {
@@ -68,7 +92,9 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
         return new AsyncFilterEnumerable<T>(this, predicate);
     }
 
-    /// <summary>Filters an asynchronous sequence with an awaited predicate.</summary>
+    /// summary: "Filters an asynchronous sequence with an awaited predicate."
+    /// params:
+    ///   predicate: The asynchronous condition tested for each element.
     public AsyncFilterAsyncEnumerable<T> FilterAsync(
         delegate(T) => Task<bool> predicate) const {
         if (this == null) {
@@ -80,17 +106,23 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
         return new AsyncFilterAsyncEnumerable<T>(this, predicate);
     }
 
-    /// <summary>Returns whether this asynchronous sequence has an element.</summary>
+    /// summary: "Returns whether this asynchronous sequence has an element."
+    /// params:
+    ///   cancellationToken: A token that can cancel enumeration.
     public Task<bool> AnyAsync(
         CancellationToken cancellationToken) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
         }
         return new AsyncAnyOperation<T, uint>(
-            this, null, cancellationToken, null, new Task<bool>()).Start();
+            this, (T value) => true, cancellationToken,
+            new Task<bool>()).Start();
     }
 
-    /// <summary>Returns whether any asynchronous element satisfies the predicate.</summary>
+    /// summary: "Returns whether any asynchronous element satisfies the predicate."
+    /// params:
+    ///   predicate: The synchronous condition tested for each element.
+    ///   cancellationToken: A token that can cancel enumeration.
     public Task<bool> AnyAsync(
         delegate(T) => bool predicate,
         CancellationToken cancellationToken) const {
@@ -101,10 +133,13 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
             throw new System.ArgumentNullException("predicate");
         }
         return new AsyncAnyOperation<T, uint>(
-            this, predicate, cancellationToken, null, new Task<bool>()).Start();
+            this, predicate, cancellationToken, new Task<bool>()).Start();
     }
 
-    /// <summary>Returns whether any asynchronous element matches an awaited predicate.</summary>
+    /// summary: "Returns whether any asynchronous element matches an awaited predicate."
+    /// params:
+    ///   predicate: The asynchronous condition tested for each element.
+    ///   cancellationToken: A token that can cancel enumeration.
     public Task<bool> AnyAsync(
         delegate(T) => Task<bool> predicate,
         CancellationToken cancellationToken) const {
@@ -118,18 +153,23 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
     }
 
 
-    /// <summary>Counts this asynchronous sequence with checked UInt32 arithmetic.</summary>
+    /// summary: "Counts this asynchronous sequence with checked UInt32 arithmetic."
+    /// params:
+    ///   cancellationToken: A token that can cancel enumeration.
     public Task<uint> CountAsync(
         CancellationToken cancellationToken) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
         }
         return new AsyncCountOperation<T, uint>(
-            this, null, cancellationToken, null, 0u,
+            this, (T value) => true, false, cancellationToken, 0u,
             new Task<uint>()).Start();
     }
 
-    /// <summary>Counts asynchronous elements satisfying the predicate.</summary>
+    /// summary: "Counts asynchronous elements satisfying the predicate."
+    /// params:
+    ///   predicate: The synchronous condition tested for each element.
+    ///   cancellationToken: A token that can cancel enumeration.
     public Task<uint> CountAsync(
         delegate(T) => bool predicate,
         CancellationToken cancellationToken) const {
@@ -140,11 +180,14 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
             throw new System.ArgumentNullException("predicate");
         }
         return new AsyncCountOperation<T, uint>(
-            this, predicate, cancellationToken, null, 0u,
+            this, predicate, true, cancellationToken, 0u,
             new Task<uint>()).Start();
     }
 
-    /// <summary>Counts asynchronous elements matching an awaited predicate.</summary>
+    /// summary: "Counts asynchronous elements matching an awaited predicate."
+    /// params:
+    ///   predicate: The asynchronous condition tested for each element.
+    ///   cancellationToken: A token that can cancel enumeration.
     public Task<uint> CountAsync(
         delegate(T) => Task<bool> predicate,
         CancellationToken cancellationToken) const {
@@ -158,17 +201,22 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
     }
 
 
-    /// <summary>Returns the first asynchronous element.</summary>
+    /// summary: "Returns the first asynchronous element."
+    /// params:
+    ///   cancellationToken: A token that can cancel enumeration.
     public Task<T> FirstAsync(CancellationToken cancellationToken) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
         }
         return new AsyncPositionOperation<T, uint>(
-            this, "First", 0u, false, null, cancellationToken, null,
-            false, new Task<T>()).Start();
+            this, "First", 0u, false, (T value) => true, false, cancellationToken,
+            new Task<T>(), null).Start();
     }
 
-    /// <summary>Returns the first asynchronous element matching the predicate.</summary>
+    /// summary: "Returns the first asynchronous element matching the predicate."
+    /// params:
+    ///   predicate: The synchronous condition tested for each element.
+    ///   cancellationToken: A token that can cancel enumeration.
     public Task<T> FirstAsync(
         delegate(T) => bool predicate,
         CancellationToken cancellationToken) const {
@@ -179,11 +227,14 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
             throw new System.ArgumentNullException("predicate");
         }
         return new AsyncPositionOperation<T, uint>(
-            this, "First", 0u, false, predicate, cancellationToken, null,
-            false, new Task<T>()).Start();
+            this, "First", 0u, false, predicate, true, cancellationToken,
+            new Task<T>(), null).Start();
     }
 
-    /// <summary>Returns the first asynchronous element matching an awaited predicate.</summary>
+    /// summary: "Returns the first asynchronous element matching an awaited predicate."
+    /// params:
+    ///   predicate: The asynchronous condition tested for each element.
+    ///   cancellationToken: A token that can cancel enumeration.
     public Task<T> FirstAsync(
         delegate(T) => Task<bool> predicate,
         CancellationToken cancellationToken) const {
@@ -196,19 +247,24 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
         return this.FilterAsync(predicate).FirstAsync(cancellationToken);
     }
 
-    /// <summary>Returns the first asynchronous element or the default value.</summary>
-    public Task<T> FirstOrDefaultAsync(
+    /// summary: "Returns the first asynchronous element or the default value."
+    /// params:
+    ///   cancellationToken: A token that can cancel enumeration.
+    public Task<T?> FirstOrDefaultAsync(
         CancellationToken cancellationToken) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
         }
         return new AsyncPositionOperation<T, uint>(
-            this, "First", 0u, true, null, cancellationToken, null,
-            false, new Task<T>()).Start();
+            this, "First", 0u, true, (T value) => true, false, cancellationToken,
+            null, new Task<T?>()).StartNullable();
     }
 
-    /// <summary>Returns the first matching asynchronous element or the default value.</summary>
-    public Task<T> FirstOrDefaultAsync(
+    /// summary: "Returns the first matching asynchronous element or the default value."
+    /// params:
+    ///   predicate: The synchronous condition tested for each element.
+    ///   cancellationToken: A token that can cancel enumeration.
+    public Task<T?> FirstOrDefaultAsync(
         delegate(T) => bool predicate,
         CancellationToken cancellationToken) const {
         if (this == null) {
@@ -218,12 +274,15 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
             throw new System.ArgumentNullException("predicate");
         }
         return new AsyncPositionOperation<T, uint>(
-            this, "First", 0u, true, predicate, cancellationToken, null,
-            false, new Task<T>()).Start();
+            this, "First", 0u, true, predicate, true, cancellationToken,
+            null, new Task<T?>()).StartNullable();
     }
 
-    /// <summary>Returns the first element matching an awaited predicate or default.</summary>
-    public Task<T> FirstOrDefaultAsync(
+    /// summary: "Returns the first element matching an awaited predicate or default."
+    /// params:
+    ///   predicate: The asynchronous condition tested for each element.
+    ///   cancellationToken: A token that can cancel enumeration.
+    public Task<T?> FirstOrDefaultAsync(
         delegate(T) => Task<bool> predicate,
         CancellationToken cancellationToken) const {
         if (this == null) {
@@ -237,17 +296,22 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
     }
 
 
-    /// <summary>Returns the last asynchronous element.</summary>
+    /// summary: "Returns the last asynchronous element."
+    /// params:
+    ///   cancellationToken: A token that can cancel enumeration.
     public Task<T> LastAsync(CancellationToken cancellationToken) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
         }
         return new AsyncPositionOperation<T, uint>(
-            this, "Last", 0u, false, null, cancellationToken, null,
-            false, new Task<T>()).Start();
+            this, "Last", 0u, false, (T value) => true, false, cancellationToken,
+            new Task<T>(), null).Start();
     }
 
-    /// <summary>Returns the last asynchronous element matching the predicate.</summary>
+    /// summary: "Returns the last asynchronous element matching the predicate."
+    /// params:
+    ///   predicate: The synchronous condition tested for each element.
+    ///   cancellationToken: A token that can cancel enumeration.
     public Task<T> LastAsync(
         delegate(T) => bool predicate,
         CancellationToken cancellationToken) const {
@@ -258,11 +322,14 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
             throw new System.ArgumentNullException("predicate");
         }
         return new AsyncPositionOperation<T, uint>(
-            this, "Last", 0u, false, predicate, cancellationToken, null,
-            false, new Task<T>()).Start();
+            this, "Last", 0u, false, predicate, true, cancellationToken,
+            new Task<T>(), null).Start();
     }
 
-    /// <summary>Returns the last element matching an awaited predicate.</summary>
+    /// summary: "Returns the last element matching an awaited predicate."
+    /// params:
+    ///   predicate: The asynchronous condition tested for each element.
+    ///   cancellationToken: A token that can cancel enumeration.
     public Task<T> LastAsync(
         delegate(T) => Task<bool> predicate,
         CancellationToken cancellationToken) const {
@@ -276,19 +343,24 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
     }
 
 
-    /// <summary>Returns the last asynchronous element or the default value.</summary>
-    public Task<T> LastOrDefaultAsync(
+    /// summary: "Returns the last asynchronous element or the default value."
+    /// params:
+    ///   cancellationToken: A token that can cancel enumeration.
+    public Task<T?> LastOrDefaultAsync(
         CancellationToken cancellationToken) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
         }
         return new AsyncPositionOperation<T, uint>(
-            this, "Last", 0u, true, null, cancellationToken, null,
-            false, new Task<T>()).Start();
+            this, "Last", 0u, true, (T value) => true, false, cancellationToken,
+            null, new Task<T?>()).StartNullable();
     }
 
-    /// <summary>Returns the last matching asynchronous element or the default value.</summary>
-    public Task<T> LastOrDefaultAsync(
+    /// summary: "Returns the last matching asynchronous element or the default value."
+    /// params:
+    ///   predicate: The synchronous condition tested for each element.
+    ///   cancellationToken: A token that can cancel enumeration.
+    public Task<T?> LastOrDefaultAsync(
         delegate(T) => bool predicate,
         CancellationToken cancellationToken) const {
         if (this == null) {
@@ -298,12 +370,15 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
             throw new System.ArgumentNullException("predicate");
         }
         return new AsyncPositionOperation<T, uint>(
-            this, "Last", 0u, true, predicate, cancellationToken, null,
-            false, new Task<T>()).Start();
+            this, "Last", 0u, true, predicate, true, cancellationToken,
+            null, new Task<T?>()).StartNullable();
     }
 
-    /// <summary>Returns the last matching element or default using an awaited predicate.</summary>
-    public Task<T> LastOrDefaultAsync(
+    /// summary: "Returns the last matching element or default using an awaited predicate."
+    /// params:
+    ///   predicate: The asynchronous condition tested for each element.
+    ///   cancellationToken: A token that can cancel enumeration.
+    public Task<T?> LastOrDefaultAsync(
         delegate(T) => Task<bool> predicate,
         CancellationToken cancellationToken) const {
         if (this == null) {
@@ -317,17 +392,24 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
     }
 
 
-    /// <summary>Returns the only asynchronous element.</summary>
+    /// summary: "Returns the only asynchronous element."
+    /// remarks: The task faults when the source is empty or contains more than one element.
+    /// params:
+    ///   cancellationToken: A token that can cancel enumeration.
     public Task<T> SingleAsync(CancellationToken cancellationToken) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
         }
         return new AsyncPositionOperation<T, uint>(
-            this, "Single", 0u, false, null, cancellationToken, null,
-            false, new Task<T>()).Start();
+            this, "Single", 0u, false, (T value) => true, false, cancellationToken,
+            new Task<T>(), null).Start();
     }
 
-    /// <summary>Returns the only asynchronous element matching the predicate.</summary>
+    /// summary: "Returns the only asynchronous element matching the predicate."
+    /// remarks: The task faults when zero or more than one element matches.
+    /// params:
+    ///   predicate: The synchronous condition tested for each element.
+    ///   cancellationToken: A token that can cancel enumeration.
     public Task<T> SingleAsync(
         delegate(T) => bool predicate,
         CancellationToken cancellationToken) const {
@@ -338,11 +420,15 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
             throw new System.ArgumentNullException("predicate");
         }
         return new AsyncPositionOperation<T, uint>(
-            this, "Single", 0u, false, predicate, cancellationToken, null,
-            false, new Task<T>()).Start();
+            this, "Single", 0u, false, predicate, true, cancellationToken,
+            new Task<T>(), null).Start();
     }
 
-    /// <summary>Returns the only element matching an awaited predicate.</summary>
+    /// summary: "Returns the only element matching an awaited predicate."
+    /// remarks: The task faults when zero or more than one element matches.
+    /// params:
+    ///   predicate: The asynchronous condition tested for each element.
+    ///   cancellationToken: A token that can cancel enumeration.
     public Task<T> SingleAsync(
         delegate(T) => Task<bool> predicate,
         CancellationToken cancellationToken) const {
@@ -356,19 +442,26 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
     }
 
 
-    /// <summary>Returns the only asynchronous element or the default value.</summary>
-    public Task<T> SingleOrDefaultAsync(
+    /// summary: "Returns the only asynchronous element or the default value."
+    /// remarks: The task faults when more than one element is present.
+    /// params:
+    ///   cancellationToken: A token that can cancel enumeration.
+    public Task<T?> SingleOrDefaultAsync(
         CancellationToken cancellationToken) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
         }
         return new AsyncPositionOperation<T, uint>(
-            this, "Single", 0u, true, null, cancellationToken, null,
-            false, new Task<T>()).Start();
+            this, "Single", 0u, true, (T value) => true, false, cancellationToken,
+            null, new Task<T?>()).StartNullable();
     }
 
-    /// <summary>Returns the only matching asynchronous element or the default value.</summary>
-    public Task<T> SingleOrDefaultAsync(
+    /// summary: "Returns the only matching asynchronous element or the default value."
+    /// remarks: The task faults when more than one element matches.
+    /// params:
+    ///   predicate: The synchronous condition tested for each element.
+    ///   cancellationToken: A token that can cancel enumeration.
+    public Task<T?> SingleOrDefaultAsync(
         delegate(T) => bool predicate,
         CancellationToken cancellationToken) const {
         if (this == null) {
@@ -378,12 +471,16 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
             throw new System.ArgumentNullException("predicate");
         }
         return new AsyncPositionOperation<T, uint>(
-            this, "Single", 0u, true, predicate, cancellationToken, null,
-            false, new Task<T>()).Start();
+            this, "Single", 0u, true, predicate, true, cancellationToken,
+            null, new Task<T?>()).StartNullable();
     }
 
-    /// <summary>Returns the only matching element or default using an awaited predicate.</summary>
-    public Task<T> SingleOrDefaultAsync(
+    /// summary: "Returns the only matching element or default using an awaited predicate."
+    /// remarks: The task faults when more than one element matches.
+    /// params:
+    ///   predicate: The asynchronous condition tested for each element.
+    ///   cancellationToken: A token that can cancel enumeration.
+    public Task<T?> SingleOrDefaultAsync(
         delegate(T) => Task<bool> predicate,
         CancellationToken cancellationToken) const {
         if (this == null) {
@@ -397,7 +494,10 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
     }
 
 
-    /// <summary>Returns the asynchronous element at the requested zero-based index.</summary>
+    /// summary: "Returns the asynchronous element at the requested zero-based index."
+    /// params:
+    ///   index: The zero-based element position.
+    ///   cancellationToken: A token that can cancel enumeration.
     public Task<T> ElementAtAsync(
         uint index,
         CancellationToken cancellationToken) const {
@@ -405,23 +505,28 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
             throw new System.ArgumentNullException("source");
         }
         return new AsyncPositionOperation<T, uint>(
-            this, "ElementAt", index, false, null, cancellationToken, null,
-            false, new Task<T>()).Start();
+            this, "ElementAt", index, false, (T value) => true, false, cancellationToken,
+            new Task<T>(), null).Start();
     }
 
-    /// <summary>Returns the asynchronous element at the index or the default value.</summary>
-    public Task<T> ElementAtOrDefaultAsync(
+    /// summary: "Returns the asynchronous element at the index or the default value."
+    /// params:
+    ///   index: The zero-based element position.
+    ///   cancellationToken: A token that can cancel enumeration.
+    public Task<T?> ElementAtOrDefaultAsync(
         uint index,
         CancellationToken cancellationToken) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
         }
         return new AsyncPositionOperation<T, uint>(
-            this, "ElementAt", index, true, null, cancellationToken, null,
-            false, new Task<T>()).Start();
+            this, "ElementAt", index, true, (T value) => true, false, cancellationToken,
+            null, new Task<T?>()).StartNullable();
     }
 
-    /// <summary>Materializes this asynchronous sequence as a list.</summary>
+    /// summary: "Materializes this asynchronous sequence as a list."
+    /// params:
+    ///   cancellationToken: A token that can cancel enumeration.
     public Task<List<T>> ToListAsync(
         CancellationToken cancellationToken) const {
         if (this == null) {
@@ -430,12 +535,13 @@ public extension AsyncEnumerableQueryExtensions<T> : IAsyncEnumerable<T> {
         return new AsyncListMaterializer<T, uint>(
             this,
             cancellationToken,
-            null,
             new List<T>(),
             new Task<List<T>>()).Start();
     }
 
-    /// <summary>Materializes this asynchronous sequence as an array.</summary>
+    /// summary: "Materializes this asynchronous sequence as an array."
+    /// params:
+    ///   cancellationToken: A token that can cancel enumeration.
     public Task<T[]> ToArrayAsync(
         CancellationToken cancellationToken) const {
         if (this == null) {

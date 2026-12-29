@@ -1,7 +1,10 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>A deferred indexed map over a concrete list snapshot.</summary>
+/// summary: "A deferred indexed map over a concrete list snapshot."
+/// typeparams:
+///   T: "The source element type."
+///   TResult: "The mapped result type."
 public final class ListMapEnumerable<T, TResult> : IEnumerable<TResult> {
     internal List<T> _source;
     internal delegate(T) => TResult _selector;
@@ -13,11 +16,19 @@ public final class ListMapEnumerable<T, TResult> : IEnumerable<TResult> {
         _selector = selector;
     }
 
+    /// summary: "Creates an enumerator that maps the captured list snapshot."
+    /// returns: "An enumerator over the mapped results."
     public IEnumerator<TResult> GetEnumerator() const {
         return new IndexedMapEnumerator<T, TResult>(
             _source.GetQueryStorage(), _selector, _source.Count);
     }
 
+    /// summary: "Filters mapped list results with a predicate."
+    /// params: { predicate: "Returns true for mapped values to include." }
+    /// returns: "A deferred sequence of mapped values accepted by the predicate."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The sequence or predicate is null.
     public ListMapFilterEnumerable<T, TResult> Filter(
         delegate(TResult) => bool predicate) const {
         if (this == null) {
@@ -29,6 +40,9 @@ public final class ListMapEnumerable<T, TResult> : IEnumerable<TResult> {
         return new ListMapFilterEnumerable<T, TResult>(this, predicate);
     }
 
+    /// summary: "Limits the mapped sequence to a number of elements."
+    /// params: { count: "The maximum number of mapped values to include." }
+    /// returns: "A deferred sequence containing at most count mapped values."
     public ListMapTakeEnumerable<T, TResult> Take(uint count) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -36,6 +50,9 @@ public final class ListMapEnumerable<T, TResult> : IEnumerable<TResult> {
         return new ListMapTakeEnumerable<T, TResult>(this, count);
     }
 
+    /// summary: "Skips a number of mapped values from the beginning."
+    /// params: { count: "The number of mapped values to skip." }
+    /// returns: "A deferred sequence over the remaining mapped values."
     public ListMapSkipEnumerable<T, TResult> Skip(uint count) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");

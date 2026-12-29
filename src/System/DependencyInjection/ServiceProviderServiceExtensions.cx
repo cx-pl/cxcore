@@ -3,41 +3,62 @@ import System;
 import System.Collections;
 
 namespace System.DependencyInjection;
+/// summary: "Provides convenience methods for resolving services from a provider."
 public extension ServiceProviderServiceExtensions : IServiceProvider {
-    public TService GetService<TService>() where TService : class {
+    /// summary: "Resolves a class service, returning null when it is not registered."
+    /// typeparams: { TService: "The class type of the requested service." }
+    /// returns: "The resolved service instance, or null when no registration matches."
+    public TService? GetService<TService>() where TService : class {
         IServiceProvider provider = (IServiceProvider)this;
-        return (TService)provider.GetService(typeof(TService));
+        object? service = provider.GetService(typeof(TService));
+        if (!service.HasValue) { return null; }
+        return (TService)service.Value;
     }
 
+    /// summary: "Resolves a required class service."
+    /// typeparams: { TService: "The class type of the requested service." }
+    /// returns: "The resolved service instance."
+    /// exceptions:
+    ///   - type: System.DependencyInjection.ServiceResolutionException
+    ///     when: The service is not registered or cannot be resolved.
     public TService GetRequiredService<TService>() where TService : class {
         IServiceProvider provider = (IServiceProvider)this;
         return (TService)provider.GetRequiredService(typeof(TService));
     }
 
+    /// summary: "Resolves a required service by runtime type."
+    /// params: { serviceType: "The runtime type of the requested service." }
+    /// returns: "The resolved service instance."
+    /// exceptions:
+    ///   - type: System.DependencyInjection.ServiceResolutionException
+    ///     when: The service is not registered or cannot be resolved.
     public object GetRequiredService(TypeInfo serviceType) {
         IServiceProvider provider = (IServiceProvider)this;
-        object service = provider.GetService(serviceType);
-        if (service == null) {
+        object? service = provider.GetService(serviceType);
+        if (!service.HasValue) {
             StringBuilder message = new StringBuilder();
             message.Append("No service is registered for '");
             message.Append(serviceType.Name);
             message.Append("'.");
             throw new ServiceResolutionException(message.ToString());
         }
-        return service;
+        return service.Value;
     }
 
+    /// summary: "Resolves all registered services for a class type."
+    /// typeparams: { TService: "The class type of the requested services." }
+    /// returns: "The resolved services in provider registration order."
     public IEnumerable<TService> GetServices<TService>() where TService : class {
         List<object> services;
         IServiceProvider serviceProvider = (IServiceProvider)this;
-        ServiceProvider provider = serviceProvider as ServiceProvider;
-        if (provider != null) {
-            services = provider.GetServices(typeof(TService));
+        ServiceProvider? provider = serviceProvider as ServiceProvider;
+        if (provider.HasValue) {
+            services = provider.Value.GetServices(typeof(TService));
         } else {
             services = new List<object>();
-            object service = serviceProvider.GetService(typeof(TService));
-            if (service != null) {
-                services.Add(service);
+            object? service = serviceProvider.GetService(typeof(TService));
+            if (service.HasValue) {
+                services.Add(service.Value);
             }
         }
         List<TService> result = new List<TService>();
@@ -47,6 +68,8 @@ public extension ServiceProviderServiceExtensions : IServiceProvider {
         return result;
     }
 
+    /// summary: "Creates a child scope from the provider."
+    /// returns: "A scope with independently scoped service instances."
     public IServiceScope CreateScope() {
         IServiceScopeFactory factory = (IServiceScopeFactory)(IServiceProvider)this;
         return factory.CreateScope();

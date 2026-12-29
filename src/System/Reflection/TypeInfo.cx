@@ -1,44 +1,124 @@
 import System.Interop;
 
 namespace System.Reflection;
+/// summary: Describes a managed type and provides checked reflection operations for its metadata.
 public struct TypeInfo {
+    /// summary: Gets the stable hash used to identify this runtime type.
     public const ulong Hash;
+    /// summary: Gets the flags describing this type's kind and modifiers.
     public const uint Flags;
+    /// summary: Gets the managed size of this type in bytes.
     public const uint Size;
+    /// summary: Gets the simple type name.
     public const string Name;
+    /// summary: Gets the namespace containing the type.
     public const string Namespace;
+    /// summary: Gets the generic parameter or argument type metadata.
     public const TypeInfo[] GenericParams;
+    /// summary: Gets the base type metadata, or null when the type has no base type.
     public const TypeInfo? BaseType;
+    /// summary: Gets the interface metadata declared by this type.
     public const TypeInfo[] Interfaces;
+    /// summary: Gets the number of generic parameters declared by the type.
     public const uint GenericArity;
+    /// summary: Gets the statically emitted field metadata for this type.
     public const FieldInfo[] Fields;
+    /// summary: Gets the statically emitted function metadata for this type.
     public const FunctionInfo[] Functions;
     private ptr RuntimeTypeInfo;
     private ptr _module;
 
-    /// Module defining this type, including the definition of a constructed generic type.
+    /// summary: "Module defining this type, including the definition of a constructed generic type."
     @NoEscape public extern ModuleInfo GetModule() const;
 
+    /// summary: Reports whether values of the source type can be assigned to this type.
+    /// params:
+    ///   source: The candidate source type.
     @NoEscape public extern bool IsAssignableFrom(const TypeInfo source) const;
+    /// summary: Reports whether an object is an instance of this type.
+    /// params:
+    ///   value: The object to inspect.
+    @NoEscape public extern bool IsInstanceOf(const object value) const;
+    /// summary: Reports whether another type has the same runtime type identity.
+    /// params:
+    ///   other: The type to compare with this type.
     @NoEscape public extern bool IsSameType(const TypeInfo other) const;
+    /// summary: Reports whether a source type appears in this type's base-type chain.
+    /// params:
+    ///   source: The type to search for in the base-type chain.
     @NoEscape public extern bool IsInBaseTypeChain(const TypeInfo source) const;
+    /// summary: "Throws InvalidOperationException if reflected interface metadata is malformed."
+    /// params:
+    ///   typeHash: The runtime type hash of the interface to find.
     @NoEscape public extern bool HasRuntimeInterface(ulong typeHash) const;
-    @NoEscape public extern object CreateInstance() const;
-    public extern object CreateInstance(const object[] arguments) const;
-    public extern object Invoke(object target, const string name, const object[] arguments) const;
+    /// summary: Creates an instance using the type's parameterless constructor.
+    @NoEscape public extern object? CreateInstance() const;
+    /// summary: Creates an instance by invoking a constructor with supplied arguments.
+    /// params:
+    ///   arguments: The values passed to the selected constructor.
+    public extern object? CreateInstance(const object[] arguments) const;
+    /// summary: Finds and invokes a function by name with the supplied target and arguments.
+    /// params:
+    ///   target: The instance receiving the call, or null for a static function.
+    ///   name: The function name to resolve.
+    ///   arguments: The values passed to the function.
+    public extern object? Invoke(object? target, const string name, const object[] arguments) const;
+    /// summary: Gets function metadata at the requested index.
+    /// params:
+    ///   index: The zero-based function metadata index.
     @NoEscape public extern FunctionInfo GetFunction(uint index) const;
+    /// summary: "Returns the function name without resolving its parameter or return type metadata."
+    /// params:
+    ///   index: The zero-based function metadata index.
+    @NoEscape public extern string GetFunctionName(uint index) const;
+    /// summary: Reports whether the function at the index has an available reflection invoker.
+    /// params:
+    ///   index: The zero-based function metadata index.
     @NoEscape public extern bool CanInvokeFunction(uint index) const;
-    public extern object InvokeFunction(object target, uint index, const object[] arguments) const;
-    /// Converts compatible references or numeric constants, checking target ranges.
+    /// summary: Invokes the function at an index with the supplied target and arguments.
+    /// params:
+    ///   target: The instance receiving the call, or null for a static function.
+    ///   index: The zero-based function metadata index.
+    ///   arguments: The values passed to the function.
+    public extern object? InvokeFunction(object? target, uint index, const object[] arguments) const;
+    /// summary: "Converts compatible references or numeric constants, checking target ranges."
+    /// params:
+    ///   value: The value to convert to this reflected type.
     @NoEscape
     public extern object ConvertValue(object value) const;
+    /// summary: Gets the number of function metadata entries.
     @NoEscape public extern uint GetFunctionCount() const;
+    /// summary: "Throws InvalidOperationException if reflected interface metadata is malformed."
+    /// remarks: Returns a copied array of the runtime interface metadata.
     @NoEscape public extern TypeInfo[] GetInterfaces() const;
+    /// summary: "Returns copied field metadata. Generic nullable payload types are resolved\nfrom this constructed type's generic arguments. Throws\nInvalidOperationException if reflected field metadata is malformed."
+    @NoEscape public extern FieldInfo[] GetFields() const;
+    /// summary: Gets the flags recorded for a function metadata entry.
+    /// params:
+    ///   functionIndex: The zero-based function metadata index.
     @NoEscape public extern uint GetFunctionFlags(uint functionIndex) const;
+    /// summary: Gets the number of parameters recorded for a function.
+    /// params:
+    ///   functionIndex: The zero-based function metadata index.
     @NoEscape public extern uint GetFunctionParameterCount(uint functionIndex) const;
+    /// summary: Gets the reflected type of a function parameter.
+    /// params:
+    ///   functionIndex: The zero-based function metadata index.
+    ///   parameterIndex: The zero-based parameter index.
     @NoEscape public extern TypeInfo GetFunctionParameterType(uint functionIndex, uint parameterIndex) const;
+    /// summary: Gets the element type of a supported enumerable type.
     @NoEscape public extern TypeInfo GetEnumerableElementType() const;
+    /// summary: Reports whether an object implements the runtime service-sequence shape for this type.
+    /// params:
+    ///   value: The object to inspect.
     @NoEscape public extern bool IsServiceSequence(object value) const;
+    /// summary: Creates a collection of this type from a compatible service sequence.
+    /// params:
+    ///   value: The service sequence whose elements are copied into a collection.
     public extern object CreateCollectionFromSequence(object value) const;
-    public extern object InvokeConstructor(uint functionIndex, const object[] arguments) const;
+    /// summary: Invokes the constructor represented by a function metadata index.
+    /// params:
+    ///   functionIndex: The zero-based constructor function index.
+    ///   arguments: The values passed to the constructor.
+    public extern object? InvokeConstructor(uint functionIndex, const object[] arguments) const;
 }

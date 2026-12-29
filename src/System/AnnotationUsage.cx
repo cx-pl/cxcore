@@ -1,6 +1,12 @@
 namespace System;
 
+/// summary: "Describes which declaration targets and repetition rules an annotation supports."
 public final class AnnotationUsage : Annotation {
+    /// summary: "Creates annotation usage metadata."
+    /// params:
+    ///   targets: Comma-separated declaration targets that may use the annotation.
+    ///   repeatable: Whether a declaration may apply the annotation more than once.
+    ///   variadic: Whether the annotation accepts a variable number of arguments.
     public extern constructor(
         string targets = "class,function,constructor,field,property,enum,delegate,parameter,return",
         bool repeatable = false,

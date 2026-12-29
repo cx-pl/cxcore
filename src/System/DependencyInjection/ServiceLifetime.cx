@@ -1,3 +1,11 @@
 namespace System.DependencyInjection;
 
-public enum ServiceLifetime { Transient, Scoped, Singleton }
+/// summary: "Specifies how long a service instance is retained by a provider."
+public enum ServiceLifetime {
+    /// summary: "A new instance is created for each resolution."
+    Transient,
+    /// summary: "One instance is reused within the current scope."
+    Scoped,
+    /// summary: "One instance is reused for the provider's lifetime."
+    Singleton
+}

@@ -1,5 +1,9 @@
 namespace System.IO;
 
+/// summary: "Reads UTF-8 text from a readable stream using a buffered decoder."
+/// remarks: |
+///   A leading UTF-8 byte order mark is skipped. Disposing the reader also
+///   disposes its stream unless leaveOpen was set to true.
 public class StreamReader : TextReader {
     private Stream _stream;
     private bool _leaveOpen;
@@ -12,8 +16,24 @@ public class StreamReader : TextReader {
     private int _prefetched;
     private bool _disposed;
 
+    /// summary: "Creates a reader that owns the supplied stream."
+    /// params: { stream: "The readable stream containing UTF-8 text." }
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The stream is null.
+    ///   - type: System.ArgumentException
+    ///     when: The stream does not support reading.
     public constructor(Stream stream) : this(stream, false) { }
 
+    /// summary: "Creates a reader over a stream with optional stream ownership."
+    /// params:
+    ///   stream: "The readable stream containing UTF-8 text."
+    ///   leaveOpen: "True to keep the stream open when the reader is disposed."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The stream is null.
+    ///   - type: System.ArgumentException
+    ///     when: The stream does not support reading.
     public constructor(Stream stream, bool leaveOpen) {
         if (stream == null) {
             throw new System.ArgumentNullException("stream");
@@ -23,7 +43,7 @@ public class StreamReader : TextReader {
         }
         _stream = stream;
         _leaveOpen = leaveOpen;
-        _buffer = new byte[4096u];
+        _buffer = new byte[4096u](index => default);
         _bufferOffset = 0u;
         _bufferCount = 0u;
         _bytePosition = 0u;
@@ -33,6 +53,7 @@ public class StreamReader : TextReader {
         _disposed = false;
     }
 
+    /// summary: "Gets the stream from which bytes are read."
     public Stream BaseStream { const get { return _stream; } }
 
     private void EnsureOpen() {
@@ -112,6 +133,13 @@ public class StreamReader : TextReader {
         }
     }
 
+    /// summary: "Reads the next Unicode scalar value, or returns -1 at the end."
+    /// returns: "The decoded character value, or -1 when no character remains."
+    /// exceptions:
+    ///   - type: System.EncodingException
+    ///     when: The input contains an invalid or incomplete UTF-8 sequence.
+    ///   - type: System.ObjectDisposedException
+    ///     when: The reader has been disposed.
     public override int Read() {
         EnsureOpen();
         InitializeDecoder();
@@ -122,15 +150,15 @@ public class StreamReader : TextReader {
         return DecodeScalar();
     }
 
+    /// summary: "Disposes the reader and, unless leaveOpen is true, its stream."
     public override void Dispose() {
         if (_disposed) {
             return;
         }
         _disposed = true;
-        _buffer = null;
         if (!_leaveOpen) {
             _stream.Dispose();
         }
-        _stream = null;
     }
 }
+

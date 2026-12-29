@@ -1,11 +1,26 @@
 namespace System;
 
+/** summary: Reports malformed or invalid text encoding data. */
 public class EncodingException : Exception {
     private uint _position;
+    /// summary: Gets the text position associated with the encoding error.
     public uint Position { extern const get; }
+    /// summary: Creates an encoding exception with the default message and position zero.
     public extern constructor();
+    /// summary: Creates an encoding exception for an invalid sequence at a position.
+    /// params: { position: Position of the invalid encoding data. }
     public extern constructor(uint position);
-    public extern constructor(const string message);
-    public extern constructor(const string message, const Exception innerException);
-    public extern constructor(const string message, uint position);
+    /// summary: Creates an encoding exception with a message.
+    /// params: { message: Description of the encoding error; null selects the default message. }
+    public extern constructor(const string? message);
+    /// summary: Creates an encoding exception with a message and inner cause.
+    /// params:
+    ///   message: Description of the encoding error; null selects the default message.
+    ///   innerException: Exception that caused this error, when available.
+    public extern constructor(const string? message, const Exception? innerException);
+    /// summary: Creates an encoding exception with a message and error position.
+    /// params:
+    ///   message: Description of the encoding error; null selects the default message.
+    ///   position: Position of the invalid encoding data.
+    public extern constructor(const string? message, uint position);
 }

@@ -1,4 +1,6 @@
 namespace System.Collections;
+/// summary: "Provides an asynchronous enumerator over a sequence of values."
+/// typeparams: { T: "The element type produced by the sequence." }
 public interface IAsyncEnumerable<T> {
     IAsyncEnumerator<T> GetAsyncEnumerator(
         System.Threading.Tasks.CancellationToken cancellationToken);

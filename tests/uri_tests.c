@@ -386,6 +386,31 @@ static int parse_hex_range(char *text, uint32_t *start, uint32_t *end) {
     return 1;
 }
 
+static FILE *open_binary_file(const char *path) {
+#if defined(_MSC_VER)
+    FILE *file = NULL;
+    if (fopen_s(&file, path, "rb") != 0) return NULL;
+    return file;
+#else
+    return fopen(path, "rb");
+#endif
+}
+
+static char *next_delimited_field(char **remaining, char delimiter) {
+    char *field;
+    char *separator;
+    if (remaining == NULL || *remaining == NULL) return NULL;
+    field = *remaining;
+    separator = strchr(field, delimiter);
+    if (separator == NULL) {
+        *remaining = NULL;
+    } else {
+        *separator = '\0';
+        *remaining = separator + 1u;
+    }
+    return field;
+}
+
 static int run_idna_leading_mark_properties(const char *unicode_data_path,
     const char *mapping_table_path) {
     const size_t scalar_count = 0x110000u;
@@ -413,7 +438,7 @@ static int run_idna_leading_mark_properties(const char *unicode_data_path,
         failures += 1u;
         goto cleanup;
     }
-    unicode_data = fopen(unicode_data_path, "rb");
+    unicode_data = open_binary_file(unicode_data_path);
     if (unicode_data == NULL) {
         fprintf(stderr, "Could not open UnicodeData file: %s\n",
             unicode_data_path);
@@ -421,9 +446,10 @@ static int run_idna_leading_mark_properties(const char *unicode_data_path,
         goto cleanup;
     }
     while (fgets(line, sizeof(line), unicode_data) != NULL) {
-        char *scalar_text = strtok(line, ";");
-        char *name = strtok(NULL, ";");
-        char *category = strtok(NULL, ";");
+        char *remaining = line;
+        char *scalar_text = next_delimited_field(&remaining, ';');
+        char *name = next_delimited_field(&remaining, ';');
+        char *category = next_delimited_field(&remaining, ';');
         char *end;
         unsigned long scalar;
         if (scalar_text == NULL || name == NULL || category == NULL) {
@@ -460,7 +486,7 @@ static int run_idna_leading_mark_properties(const char *unicode_data_path,
         goto cleanup;
     }
 
-    mapping_table = fopen(mapping_table_path, "rb");
+    mapping_table = open_binary_file(mapping_table_path);
     if (mapping_table == NULL) {
         fprintf(stderr, "Could not open IDNA mapping table: %s\n",
             mapping_table_path);
@@ -469,6 +495,7 @@ static int run_idna_leading_mark_properties(const char *unicode_data_path,
     }
     while (fgets(line, sizeof(line), mapping_table) != NULL) {
         char *comment = strchr(line, '#');
+        char *remaining = line;
         char *range_text;
         char *status_text;
         char *mapping_text;
@@ -481,9 +508,9 @@ static int run_idna_leading_mark_properties(const char *unicode_data_path,
             mapping_version_found = 1;
         if (comment != NULL) *comment = '\0';
         if (strspn(line, " \t\r\n") == strlen(line)) continue;
-        range_text = strtok(line, ";");
-        status_text = strtok(NULL, ";");
-        mapping_text = strtok(NULL, ";");
+        range_text = next_delimited_field(&remaining, ';');
+        status_text = next_delimited_field(&remaining, ';');
+        mapping_text = next_delimited_field(&remaining, ';');
         if (range_text == NULL) continue;
         while (*range_text == ' ' || *range_text == '\t') range_text += 1u;
         cursor = range_text + strlen(range_text);
@@ -614,7 +641,7 @@ static int run_idna_leading_mark_properties(const char *unicode_data_path,
             ignored_checked, mapped_nonmark_checked);
         failures += 1u;
     }
-    mapping_table = fopen(mapping_table_path, "rb");
+    mapping_table = open_binary_file(mapping_table_path);
     if (mapping_table == NULL) {
         fprintf(stderr, "Could not reopen IDNA mapping table: %s\n",
             mapping_table_path);
@@ -623,6 +650,7 @@ static int run_idna_leading_mark_properties(const char *unicode_data_path,
     }
     while (fgets(line, sizeof(line), mapping_table) != NULL) {
         char *comment = strchr(line, '#');
+        char *remaining = line;
         char *range_text;
         char *status_text;
         char *mapping_text;
@@ -632,9 +660,9 @@ static int run_idna_leading_mark_properties(const char *unicode_data_path,
         uint8_t status;
         if (comment != NULL) *comment = '\0';
         if (strspn(line, " \t\r\n") == strlen(line)) continue;
-        range_text = strtok(line, ";");
-        status_text = strtok(NULL, ";");
-        mapping_text = strtok(NULL, ";");
+        range_text = next_delimited_field(&remaining, ';');
+        status_text = next_delimited_field(&remaining, ';');
+        mapping_text = next_delimited_field(&remaining, ';');
         if (range_text == NULL || status_text == NULL) continue;
         while (*range_text == ' ' || *range_text == '\t') range_text += 1u;
         cursor = range_text + strlen(range_text);
@@ -798,7 +826,7 @@ cleanup:
 }
 
 static int run_idna_conformance(const char *path) {
-    FILE *input = fopen(path, "rb");
+    FILE *input = open_binary_file(path);
     char line[4096];
     int version_found = 0;
     size_t line_number = 0u;

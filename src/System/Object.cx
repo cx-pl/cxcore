@@ -1,14 +1,33 @@
 namespace System;
 
+/**
+ * summary: Provides the base runtime identity and behavior of managed objects.
+ * remarks: The default equality and hash-code behavior uses object identity; derived types may override it.
+ */
 public class Object {
     private ptr _box;
 
+    /// summary: Gets runtime type information for this object.
     public TypeInfo Type { extern const get; }
+    /// summary: Gets the runtime type name as a string.
     public virtual extern string ToString() const;
-    public virtual extern bool Equals(object other) const;
+    /// summary: Tests equality with another object using this type's equality behavior.
+    /// params: { other: Object to compare with this value. }
+    /// returns: True when the values are equal according to this object's implementation.
+    public virtual extern bool Equals(object? other) const;
+    /// summary: Gets a hash code for this object.
     public virtual extern int GetHashCode() const;
-    public static extern bool ReferenceEquals(object left, object right);
+    /// summary: Tests whether two object references identify the same object.
+    /// params:
+    ///   left: First reference to compare.
+    ///   right: Second reference to compare.
+    /// returns: True when both references point to the same object or are both null.
+    public static extern bool ReferenceEquals(object? left, object? right);
+    /// summary: Gets a hash code derived from an object's identity.
+    /// params: { value: Object whose identity is hashed. }
+    /// returns: An identity-based hash code that does not use an overridden GetHashCode method.
     public static extern int IdentityHashCode(object value);
 
+    /// summary: Creates a base object and initializes its runtime type information.
     public extern constructor();
 }

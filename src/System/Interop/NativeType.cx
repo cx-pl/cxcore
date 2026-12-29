@@ -1,6 +1,15 @@
 namespace System.Interop;
 
+/// summary: "Describes the native representation of an interop type."
 public final class NativeType : System.Annotation {
+    /// summary: "Specifies the native name, header, and layout metadata for a type."
+    /// params:
+    ///   name: "The native type name."
+    ///   header: "The header that declares the native type, when required."
+    ///   opaque: "Whether the native type has an opaque representation to CX."
+    ///   kind: "The native layout kind, such as a record."
+    ///   size: "The declared native size in bytes, when known."
+    ///   alignment: "The declared native alignment in bytes, when known."
     public extern constructor(string name, string header = "", bool opaque = false,
         string kind = "record", int size = 0, int alignment = 0);
 }

@@ -1,6 +1,10 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "A deferred mapped list query that skips projected values by index."
+/// typeparams:
+///   T: The list element type.
+///   TResult: The projected result type.
 public final class ListMapSkipEnumerable<T, TResult> : IEnumerable<TResult> {
     private ListMapEnumerable<T, TResult> _source;
     private uint _skip;
@@ -10,12 +14,16 @@ public final class ListMapSkipEnumerable<T, TResult> : IEnumerable<TResult> {
         _skip = skip;
     }
 
+    /// summary: "Creates an enumerator over mapped values after the skipped prefix."
     public IEnumerator<TResult> GetEnumerator() const {
         return new IndexedMapSkipTakeEnumerator<T, TResult>(
             _source._source.GetQueryStorage(), _source._selector,
-            _source._source.Count, _skip, 4294967295u);
+            _skip, 4294967295u);
     }
 
+    /// summary: "Limits the remaining mapped sequence to a number of values."
+    /// params: { count: "The maximum number of values to include." }
+    /// returns: "A deferred mapped sequence with skip and take limits applied."
     public ListMapSkipTakeEnumerable<T, TResult> Take(uint count) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");

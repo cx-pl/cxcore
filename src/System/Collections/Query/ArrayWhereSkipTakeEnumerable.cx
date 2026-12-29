@@ -1,6 +1,8 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "A deferred array filter query with skip and take limits."
+/// typeparams: { T: "The array element type." }
 public final class ArrayWhereSkipTakeEnumerable<T> : IEnumerable<T> {
     private ArrayWhereSkipEnumerable<T> _source;
     private uint _count;
@@ -10,9 +12,10 @@ public final class ArrayWhereSkipTakeEnumerable<T> : IEnumerable<T> {
         _count = count;
     }
 
+    /// summary: "Creates an enumerator over matching array values after the skipped prefix."
     public IEnumerator<T> GetEnumerator() const {
         return new IndexedWhereTakeEnumerator<T>(
             _source._source._source, _source._source._predicate,
-            _source._source._source.Length, _source._skip, _count);
+            _source._skip, _count);
     }
 }

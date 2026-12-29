@@ -134,8 +134,10 @@ reject a durable object that points back into temporary arena storage.
 The [arena scopes example](../examples/arena-scopes) demonstrates scalar and array
 copies and a type-specific graph clone. `CloneContext` provides an identity-based
 source-to-copy map so a graph copier can preserve aliases and cycles. Its
-default limits are 65,536 copied objects and a depth of 1,024; the constructor
-can specify smaller or larger positive bounds.
+default limits are 65,536 copied objects and a depth of 128. The depth limit is
+capped at 128 so recursive generated copiers reject excessive graphs before
+they can exhaust the native thread stack. The constructor can specify smaller
+positive depth bounds and larger object bounds.
 
 Register a copy before following graph links when the copy policy permits
 cycles. Constructor-bound cycles are rejected when construction cannot register

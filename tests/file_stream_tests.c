@@ -44,6 +44,25 @@ extern void cx_memory_test_set_blocking_callback_hook(
     stream_test_hook hook, void *context);
 extern size_t cx_memory_test_collection_count_get(void);
 
+#if defined(_WIN32)
+static wchar_t *copy_wide_string_for_windows_api(
+    const struct cxcore_System_WideString *value) {
+    cx_uint length = cxcore_System_WideString_Length___const_get(value);
+    wchar_t *copy;
+    if ((size_t)length > SIZE_MAX / sizeof(*copy) - 1u ||
+        (length != 0u && value->_data == NULL)) {
+        return NULL;
+    }
+    copy = (wchar_t *)malloc(((size_t)length + 1u) * sizeof(*copy));
+    if (copy == NULL) return NULL;
+    if (length != 0u) {
+        memcpy(copy, value->_data, (size_t)length * sizeof(*copy));
+    }
+    copy[length] = L'\0';
+    return copy;
+}
+#endif
+
 typedef struct blocking_io_context {
     stream_test_flag entered;
     stream_test_flag collected;
@@ -181,12 +200,21 @@ static void expect_io_exception_metadata(
         const struct cxcore_System_String *actualPath;
         const struct cxcore_System_String *operation;
         const struct cxcore_System_String *domain;
+        struct cxcore_System_Nullable nullablePath;
+        struct cxcore_System_Nullable nullableOperation;
+        struct cxcore_System_Nullable nullableDomain;
         size_t operationLength = strlen(expectedOperation);
         cx_exception_pop(&frame);
         assert(CX_GET_TYPEINFO(error).Hash == expectedType->Hash);
-        actualPath = cxcore_System_IO_IOException_Path___const_get(ioError);
-        operation = cxcore_System_IO_IOException_Operation___const_get(ioError);
-        domain = cxcore_System_IO_IOException_NativeErrorDomain___const_get(ioError);
+        nullablePath = cxcore_System_IO_IOException_Path___const_get(ioError);
+        nullableOperation = cxcore_System_IO_IOException_Operation___const_get(ioError);
+        nullableDomain = cxcore_System_IO_IOException_NativeErrorDomain___const_get(ioError);
+        actualPath = (const struct cxcore_System_String *)
+            cxcore_System_Nullable_GetValueChecked(&nullablePath, __FILE__, __LINE__);
+        operation = (const struct cxcore_System_String *)
+            cxcore_System_Nullable_GetValueChecked(&nullableOperation, __FILE__, __LINE__);
+        domain = (const struct cxcore_System_String *)
+            cxcore_System_Nullable_GetValueChecked(&nullableDomain, __FILE__, __LINE__);
         assert(actualPath != CX_NULL && expectedPath != CX_NULL);
         assert(actualPath->_length == expectedPath->_length);
         assert(memcmp(actualPath->_data, expectedPath->_data,
@@ -230,6 +258,7 @@ static int expect_windows_acl_denial(
     const struct cxcore_System_Reflection_TypeInfo *expectedType) {
     struct cxcore_System_WideString *widePath =
         cxcore_System_String_ToWideString(path);
+    wchar_t *nativePath = copy_wide_string_for_windows_api(widePath);
     HANDLE token = NULL;
     BYTE *tokenBuffer = NULL;
     DWORD tokenBytes = 0;
@@ -242,6 +271,11 @@ static int expect_windows_acl_denial(
     int updated = 0;
     int exercised = 0;
     int matched = 0;
+
+    if (nativePath == NULL) {
+        skipError = ERROR_NOT_ENOUGH_MEMORY;
+        goto cleanup;
+    }
 
     if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &token)) {
         skipError = GetLastError();
@@ -260,7 +294,7 @@ static int expect_windows_acl_denial(
         skipError = GetLastError();
         goto cleanup;
     }
-    result = GetNamedSecurityInfoW((LPWSTR)widePath->_data, SE_FILE_OBJECT,
+    result = GetNamedSecurityInfoW(nativePath, SE_FILE_OBJECT,
         DACL_SECURITY_INFORMATION, NULL, NULL, &originalDacl, NULL,
         &securityDescriptor);
     if (result != ERROR_SUCCESS) {
@@ -279,7 +313,7 @@ static int expect_windows_acl_denial(
         skipError = result;
         goto cleanup;
     }
-    result = SetNamedSecurityInfoW((LPWSTR)widePath->_data, SE_FILE_OBJECT,
+    result = SetNamedSecurityInfoW(nativePath, SE_FILE_OBJECT,
         DACL_SECURITY_INFORMATION, NULL, NULL, deniedDacl, NULL);
     if (result != ERROR_SUCCESS) {
         skipError = result;
@@ -295,7 +329,7 @@ static int expect_windows_acl_denial(
 
 cleanup:
     if (updated) {
-        result = SetNamedSecurityInfoW((LPWSTR)widePath->_data, SE_FILE_OBJECT,
+        result = SetNamedSecurityInfoW(nativePath, SE_FILE_OBJECT,
             DACL_SECURITY_INFORMATION, NULL, NULL, originalDacl, NULL);
         assert(result == ERROR_SUCCESS);
     }
@@ -305,6 +339,7 @@ cleanup:
     }
     if (deniedDacl != NULL) LocalFree(deniedDacl);
     if (securityDescriptor != NULL) LocalFree(securityDescriptor);
+    free(nativePath);
     free(tokenBuffer);
     if (token != NULL) CloseHandle(token);
     if (exercised) assert(matched && "Windows ACL denial returned wrong result");
@@ -690,9 +725,12 @@ int main(void) {
 #if defined(_WIN32)
     struct cxcore_System_WideString *widePath =
         cxcore_System_String_ToWideString(path);
-    shrinkContext.file = CreateFileW((LPCWSTR)widePath->_data, GENERIC_WRITE,
+    wchar_t *nativePath = copy_wide_string_for_windows_api(widePath);
+    assert(nativePath != NULL);
+    shrinkContext.file = CreateFileW(nativePath, GENERIC_WRITE,
         FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL,
         OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    free(nativePath);
     assert(shrinkContext.file != INVALID_HANDLE_VALUE);
 #else
     char *nativePath = (char *)malloc((size_t)path->_length + 1u);
@@ -733,9 +771,12 @@ int main(void) {
     shrink_read_context growthContext = {0};
 #if defined(_WIN32)
     widePath = cxcore_System_String_ToWideString(path);
-    growthContext.file = CreateFileW((LPCWSTR)widePath->_data, GENERIC_WRITE,
+    nativePath = copy_wide_string_for_windows_api(widePath);
+    assert(nativePath != NULL);
+    growthContext.file = CreateFileW(nativePath, GENERIC_WRITE,
         FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL,
         OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    free(nativePath);
     assert(growthContext.file != INVALID_HANDLE_VALUE);
 #else
     nativePath = (char *)malloc((size_t)path->_length + 1u);

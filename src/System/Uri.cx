@@ -1,7 +1,9 @@
 namespace System;
 
-// Generic URI reference with hierarchical and opaque absolute forms, plus
-// HTTP/HTTPS default-port handling. Unicode DNS labels are encoded as Punycode.
+/// summary: Represents a relative or absolute URI reference.
+/// remarks: |
+///   Absolute references may be hierarchical or opaque. Unicode DNS labels are
+///   encoded as Punycode, and HTTP and HTTPS have default ports.
 public final class Uri : Object {
     private string _originalString;
     private string _scheme;
@@ -16,28 +18,49 @@ public final class Uri : Object {
     private bool _isOpaqueUri;
     private bool _isIpv6Literal;
 
+    /// summary: Gets the exact text supplied when this URI was created.
     public string OriginalString { const get { return _originalString; } }
+    /// summary: Gets whether this URI reference has a scheme.
     public bool IsAbsoluteUri { const get { return _isAbsoluteUri; } }
+    /// summary: Gets whether this absolute URI uses an opaque form.
     public bool IsOpaqueUri { const get { return _isOpaqueUri; } }
+    /// summary: Gets the opaque part of an absolute opaque URI.
+    /// remarks: Throws InvalidOperationException when this URI is relative or hierarchical.
     public string OpaquePart { const get { EnsureOpaque(); return _opaquePart; } }
+    /// summary: Gets the lowercase scheme of an absolute URI.
+    /// remarks: Throws InvalidOperationException when this URI is relative.
     public string Scheme { const get { EnsureAbsolute(); return _scheme; } }
+    /// summary: Gets the user-information component of an absolute hierarchical URI.
+    /// remarks: Throws InvalidOperationException when this URI is relative or opaque.
     public string UserInfo { const get { EnsureHierarchical(); return _userInfo; } }
+    /// summary: Gets the host component of an absolute hierarchical URI.
+    /// remarks: Unicode DNS labels are represented as Punycode. Throws InvalidOperationException when this URI is relative or opaque.
     public string Host { const get { EnsureHierarchical(); return _host; } }
+    /// summary: Gets the escaped and normalized path of an absolute hierarchical URI.
+    /// remarks: Throws InvalidOperationException when this URI is relative or opaque.
     public string AbsolutePath { const get { EnsureHierarchical(); return _path; } }
+    /// summary: Gets the escaped query component, including its leading question mark when present.
     public string Query { const get { return _query; } }
+    /// summary: Gets the escaped fragment component, including its leading number sign when present.
     public string Fragment { const get { return _fragment; } }
+    /// summary: Gets the effective port of an absolute hierarchical URI.
+    /// remarks: Returns an explicit port when present or the default for HTTP and HTTPS; other schemes without an explicit port return negative one. Throws InvalidOperationException when this URI is relative or opaque.
     public int Port {
         const get {
             EnsureHierarchical();
             return _explicitPort >= 0 ? _explicitPort : DefaultPort(_scheme);
         }
     }
+    /// summary: Gets whether the URI has no explicit port or uses its scheme's default port.
+    /// remarks: Throws InvalidOperationException when this URI is relative or opaque.
     public bool IsDefaultPort {
         const get {
             EnsureHierarchical();
             return _explicitPort < 0 || _explicitPort == DefaultPort(_scheme);
         }
     }
+    /// summary: Gets the serialized absolute form of this URI.
+    /// remarks: Throws InvalidOperationException when this URI is relative.
     public string AbsoluteUri {
         const get {
             EnsureAbsolute();
@@ -45,6 +68,14 @@ public final class Uri : Object {
         }
     }
 
+    /// summary: Parses a URI reference.
+    /// params:
+    ///   uriString: The non-empty relative or absolute reference to parse.
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The input is null.
+    ///   - type: System.ArgumentException
+    ///     when: The input is empty or has invalid URI syntax.
     public constructor(string uriString) {
         if (uriString == null) throw new ArgumentNullException("uriString");
         if (uriString.Length == 0u) {
@@ -65,6 +96,15 @@ public final class Uri : Object {
         Parse(uriString);
     }
 
+    /// summary: Resolves a relative URI reference against an absolute base URI.
+    /// params:
+    ///   baseUri: Absolute hierarchical URI used as the resolution base.
+    ///   relativeUri: Relative or absolute URI reference to resolve.
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: Either argument is null.
+    ///   - type: System.ArgumentException
+    ///     when: The base URI is relative or opaque, or the reference has invalid URI syntax.
     public constructor(Uri baseUri, string relativeUri)
         : this(ResolveReference(baseUri, relativeUri)) { }
 
@@ -215,20 +255,20 @@ public final class Uri : Object {
         }
         bool hasEscapedUnicode = HasPercentEncodedNonAscii(rawHost);
         if (hasUnicode || hasEscapedUnicode) {
-            string mappedHost = MapIdnaMappings(UnescapeDataString(rawHost));
+            string? mappedHost = MapIdnaMappings(UnescapeDataString(rawHost));
             if (mappedHost == null) {
                 throw new ArgumentException(
                     "The internationalized host contains a disallowed code point.",
                     "uriString");
             }
-            _host = ToAsciiHost(mappedHost);
+            _host = ToAsciiHost(mappedHost.Value);
         } else {
             ValidateRegName(rawHost);
             _host = NormalizeAsciiIdnLabels(NormalizeAsciiHost(rawHost));
         }
     }
 
-    private static extern string MapIdnaMappings(string host);
+    private static extern string? MapIdnaMappings(string host);
 
     private static string NormalizeAsciiIdnLabels(string host) {
         StringBuilder result = new StringBuilder(host.Length);
@@ -345,8 +385,12 @@ public final class Uri : Object {
         }
 
         string payload = Slice(label, 4u, label.Length - 4u);
-        string decoded = MapIdnaMappings(DecodePunycodeLabel(payload));
-        string canonical = PunycodeLabel(decoded);
+        string? decoded = MapIdnaMappings(DecodePunycodeLabel(payload));
+        if (decoded == null) {
+            throw new ArgumentException(
+                "The URI contains an invalid Punycode host label.", "uriString");
+        }
+        string canonical = PunycodeLabel(decoded.Value);
         if (!EqualsAsciiIgnoreCase(canonical, label)) {
             throw new ArgumentException("The URI contains a non-canonical Punycode host label.", "uriString");
         }
@@ -364,7 +408,7 @@ public final class Uri : Object {
     }
 
     private static string DecodePunycodeLabel(string payload) {
-        uint[] points = new uint[payload.Length];
+        uint[] points = new uint[payload.Length](index => default);
         uint pointCount = 0u;
         uint delimiter = FindLastChar(payload, '-', 0u, payload.Length);
         uint index = 0u;
@@ -534,7 +578,7 @@ public final class Uri : Object {
     }
 
     private static string PunycodeLabel(string label) {
-        uint[] points = new uint[label.Length];
+        uint[] points = new uint[label.Length](index => default);
         uint pointCount = 0u;
         uint basicCount = 0u;
         ValidateIdnLabelHyphens(label);
@@ -779,6 +823,8 @@ public final class Uri : Object {
         }
     }
 
+    /// summary: Serializes this URI reference to text.
+    /// returns: The original URI components in their normalized and escaped form.
     public override string ToString() const {
         StringBuilder result = new StringBuilder();
         if (!_isAbsoluteUri) {
@@ -800,12 +846,21 @@ public final class Uri : Object {
         return result.ToString();
     }
 
+    /// summary: Gets the default port for a supported scheme.
+    /// params: { scheme: URI scheme to inspect. }
+    /// returns: Port 80 for HTTP, port 443 for HTTPS, or negative one when no default is defined.
     public static int DefaultPort(string scheme) {
         if (scheme == "http") return 80;
         if (scheme == "https") return 443;
         return -1;
     }
 
+    /// summary: Escapes a string for use as URI data.
+    /// params: { value: Text to escape. }
+    /// returns: Text with characters outside the unreserved set percent-encoded as UTF-8 bytes.
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The input is null.
     public static string EscapeDataString(string value) {
         if (value == null) throw new ArgumentNullException("value");
         StringBuilder result = new StringBuilder();
@@ -815,11 +870,27 @@ public final class Uri : Object {
         return result.ToString();
     }
 
+    /// summary: Escapes characters that are not valid in a URI reference while preserving reserved delimiters.
+    /// params: { value: URI reference text to escape. }
+    /// returns: Escaped URI reference text.
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The input is null.
+    ///   - type: System.ArgumentException
+    ///     when: The input contains an invalid percent escape.
     public static string EscapeUriString(string value) {
         if (value == null) throw new ArgumentNullException("value");
         return EscapeComponent(value, 4u);
     }
 
+    /// summary: Decodes percent-encoded UTF-8 data in a string.
+    /// params: { value: Text containing percent-encoded data. }
+    /// returns: Text with valid percent-encoded UTF-8 sequences decoded.
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The input is null.
+    ///   - type: System.ArgumentException
+    ///     when: A percent escape is malformed or the encoded bytes are not valid UTF-8.
     public static string UnescapeDataString(string value) {
         if (value == null) throw new ArgumentNullException("value");
         StringBuilder result = new StringBuilder();
@@ -944,7 +1015,7 @@ public final class Uri : Object {
     }
 
     private static string NormalizePath(string path) {
-        string[] segments = new string[path.Length + 1u];
+        string[] segments = new string[path.Length + 1u](index => "");
         uint segmentCount = 0u;
         uint index = 1u;
         bool trailingSlash = path.Length == 1u || path.Item[path.Length - 1u] == '/';
@@ -1122,3 +1193,4 @@ public final class Uri : Object {
         return value >= 'A' && value <= 'Z' ? value + ('a' - 'A') : value;
     }
 }
+

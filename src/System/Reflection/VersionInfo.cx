@@ -1,10 +1,21 @@
 namespace System.Reflection;
 
+/// summary: "Stores the four numeric components of a module version."
 public struct VersionInfo {
+    /// summary: "Gets the major version component."
     public const int Major;
+    /// summary: "Gets the minor version component."
     public const int Minor;
+    /// summary: "Gets the patch version component."
     public const int Patch;
+    /// summary: "Gets the revision version component."
     public const int Revision;
 
+    /// summary: "Creates version metadata with optional minor, patch, and revision components."
+    /// params:
+    ///   major: "The major version component."
+    ///   minor: "The minor version component, defaulting to zero."
+    ///   patch: "The patch version component, defaulting to zero."
+    ///   revision: "The revision version component, defaulting to zero."
     public extern constructor(int major, int minor = 0, int patch = 0, int revision = 0);
 }

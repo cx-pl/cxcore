@@ -1,3 +1,17 @@
 namespace System.IO;
 
-public enum FileMode { CreateNew, Create, Open, OpenOrCreate, Truncate, Append }
+/// summary: "Specifies how a file is opened or created."
+public enum FileMode {
+    /// summary: "Creates a new file and fails if it already exists."
+    CreateNew,
+    /// summary: "Creates a new file or replaces an existing file."
+    Create,
+    /// summary: "Opens an existing file."
+    Open,
+    /// summary: "Opens an existing file or creates a new file."
+    OpenOrCreate,
+    /// summary: "Opens an existing file and truncates it to zero length."
+    Truncate,
+    /// summary: "Opens or creates a file for writing at its end."
+    Append
+}

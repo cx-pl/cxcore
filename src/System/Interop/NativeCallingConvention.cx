@@ -1,2 +1,12 @@
 namespace System.Interop;
-public enum NativeCallingConvention { PlatformDefault, Cdecl, Stdcall, Winapi }
+/// summary: "Calling convention used when invoking a native function."
+public enum NativeCallingConvention {
+    /// summary: "Uses the platform's default native calling convention."
+    PlatformDefault,
+    /// summary: "Uses the C calling convention."
+    Cdecl,
+    /// summary: "Uses the standard Windows calling convention."
+    Stdcall,
+    /// summary: "Uses the Windows API calling convention."
+    Winapi
+}

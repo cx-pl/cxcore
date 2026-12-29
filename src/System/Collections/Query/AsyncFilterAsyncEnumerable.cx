@@ -2,7 +2,8 @@ import System.Collections;
 import System.Threading.Tasks;
 
 namespace System.Collections.Query;
-/// <summary>A replayable asynchronous filter with an awaited predicate.</summary>
+/// summary: "A replayable asynchronous filter with an awaited predicate."
+/// typeparams: { T: "The source and result element type." }
 public final class AsyncFilterAsyncEnumerable<T> : IAsyncEnumerable<T> {
     private IAsyncEnumerable<T> _source;
     private delegate(T) => Task<bool> _predicate;
@@ -14,6 +15,9 @@ public final class AsyncFilterAsyncEnumerable<T> : IAsyncEnumerable<T> {
         _predicate = predicate;
     }
 
+    /// summary: "Creates an asynchronous enumerator that awaits the predicate for each source value."
+    /// params: { cancellationToken: "The token passed to the source enumerator." }
+    /// returns: "An asynchronous enumerator over values accepted by the predicate."
     public IAsyncEnumerator<T> GetAsyncEnumerator(
         CancellationToken cancellationToken) {
         return new AsyncFilterAsyncEnumerator<T>(

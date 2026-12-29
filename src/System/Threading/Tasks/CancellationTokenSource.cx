@@ -1,6 +1,7 @@
 import System;
 
 namespace System.Threading.Tasks;
+/// summary: "Creates a cancellation token and invokes registered callbacks when canceled."
 public final class CancellationTokenSource {
     private bool _isCancellationRequested;
     private CancellationCallback[] _callbacks;
@@ -9,12 +10,21 @@ public final class CancellationTokenSource {
     private uint _callbackCount;
     private uint _nextCallbackId;
 
+    private static void NoopCancellationCallback() {
+    }
+
+    /// summary: "Gets whether cancellation has been requested."
     public bool IsCancellationRequested {
         const get => _isCancellationRequested;
     }
 
+    /// summary: "Gets the cancellation token associated with this source."
     public CancellationToken Token { const get => new CancellationToken(this); }
 
+    /// summary: "Registers a callback to run when cancellation is requested."
+    /// params: { callback: "The callback invoked by Cancel." }
+    /// returns: "A registration that can unregister the callback before cancellation."
+    /// remarks: "If cancellation has already been requested, callback runs immediately."
     public CancellationTokenRegistration Register(delegate() => void callback) {
         if (_isCancellationRequested) {
             callback();
@@ -29,23 +39,23 @@ public final class CancellationTokenSource {
         if (_nextCallbackId == 0u) {
             _nextCallbackId = 1u;
         }
-        CancellationCallback[] callbacks = null;
-        uint[] callbackIds = null;
-        ptr[] callbackArenas = null;
+        CancellationCallback[] callbacks = new CancellationCallback[0u](index => NoopCancellationCallback);
+        uint[] callbackIds = new uint[0u](index => default);
+        ptr[] callbackArenas = new ptr[0u](index => default);
         bool registered = false;
         try {
             TaskRuntime.WithDurable(() => {
-                callbacks = new CancellationCallback[_callbackCount + 1u];
-                callbackIds = new uint[_callbackCount + 1u];
-                callbackArenas = new ptr[_callbackCount + 1u];
+                callbacks = new CancellationCallback[_callbackCount + 1u](index => NoopCancellationCallback);
+                callbackIds = new uint[_callbackCount + 1u](index => default);
+                callbackArenas = new ptr[_callbackCount + 1u](index => default);
                 for (uint index = 0u; index < _callbackCount; index += 1u) {
                     TaskRuntime.StoreCancellationCallback(
-                        callbacks, index, _callbacks[index], _callbackArenas[index]);
+                        callbacks, index, true, _callbacks[index], _callbackArenas[index]);
                     callbackIds[index] = _callbackIds[index];
                     callbackArenas[index] = _callbackArenas[index];
                 }
                 TaskRuntime.StoreCancellationCallback(
-                    callbacks, _callbackCount, callback, callbackArena);
+                    callbacks, _callbackCount, true, callback, callbackArena);
                 callbackIds[_callbackCount] = registrationId;
                 callbackArenas[_callbackCount] = callbackArena;
                 _callbacks = callbacks;
@@ -72,20 +82,20 @@ public final class CancellationTokenSource {
             }
             ptr callbackArena = _callbackArenas[index];
             TaskRuntime.StoreCancellationCallback(
-                _callbacks, index, null, callbackArena);
+                _callbacks, index, false, _callbacks[index], callbackArena);
             if (callbackArena != null) {
                 TaskRuntime.ReleaseCancellationCallbackArena(callbackArena);
             }
             for (uint next = index + 1u; next < _callbackCount; next += 1u) {
                 TaskRuntime.StoreCancellationCallback(
-                    _callbacks, next - 1u, _callbacks[next],
+                    _callbacks, next - 1u, true, _callbacks[next],
                     _callbackArenas[next]);
                 _callbackIds[next - 1u] = _callbackIds[next];
                 _callbackArenas[next - 1u] = _callbackArenas[next];
             }
             uint last = _callbackCount - 1u;
             TaskRuntime.StoreCancellationCallback(
-                _callbacks, last, null, _callbackArenas[last]);
+                _callbacks, last, false, _callbacks[last], _callbackArenas[last]);
             _callbackIds[last] = 0u;
             _callbackArenas[last] = null;
             _callbackCount -= 1u;
@@ -93,6 +103,10 @@ public final class CancellationTokenSource {
         }
     }
 
+    /// summary: "Requests cancellation and invokes all registered callbacks."
+    /// exceptions:
+    ///   - type: System.Exception
+    ///     when: One or more callbacks throw; all registered callbacks are still invoked and the first exception is rethrown.
     public void Cancel() {
         if (_isCancellationRequested) {
             return;
@@ -101,11 +115,8 @@ public final class CancellationTokenSource {
         CancellationCallback[] callbacks = _callbacks;
         ptr[] callbackArenas = _callbackArenas;
         uint callbackCount = _callbackCount;
-        _callbacks = null;
-        _callbackIds = null;
-        _callbackArenas = null;
         _callbackCount = 0u;
-        Exception firstException = null;
+        Exception? firstException = null;
         for (uint index = 0u; index < callbackCount; index += 1u) {
             try {
                 if (callbacks[index] != null) {
@@ -113,30 +124,32 @@ public final class CancellationTokenSource {
                         callbacks[index], callbackArenas[index]);
                 }
             } catch (Exception exception) {
-                if (firstException == null) {
+                if (!firstException.HasValue) {
                     firstException = exception;
                 }
             } finally {
                 ptr callbackArena = callbackArenas[index];
                 TaskRuntime.StoreCancellationCallback(
-                    callbacks, index, null, callbackArena);
+                    callbacks, index, false, callbacks[index], callbackArena);
                 callbackArenas[index] = null;
                 if (callbackArena != null) {
                     TaskRuntime.ReleaseCancellationCallbackArena(callbackArena);
                 }
             }
         }
-        if (firstException != null) {
-            throw firstException;
+        if (firstException.HasValue) {
+            throw firstException.Value;
         }
     }
 
+    /// summary: "Creates a cancellation source with no cancellation request."
     public constructor() {
         _isCancellationRequested = false;
-        _callbacks = new CancellationCallback[0u];
-        _callbackIds = new uint[0u];
-        _callbackArenas = new ptr[0u];
+        _callbacks = new CancellationCallback[0u](index => NoopCancellationCallback);
+        _callbackIds = new uint[0u](index => default);
+        _callbackArenas = new ptr[0u](index => default);
         _callbackCount = 0u;
         _nextCallbackId = 1u;
     }
 }
+

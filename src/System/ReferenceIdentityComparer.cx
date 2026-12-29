@@ -1,10 +1,19 @@
 namespace System;
 
+/** summary: Compares objects by reference identity rather than value equality. */
 public final class ReferenceIdentityComparer : IEqualityComparer<object> {
+    /// summary: Gets an identity-based hash code for an object.
+    /// params: { value: Object whose identity is hashed. }
+    /// returns: The identity hash code supplied by Object.IdentityHashCode.
     public int GetHashCode(object value) const {
         return Object.IdentityHashCode(value);
     }
 
+    /// summary: Tests whether two object references identify the same object.
+    /// params:
+    ///   first: First object reference.
+    ///   second: Second object reference.
+    /// returns: True when both references point to the same object.
     public bool Equals(object first, object second) const {
         return Object.ReferenceEquals(first, second);
     }

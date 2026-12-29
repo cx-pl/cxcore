@@ -1,8 +1,16 @@
 namespace System.IO;
+/// summary: "Represents a read that went past the available stream data."
 public class EndOfStreamException : IOException {
+    /// summary: "Creates an end-of-stream exception with the default message."
     public constructor() : this(null) { }
-    public constructor(const string message)
-        : base(message ?? "The stream ended before the required data was read.") { }
-    public constructor(const string message, const System.Exception innerException)
-        : base(message ?? "The stream ended before the required data was read.", innerException) { }
+    /// summary: "Creates an end-of-stream exception with a message."
+    /// params: { message: "The error message, or null to use the default message." }
+    public constructor(const string? message)
+        : base(System.Exception.NormalizeMessage(message, "The stream ended before the required data was read.")) { }
+    /// summary: "Creates an end-of-stream exception with a message and inner exception."
+    /// params:
+    ///   message: "The error message, or null to use the default message."
+    ///   innerException: "The exception that caused this error, when available."
+    public constructor(const string? message, const System.Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "The stream ended before the required data was read."), innerException) { }
 }

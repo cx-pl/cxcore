@@ -1,8 +1,13 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>Deferred, synchronous query operators for local enumerable sources.</summary>
+/// summary: "Deferred, synchronous query operators for local enumerable sources."
+/// typeparams:
+///   T: The element type of the source sequence.
 public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
+    /// summary: Returns a deferred sequence containing elements that satisfy a predicate.
+    /// params:
+    ///   predicate: The condition tested for each source element.
     public WhereEnumerable<T> Filter(delegate(T) => bool predicate) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -10,9 +15,15 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         if (predicate == null) {
             throw new System.ArgumentNullException("predicate");
         }
-        return new WhereEnumerable<T>(this, predicate);
+        return new WhereEnumerable<T>(
+            this, predicate, this as IIndexedEnumerable<T>);
     }
 
+    /// summary: Returns a deferred sequence that projects each source element into a result value.
+    /// params:
+    ///   selector: The projection applied to each source element.
+    /// typeparams:
+    ///   TResult: The projected element type.
     public SelectEnumerable<T, TResult> Map<TResult>(
         delegate(T) => TResult selector) const {
         if (this == null) {
@@ -24,6 +35,9 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         return new SelectEnumerable<T, TResult>(this, selector);
     }
 
+    /// summary: Returns a deferred sequence that skips the requested number of leading elements.
+    /// params:
+    ///   count: The number of elements to skip.
     public SkipEnumerable<T> Skip(uint count) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -31,6 +45,9 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         return new SkipEnumerable<T>(this, count);
     }
 
+    /// summary: Returns a deferred sequence containing at most the requested number of leading elements.
+    /// params:
+    ///   count: The maximum number of elements to retain.
     public TakeEnumerable<T> Take(uint count) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -38,6 +55,10 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         return new TakeEnumerable<T>(this, count);
     }
 
+    /// summary: Returns a deferred, checked page using a zero-based page index.
+    /// params:
+    ///   pageIndex: The zero-based page number.
+    ///   pageSize: The maximum number of elements in the page.
     public TakeEnumerable<T> Page(uint pageIndex, uint pageSize) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -52,6 +73,12 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         return new SkipEnumerable<T>(this, offset).Take(pageSize);
     }
 
+    /// summary: Returns a deferred sequence sorted by an ascending key.
+    /// params:
+    ///   keySelector: The key selected for each source element.
+    ///   comparer: The comparison used to order selected keys.
+    /// typeparams:
+    ///   TKey: The selected key type.
     public SortEnumerable<T, TKey> Sort<TKey>(
         delegate(T) => TKey keySelector,
         delegate(TKey, TKey) => int comparer) const {
@@ -67,6 +94,12 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         return new SortEnumerable<T, TKey>(this, keySelector, comparer, false);
     }
 
+    /// summary: Returns a deferred sequence sorted by a descending key.
+    /// params:
+    ///   keySelector: The key selected for each source element.
+    ///   comparer: The comparison used to order selected keys.
+    /// typeparams:
+    ///   TKey: The selected key type.
     public SortEnumerable<T, TKey> SortDescending<TKey>(
         delegate(T) => TKey keySelector,
         delegate(TKey, TKey) => int comparer) const {
@@ -82,7 +115,7 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         return new SortEnumerable<T, TKey>(this, keySelector, comparer, true);
     }
 
-    /// <summary>Returns whether the sequence contains at least one element.</summary>
+    /// summary: "Returns whether the sequence contains at least one element."
     public bool Any() const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -95,7 +128,9 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         }
     }
 
-    /// <summary>Returns whether any element satisfies the predicate.</summary>
+    /// summary: "Returns whether any element satisfies the predicate."
+    /// params:
+    ///   predicate: The condition tested for each element.
     public bool Any(delegate(T) => bool predicate) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -116,7 +151,7 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         }
     }
 
-    /// <summary>Returns the number of elements, failing if the count exceeds UInt32.</summary>
+    /// summary: "Returns the number of elements, failing if the count exceeds UInt32."
     public uint Count() const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -126,8 +161,7 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
             uint count = 0u;
             while (enumerator.MoveNext()) {
                 if (count == 4294967295u) {
-                    throw new System.InvalidOperationException(
-                        "Sequence contains more than UInt32.MaxValue elements.");
+                    throw new System.InvalidOperationException();
                 }
                 count += 1u;
             }
@@ -137,7 +171,9 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         }
     }
 
-    /// <summary>Returns how many elements satisfy the predicate.</summary>
+    /// summary: "Returns how many elements satisfy the predicate."
+    /// params:
+    ///   predicate: The condition tested for each element.
     public uint Count(delegate(T) => bool predicate) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -151,8 +187,7 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
             while (enumerator.MoveNext()) {
                 if (predicate(enumerator.Current)) {
                     if (count == 4294967295u) {
-                        throw new System.InvalidOperationException(
-                            "Sequence contains more than UInt32.MaxValue matching elements.");
+                        throw new System.InvalidOperationException();
                     }
                     count += 1u;
                 }
@@ -163,6 +198,7 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         }
     }
 
+    /// summary: Returns the first element and faults when the source is empty.
     public T First() const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -172,13 +208,15 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
             if (enumerator.MoveNext()) {
                 return enumerator.Current;
             }
-            throw new System.InvalidOperationException("Sequence contains no elements.");
+            throw new System.InvalidOperationException();
         } finally {
             enumerator.Dispose();
         }
     }
 
-    /// <summary>Returns the first element that satisfies the predicate.</summary>
+    /// summary: "Returns the first element that satisfies the predicate."
+    /// params:
+    ///   predicate: The condition used to select the first matching element.
     public T First(delegate(T) => bool predicate) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -194,14 +232,14 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
                     return value;
                 }
             }
-            throw new System.InvalidOperationException(
-                "Sequence contains no matching elements.");
+            throw new System.InvalidOperationException();
         } finally {
             enumerator.Dispose();
         }
     }
 
-    public T FirstOrDefault() const {
+    /// summary: Returns the first element, or null when the source is empty.
+    public T? FirstOrDefault() const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
         }
@@ -210,14 +248,16 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
             if (enumerator.MoveNext()) {
                 return enumerator.Current;
             }
-            return default;
+            return null;
         } finally {
             enumerator.Dispose();
         }
     }
 
-    /// <summary>Returns the first matching element, or the default value.</summary>
-    public T FirstOrDefault(delegate(T) => bool predicate) const {
+    /// summary: "Returns the first matching element, or null."
+    /// params:
+    ///   predicate: The condition used to select the first matching element.
+    public T? FirstOrDefault(delegate(T) => bool predicate) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
         }
@@ -232,12 +272,13 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
                     return value;
                 }
             }
-            return default;
+            return null;
         } finally {
             enumerator.Dispose();
         }
     }
 
+    /// summary: Returns the last element and faults when the source is empty.
     public T Last() const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -245,21 +286,23 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         IEnumerator<T> enumerator = this.GetEnumerator();
         try {
             bool found = false;
-            T result = default;
+            T? result = null;
             while (enumerator.MoveNext()) {
                 result = enumerator.Current;
                 found = true;
             }
             if (!found) {
-                throw new System.InvalidOperationException("Sequence contains no elements.");
+                throw new System.InvalidOperationException();
             }
-            return result;
+            return result.Value;
         } finally {
             enumerator.Dispose();
         }
     }
 
-    /// <summary>Returns the last element that satisfies the predicate.</summary>
+    /// summary: "Returns the last element that satisfies the predicate."
+    /// params:
+    ///   predicate: The condition used to select the last matching element.
     public T Last(delegate(T) => bool predicate) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -270,7 +313,7 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         IEnumerator<T> enumerator = this.GetEnumerator();
         try {
             bool found = false;
-            T result = default;
+            T? result = null;
             while (enumerator.MoveNext()) {
                 T value = enumerator.Current;
                 if (predicate(value)) {
@@ -279,22 +322,22 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
                 }
             }
             if (!found) {
-                throw new System.InvalidOperationException(
-                    "Sequence contains no matching elements.");
+                throw new System.InvalidOperationException();
             }
-            return result;
+            return result.Value;
         } finally {
             enumerator.Dispose();
         }
     }
 
-    public T LastOrDefault() const {
+    /// summary: Returns the last element, or null when the source is empty.
+    public T? LastOrDefault() const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
         }
         IEnumerator<T> enumerator = this.GetEnumerator();
         try {
-            T result = default;
+            T? result = null;
             while (enumerator.MoveNext()) {
                 result = enumerator.Current;
             }
@@ -304,8 +347,10 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         }
     }
 
-    /// <summary>Returns the last matching element, or the default value.</summary>
-    public T LastOrDefault(delegate(T) => bool predicate) const {
+    /// summary: "Returns the last matching element, or null."
+    /// params:
+    ///   predicate: The condition used to select the last matching element.
+    public T? LastOrDefault(delegate(T) => bool predicate) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
         }
@@ -314,7 +359,7 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         }
         IEnumerator<T> enumerator = this.GetEnumerator();
         try {
-            T result = default;
+            T? result = null;
             while (enumerator.MoveNext()) {
                 T value = enumerator.Current;
                 if (predicate(value)) {
@@ -327,6 +372,7 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         }
     }
 
+    /// summary: Returns the only element and faults when the source is empty or has multiple elements.
     public T Single() const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -334,11 +380,11 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         IEnumerator<T> enumerator = this.GetEnumerator();
         try {
             if (!enumerator.MoveNext()) {
-                throw new System.InvalidOperationException("Sequence contains no elements.");
+                throw new System.InvalidOperationException();
             }
             T result = enumerator.Current;
             if (enumerator.MoveNext()) {
-                throw new System.InvalidOperationException("Sequence contains more than one element.");
+                throw new System.InvalidOperationException();
             }
             return result;
         } finally {
@@ -346,7 +392,9 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         }
     }
 
-    /// <summary>Returns the only element that satisfies the predicate.</summary>
+    /// summary: "Returns the only element that satisfies the predicate."
+    /// params:
+    ///   predicate: The condition used to select the matching element.
     public T Single(delegate(T) => bool predicate) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -357,40 +405,39 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         IEnumerator<T> enumerator = this.GetEnumerator();
         try {
             bool found = false;
-            T result = default;
+            T? result = null;
             while (enumerator.MoveNext()) {
                 T value = enumerator.Current;
                 if (predicate(value)) {
                     if (found) {
-                        throw new System.InvalidOperationException(
-                            "Sequence contains more than one matching element.");
+                        throw new System.InvalidOperationException();
                     }
                     result = value;
                     found = true;
                 }
             }
             if (!found) {
-                throw new System.InvalidOperationException(
-                    "Sequence contains no matching elements.");
+                throw new System.InvalidOperationException();
             }
-            return result;
+            return result.Value;
         } finally {
             enumerator.Dispose();
         }
     }
 
-    public T SingleOrDefault() const {
+    /// summary: Returns the only element, null when empty, and faults when multiple elements exist.
+    public T? SingleOrDefault() const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
         }
         IEnumerator<T> enumerator = this.GetEnumerator();
         try {
             if (!enumerator.MoveNext()) {
-                return default;
+                return null;
             }
             T result = enumerator.Current;
             if (enumerator.MoveNext()) {
-                throw new System.InvalidOperationException("Sequence contains more than one element.");
+                throw new System.InvalidOperationException();
             }
             return result;
         } finally {
@@ -398,8 +445,10 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         }
     }
 
-    /// <summary>Returns the only matching element, or the default value.</summary>
-    public T SingleOrDefault(delegate(T) => bool predicate) const {
+    /// summary: "Returns the only matching element, or null."
+    /// params:
+    ///   predicate: The condition used to select the matching element.
+    public T? SingleOrDefault(delegate(T) => bool predicate) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
         }
@@ -409,13 +458,12 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         IEnumerator<T> enumerator = this.GetEnumerator();
         try {
             bool found = false;
-            T result = default;
+            T? result = null;
             while (enumerator.MoveNext()) {
                 T value = enumerator.Current;
                 if (predicate(value)) {
                     if (found) {
-                        throw new System.InvalidOperationException(
-                            "Sequence contains more than one matching element.");
+                        throw new System.InvalidOperationException();
                     }
                     result = value;
                     found = true;
@@ -427,6 +475,9 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         }
     }
 
+    /// summary: Returns the element at a zero-based index and faults when it is out of range.
+    /// params:
+    ///   index: The zero-based element position.
     public T ElementAt(uint index) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -446,7 +497,10 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         }
     }
 
-    public T ElementAtOrDefault(uint index) const {
+    /// summary: Returns the element at a zero-based index, or null when it is out of range.
+    /// params:
+    ///   index: The zero-based element position.
+    public T? ElementAtOrDefault(uint index) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
         }
@@ -459,12 +513,13 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
                 }
                 currentIndex += 1u;
             }
-            return default;
+            return null;
         } finally {
             enumerator.Dispose();
         }
     }
 
+    /// summary: Materializes the source sequence as a new array.
     public T[] ToArray() const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -481,6 +536,7 @@ public extension EnumerableQueryExtensions<T> : IEnumerable<T> {
         return values.ToArray();
     }
 
+    /// summary: Materializes the source sequence as a new list.
     public List<T> ToList() const {
         if (this == null) {
             throw new System.ArgumentNullException("source");

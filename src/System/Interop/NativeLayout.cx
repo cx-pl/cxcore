@@ -1,4 +1,11 @@
 namespace System.Interop;
+/// summary: "Describes native layout settings for an interop type."
 public final class NativeLayout : System.Annotation {
+    /// summary: "Specifies layout kind, packing, alignment, and size metadata."
+    /// params:
+    ///   layout: "The native layout kind."
+    ///   pack: "The native packing value, when specified."
+    ///   alignment: "The native alignment in bytes, when specified."
+    ///   size: "The native size in bytes, when specified."
     public extern constructor(string layout = "sequential", int pack = 0, int alignment = 0, int size = 0);
 }

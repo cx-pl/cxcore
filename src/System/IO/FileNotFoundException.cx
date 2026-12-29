@@ -1,25 +1,50 @@
 namespace System.IO;
+/// summary: "Represents an attempt to access a file that could not be found."
 public class FileNotFoundException : IOException {
-    private string _fileName;
-    public string FileName { const get { return _fileName; } }
+    private string? _fileName;
+    /// summary: "Gets the name or path of the file that could not be found, when known."
+    public string? FileName { const get { return _fileName; } }
 
+    /// summary: "Creates a file-not-found exception with the default message."
     public constructor() : this(null, null, null) { }
-    public constructor(const string message) : this(message, null, null) { }
-    public constructor(const string message, const System.Exception innerException)
-        : base(message ?? "The specified file was not found.", innerException) { }
-    public constructor(const string message, const string fileName)
-        : base(message ?? "The specified file was not found.", null,
+    /// summary: "Creates a file-not-found exception with a message."
+    /// params: { message: "The error message, or null to use the default message." }
+    public constructor(const string? message) : this(message, null, null) { }
+    /// summary: "Creates a file-not-found exception with a message and inner exception."
+    /// params:
+    ///   message: "The error message, or null to use the default message."
+    ///   innerException: "The exception that caused this error, when available."
+    public constructor(const string? message, const System.Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "The specified file was not found."), innerException) { }
+    /// summary: "Creates a file-not-found exception with the missing file name."
+    /// params:
+    ///   message: "The error message, or null to use the default message."
+    ///   fileName: "The name or path of the file that could not be found."
+    public constructor(const string? message, const string? fileName)
+        : base(System.Exception.NormalizeMessage(message, "The specified file was not found."), null,
             fileName, null, 0) {
         _fileName = fileName;
     }
-    public constructor(const string message, const string fileName,
-        const System.Exception innerException)
-        : base(message ?? "The specified file was not found.", innerException) {
+    /// summary: "Creates a file-not-found exception with a file name and inner exception."
+    /// params:
+    ///   message: "The error message, or null to use the default message."
+    ///   fileName: "The name or path of the file that could not be found."
+    ///   innerException: "The exception that caused this error, when available."
+    public constructor(const string? message, const string? fileName,
+        const System.Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "The specified file was not found."), innerException) {
         _fileName = fileName;
     }
-    public constructor(const string message, const string fileName,
-        const string operation, const string nativeErrorDomain, int nativeErrorCode)
-        : base(message ?? "The specified file was not found.", operation, fileName,
+    /// summary: "Creates a file-not-found exception with native operation details."
+    /// params:
+    ///   message: "The error message, or null to use the default message."
+    ///   fileName: "The name or path of the file that could not be found."
+    ///   operation: "The operation that failed, when known."
+    ///   nativeErrorDomain: "The platform or subsystem that produced the native error, when known."
+    ///   nativeErrorCode: "The native error code."
+    public constructor(const string? message, const string? fileName,
+        const string? operation, const string? nativeErrorDomain, int nativeErrorCode)
+        : base(System.Exception.NormalizeMessage(message, "The specified file was not found."), operation, fileName,
             nativeErrorDomain, nativeErrorCode) {
         _fileName = fileName;
     }

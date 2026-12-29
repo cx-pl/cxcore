@@ -1,7 +1,14 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>A deferred stable five-key ordering.</summary>
+/// summary: "A deferred stable five-key ordering."
+/// typeparams:
+///   T: "The element type in the ordered sequence."
+///   TKey: "The first ordering key type."
+///   TNextKey: "The second ordering key type."
+///   TThirdKey: "The third ordering key type."
+///   TFourthKey: "The fourth ordering key type."
+///   TFifthKey: "The fifth ordering key type."
 public final class ThenSort5Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey, TFifthKey>
     : IEnumerable<T> {
     internal ThenSort4Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey> _source;
@@ -20,6 +27,8 @@ public final class ThenSort5Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey,
         _fifthDescending = fifthDescending;
     }
 
+    /// summary: "Creates an enumerator that orders elements by all five keys."
+    /// returns: "An enumerator over the ordered elements."
     public IEnumerator<T> GetEnumerator() const {
         return new ThenSort5Enumerator<T, TKey, TNextKey, TThirdKey, TFourthKey, TFifthKey>(
             _source._source, _source._keySelector, _source._comparer, _source._descending,
@@ -29,7 +38,12 @@ public final class ThenSort5Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey,
             _fifthKeySelector, _fifthComparer, _fifthDescending);
     }
 
-    /// <summary>Adds a stable sixth ordering key after the first five keys.</summary>
+    /// summary: "Adds an ascending sixth key after the first five keys."
+    /// typeparams: { TSixthKey: "The sixth ordering key type." }
+    /// params:
+    ///   keySelector: "Selects the sixth key from an element."
+    ///   comparer: "Compares two sixth-key values."
+    /// returns: "A deferred ordering that compares the sixth key after the first five keys."
     public ThenSort6Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey, TFifthKey, TSixthKey>
     ThenSort<TSixthKey>(
         delegate(T) => TSixthKey keySelector,
@@ -44,7 +58,12 @@ public final class ThenSort5Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey,
             this, keySelector, comparer, false);
     }
 
-    /// <summary>Adds a stable descending sixth ordering key after the first five keys.</summary>
+    /// summary: "Adds a descending sixth key after the first five keys."
+    /// typeparams: { TSixthKey: "The sixth ordering key type." }
+    /// params:
+    ///   keySelector: "Selects the sixth key from an element."
+    ///   comparer: "Compares two sixth-key values."
+    /// returns: "A deferred ordering that compares the sixth key in descending order after the first five keys."
     public ThenSort6Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey, TFifthKey, TSixthKey>
     ThenSortDescending<TSixthKey>(
         delegate(T) => TSixthKey keySelector,

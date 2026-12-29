@@ -1,14 +1,41 @@
 namespace System;
 
+/**
+ * summary: Represents a value that may be absent.
+ * typeparams: { T: Type of the value when present. }
+ */
 public struct Nullable<T> {
+    private bool _hasValue;
     private ptr _obj;
 
+    /// summary: Gets an absent nullable value.
     public static const Nullable<T> Null { extern const get; }
+    /// summary: Gets whether this nullable value contains a value.
     public bool HasValue { extern const get; }
-    public T Value { extern const get; extern set; }
-    public extern constructor(T obj);
-
-    // Used by the compiler when lifting a value into its nullable representation.
-    // Keep allocation behind Memory so a future collector can own this storage.
-    public static extern ptr CreateValueStorage(ptr value, uint size);
+    /// summary: Gets the contained value.
+    /// remarks: Throws InvalidOperationException when the nullable value is absent.
+    public T Value { extern const get; }
+    /// summary: Creates copied storage for a nullable delegate payload.
+    /// params:
+    ///   value: Pointer to the source payload bytes.
+    ///   size: Number of payload bytes to copy.
+    /// returns: Pointer to storage containing the copied payload.
+    public static extern ptr CreateDelegateStorage(ptr value, uint size);
+    /// summary: Creates copied storage for a typed nullable value payload.
+    /// params:
+    ///   value: Pointer to the source payload bytes.
+    ///   size: Number of payload bytes in the source value.
+    ///   typeInfo: Runtime type information used to copy the payload.
+    /// returns: Pointer to storage containing the typed payload copy.
+    public static extern ptr CreateTypedValueStorage(
+        ptr value, uint size, ptr typeInfo);
+    /// summary: Gets the payload pointer after checking nullable presence.
+    /// params:
+    ///   value: Nullable value whose payload is requested.
+    ///   fileName: Source file used to report a failed checked extraction.
+    ///   line: Source line used to report a failed checked extraction.
+    /// returns: Pointer to the present payload.
+    /// remarks: Throws InvalidOperationException before accessing payload storage when the value is absent.
+    public static unsafe extern ptr GetValueChecked(
+        Nullable<T> value, ptr fileName, int line);
 }

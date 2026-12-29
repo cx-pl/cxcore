@@ -30,6 +30,9 @@ typedef struct cx_iface_ref (*cx_get_enumerator_fn)(cx_ptr instance);
 typedef cx_bool (*cx_move_next_fn)(cx_ptr instance);
 typedef void (*cx_dispose_fn)(cx_ptr instance);
 typedef void (*cx_test_action)(void *state);
+extern void cx_io_test_inject_directory_enumerator_errors(
+    int moveErrorCode, int closeErrorCode);
+extern int cx_io_test_directory_enumerator_errors_pending(void);
 
 #if defined(_WIN32)
 typedef HANDLE directory_test_thread;
@@ -68,6 +71,7 @@ typedef struct concurrent_directory_context {
     directory_test_counter start;
     directory_test_counter done;
     directory_test_counter mutations;
+    directory_test_counter releaseFirstMutation;
 } concurrent_directory_context;
 
 #if defined(_WIN32)
@@ -87,8 +91,12 @@ static void *mutate_directory_entries(void *state) {
         file = CreateFileW(path, GENERIC_WRITE, FILE_SHARE_READ, NULL,
             CREATE_NEW, FILE_ATTRIBUTE_NORMAL, NULL);
         if (file == INVALID_HANDLE_VALUE) continue;
-        if (CloseHandle(file) && DeleteFileW(path))
-            directory_test_counter_increment(&context->mutations);
+        if (CloseHandle(file) && DeleteFileW(path) &&
+            directory_test_counter_increment(&context->mutations) == 1) {
+            while (!directory_test_counter_get(
+                    &context->releaseFirstMutation))
+                directory_test_yield();
+        }
 #else
         char path[PATH_MAX];
         int descriptor;
@@ -97,8 +105,12 @@ static void *mutate_directory_entries(void *state) {
         if (length < 0 || (size_t)length >= sizeof(path)) continue;
         descriptor = open(path, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
         if (descriptor < 0) continue;
-        if (close(descriptor) == 0 && unlink(path) == 0)
-            directory_test_counter_increment(&context->mutations);
+        if (close(descriptor) == 0 && unlink(path) == 0 &&
+            directory_test_counter_increment(&context->mutations) == 1) {
+            while (!directory_test_counter_get(
+                    &context->releaseFirstMutation))
+                directory_test_yield();
+        }
 #endif
     }
     directory_test_counter_set(&context->done, 1);
@@ -204,16 +216,59 @@ static void expect_io_exception_path(cx_test_action action, void *state,
     } else {
         struct cxcore_System_Exception *error = cx_exception_current();
         const struct cxcore_System_String *actualPath;
+        struct cxcore_System_Nullable nullablePath;
         cx_exception_pop(&frame);
         assert(CX_GET_TYPEINFO(error).Hash == expectedType->Hash);
-        actualPath = cxcore_System_IO_IOException_Path___const_get(
+        nullablePath = cxcore_System_IO_IOException_Path___const_get(
             (const struct cxcore_System_IO_IOException *)error);
+        actualPath = (const struct cxcore_System_String *)
+            cxcore_System_Nullable_GetValueChecked(&nullablePath, __FILE__, __LINE__);
         assert_string_equal(actualPath, expectedPath);
         cx_exception_clear();
     }
 }
 
+static void expect_directory_move_error_code(
+    struct cx_iface_ref enumerator, int expectedErrorCode) {
+    union cx_vtable_entry *vtable = (union cx_vtable_entry *)enumerator.vtable;
+    struct cx_exception_frame frame;
+    cx_exception_push(&frame);
+    if (setjmp(frame.environment) == 0) {
+        (void)((cx_move_next_fn)vtable[3].function)(enumerator.instance);
+        cx_exception_pop(&frame);
+        assert(0 && "expected an enumeration I/O exception");
+    } else {
+        struct cxcore_System_Exception *error = cx_exception_current();
+        int actualErrorCode;
+        cx_exception_pop(&frame);
+        assert(CX_GET_TYPEINFO(error).Hash ==
+            cxcore_System_IO_IOException___typeinfo.Hash);
+        actualErrorCode =
+            cxcore_System_IO_IOException_NativeErrorCode___const_get(
+                (const struct cxcore_System_IO_IOException *)error);
+        assert(actualErrorCode == expectedErrorCode);
+        cx_exception_clear();
+    }
+}
+
 #if defined(_WIN32)
+static wchar_t *copy_wide_string_for_windows_api(
+    const struct cxcore_System_WideString *value) {
+    cx_uint length = cxcore_System_WideString_Length___const_get(value);
+    wchar_t *copy;
+    if ((size_t)length > SIZE_MAX / sizeof(*copy) - 1u ||
+        (length != 0u && value->_data == NULL)) {
+        return NULL;
+    }
+    copy = (wchar_t *)malloc(((size_t)length + 1u) * sizeof(*copy));
+    if (copy == NULL) return NULL;
+    if (length != 0u) {
+        memcpy(copy, value->_data, (size_t)length * sizeof(*copy));
+    }
+    copy[length] = L'\0';
+    return copy;
+}
+
 typedef struct m25_mount_point_reparse_buffer {
     ULONG ReparseTag;
     USHORT ReparseDataLength;
@@ -314,24 +369,34 @@ static int create_directory_link(
         cxcore_System_String_ToWideString(linkPath);
     struct cxcore_System_WideString *wideTarget =
         cxcore_System_String_ToWideString(targetPath);
+    wchar_t *nativeLink = copy_wide_string_for_windows_api(wideLink);
+    wchar_t *nativeTarget = copy_wide_string_for_windows_api(wideTarget);
     DWORD flags = SYMBOLIC_LINK_FLAG_DIRECTORY;
+    int result = 0;
     *canSkip = 0;
+    if (nativeLink == NULL || nativeTarget == NULL) {
+        free(nativeLink);
+        free(nativeTarget);
+        return 0;
+    }
 #if defined(SYMBOLIC_LINK_FLAG_ALLOW_UNPRIVILEGED_CREATE)
     flags |= SYMBOLIC_LINK_FLAG_ALLOW_UNPRIVILEGED_CREATE;
 #endif
-    if (CreateSymbolicLinkW((LPCWSTR)wideLink->_data,
-            (LPCWSTR)wideTarget->_data, flags)) return 1;
+    if (CreateSymbolicLinkW(nativeLink, nativeTarget, flags)) {
+        result = 1;
+        goto cleanup;
+    }
     {
         DWORD error = GetLastError();
         if (error == ERROR_PRIVILEGE_NOT_HELD || error == ERROR_NOT_SUPPORTED ||
             error == ERROR_INVALID_FUNCTION || error == ERROR_ACCESS_DENIED) {
             DWORD junctionError = create_directory_junction(
-                (const wchar_t *)wideLink->_data,
-                (const wchar_t *)wideTarget->_data);
+                nativeLink, nativeTarget);
             if (junctionError == ERROR_SUCCESS) {
                 fputs("Using directory-junction fallback for reparse traversal test.\n",
                     stdout);
-                return 1;
+                result = 1;
+                goto cleanup;
             }
             if (junctionError == ERROR_PRIVILEGE_NOT_HELD ||
                 junctionError == ERROR_NOT_SUPPORTED ||
@@ -339,7 +404,10 @@ static int create_directory_link(
                 junctionError == ERROR_ACCESS_DENIED) *canSkip = 1;
         }
     }
-    return 0;
+cleanup:
+    free(nativeLink);
+    free(nativeTarget);
+    return result;
 #else
     char *linkBytes = copy_path_bytes(linkPath);
     char *targetBytes = copy_path_bytes(targetPath);
@@ -384,6 +452,24 @@ int main(void) {
     cxcore_System_IO_Directory_CreateDirectory(temporaryPath);
     cxcore_System_IO_Directory_CreateDirectory(temporaryPath);
     assert(cxcore_System_IO_Directory_Exists(temporaryPath) == CX_TRUE);
+    {
+        struct cx_iface_ref failureEnumerable =
+            cxcore_System_IO_Directory_EnumerateFiles__2(
+                temporaryPath, make_string("*"));
+        union cx_vtable_entry *failureEnumerableVtable =
+            (union cx_vtable_entry *)failureEnumerable.vtable;
+        struct cx_iface_ref failureEnumerator =
+            ((cx_get_enumerator_fn)failureEnumerableVtable[1].function)(
+                failureEnumerable.instance);
+        union cx_vtable_entry *failureEnumeratorVtable =
+            (union cx_vtable_entry *)failureEnumerator.vtable;
+        assert(failureEnumerator.instance != CX_NULL);
+        cx_io_test_inject_directory_enumerator_errors(12345, 23456);
+        expect_directory_move_error_code(failureEnumerator, 12345);
+        assert(cx_io_test_directory_enumerator_errors_pending() == 0);
+        ((cx_dispose_fn)failureEnumeratorVtable[1].function)(
+            failureEnumerator.instance);
+    }
     source = cxcore_System_IO_Path_Combine(temporaryPath, make_string("source.bin"));
     copy = cxcore_System_IO_Path_Combine(temporaryPath, make_string("copy.bin"));
     moved = cxcore_System_IO_Path_Combine(temporaryPath, make_string("moved.bin"));
@@ -602,6 +688,13 @@ int main(void) {
             racingEnumerator.instance) == CX_TRUE);
         observedEntries += 1u;
         directory_test_counter_set(&raceContext.start, 1);
+        while (directory_test_counter_get(&raceContext.mutations) == 0 &&
+            !directory_test_counter_get(&raceContext.done))
+            directory_test_yield();
+        if (directory_test_counter_get(&raceContext.mutations) != 0 &&
+            !directory_test_counter_get(&raceContext.done))
+            observedMutationDuringEnumeration = 1;
+        directory_test_counter_set(&raceContext.releaseFirstMutation, 1);
         while (((cx_move_next_fn)racingEnumeratorVtable[3].function)(
                 racingEnumerator.instance) == CX_TRUE) {
             observedEntries += 1u;

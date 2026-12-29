@@ -23,8 +23,9 @@ struct cxcore_System_String *cxcore_System_Object_ToString(const struct cxcore_S
 
 cx_bool cxcore_System_Object_Equals(
     const struct cxcore_System_Object * __this,
-    struct cxcore_System_Object *other) {
-    return __this == other;
+    struct cxcore_System_Nullable other) {
+    return __this == (const struct cxcore_System_Object *)
+        cx_nullable_get_reference(&other);
 }
 
 cx_int cxcore_System_Object_GetHashCode(
@@ -34,9 +35,10 @@ cx_int cxcore_System_Object_GetHashCode(
 }
 
 cx_bool cxcore_System_Object_ReferenceEquals(
-    struct cxcore_System_Object *left,
-    struct cxcore_System_Object *right) {
-    return left == right;
+    struct cxcore_System_Nullable left,
+    struct cxcore_System_Nullable right) {
+    return cx_nullable_get_reference(&left) ==
+        cx_nullable_get_reference(&right);
 }
 
 cx_int cxcore_System_Object_IdentityHashCode(

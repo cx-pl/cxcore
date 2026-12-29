@@ -4,18 +4,18 @@ namespace System.Threading.Tasks;
 // TaskState keeps all completion data in a non-generic, GC-visible object.
 // Task<T> is therefore a stable object layout across modules and specializations.
 internal final class TaskState {
-    private object _value;
+    private object? _value;
     private bool _isCompleted;
     private bool _isFaulted;
     private bool _isCanceled;
-    private Exception _exception;
+    private Exception? _exception;
     private ptr _continuations;
 
     public bool IsCompleted { const get => _isCompleted; }
-    public object Value { const get => _value; }
+    public object? Value { const get => _value; }
     public bool IsFaulted { const get => _isFaulted; }
     public bool IsCanceled { const get => _isCanceled; }
-    public Exception Exception { const get => _exception; }
+    public Exception? Exception { const get => _exception; }
     public static extern void RegisterUnobservedFault(TaskState state);
     public extern void MarkFaultObserved();
 
@@ -24,7 +24,7 @@ internal final class TaskState {
     public extern void OnCompleted(delegate() => void continuation);
     private extern void ScheduleContinuations();
 
-    public void SetResult(object value) {
+    public void SetResult(object? value) {
         ThrowIfAlreadyCompleted(_isCompleted);
         _value = value;
         _isFaulted = false;

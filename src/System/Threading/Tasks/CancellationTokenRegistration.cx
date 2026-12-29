@@ -1,23 +1,26 @@
 import System;
 
 namespace System.Threading.Tasks;
+/// summary: "Represents a callback registration that can be removed from a cancellation source."
 public struct CancellationTokenRegistration {
-    private CancellationTokenSource _source;
+    private CancellationTokenSource? _source;
     private uint _registrationId;
 
+    /// summary: "Gets a registration that is not associated with a cancellation source."
     public static CancellationTokenRegistration None {
         const get => new CancellationTokenRegistration(null, 0u);
     }
 
+    /// summary: "Unregisters this callback from its cancellation source, when present."
     public void Dispose() {
-        if (_source != null) {
-            _source.Unregister(_registrationId);
+        if (_source.HasValue) {
+            _source.Value.Unregister(_registrationId);
             _source = null;
             _registrationId = 0u;
         }
     }
 
-    internal constructor(CancellationTokenSource source, uint registrationId) {
+    internal constructor(CancellationTokenSource? source, uint registrationId) {
         _source = source;
         _registrationId = registrationId;
     }

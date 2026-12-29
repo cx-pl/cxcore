@@ -2,23 +2,30 @@ import System.Collections;
 import System.Threading.Tasks;
 
 namespace System.Collections.Query;
-/// <summary>Continuation-driven enumerator for an awaited filter predicate.</summary>
+/// summary: "Continuation-driven enumerator for an awaited filter predicate."
+/// typeparams: { T: "The source and result element type." }
 public final class AsyncFilterAsyncEnumerator<T> : IAsyncEnumerator<T> {
-    private IAsyncEnumerable<T> _source;
-    private IAsyncEnumerator<T> _sourceEnumerator;
-    private delegate(T) => Task<bool> _predicate;
+    private IAsyncEnumerable<T>? _source;
+    private IAsyncEnumerator<T>? _sourceEnumerator;
+    private Nullable<delegate(T) => Task<bool>> _predicate;
     private CancellationToken _cancellationToken;
-    private TaskHandle _disposeTask;
-    private TaskCompletionSource _disposeCompletion;
-    private Task<bool> _moveCompletion;
-    private T _candidate;
-    private T _current;
+    private TaskHandle? _disposeTask;
+    private TaskCompletionSource? _disposeCompletion;
+    private Task<bool>? _moveCompletion;
+    private T? _candidate;
+    private T? _current;
+    private bool _hasCandidate;
+    private bool _hasCurrent;
     private bool _sourceOpened;
     private bool _disposed;
     private bool _disposeStarted;
     private bool _movePending;
 
-    public T Current { const get => _current; }
+    /// summary: "Gets the current accepted value; requires a successful MoveNextAsync call."
+    public T Current { const get {
+        if (!_hasCurrent) throw new System.InvalidOperationException();
+        return _current.Value;
+    } }
 
     internal constructor(
         IAsyncEnumerable<T> source,
@@ -31,33 +38,38 @@ public final class AsyncFilterAsyncEnumerator<T> : IAsyncEnumerator<T> {
         _disposeTask = null;
         _disposeCompletion = null;
         _moveCompletion = null;
+        _candidate = null;
+        _hasCandidate = false;
+        _hasCurrent = false;
+        _current = null;
         _sourceOpened = false;
         _disposed = false;
         _disposeStarted = false;
         _movePending = false;
     }
 
+    /// summary: "Asynchronously advances until the awaited predicate accepts a source value."
     public ValueTask<bool> MoveNextAsync() {
         if (_disposed) {
             return new ValueTask<bool>(false);
         }
         if (_movePending) {
-            throw new System.InvalidOperationException(
-                "A filter MoveNextAsync operation is already pending.");
+            throw new System.InvalidOperationException();
         }
-        _current = default;
-        _candidate = default;
+        _hasCurrent = false;
+        _current = null;
+        _candidate = null;
+        _hasCandidate = false;
         Task<bool> completion = new Task<bool>();
         _moveCompletion = completion;
         _movePending = true;
         try {
             if (!_sourceOpened) {
                 IAsyncEnumerator<T> sourceEnumerator =
-                    _source.GetAsyncEnumerator(
+                        _source.Value.GetAsyncEnumerator(
                     _cancellationToken);
                 if (sourceEnumerator == null) {
-                    throw new System.InvalidOperationException(
-                        "The async source returned no enumerator.");
+                    throw new System.InvalidOperationException();
                 }
                 _sourceEnumerator = sourceEnumerator;
                 _sourceOpened = true;
@@ -66,7 +78,7 @@ public final class AsyncFilterAsyncEnumerator<T> : IAsyncEnumerator<T> {
         } catch (System.Exception exception) {
             CompleteMoveException(exception);
         }
-        ValueTask<bool> result;
+        ValueTask<bool> result = default;
         result.SetTask(completion);
         return result;
     }
@@ -75,7 +87,7 @@ public final class AsyncFilterAsyncEnumerator<T> : IAsyncEnumerator<T> {
         while (_movePending && !_disposed) {
             try {
                 ValueTask<bool> moveValueTask =
-                    _sourceEnumerator.MoveNextAsync();
+                    _sourceEnumerator.Value.MoveNextAsync();
                 Task<bool> moveTask = moveValueTask.AsTask();
                 if (!moveTask.IsCompleted) {
                     AsyncFilterAsyncEnumerator<T> state = this;
@@ -87,11 +99,12 @@ public final class AsyncFilterAsyncEnumerator<T> : IAsyncEnumerator<T> {
                     CompleteMoveResult(false);
                     return;
                 }
-                _candidate = _sourceEnumerator.Current;
-                Task<bool> predicateTask = _predicate(_candidate);
+                _candidate = _sourceEnumerator.Value.Current;
+                _hasCandidate = true;
+                delegate(T) => Task<bool> predicate = _predicate.Value;
+                Task<bool> predicateTask = predicate(_candidate.Value);
                 if (predicateTask == null) {
-                    throw new System.InvalidOperationException(
-                        "The async predicate returned no task.");
+                    throw new System.InvalidOperationException();
                 }
                 if (!predicateTask.IsCompleted) {
                     AsyncFilterAsyncEnumerator<T> state = this;
@@ -100,11 +113,13 @@ public final class AsyncFilterAsyncEnumerator<T> : IAsyncEnumerator<T> {
                     return;
                 }
                 if (predicateTask.GetResult()) {
-                    _current = _candidate;
+                    _current = _candidate.Value;
+                    _hasCurrent = true;
                     CompleteMoveResult(true);
                     return;
                 }
-                _candidate = default;
+                _hasCandidate = false;
+                _candidate = null;
             } catch (System.Exception exception) {
                 CompleteMoveException(exception);
                 return;
@@ -122,11 +137,12 @@ public final class AsyncFilterAsyncEnumerator<T> : IAsyncEnumerator<T> {
                 CompleteMoveResult(false);
                 return;
             }
-            _candidate = _sourceEnumerator.Current;
-            Task<bool> predicateTask = _predicate(_candidate);
+            _candidate = _sourceEnumerator.Value.Current;
+            _hasCandidate = true;
+            delegate(T) => Task<bool> predicate = _predicate.Value;
+                Task<bool> predicateTask = predicate(_candidate.Value);
             if (predicateTask == null) {
-                throw new System.InvalidOperationException(
-                    "The async predicate returned no task.");
+                throw new System.InvalidOperationException();
             }
             if (!predicateTask.IsCompleted) {
                 AsyncFilterAsyncEnumerator<T> state = this;
@@ -135,10 +151,12 @@ public final class AsyncFilterAsyncEnumerator<T> : IAsyncEnumerator<T> {
                 return;
             }
             if (predicateTask.GetResult()) {
-                _current = _candidate;
+                _current = _candidate.Value;
+                _hasCurrent = true;
                 CompleteMoveResult(true);
             } else {
-                _candidate = default;
+                _hasCandidate = false;
+                _candidate = null;
                 Advance();
             }
         } catch (System.Exception exception) {
@@ -154,11 +172,16 @@ public final class AsyncFilterAsyncEnumerator<T> : IAsyncEnumerator<T> {
             bool accepted = predicateTask.GetResult();
             if (_disposed) {
                 CompleteMoveResult(false);
+            } else if (!_hasCandidate) {
+                CompleteMoveException(new System.InvalidOperationException(
+                    "Async predicate resumed without an active candidate."));
             } else if (accepted) {
-                _current = _candidate;
+                _current = _candidate.Value;
+                _hasCurrent = true;
                 CompleteMoveResult(true);
             } else {
-                _candidate = default;
+                _hasCandidate = false;
+                _candidate = null;
                 Advance();
             }
         } catch (System.Exception exception) {
@@ -170,10 +193,12 @@ public final class AsyncFilterAsyncEnumerator<T> : IAsyncEnumerator<T> {
         if (!_movePending) {
             return;
         }
-        Task<bool> completion = _moveCompletion;
+        Task<bool> completion = _moveCompletion.Value;
         _moveCompletion = null;
         _movePending = false;
-        _candidate = default;
+        _hasCandidate = false;
+        _candidate = null;
+        if (!moved) _hasCurrent = false;
         completion.SetResult(moved);
     }
 
@@ -181,10 +206,11 @@ public final class AsyncFilterAsyncEnumerator<T> : IAsyncEnumerator<T> {
         if (!_movePending) {
             return;
         }
-        Task<bool> completion = _moveCompletion;
+        Task<bool> completion = _moveCompletion.Value;
         _moveCompletion = null;
         _movePending = false;
-        _candidate = default;
+        _hasCandidate = false;
+        _candidate = null;
         if (exception is OperationCanceledException) {
             completion.SetCanceled();
         } else {
@@ -198,18 +224,21 @@ public final class AsyncFilterAsyncEnumerator<T> : IAsyncEnumerator<T> {
         } catch (System.Exception) {
             // The move caller observes its failure; disposal still waits for it.
         }
-        _source = default;
-        _predicate = default;
-        _current = default;
-        _candidate = default;
+        _predicate = null;
+        _source = null;
+        _hasCurrent = false;
+        _current = null;
+        _hasCandidate = false;
+        _candidate = null;
         _cancellationToken = default;
+        IAsyncEnumerator<T> sourceEnumerator = _sourceEnumerator.Value;
+        _sourceEnumerator = null;
+        _sourceOpened = false;
         TaskHandle upstreamDispose;
         try {
-            upstreamDispose = _sourceEnumerator.DisposeAsync().AsTask();
-            _sourceEnumerator = default;
+            upstreamDispose = sourceEnumerator.DisposeAsync().AsTask();
         } catch (System.Exception exception) {
-            _sourceEnumerator = default;
-            _disposeCompletion.SetException(exception);
+            _disposeCompletion.Value.SetException(exception);
             return;
         }
         if (upstreamDispose.IsCompleted) {
@@ -224,41 +253,63 @@ public final class AsyncFilterAsyncEnumerator<T> : IAsyncEnumerator<T> {
     private void CompletePendingDispose(TaskHandle upstreamDispose) {
         try {
             upstreamDispose.GetResult();
-            _disposeCompletion.SetResult();
         } catch (OperationCanceledException) {
-            _disposeCompletion.SetCanceled();
+            _disposeCompletion.Value.SetCanceled();
+            return;
         } catch (System.Exception exception) {
-            _disposeCompletion.SetException(exception);
+            _disposeCompletion.Value.SetException(exception);
+            return;
         }
+        _disposeCompletion.Value.SetResult();
     }
 
+    /// summary: "Asynchronously disposes this enumerator and its opened source enumerator."
     public ValueTask DisposeAsync() {
         if (_disposeStarted) {
-            return new ValueTask(_disposeTask);
+            return new ValueTask(_disposeTask.Value);
         }
         _disposeStarted = true;
         _disposed = true;
         if (_movePending) {
             _disposeCompletion = new TaskCompletionSource();
-            _disposeTask = _disposeCompletion.Task;
-            Task<bool> pendingMove = _moveCompletion;
+            _disposeTask = _disposeCompletion.Value.Task;
+            Task<bool> pendingMove = _moveCompletion.Value;
             AsyncFilterAsyncEnumerator<T> state = this;
             pendingMove.OnCompleted(() =>
                 state.DisposeAfterPendingMove(pendingMove));
-            return new ValueTask(_disposeTask);
+            return new ValueTask(_disposeTask.Value);
         }
-        _source = default;
-        _predicate = default;
-        _current = default;
-        _candidate = default;
+        _source = null;
+        _hasCurrent = false;
+        _predicate = null;
+        _current = null;
+        _hasCandidate = false;
+        _candidate = null;
         _cancellationToken = default;
         if (_sourceOpened) {
-            ValueTask disposeValueTask = _sourceEnumerator.DisposeAsync();
-            _sourceEnumerator = default;
-            _disposeTask = disposeValueTask.AsTask();
+            _disposeCompletion = new TaskCompletionSource();
+            _disposeTask = _disposeCompletion.Value.Task;
+            IAsyncEnumerator<T> sourceEnumerator = _sourceEnumerator.Value;
+            _sourceEnumerator = null;
+            _sourceOpened = false;
+            try {
+                TaskHandle upstreamDispose =
+                    sourceEnumerator.DisposeAsync().AsTask();
+                if (upstreamDispose.IsCompleted) {
+                    CompletePendingDispose(upstreamDispose);
+                } else {
+                    AsyncFilterAsyncEnumerator<T> state = this;
+                    upstreamDispose.OnCompleted(() =>
+                        state.CompletePendingDispose(upstreamDispose));
+                }
+            } catch (OperationCanceledException) {
+                _disposeCompletion.Value.SetCanceled();
+            } catch (System.Exception exception) {
+                _disposeCompletion.Value.SetException(exception);
+            }
         } else {
             _disposeTask = new TaskHandle();
         }
-        return new ValueTask(_disposeTask);
+        return new ValueTask(_disposeTask.Value);
     }
 }

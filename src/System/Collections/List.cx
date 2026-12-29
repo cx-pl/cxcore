@@ -1,144 +1,224 @@
+import System;
+
 namespace System.Collections;
 
+/// summary: "A growable, indexed collection of values."
+/// typeparams: { T: "The type of values stored in the list." }
+/// remarks: |
+///   Enumeration uses a cached snapshot that is invalidated when the list is
+///   changed. ToArray always returns a new snapshot of the current values.
 public final class List<T> : ICollection<T> {
     private Array<T> _items;
+    private Array<T>? _queryStorage;
     private uint _count;
 
+    /// summary: "Gets the number of values currently stored in the list."
     public uint Count { const get { return _count; } }
 
     internal Array<T> GetQueryStorage() const {
-        return _items;
+        Array<T>? cached = _queryStorage;
+        if (cached.HasValue) {
+            return cached.Value;
+        }
+        uint count = _count;
+        Array<T> snapshot = CreateSnapshot(count);
+        _queryStorage = snapshot;
+        return snapshot;
     }
 
+    /// summary: "Creates an empty list."
     public constructor() {
-        _items = new Array<T>(4u);
+        _items = new Array<T>(0u);
+        _queryStorage = null;
         _count = 0u;
     }
 
+    /// summary: "Gets the value at an index."
+    /// params: { index: "The zero-based index of the value to retrieve." }
+    /// returns: "The value stored at the requested index."
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The index is greater than or equal to Count.
     public T Get(uint index) const {
-        return _items.Get(index);
-    }
-
-    public T GetOrDefault(uint index) const {
         if (index >= _count) {
-            return default;
+            throw new ArgumentOutOfRangeException("index");
         }
         return _items.Get(index);
     }
 
-    public IEnumerator<T> GetEnumerator() const {
-        return _items.GetEnumerator(_count);
+    /// summary: "Gets the value at an index, or null when the index is outside the list."
+    /// params: { index: "The zero-based index to inspect." }
+    /// returns: "The indexed value when present; otherwise null."
+    public T? GetOrDefault(uint index) const {
+        if (index >= _count) {
+            return null;
+        }
+        return Get(index);
     }
 
+    /// summary: "Creates a forward enumerator over a snapshot of the current list values."
+    /// returns: "An enumerator over the list contents captured for this enumeration."
+    public IEnumerator<T> GetEnumerator() const {
+        return GetQueryStorage().GetEnumerator(_count);
+    }
+
+    /// summary: "Creates a reverse enumerator over a snapshot of the current list values."
+    /// returns: "An enumerator that visits the captured list contents from last to first."
     public ArrayEnumerator<T> GetReverseEnumerator() const {
-        ArrayEnumerator<T> enumerator = _items.GetEnumerator(_count);
+        Array<T> snapshot = GetQueryStorage();
+        ArrayEnumerator<T> enumerator = snapshot.GetEnumerator(_count);
         enumerator.Reverse();
         return enumerator;
     }
 
+    /// summary: "Copies the current list values into a new array."
+    /// returns: "A new array containing the values in list order."
     public Array<T> ToArray() const {
-        Array<T> result = _items.CreateForOwner(_count);
-        for (uint index = 0u; index < _count; index += 1u) {
-            result.Set(index, _items.Get(index));
-        }
-        return result;
+        uint count = _count;
+        return CreateSnapshot(count);
     }
 
+    /// summary: "Copies the list values into an existing array."
+    /// params:
+    ///   destination: "The array that receives the values."
+    ///   destinationIndex: "The zero-based destination index for the first value."
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The index is greater than or equal to Count.
     public void CopyTo(Array<T> destination, uint destinationIndex) const {
         for (uint index = 0u; index < _count; index += 1u) {
-            destination.Set(destinationIndex + index, _items.Get(index));
+            destination.Set(destinationIndex + index, Get(index));
         }
     }
 
+    /// summary: "Replaces the value at an index."
+    /// params:
+    ///   index: "The zero-based index to replace."
+    ///   value: "The replacement value."
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The index is greater than Count.
     public void Set(uint index, T value) {
-        _items.Set(index, value);
+        if (index >= _count) {
+            throw new ArgumentOutOfRangeException("index");
+        }
+        Store(index, value);
     }
 
+    /// summary: "Replaces a value when the index is within the list."
+    /// params:
+    ///   index: "The zero-based index to replace."
+    ///   value: "The replacement value."
+    /// returns: "True when the value was replaced; otherwise false."
     public bool TrySet(uint index, T value) {
         if (index >= _count) {
             return false;
         }
-        _items.Set(index, value);
+        Store(index, value);
         return true;
     }
 
+    /// summary: "Adds a value to the end of the list."
+    /// params: { value: "The value to append." }
     public void Add(T value) {
         EnsureCapacity(_count + 1u);
-        _items.Set(_count, value);
+        Store(_count, value);
         _count += 1u;
     }
 
+    /// summary: "Appends the values from another list in their existing order."
+    /// params: { values: "The list whose values are appended." }
     public void AddRange(List<T> values) {
         uint valuesCount = values.Count;
         EnsureCapacity(_count + valuesCount);
         for (uint index = 0u; index < valuesCount; index += 1u) {
-            _items.Set(_count, values.Get(index));
+            Store(_count, values.Get(index));
             _count += 1u;
         }
     }
 
+    /// summary: "Inserts a value at an index, shifting later values to the right."
+    /// params:
+    ///   index: "The zero-based insertion index, from zero through Count."
+    ///   value: "The value to insert."
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The index is greater than or equal to Count.
     public void Insert(uint index, T value) {
+        if (index > _count) {
+            throw new ArgumentOutOfRangeException("index");
+        }
         EnsureCapacity(_count + 1u);
         for (uint current = _count; current > index; current -= 1u) {
-            _items.Set(current, _items.Get(current - 1u));
+            Store(current, Get(current - 1u));
         }
-        _items.Set(index, value);
+        Store(index, value);
         _count += 1u;
     }
 
+    /// summary: "Inserts a value when the index is within the valid insertion range."
+    /// params:
+    ///   index: "The zero-based insertion index, from zero through Count."
+    ///   value: "The value to insert."
+    /// returns: "True when the value was inserted; otherwise false."
     public bool TryInsert(uint index, T value) {
         if (index > _count) {
             return false;
         }
         EnsureCapacity(_count + 1u);
         for (uint current = _count; current > index; current -= 1u) {
-            _items.Set(current, _items.Get(current - 1u));
+            Store(current, Get(current - 1u));
         }
-        _items.Set(index, value);
+        Store(index, value);
         _count += 1u;
         return true;
     }
 
+    /// summary: "Copies the list values when the destination has enough remaining space."
+    /// params:
+    ///   destination: "The array that receives the values."
+    ///   destinationIndex: "The zero-based destination index for the first value."
+    /// returns: "True when every value was copied; otherwise false."
     public bool TryCopyTo(Array<T> destination, uint destinationIndex) const {
         if (destinationIndex > destination.Length ||
             _count > destination.Length - destinationIndex) {
             return false;
         }
         for (uint index = 0u; index < _count; index += 1u) {
-            destination.Set(destinationIndex + index, _items.Get(index));
+            destination.Set(destinationIndex + index, Get(index));
         }
         return true;
     }
 
+    /// summary: "Removes the value at an index and shifts later values to the left."
+    /// params: { index: "The zero-based index of the value to remove." }
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The index is greater than or equal to Count.
     public void RemoveAt(uint index) {
-        for (uint current = index; current + 1u < _count; current += 1u) {
-            _items.Set(current, _items.Get(current + 1u));
+        if (index >= _count) {
+            throw new ArgumentOutOfRangeException("index");
         }
-        _count -= 1u;
-        T empty = default;
-        _items.Set(_count, empty);
+        RemoveSlot(index);
     }
 
+    /// summary: "Removes a value when the index is within the list."
+    /// params: { index: "The zero-based index of the value to remove." }
+    /// returns: "True when a value was removed; otherwise false."
     public bool TryRemoveAt(uint index) {
         if (index >= _count) {
             return false;
         }
 
-        for (uint current = index; current + 1u < _count; current += 1u) {
-            _items.Set(current, _items.Get(current + 1u));
-        }
-        _count -= 1u;
-        T empty = default;
-        _items.Set(_count, empty);
+        RemoveSlot(index);
         return true;
     }
 
+    /// summary: "Removes all values from the list and releases its backing arrays."
     public void Clear() {
-        T empty = default;
-        while (_count > 0u) {
-            _count -= 1u;
-            _items.Set(_count, empty);
-        }
+        _items = new Array<T>(0u);
+        _queryStorage = null;
+        _count = 0u;
     }
 
     private void EnsureCapacity(uint required) {
@@ -153,8 +233,33 @@ public final class List<T> : ICollection<T> {
 
         Array<T> expanded = _items.CreateForOwner(capacity);
         for (uint index = 0u; index < _count; index += 1u) {
-            expanded.Set(index, _items.Get(index));
+            expanded.Set(index, Get(index));
         }
         _items = expanded;
+    }
+
+    private void Store(uint index, T value) {
+        _items.Set(index, value);
+        _queryStorage = null;
+    }
+
+    private Array<T> CreateSnapshot(uint count) const {
+        Array<T> snapshot = _items.CreateForOwner(count);
+        for (uint index = 0u; index < count; index += 1u) {
+            snapshot.Set(index, Get(index));
+        }
+        return snapshot;
+    }
+
+    private void RemoveSlot(uint removedIndex) {
+        Array<T> storage = _items;
+        uint newCount = _count - 1u;
+        Array<T> compacted = storage.CreateForOwner(newCount);
+        for (uint index = 0u; index < newCount; index += 1u) {
+            compacted.Set(index, Get(index < removedIndex ? index : index + 1u));
+        }
+        _queryStorage = null;
+        _items = compacted;
+        _count = newCount;
     }
 }

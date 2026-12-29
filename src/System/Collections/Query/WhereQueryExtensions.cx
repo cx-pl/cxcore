@@ -1,8 +1,15 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>Fuses consecutive concrete Filter stages into one iterator.</summary>
+/// summary: "Fuses consecutive concrete Filter stages into one iterator."
+/// typeparams: { T: "The element type in the filtered sequence." }
 public extension WhereQueryExtensions<T> : WhereEnumerable<T> {
+    /// summary: "Adds a predicate to a filtered sequence."
+    /// params: { predicate: "Returns true for values to keep." }
+    /// returns: "A deferred sequence that applies both predicates."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The sequence or predicate is null.
     public WhereWhereEnumerable<T> Filter(
         delegate(T) => bool predicate) const {
         if (this == null) {
@@ -14,6 +21,13 @@ public extension WhereQueryExtensions<T> : WhereEnumerable<T> {
         return new WhereWhereEnumerable<T>(this, predicate);
     }
 
+    /// summary: "Maps values that passed the filter."
+    /// typeparams: { TResult: "The type produced by the selector." }
+    /// params: { selector: "Maps each accepted value to a result." }
+    /// returns: "A deferred sequence of mapped accepted values."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The sequence or selector is null.
     public WhereMapEnumerable<T, TResult> Map<TResult>(
         delegate(T) => TResult selector) const {
         if (this == null) {

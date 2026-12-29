@@ -1,7 +1,10 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>Fuses indexed list mapping with a bounded output prefix.</summary>
+/// summary: "Fuses indexed list mapping with a bounded output prefix."
+/// typeparams:
+///   T: The list element type.
+///   TResult: The projected result type.
 public final class ListMapTakeEnumerable<T, TResult> : IEnumerable<TResult> {
     private ListMapEnumerable<T, TResult> _source;
     private uint _count;
@@ -11,9 +14,9 @@ public final class ListMapTakeEnumerable<T, TResult> : IEnumerable<TResult> {
         _count = count;
     }
 
+    /// summary: "Creates an enumerator over the mapped list prefix."
     public IEnumerator<TResult> GetEnumerator() const {
         return new IndexedMapTakeEnumerator<T, TResult>(
-            _source._source.GetQueryStorage(), _source._selector,
-            _source._source.Count, _count);
+            _source._source.GetQueryStorage(), _source._selector, _count);
     }
 }

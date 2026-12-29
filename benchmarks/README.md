@@ -211,3 +211,22 @@ been reviewed.
 
 Keep internal performance targets, acceptance reports, rollout comparisons,
 and raw diagnostic captures outside the source repository.
+
+## Nullable representation and access
+
+Build the nullable benchmark target in the same CMake tree and run it with
+iterations per sample and sample count (at least three):
+
+```sh
+cmake --build out/linux-x64-static --target cxcore_nullable_benchmarks
+out/linux-x64-static/bin/cxcore_nullable_benchmarks 10000 5
+```
+
+Rows report elapsed time, allocations, allocated bytes, and GC collections.
+The workloads separate absent checks, reference wrapping, checked extraction
+with reused scalar storage, scalar lifting with fresh payload allocation,
+boxing/unboxing, plain managed integer-array filling, and filling plus checked
+extraction of 32 nullable integers. Run static and shared builds on an otherwise
+idle machine and retain raw CSV with the environment details. Compare like-for-
+like builds; these measurements are diagnostic and do not replace correctness
+or GC-retention acceptance.

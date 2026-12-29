@@ -14,11 +14,11 @@ public class PartiallyConstructedResource {
         Value = new Payload(53);
         GC.Collect();
         try {
-            Exception failure = null;
+            Exception? failure = null;
             Memory.WithDurable(() => {
                 failure = new Exception("partial construction failure");
             });
-            throw failure;
+            throw failure.Value;
         } finally {
             GC.Collect();
             temporary.Dispose();
@@ -28,48 +28,48 @@ public class PartiallyConstructedResource {
 }
 
 public static class RequestCache {
-    public static int[] LatestResult;
-    public static string LatestResponse;
-    public static Payload LatestPayload;
+    public static int[]? LatestResult;
+    public static string? LatestResponse;
+    public static Payload? LatestPayload;
 }
 
 public static class BackgroundWorkQueue {
     // The queue may outlive the request that produced this payload. Enqueue
     // only a durable copy; never retain the request arena's original object.
-    public static Queue<Payload> PendingPayloads;
+    public static Queue<Payload>? PendingPayloads;
 }
 
 public class Payload {
     public int Value;
-    public Payload Next;
-    public Payload Alias;
+    public Payload? Next;
+    public Payload? Alias;
 
     public constructor(int value) {
         Value = value;
     }
 
     public Payload Clone(CloneContext context) {
-        object existing = context.Find(this);
-        if (existing != null) return (Payload)existing;
+        object? existing = context.Find(this);
+        if (existing.HasValue) return (Payload)existing.Value;
 
         Payload copy = new Payload(Value);
         context.Register(this, copy);
-        if (Next != null) copy.Next = Next.Clone(context);
-        if (Alias != null) copy.Alias = Alias.Clone(context);
+        if (Next.HasValue) copy.Next = Next.Value.Clone(context);
+        if (Alias.HasValue) copy.Alias = Alias.Value.Clone(context);
         return copy;
     }
 }
 
 public int BuildDurableRequestResult(int[] requestFields) {
     Memory.WithArena(() => {
-        int[] parsedFields = new int[requestFields.Length];
+        int[] parsedFields = new int[requestFields.Length](index => 0);
         for (uint index = 0u; index < requestFields.Length; index += 1u) {
             parsedFields[index] = requestFields[index];
         }
 
         // Copy the selected response data before publishing it beyond the scope.
         Memory.WithDurable(() => {
-            int[] durableFields = new int[parsedFields.Length];
+            int[] durableFields = new int[parsedFields.Length](index => 0);
             for (uint index = 0u; index < parsedFields.Length; index += 1u) {
                 durableFields[index] = parsedFields[index];
             }
@@ -78,7 +78,7 @@ public int BuildDurableRequestResult(int[] requestFields) {
     });
 
     int total = 0;
-    foreach (int field in RequestCache.LatestResult) {
+    foreach (int field in RequestCache.LatestResult.Value) {
         total += field;
     }
     return total;
@@ -91,9 +91,9 @@ public int ParseAndSerializeRequest(string requestText) {
         // This small request fixture accepts positive decimal values separated
         // by any non-digit character, as in "values=7,11,13".
         WideString wideRequest = requestText.ToWideString();
-        int[] parsedValues = new int[requestText.Length];
-        int[] validatedValues = new int[requestText.Length];
-        int[] selectedValues = new int[requestText.Length];
+        int[] parsedValues = new int[requestText.Length](index => 0);
+        int[] validatedValues = new int[requestText.Length](index => 0);
+        int[] selectedValues = new int[requestText.Length](index => 0);
         uint parsedCount = 0u;
         int currentValue = 0;
         bool hasDigits = false;
@@ -147,11 +147,11 @@ public void ExerciseArenaResourceCleanup(bool throwAfterWrite) {
         try {
             scratch.WriteByte(0ul, (byte)42);
             if (throwAfterWrite) {
-                Exception durableException = null;
+                Exception? durableException = null;
                 Memory.WithDurable(() => {
                     durableException = new Exception("request cleanup probe");
                 });
-                throw durableException;
+                throw durableException.Value;
             }
         } finally {
             GC.Collect();
@@ -196,20 +196,20 @@ public void ExerciseCleanupFailure() {
         NativeBuffer secondary = NativeBuffer.Allocate(1ul);
         try {
             try {
-                Exception originalException = null;
+                Exception? originalException = null;
                 Memory.WithDurable(() => {
                     originalException = new Exception("request failure");
                 });
-                throw originalException;
+                throw originalException.Value;
             } finally {
                 GC.Collect();
                 primary.Dispose();
                 CleanupState.NativeBufferDisposeCalls += 1;
-                Exception cleanupException = null;
+                Exception? cleanupException = null;
                 Memory.WithDurable(() => {
                     cleanupException = new Exception("cleanup failure");
                 });
-                throw cleanupException;
+                throw cleanupException.Value;
             }
         } finally {
             GC.Collect();
@@ -235,7 +235,7 @@ public bool ExercisePartialConstructionCleanup() {
 public int SumFrameSamples(MemoryArena arena, int[] samples) {
     int total = 0;
     arena.Run(() => {
-        int[] scratch = new int[samples.Length];
+        int[] scratch = new int[samples.Length](index => 0);
         for (uint index = 0u; index < samples.Length; index += 1u) {
             scratch[index] = samples[index];
         }
@@ -247,7 +247,7 @@ public int SumFrameSamples(MemoryArena arena, int[] samples) {
 }
 
 public int Main() {
-    Payload durableGraph = null;
+    Payload? durableGraph = null;
     bool copyIsDistinct = false;
     Memory.WithArena(() => {
         Payload first = new Payload(17);
@@ -261,31 +261,31 @@ public int Main() {
         CloneContext context = new CloneContext();
         Memory.WithDurable(() => {
             durableGraph = first.Clone(context);
-            copyIsDistinct = !Object.ReferenceEquals(durableGraph, first) &&
-                !Object.ReferenceEquals(durableGraph.Next, second);
+            copyIsDistinct = !Object.ReferenceEquals(durableGraph.Value, first) &&
+                !Object.ReferenceEquals(durableGraph.Value.Next.Value, second);
             Queue<Payload> pendingPayloads = new Queue<Payload>();
-            pendingPayloads.Enqueue(durableGraph);
-            RequestCache.LatestPayload = durableGraph;
+            pendingPayloads.Enqueue(durableGraph.Value);
+            RequestCache.LatestPayload = durableGraph.Value;
             BackgroundWorkQueue.PendingPayloads = pendingPayloads;
         });
     });
     GC.Collect();
-    Queue<Payload> queuedPayloads = BackgroundWorkQueue.PendingPayloads;
-    if (!copyIsDistinct || durableGraph == null || durableGraph.Value != 17 ||
-        durableGraph.Next == null || durableGraph.Next.Value != 29 ||
-        !Object.ReferenceEquals(durableGraph.Next, durableGraph.Alias) ||
-        !Object.ReferenceEquals(durableGraph.Next.Next, durableGraph) ||
-        !Object.ReferenceEquals(RequestCache.LatestPayload, durableGraph) ||
-        queuedPayloads == null ||
-        !Object.ReferenceEquals(queuedPayloads.Peek(), durableGraph)) return 3;
+    Queue<Payload>? queuedPayloads = BackgroundWorkQueue.PendingPayloads;
+    if (!copyIsDistinct || !durableGraph.HasValue || durableGraph.Value.Value != 17 ||
+        !durableGraph.Value.Next.HasValue || durableGraph.Value.Next.Value.Value != 29 ||
+        !Object.ReferenceEquals(durableGraph.Value.Next.Value, durableGraph.Value.Alias.Value) ||
+        !Object.ReferenceEquals(durableGraph.Value.Next.Value.Next.Value, durableGraph.Value) ||
+        !Object.ReferenceEquals(RequestCache.LatestPayload.Value, durableGraph.Value) ||
+        !queuedPayloads.HasValue ||
+        !Object.ReferenceEquals(queuedPayloads.Value.Peek(), durableGraph.Value)) return 3;
 
-    int[] requestFields = new int[3];
+    int[] requestFields = new int[3u](index => 0);
     requestFields[0] = 7;
     requestFields[1] = 11;
     requestFields[2] = 13;
     if (BuildDurableRequestResult(requestFields) != 31) return 1;
     if (ParseAndSerializeRequest("values=7,11,13") != 62 ||
-        RequestCache.LatestResponse != "count=3;sum=62") return 5;
+        RequestCache.LatestResponse.Value != "count=3;sum=62") return 5;
     CleanupState.NativeBufferDisposeCalls = 0;
     ExerciseArenaResourceCleanup(false);
     if (CleanupState.NativeBufferDisposeCalls != 1) return 6;
@@ -310,7 +310,7 @@ public int Main() {
     if (!ExercisePartialConstructionCleanup() ||
         CleanupState.NativeBufferDisposeCalls != 9) return 10;
 
-    int[] frameSamples = new int[4];
+    int[] frameSamples = new int[4u](index => 0);
     frameSamples[0] = 2;
     frameSamples[1] = 3;
     frameSamples[2] = 5;
@@ -320,7 +320,7 @@ public int Main() {
         if (SumFrameSamples(frameArena, frameSamples) != 17) return 4;
         GC.Collect();
 
-        int[] nextFrameSamples = new int[4];
+        int[] nextFrameSamples = new int[4u](index => 0);
         nextFrameSamples[0] = 11;
         nextFrameSamples[1] = 13;
         nextFrameSamples[2] = 17;
@@ -328,7 +328,7 @@ public int Main() {
         if (SumFrameSamples(frameArena, nextFrameSamples) != 60) return 11;
         GC.Collect();
 
-        int[] finalFrameSamples = new int[4];
+        int[] finalFrameSamples = new int[4u](index => 0);
         finalFrameSamples[0] = 23;
         finalFrameSamples[1] = 29;
         finalFrameSamples[2] = 31;

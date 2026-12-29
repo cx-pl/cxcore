@@ -1,21 +1,93 @@
 #include "../../../../src/cxcore.h"
+#include "cxruntime.h"
+#include "../Text.internal.h"
 #include <string.h>
 #include <math.h>
 #include <stdint.h>
 #include <float.h>
+#include <stdlib.h>
 
 typedef struct cxcore_System_Reflection_TypeInfo cx_type_info;
+
+static void cx_reflection_reject_invalid_metadata(void);
+
+static const cx_type_info *cx_typeinfo_base_type(const cx_type_info *typeInfo) {
+    return typeInfo == CX_NULL ? CX_NULL
+        : (const cx_type_info *)cx_nullable_get_reference(&typeInfo->BaseType);
+}
 
 struct cxcore_System_Collections_Array *cxcore_System_Reflection_TypeInfo_GetInterfaces(const cx_type_info *self) {
     const struct cx_runtime_type_info *runtime = self == CX_NULL ? CX_NULL : self->RuntimeTypeInfo;
     cx_uint count = runtime == CX_NULL ? 0u : runtime->interfaceCount;
+    if (count != 0u && runtime->interfaces == CX_NULL) {
+        cx_reflection_reject_invalid_metadata();
+    }
     struct cxcore_System_Collections_Array *result = cx_array_new(count, sizeof(cx_type_info));
     cx_uint index;
     for (index = 0u; index < count; ++index) {
         const cx_type_info *type = runtime->interfaces[index].typeInfo;
-        if (type != CX_NULL) {
-            cx_reflection_copy_type_info(&((cx_type_info *)result->_data)[index], type);
+        if (type == CX_NULL) cx_reflection_reject_invalid_metadata();
+        cx_reflection_copy_type_info(&((cx_type_info *)result->_data)[index], type);
+    }
+    return result;
+}
+
+struct cxcore_System_Collections_Array *cxcore_System_Reflection_TypeInfo_GetFields(
+    const cx_type_info *self) {
+    const struct cx_runtime_type_info *runtime = self == CX_NULL
+        ? CX_NULL
+        : (const struct cx_runtime_type_info *)self->RuntimeTypeInfo;
+    cx_uint count = runtime == CX_NULL ? 0u : runtime->fieldCount;
+    struct cxcore_System_Collections_Array *result;
+    if (count != 0u && runtime->fields == CX_NULL) {
+        cx_reflection_reject_invalid_metadata();
+    }
+    result = cx_array_new(count,
+        (cx_uint)sizeof(struct cxcore_System_Reflection_FieldInfo));
+    for (cx_uint index = 0u; index < count; ++index) {
+        const struct cx_reflection_field *field = &runtime->fields[index];
+        struct cxcore_System_Reflection_FieldInfo *destination =
+            &((struct cxcore_System_Reflection_FieldInfo *)result->_data)[index];
+        struct cxcore_System_Nullable reflectedFieldType = {0};
+        const cx_type_info *fieldType =
+            (const cx_type_info *)field->typeInfo;
+        cx_bool hasManagedType = CX_TRUE;
+        if (field->name == CX_NULL) {
+            cx_reflection_reject_invalid_metadata();
         }
+        if ((field->flags & CX_REFLECTION_FLAG_FIELD_NATIVE_LAYOUT) != 0u) {
+            // Native value layout metadata is not a TypeInfo pointer.
+            fieldType = CX_NULL;
+            hasManagedType = CX_FALSE;
+        } else if (fieldType == CX_NULL &&
+                   field->genericParameterIndex !=
+                       CX_REFLECTION_NO_GENERIC_PARAMETER) {
+            const struct cxcore_System_Collections_Array *arguments =
+                self == CX_NULL ? CX_NULL : self->GenericParams;
+            if (arguments == CX_NULL || arguments->_data == CX_NULL ||
+                field->genericParameterIndex >= arguments->_length) {
+                cx_reflection_reject_invalid_metadata();
+            }
+            fieldType = &((const cx_type_info *)arguments->_data)[
+                field->genericParameterIndex];
+        }
+        if (hasManagedType && fieldType == CX_NULL) {
+            cx_reflection_reject_invalid_metadata();
+        }
+        destination->Flags = field->flags;
+        destination->Offset = field->offset;
+        if (fieldType != CX_NULL) {
+            reflectedFieldType._obj =
+                cxcore_System_Nullable_CreateTypedValueStorage(
+                    (cx_ptr)fieldType, (cx_uint)sizeof(*fieldType),
+                    (cx_ptr)&cxcore_System_Reflection_TypeInfo___typeinfo);
+            reflectedFieldType._hasValue = CX_TRUE;
+        }
+        (void)cx_nullable_assign(
+            (cx_ptr)&destination->Type, &reflectedFieldType);
+        cx_gc_store_reference(
+            (cx_ptr *)&destination->Name,
+            (cx_ptr)cx_reflection_copy_name(field->name));
     }
     return result;
 }
@@ -25,7 +97,18 @@ static void cx_reflection_reject_invocation(void) {
     struct cxcore_System_ArgumentException *error =
         cx_exception_allocate_durable(cxcore_System_ArgumentException___typeinfo.Size);
     cxcore_System_ArgumentException___constructor__2(
-        error, &cx_reflection_invalid_invocation);
+        error, cx_nullable_wrap_payload((cx_ptr)&cx_reflection_invalid_invocation));
+    cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
+}
+
+CX_STRING_DEF(cx_reflection_invalid_metadata,
+    "The reflected type metadata is invalid.");
+static void cx_reflection_reject_invalid_metadata(void) {
+    struct cxcore_System_InvalidOperationException *error =
+        cx_exception_allocate_durable(
+            cxcore_System_InvalidOperationException___typeinfo.Size);
+    cxcore_System_InvalidOperationException___constructor__2(
+        error, cx_nullable_wrap_payload((cx_ptr)&cx_reflection_invalid_metadata));
     cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
 }
 
@@ -34,7 +117,7 @@ static void cx_reflection_reject_conversion(void) {
     struct cxcore_System_InvalidCastException *error =
         cx_exception_allocate_durable(cxcore_System_InvalidCastException___typeinfo.Size);
     cxcore_System_InvalidCastException___constructor__2(
-        error, &cx_reflection_invalid_conversion);
+        error, cx_nullable_wrap_payload((cx_ptr)&cx_reflection_invalid_conversion));
     cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
 }
 
@@ -42,8 +125,96 @@ CX_STRING_DEF(cx_reflection_invalid_array, "The reflected array has an incompati
 static void cx_reflection_reject_array(void) {
     struct cxcore_System_ArgumentException *error =
         cx_exception_allocate_durable(cxcore_System_ArgumentException___typeinfo.Size);
-    cxcore_System_ArgumentException___constructor__2(error, &cx_reflection_invalid_array);
+    cxcore_System_ArgumentException___constructor__2(
+        error, cx_nullable_wrap_payload((cx_ptr)&cx_reflection_invalid_array));
     cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
+}
+
+CX_STRING_DEF(cx_reflection_null_result, "Reflection produced a null result for a non-null return type.");
+static void cx_reflection_reject_null_result(void) {
+    struct cxcore_System_InvalidOperationException *error =
+        cx_exception_allocate_durable(
+            cxcore_System_InvalidOperationException___typeinfo.Size);
+    cxcore_System_InvalidOperationException___constructor__2(
+        error, cx_nullable_wrap_payload((cx_ptr)&cx_reflection_null_result));
+    cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
+}
+
+CX_STRING_DEF(cx_reflection_invalid_result_type,
+    "Reflection produced a result incompatible with its declared return type.");
+static void cx_reflection_reject_invalid_result_type(void) {
+    struct cxcore_System_InvalidOperationException *error =
+        cx_exception_allocate_durable(
+            cxcore_System_InvalidOperationException___typeinfo.Size);
+    cxcore_System_InvalidOperationException___constructor__2(
+        error, cx_nullable_wrap_payload((cx_ptr)&cx_reflection_invalid_result_type));
+    cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
+}
+
+static cx_bool cx_reflection_result_type_matches(
+    const cx_type_info *returnType, cx_ptr result) {
+    const cx_type_info *actualType;
+    const cx_uint referenceFlags = CX_REFLECTION_FLAG_TYPE_CLASS |
+        CX_REFLECTION_FLAG_TYPE_INTERFACE | CX_REFLECTION_FLAG_TYPE_DELEGATE;
+    const cx_uint valueFlags = CX_REFLECTION_FLAG_TYPE_STRUCT |
+        CX_REFLECTION_FLAG_TYPE_ENUM;
+
+    if ((returnType->Flags & CX_REFLECTION_FLAG_TYPE_INTERFACE) != 0u) {
+        actualType = cx_boxed_value_type(result);
+        if (actualType == CX_NULL) {
+            actualType = &CX_GET_TYPEINFO(result);
+        }
+        return cxcore_System_Reflection_TypeInfo_IsAssignableFrom(
+            returnType, *actualType);
+    }
+    if ((returnType->Flags & referenceFlags) != 0u) {
+        actualType = &CX_GET_TYPEINFO(result);
+        return cxcore_System_Reflection_TypeInfo_IsAssignableFrom(
+            returnType, *actualType);
+    }
+    if ((returnType->Flags & valueFlags) != 0u) {
+        actualType = cx_boxed_value_type(result);
+        return actualType != CX_NULL && actualType->Hash == returnType->Hash;
+    }
+    // Raw native values do not have a managed object/box type to compare.
+    return CX_TRUE;
+}
+
+static const cx_type_info *cx_typeinfo_nullable_underlying(
+    const cx_type_info *type,
+    struct cxcore_System_Collections_Array **resolvedArguments);
+static struct cxcore_System_Object *cx_reflection_convert_nullable(
+    const cx_type_info *nullableType,
+    const cx_type_info *underlyingType,
+    struct cxcore_System_Object *value);
+static cx_bool cx_typeinfo_string_equals_literal(
+    const struct cxcore_System_String *value, const char *literal);
+
+static cx_ptr cx_reflection_invoke_checked(
+    const struct cx_reflection_function *function,
+    cx_reflection_invoker invoker, cx_ptr target,
+    const cx_ptr *arguments, cx_uint argumentCount) {
+    const cx_type_info *returnType;
+    cx_ptr result;
+    if (function == CX_NULL || invoker == CX_NULL ||
+        function->returnTypeInfo == CX_NULL) {
+        cx_reflection_reject_invocation();
+    }
+    returnType = (const cx_type_info *)function->returnTypeInfo;
+    result = invoker(target, arguments, argumentCount);
+    cx_bool isVoidReturn =
+        cx_typeinfo_string_equals_literal(returnType->Name, "Void") &&
+        cx_typeinfo_string_equals_literal(returnType->Namespace, "System");
+    cx_bool isConstructor =
+        (function->flags & CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR) != 0u;
+    if (result == CX_NULL && (!isVoidReturn || isConstructor)) {
+        cx_reflection_reject_null_result();
+    }
+    if (!isVoidReturn &&
+        !cx_reflection_result_type_matches(returnType, result)) {
+        cx_reflection_reject_invalid_result_type();
+    }
+    return result;
 }
 
 struct cxcore_System_Collections_Array *cx_reflection_array_values(cx_ptr value, const char *typeKey,
@@ -65,9 +236,19 @@ struct cxcore_System_Collections_Array *cx_reflection_array_values(cx_ptr value,
     for (index = 0u; index < source->_length; ++index) {
         const void *item = (const unsigned char *)source->_data + (size_t)index * elementSize;
         cx_ptr boxed;
-        if (kind == 0u) boxed = *(cx_ptr const *)item;
+        if (kind == 0u) {
+            boxed = *(cx_ptr const *)item;
+            if (boxed == CX_NULL) cx_reflection_reject_array();
+        }
         else if (kind == 1u) boxed = cx_box_value(item, elementSize, elementType);
-        else boxed = cx_safe_cast_interface(*(const struct cx_iface_ref *)item, &cxcore_System_Object___typeinfo);
+        else {
+            const struct cx_iface_ref *interfaceValue = item;
+            if (interfaceValue->instance == CX_NULL || interfaceValue->vtable == CX_NULL)
+                cx_reflection_reject_array();
+            boxed = cx_safe_cast_interface(*interfaceValue,
+                &cxcore_System_Object___typeinfo);
+            if (boxed == CX_NULL) cx_reflection_reject_array();
+        }
         cx_gc_store_reference(
             (cx_ptr *)((cx_byte *)result->_data + (size_t)index * sizeof(cx_ptr)),
             boxed);
@@ -84,10 +265,13 @@ struct cxcore_System_Object *cxcore_System_Reflection_TypeInfo_ConvertValue(
     cx_ulong magnitude = 0u;
     cx_double floating = 0.0;
     const void *data;
+    struct cxcore_System_Collections_Array *resolvedNullableArguments = CX_NULL;
     if (self == CX_NULL) cx_reflection_reject_conversion();
+    const cx_type_info *nullableUnderlying = cx_typeinfo_nullable_underlying(
+        self, &resolvedNullableArguments);
+    if (nullableUnderlying != CX_NULL)
+        return cx_reflection_convert_nullable(self, nullableUnderlying, value);
     if (value == CX_NULL) {
-        if ((self->Flags & (CX_REFLECTION_FLAG_TYPE_CLASS | CX_REFLECTION_FLAG_TYPE_INTERFACE)) != 0u)
-            return CX_NULL;
         cx_reflection_reject_conversion();
     }
     if (self->Hash == cxcore_System_Object___typeinfo.Hash) return value;
@@ -195,6 +379,27 @@ static cx_bool cx_typeinfo_string_equals(
         memcmp(left->_data, right->_data, left->_length) == 0;
 }
 
+static const struct cxcore_System_Collections_Array *
+cx_typeinfo_generic_arguments(const cx_type_info *type,
+    struct cxcore_System_Collections_Array **resolvedArguments) {
+    *resolvedArguments = CX_NULL;
+    if (type == CX_NULL || type->GenericArity == 0u) {
+        return CX_NULL;
+    }
+    if (type->GenericParams != CX_NULL) {
+        return type->GenericParams;
+    }
+    if (type->_module == CX_NULL) {
+        return CX_NULL;
+    }
+
+    struct cxcore_System_Reflection_ModuleInfo module =
+        cx_module_info_wrap((const struct cx_module_info *)type->_module);
+    *resolvedArguments = cxcore_System_Reflection_ModuleInfo_GetGenericArguments(
+        &module, *type);
+    return *resolvedArguments;
+}
+
 static cx_bool cx_typeinfo_same_identity(
     const cx_type_info *left, const cx_type_info *right, cx_uint depth) {
     if (left == right) {
@@ -203,16 +408,17 @@ static cx_bool cx_typeinfo_same_identity(
     if (left == CX_NULL || right == CX_NULL || depth > 64u ||
         left->Hash != right->Hash || left->GenericArity != right->GenericArity ||
         left->RuntimeTypeInfo != right->RuntimeTypeInfo ||
-        (left->RuntimeTypeInfo == CX_NULL && left != right) ||
         !cx_typeinfo_string_equals(left->Name, right->Name) ||
         !cx_typeinfo_string_equals(left->Namespace, right->Namespace)) {
         return CX_FALSE;
     }
 
+    struct cxcore_System_Collections_Array *leftResolvedArguments;
+    struct cxcore_System_Collections_Array *rightResolvedArguments;
     const struct cxcore_System_Collections_Array *leftArguments =
-        (const struct cxcore_System_Collections_Array *)left->GenericParams;
+        cx_typeinfo_generic_arguments(left, &leftResolvedArguments);
     const struct cxcore_System_Collections_Array *rightArguments =
-        (const struct cxcore_System_Collections_Array *)right->GenericParams;
+        cx_typeinfo_generic_arguments(right, &rightResolvedArguments);
     if (leftArguments == rightArguments) {
         return CX_TRUE;
     }
@@ -254,6 +460,84 @@ static cx_bool cx_typeinfo_string_equals_literal(
     length = strlen(literal);
     return value->_length == length &&
         (length == 0u || memcmp(value->_data, literal, length) == 0);
+}
+
+static const cx_type_info *cx_typeinfo_nullable_underlying(
+    const cx_type_info *type,
+    struct cxcore_System_Collections_Array **resolvedArguments) {
+    const struct cxcore_System_Collections_Array *arguments;
+    if (type == CX_NULL || type->GenericArity != 1u ||
+        !cx_typeinfo_string_equals_literal(type->Name, "Nullable") ||
+        !cx_typeinfo_string_equals_literal(type->Namespace, "System")) {
+        return CX_NULL;
+    }
+    arguments = cx_typeinfo_generic_arguments(type, resolvedArguments);
+    if (arguments == CX_NULL || arguments->_length != 1u ||
+        arguments->_data == CX_NULL) {
+        return CX_NULL;
+    }
+    return (const cx_type_info *)arguments->_data;
+}
+
+static struct cxcore_System_Object *cx_reflection_convert_nullable(
+    const cx_type_info *nullableType,
+    const cx_type_info *underlyingType,
+    struct cxcore_System_Object *value) {
+    struct cxcore_System_Nullable optional = {0};
+    struct cxcore_System_Object *converted = value;
+    if (underlyingType == CX_NULL) cx_reflection_reject_conversion();
+    if (value != CX_NULL) {
+        const cx_type_info *actualType = cx_boxed_value_type(value);
+        if (actualType == CX_NULL) actualType = &CX_GET_TYPEINFO(value);
+        if (actualType->Hash == nullableType->Hash) {
+            const struct cxcore_System_Nullable *boxedOptional =
+                (const struct cxcore_System_Nullable *)
+                    cx_unbox_value(value, nullableType);
+            if ((unsigned char)boxedOptional->_hasValue > 1u ||
+                (boxedOptional->_hasValue == 0u && boxedOptional->_obj != CX_NULL) ||
+                (boxedOptional->_hasValue == 1u && boxedOptional->_obj == CX_NULL))
+                abort();
+            return value;
+        }
+        if ((underlyingType->Flags & CX_REFLECTION_FLAG_TYPE_INTERFACE) != 0u) {
+            struct cx_iface_ref interfaceValue;
+            if (!cxcore_System_Reflection_TypeInfo_IsAssignableFrom(
+                    (const cx_type_info *)underlyingType, *actualType))
+                cx_reflection_reject_conversion();
+            interfaceValue = cx_safe_cast_object_to_interface(
+                (cx_ptr)value, underlyingType);
+            if (interfaceValue.instance == CX_NULL ||
+                interfaceValue.vtable == CX_NULL)
+                cx_reflection_reject_conversion();
+            optional._obj = cxcore_System_Nullable_CreateTypedValueStorage(
+                (cx_ptr)&interfaceValue, (cx_uint)sizeof(interfaceValue),
+                (cx_ptr)underlyingType);
+        } else if ((underlyingType->Flags & CX_REFLECTION_FLAG_TYPE_CLASS) != 0u) {
+            if (!cxcore_System_Reflection_TypeInfo_IsAssignableFrom(
+                    (const cx_type_info *)underlyingType, *actualType))
+                cx_reflection_reject_conversion();
+            optional._obj = (cx_ptr)value;
+        } else {
+            converted = cxcore_System_Reflection_TypeInfo_ConvertValue(
+                (const cx_type_info *)underlyingType, value);
+            if (converted == CX_NULL) cx_reflection_reject_conversion();
+            actualType = cx_boxed_value_type(converted);
+            if (actualType == CX_NULL || actualType->Hash != underlyingType->Hash ||
+                actualType->Size != underlyingType->Size)
+                cx_reflection_reject_conversion();
+            if ((underlyingType->Flags & CX_REFLECTION_FLAG_TYPE_DELEGATE) != 0u) {
+                optional._obj = cxcore_System_Nullable_CreateDelegateStorage(
+                    cx_unbox_value(converted, underlyingType), underlyingType->Size);
+            } else {
+                optional._obj = cxcore_System_Nullable_CreateTypedValueStorage(
+                    cx_unbox_value(converted, underlyingType), underlyingType->Size,
+                    (cx_ptr)underlyingType);
+            }
+        }
+        if (optional._obj == CX_NULL) cx_reflection_reject_conversion();
+        optional._hasValue = 1u;
+    }
+    return cx_box_value(&optional, (cx_uint)sizeof(optional), nullableType);
 }
 
 cx_type_info cxcore_System_Reflection_TypeInfo_GetEnumerableElementType(
@@ -321,10 +605,15 @@ static cx_bool cx_typeinfo_has_runtime_interface(const cx_type_info *typeInfo, c
     if (runtimeTypeInfo == CX_NULL) {
         return CX_FALSE;
     }
+    if (runtimeTypeInfo->interfaceCount != 0u &&
+        runtimeTypeInfo->interfaces == CX_NULL) {
+        cx_reflection_reject_invalid_metadata();
+    }
     for (cx_uint index = 0; index < runtimeTypeInfo->interfaceCount; index++) {
         const cx_type_info *interfaceType =
             (const cx_type_info *)runtimeTypeInfo->interfaces[index].typeInfo;
-        if (interfaceType != CX_NULL && interfaceType->Hash == typeHash) {
+        if (interfaceType == CX_NULL) cx_reflection_reject_invalid_metadata();
+        if (interfaceType->Hash == typeHash) {
             return CX_TRUE;
         }
     }
@@ -342,10 +631,8 @@ cx_bool cxcore_System_Reflection_TypeInfo_IsInBaseTypeChain(const cx_type_info *
             return CX_TRUE;
         }
 
-        const cx_type_info *parent = current;
-        if (current->BaseType._obj != CX_NULL) {
-            parent = (const cx_type_info *)current->BaseType._obj;
-        }
+        const cx_type_info *parent = cx_typeinfo_base_type(current);
+        if (parent == CX_NULL) parent = current;
         if (parent->Hash == current->Hash) {
             return CX_FALSE;
         }
@@ -357,15 +644,13 @@ cx_bool cxcore_System_Reflection_TypeInfo_IsAssignableFrom(const cx_type_info *_
                                                                         const cx_type_info source) {
     const cx_type_info *current = &source;
     for (;;) {
-        if (current->Hash == __this->Hash ||
-            cx_typeinfo_has_runtime_interface(current, __this->Hash)) {
+        cx_bool hasInterface = cx_typeinfo_has_runtime_interface(current, __this->Hash);
+        if (current->Hash == __this->Hash || hasInterface) {
             return CX_TRUE;
         }
 
-        const cx_type_info *parent = current;
-        if (current->BaseType._obj != CX_NULL) {
-            parent = (const cx_type_info *)current->BaseType._obj;
-        }
+        const cx_type_info *parent = cx_typeinfo_base_type(current);
+        if (parent == CX_NULL) parent = current;
         if (parent->Hash == current->Hash) {
             return CX_FALSE;
         }
@@ -373,26 +658,103 @@ cx_bool cxcore_System_Reflection_TypeInfo_IsAssignableFrom(const cx_type_info *_
     }
 }
 
-struct cxcore_System_Object *cxcore_System_Reflection_TypeInfo_CreateInstance(const cx_type_info *__this) {
+cx_bool cxcore_System_Reflection_TypeInfo_IsInstanceOf(
+    const cx_type_info *__this, const struct cxcore_System_Object *value) {
+    if (__this == CX_NULL || value == CX_NULL) {
+        return CX_FALSE;
+    }
+    const cx_type_info *current = &CX_GET_TYPEINFO(value);
+    for (;;) {
+        if (current->Hash == __this->Hash ||
+            cx_typeinfo_has_runtime_interface(current, __this->Hash)) {
+            return CX_TRUE;
+        }
+
+        const cx_type_info *parent = cx_typeinfo_base_type(current);
+        if (parent == CX_NULL) parent = current;
+        if (parent->Hash == current->Hash) {
+            return CX_FALSE;
+        }
+        current = parent;
+    }
+}
+
+struct cxcore_System_Nullable cxcore_System_Reflection_TypeInfo_CreateInstance(const cx_type_info *__this) {
     if (__this == CX_NULL || __this->RuntimeTypeInfo == CX_NULL) {
-        return CX_NULL;
+        return (struct cxcore_System_Nullable){0};
     }
 
     const struct cx_runtime_type_info *runtimeTypeInfo =
         (const struct cx_runtime_type_info *)__this->RuntimeTypeInfo;
-    return runtimeTypeInfo->createInstance != NULL
+    return cx_nullable_wrap_payload(runtimeTypeInfo->createInstance != NULL
         ? runtimeTypeInfo->createInstance()
-        : CX_NULL;
+        : CX_NULL);
 }
 
-struct cxcore_System_Object *cxcore_System_Reflection_TypeInfo_CreateInstance__2(
+static struct cxcore_System_Nullable cx_reflection_create_array_instance(
     const cx_type_info *__this,
     const struct cxcore_System_Collections_Array *arguments) {
+    const struct cxcore_System_Collections_Array *genericArguments;
+    const cx_type_info *elementType;
+    const cx_type_info *lengthType;
+    const char *typeKey;
+    cx_ptr boxedLength;
+    cx_uint length;
+    struct cxcore_System_Collections_Array *array;
+
+    if (__this == CX_NULL || arguments == CX_NULL ||
+        __this->RuntimeTypeInfo !=
+            cxcore_System_Collections_Array___typeinfo.RuntimeTypeInfo ||
+        __this->GenericArity != 1u || arguments->_length != 1u ||
+        arguments->_data == CX_NULL) {
+        return (struct cxcore_System_Nullable){0};
+    }
+    genericArguments = (const struct cxcore_System_Collections_Array *)
+        __this->GenericParams;
+    if (genericArguments == CX_NULL || genericArguments->_length != 1u ||
+        genericArguments->_data == CX_NULL) {
+        return (struct cxcore_System_Nullable){0};
+    }
+    elementType = (const cx_type_info *)genericArguments->_data;
+    boxedLength = *(const cx_ptr *)arguments->_data;
+    lengthType = cx_boxed_value_type(boxedLength);
+    if (elementType == CX_NULL || lengthType == CX_NULL ||
+        lengthType->Hash != cxcore_System_UInt___typeinfo.Hash ||
+        lengthType->Size != cxcore_System_UInt___typeinfo.Size) {
+        return (struct cxcore_System_Nullable){0};
+    }
+    length = *(const cx_uint *)cx_unbox_value(
+        boxedLength, &cxcore_System_UInt___typeinfo);
+    if (length != 0u &&
+        (elementType->RuntimeTypeInfo !=
+            cxcore_System_Nullable___typeinfo.RuntimeTypeInfo ||
+         elementType->GenericArity != 1u)) {
+        return (struct cxcore_System_Nullable){0};
+    }
+    typeKey = cx_array_type_key(__this->Hash);
+    if (typeKey == CX_NULL) {
+        return (struct cxcore_System_Nullable){0};
+    }
+    array = cx_array_new(length, elementType->Size);
+    if (array == CX_NULL) {
+        return (struct cxcore_System_Nullable){0};
+    }
+    return cx_nullable_wrap_payload(cx_array_with_type(array, typeKey));
+}
+
+struct cxcore_System_Nullable cxcore_System_Reflection_TypeInfo_CreateInstance__2(
+    const cx_type_info *__this,
+    const struct cxcore_System_Collections_Array *arguments) {
+    if (arguments == CX_NULL) cx_text_argument_null("arguments");
     if (__this == CX_NULL) {
-        return CX_NULL;
+        return (struct cxcore_System_Nullable){0};
+    }
+    if (__this->RuntimeTypeInfo ==
+        cxcore_System_Collections_Array___typeinfo.RuntimeTypeInfo) {
+        return cx_reflection_create_array_instance(__this, arguments);
     }
     return cxcore_System_Reflection_TypeInfo_Invoke(
-        __this, CX_NULL, __this->Name, arguments);
+        __this, cx_nullable_wrap_payload(CX_NULL), __this->Name, arguments);
 }
 
 cx_uint cxcore_System_Reflection_TypeInfo_GetFunctionCount(const cx_type_info *__this) {
@@ -439,9 +801,32 @@ cx_type_info cxcore_System_Reflection_TypeInfo_GetFunctionParameterType(
         return empty;
     }
     function = &runtimeTypeInfo->functions[functionIndex];
-    if (function->parameters == CX_NULL || parameterIndex >= function->parameterCount ||
-        function->parameters[parameterIndex].typeInfo == CX_NULL) {
+    if (function->parameterCount != 0u && function->parameters == CX_NULL)
+        cx_reflection_reject_invalid_metadata();
+    if (parameterIndex >= function->parameterCount) {
         return empty;
+    }
+    if ((function->parameters[parameterIndex].flags &
+         CX_REFLECTION_PARAMETER_NULLABLE_GENERIC_VALUE) != 0u) {
+        const cx_uint genericIndex =
+            (function->parameters[parameterIndex].flags &
+             CX_REFLECTION_PARAMETER_GENERIC_INDEX_MASK) >>
+            CX_REFLECTION_PARAMETER_GENERIC_INDEX_SHIFT;
+        const struct cxcore_System_Collections_Array *genericArguments =
+            (const struct cxcore_System_Collections_Array *)__this->GenericParams;
+        const cx_type_info *underlying;
+        if (genericArguments == CX_NULL || genericArguments->_data == CX_NULL ||
+            genericIndex >= genericArguments->_length)
+            cx_reflection_reject_invalid_metadata();
+        underlying = &((const cx_type_info *)genericArguments->_data)[genericIndex];
+        return cx_typeof_nullable(*underlying);
+    }
+    if (function->parameters[parameterIndex].typeInfo == CX_NULL)
+        cx_reflection_reject_invalid_metadata();
+    if ((function->parameters[parameterIndex].flags &
+         CX_REFLECTION_PARAMETER_NULLABLE_VALUE) != 0u) {
+        return cx_typeof_nullable(*(const cx_type_info *)
+            function->parameters[parameterIndex].typeInfo);
     }
     cx_reflection_copy_type_info(
         &result,
@@ -449,7 +834,100 @@ cx_type_info cxcore_System_Reflection_TypeInfo_GetFunctionParameterType(
     return result;
 }
 
-struct cxcore_System_Object *cxcore_System_Reflection_TypeInfo_InvokeConstructor(
+static cx_bool cx_reflection_arguments_match(
+    const cx_type_info *ownerType,
+    const struct cx_reflection_function *function,
+    const cx_ptr *arguments);
+
+static const cx_ptr *cx_reflection_adapt_nullable_arguments(
+    const cx_type_info *ownerType,
+    const struct cx_reflection_function *function,
+    const cx_ptr *arguments,
+    cx_uint argumentCount,
+    struct cxcore_System_Collections_Array **adaptedArguments) {
+    struct cxcore_System_Collections_Array *adapted;
+    *adaptedArguments = CX_NULL;
+    if (argumentCount == 0u) return arguments;
+    if (function == CX_NULL || function->parameters == CX_NULL ||
+        arguments == CX_NULL) cx_reflection_reject_invocation();
+    adapted = cx_array_new(argumentCount, (cx_uint)sizeof(cx_ptr));
+    if (adapted == CX_NULL || adapted->_data == CX_NULL) {
+        cx_reflection_reject_invocation();
+    }
+    for (cx_uint index = 0u; index < argumentCount; index++) {
+        const cx_type_info *parameterType =
+            (const cx_type_info *)function->parameters[index].typeInfo;
+        cx_type_info nullableValueType = {0};
+        struct cxcore_System_Collections_Array *resolvedArguments = CX_NULL;
+        if ((function->parameters[index].flags &
+             CX_REFLECTION_PARAMETER_NULLABLE_GENERIC_VALUE) != 0u) {
+            const cx_uint genericIndex =
+                (function->parameters[index].flags &
+                 CX_REFLECTION_PARAMETER_GENERIC_INDEX_MASK) >>
+                CX_REFLECTION_PARAMETER_GENERIC_INDEX_SHIFT;
+            const struct cxcore_System_Collections_Array *genericArguments =
+                ownerType == CX_NULL ? CX_NULL :
+                    (const struct cxcore_System_Collections_Array *)ownerType->GenericParams;
+            if (genericArguments == CX_NULL || genericArguments->_data == CX_NULL ||
+                genericIndex >= genericArguments->_length)
+                cx_reflection_reject_invalid_metadata();
+            parameterType = &((const cx_type_info *)genericArguments->_data)[genericIndex];
+        }
+        const cx_type_info *nullableUnderlying;
+        cx_ptr argument = arguments[index];
+        if ((function->parameters[index].flags &
+             (CX_REFLECTION_PARAMETER_NULLABLE_VALUE |
+              CX_REFLECTION_PARAMETER_NULLABLE_GENERIC_VALUE)) != 0u) {
+            if (parameterType == CX_NULL) cx_reflection_reject_invalid_metadata();
+            nullableValueType = cx_typeof_nullable(*parameterType);
+            parameterType = &nullableValueType;
+        }
+        nullableUnderlying =
+            cx_typeinfo_nullable_underlying(parameterType, &resolvedArguments);
+        if ((function->parameters[index].flags &
+             CX_REFLECTION_PARAMETER_NULLABLE_REFERENCE) != 0u) {
+            if (parameterType == CX_NULL) cx_reflection_reject_invocation();
+            const cx_type_info *argumentType = cx_boxed_value_type(argument);
+            if (argumentType != CX_NULL && argumentType->GenericArity == 1u &&
+                cx_typeinfo_string_equals_literal(argumentType->Name, "Nullable") &&
+                cx_typeinfo_string_equals_literal(argumentType->Namespace, "System")) {
+                const struct cxcore_System_Nullable *optional =
+                    (const struct cxcore_System_Nullable *)cx_unbox_value(
+                        argument, argumentType);
+                if ((unsigned char)optional->_hasValue > 1u ||
+                    (optional->_hasValue == 0u && optional->_obj != CX_NULL) ||
+                    (optional->_hasValue == 1u && optional->_obj == CX_NULL))
+                    cx_reflection_reject_conversion();
+                argument = optional->_hasValue != 0u
+                    ? (cx_ptr)optional->_obj
+                    : CX_NULL;
+            }
+            if (argument != CX_NULL) {
+                const cx_type_info *actualType = &CX_GET_TYPEINFO(argument);
+                if (!cxcore_System_Reflection_TypeInfo_IsAssignableFrom(
+                        parameterType, *actualType))
+                    cx_reflection_reject_conversion();
+            }
+            cx_gc_store_reference(
+                (cx_ptr *)((cx_byte *)adapted->_data +
+                    (size_t)index * sizeof(cx_ptr)), argument);
+            continue;
+        }
+        if (parameterType == CX_NULL) cx_reflection_reject_invocation();
+        if (nullableUnderlying != CX_NULL) {
+            argument = (cx_ptr)cxcore_System_Reflection_TypeInfo_ConvertValue(
+                parameterType, (struct cxcore_System_Object *)argument);
+        }
+        if (argument == CX_NULL) cx_reflection_reject_invocation();
+        cx_gc_store_reference(
+            (cx_ptr *)((cx_byte *)adapted->_data + (size_t)index * sizeof(cx_ptr)),
+            argument);
+    }
+    *adaptedArguments = adapted;
+    return (const cx_ptr *)adapted->_data;
+}
+
+struct cxcore_System_Nullable cxcore_System_Reflection_TypeInfo_InvokeConstructor(
     const cx_type_info *__this, cx_uint functionIndex,
     const struct cxcore_System_Collections_Array *arguments) {
     const struct cx_runtime_type_info *runtimeTypeInfo = __this == CX_NULL
@@ -457,22 +935,30 @@ struct cxcore_System_Object *cxcore_System_Reflection_TypeInfo_InvokeConstructor
         : (const struct cx_runtime_type_info *)__this->RuntimeTypeInfo;
     const struct cx_reflection_function *function;
     const cx_ptr *argumentData = CX_NULL;
-    cx_uint argumentCount = arguments == CX_NULL ? 0u : arguments->_length;
-    if (arguments != CX_NULL) {
-        argumentData = (const cx_ptr *)arguments->_data;
-    }
+    struct cxcore_System_Collections_Array *adaptedArguments = CX_NULL;
+    cx_uint argumentCount;
+    if (arguments == CX_NULL) cx_text_argument_null("arguments");
+    argumentCount = arguments->_length;
+    argumentData = (const cx_ptr *)arguments->_data;
     if (runtimeTypeInfo == CX_NULL || runtimeTypeInfo->functions == CX_NULL ||
         runtimeTypeInfo->invokers == CX_NULL || functionIndex >= runtimeTypeInfo->functionCount ||
         runtimeTypeInfo->invokers[functionIndex] == CX_NULL) {
-        return CX_NULL;
+        return (struct cxcore_System_Nullable){0};
     }
     function = &runtimeTypeInfo->functions[functionIndex];
     if ((function->flags & CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR) == 0u ||
         function->parameterCount != argumentCount ||
-        (argumentCount != 0u && argumentData == CX_NULL)) {
-        return CX_NULL;
+        (argumentCount != 0u &&
+         (argumentData == CX_NULL || function->parameters == CX_NULL))) {
+        cx_reflection_reject_invocation();
     }
-    return runtimeTypeInfo->invokers[functionIndex](CX_NULL, argumentData, argumentCount);
+    argumentData = cx_reflection_adapt_nullable_arguments(
+        __this, function, argumentData, argumentCount, &adaptedArguments);
+    if (!cx_reflection_arguments_match(__this, function, argumentData))
+        cx_reflection_reject_invocation();
+    return cx_nullable_wrap_payload(cx_reflection_invoke_checked(function,
+        runtimeTypeInfo->invokers[functionIndex], CX_NULL,
+        argumentData, argumentCount));
 }
 
 static cx_bool cx_reflection_function_name_matches(
@@ -490,24 +976,66 @@ static cx_bool cx_reflection_function_name_matches(
 }
 
 static cx_bool cx_reflection_arguments_match(
+    const cx_type_info *ownerType,
     const struct cx_reflection_function *function,
     const cx_ptr *arguments) {
     for (cx_uint index = 0; index < function->parameterCount; index++) {
         const struct cx_reflection_parameter *parameter = &function->parameters[index];
-        if (parameter->typeInfo == CX_NULL) {
-            return CX_FALSE;
+        const cx_type_info *parameterType =
+            (const cx_type_info *)parameter->typeInfo;
+        cx_type_info nullableValueType = {0};
+        if ((parameter->flags & CX_REFLECTION_PARAMETER_NULLABLE_GENERIC_VALUE) != 0u) {
+            const cx_uint genericIndex = (parameter->flags &
+                CX_REFLECTION_PARAMETER_GENERIC_INDEX_MASK) >>
+                CX_REFLECTION_PARAMETER_GENERIC_INDEX_SHIFT;
+            const struct cxcore_System_Collections_Array *genericArguments =
+                ownerType == CX_NULL ? CX_NULL :
+                    (const struct cxcore_System_Collections_Array *)ownerType->GenericParams;
+            if (genericArguments == CX_NULL || genericArguments->_data == CX_NULL ||
+                genericIndex >= genericArguments->_length) return CX_FALSE;
+            parameterType = &((const cx_type_info *)genericArguments->_data)[genericIndex];
+            nullableValueType = cx_typeof_nullable(*parameterType);
+            parameterType = &nullableValueType;
         }
-        if (arguments[index] == CX_NULL) {
-            const cx_type_info *parameterType = (const cx_type_info *)parameter->typeInfo;
-            if ((parameterType->Flags & (CX_REFLECTION_FLAG_TYPE_CLASS |
-                                         CX_REFLECTION_FLAG_TYPE_INTERFACE)) == 0) {
-                return CX_FALSE;
+        if ((parameter->flags & CX_REFLECTION_PARAMETER_NULLABLE_VALUE) != 0u) {
+            if (parameterType == CX_NULL) return CX_FALSE;
+            nullableValueType = cx_typeof_nullable(*parameterType);
+            parameterType = &nullableValueType;
+        }
+        if (arguments[index] != CX_NULL && parameterType != CX_NULL &&
+            (parameterType->Flags & CX_REFLECTION_FLAG_TYPE_INTERFACE) != 0u &&
+            parameterType->GenericArity == 1u &&
+            cx_typeinfo_string_equals_literal(parameterType->Name, "IEnumerable") &&
+            cx_typeinfo_string_equals_literal(parameterType->Namespace,
+                "System.Collections") &&
+            cxcore_System_Reflection_TypeInfo_IsServiceSequence(
+                parameterType, (struct cxcore_System_Object *)arguments[index])) {
+            /* The generated constructor invoker converts this internal carrier
+               into a concrete IEnumerable<T> before the CX constructor call. */
+            continue;
+        }
+        if ((parameter->flags &
+             CX_REFLECTION_PARAMETER_NULLABLE_REFERENCE) != 0u) {
+            if (parameter->typeInfo == CX_NULL) return CX_FALSE;
+            if (arguments[index] != CX_NULL) {
+                const cx_type_info *actualType = &CX_GET_TYPEINFO(arguments[index]);
+                if (!cxcore_System_Reflection_TypeInfo_IsAssignableFrom(
+                        (const cx_type_info *)parameter->typeInfo, *actualType))
+                    return CX_FALSE;
             }
             continue;
         }
+        if (parameterType == CX_NULL) {
+            return CX_FALSE;
+        }
+        if (arguments[index] == CX_NULL) {
+            /* Reflection transports object references, not CX nullable wrappers.
+               Never let a null object slot enter a non-null class/interface
+               parameter; nullable-wrapper conversion needs an explicit adapter. */
+            return CX_FALSE;
+        }
 
         const cx_type_info *actualType;
-        const cx_type_info *parameterType = (const cx_type_info *)parameter->typeInfo;
         if ((parameterType->Flags &
              (CX_REFLECTION_FLAG_TYPE_STRUCT | CX_REFLECTION_FLAG_TYPE_ENUM)) != 0) {
             actualType = cx_boxed_value_type(arguments[index]);
@@ -519,7 +1047,7 @@ static cx_bool cx_reflection_arguments_match(
         }
         actualType = &CX_GET_TYPEINFO(arguments[index]);
         if (!cxcore_System_Reflection_TypeInfo_IsAssignableFrom(
-                (const cx_type_info *)parameter->typeInfo, *actualType)) {
+                parameterType, *actualType)) {
             return CX_FALSE;
         }
     }
@@ -626,7 +1154,7 @@ struct cxcore_System_Object *cxcore_System_Reflection_TypeInfo_CreateCollectionF
                 (function->flags & (CX_REFLECTION_FLAG_STATIC |
                                     CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR)) != 0u ||
                 runtimeTypeInfo->invokers[functionIndex] == CX_NULL ||
-                !cx_reflection_arguments_match(function, &argument)) {
+                !cx_reflection_arguments_match(sequenceType, function, &argument)) {
                 continue;
             }
             runtimeTypeInfo->invokers[functionIndex](collection, &argument, 1u);
@@ -640,25 +1168,110 @@ struct cxcore_System_Object *cxcore_System_Reflection_TypeInfo_CreateCollectionF
     return collection;
 }
 
-struct cxcore_System_Object *cxcore_System_Reflection_TypeInfo_Invoke(
+struct cxcore_System_Nullable cxcore_System_Reflection_TypeInfo_Invoke(
     const cx_type_info *__this,
-    struct cxcore_System_Object *target,
+    struct cxcore_System_Nullable nullableTarget,
     const struct cxcore_System_String *name,
     const struct cxcore_System_Collections_Array *arguments) {
     const cx_type_info *declaringType;
     const cx_ptr *argumentData = CX_NULL;
+    cx_ptr target = cx_nullable_get_reference(&nullableTarget);
+    const cx_ptr *matchedArgumentData = CX_NULL;
+    struct cxcore_System_Collections_Array * volatile matchedAdaptedArguments =
+        CX_NULL;
     cx_uint argumentCount = 0;
 
-    if (__this == CX_NULL || __this->RuntimeTypeInfo == CX_NULL || name == CX_NULL) {
-        return CX_NULL;
+    if (name == CX_NULL) cx_text_argument_null("name");
+    if (arguments == CX_NULL) cx_text_argument_null("arguments");
+    if (__this == CX_NULL || __this->RuntimeTypeInfo == CX_NULL) {
+        return (struct cxcore_System_Nullable){0};
     }
 
-    if (arguments != CX_NULL) {
-        if (arguments->_length != 0 && arguments->_data == CX_NULL) {
-            return CX_NULL;
+    if (arguments->_length != 0 && arguments->_data == CX_NULL) {
+        cx_reflection_reject_invocation();
+    }
+    argumentCount = arguments->_length;
+    argumentData = (const cx_ptr *)arguments->_data;
+
+    /* Arrays expose source-level generic Length and Count accessors, while
+       their native runtime type table may also contain the legacy invoker
+       entries. Preserve reflection invocation across both metadata shapes. */
+    if (target != CX_NULL && argumentCount == 0u &&
+        CX_GET_TYPEINFO(target).Hash == cxcore_System_Collections_Array___typeinfo.Hash &&
+        ((name->_length == 6u && memcmp(name->_data, "Length", 6u) == 0) ||
+         (name->_length == 5u && memcmp(name->_data, "Count", 5u) == 0))) {
+        cx_uint length = cxcore_System_Collections_Array_Length___const_get(
+            (const struct cxcore_System_Collections_Array *)target);
+        return cx_nullable_wrap_payload(cx_box_value(
+            &length, (cx_uint)sizeof(length), &cxcore_System_UInt___typeinfo));
+    }
+
+    if (target != CX_NULL && argumentCount == 1u &&
+        arguments->_data != CX_NULL &&
+        CX_GET_TYPEINFO(target).Hash == cxcore_System_Collections_Array___typeinfo.Hash &&
+        cx_typeinfo_string_equals_literal(name, "Item")) {
+        const struct cxcore_System_Collections_Array *genericArguments =
+            (const struct cxcore_System_Collections_Array *)__this->GenericParams;
+        const cx_type_info *elementType = genericArguments == CX_NULL ||
+            genericArguments->_length != 1u || genericArguments->_data == CX_NULL
+                ? CX_NULL : (const cx_type_info *)genericArguments->_data;
+        cx_ptr boxedIndex = *(const cx_ptr *)arguments->_data;
+        const cx_type_info *indexType = cx_boxed_value_type(boxedIndex);
+        cx_uint index;
+        cx_ptr item;
+
+        if (elementType == CX_NULL || indexType == CX_NULL ||
+            indexType->Hash != cxcore_System_UInt___typeinfo.Hash ||
+            indexType->Size != cxcore_System_UInt___typeinfo.Size) {
+            return (struct cxcore_System_Nullable){0};
         }
-        argumentCount = arguments->_length;
-        argumentData = (const cx_ptr *)arguments->_data;
+        index = *(const cx_uint *)cx_unbox_value(
+            boxedIndex, &cxcore_System_UInt___typeinfo);
+        item = cx_array_at_checked(
+            (struct cxcore_System_Collections_Array *)target, index,
+            elementType->Size, __FILE__, __LINE__);
+        if (elementType->RuntimeTypeInfo ==
+            cxcore_System_Nullable___typeinfo.RuntimeTypeInfo &&
+            elementType->GenericArity == 1u) {
+            const struct cxcore_System_Nullable *nullableItem =
+                (const struct cxcore_System_Nullable *)item;
+            const struct cxcore_System_Collections_Array *nullableArguments =
+                (const struct cxcore_System_Collections_Array *)
+                    elementType->GenericParams;
+            const cx_type_info *underlyingType = nullableArguments == CX_NULL ||
+                nullableArguments->_length != 1u ||
+                nullableArguments->_data == CX_NULL
+                    ? CX_NULL : (const cx_type_info *)nullableArguments->_data;
+            if (underlyingType == CX_NULL ||
+                (nullableItem->_hasValue != CX_FALSE &&
+                    nullableItem->_hasValue != CX_TRUE) ||
+                (nullableItem->_hasValue == 0u && nullableItem->_obj != CX_NULL) ||
+                (nullableItem->_hasValue == 1u && nullableItem->_obj == CX_NULL)) {
+                cx_reflection_reject_invalid_metadata();
+            }
+            if (nullableItem->_hasValue == 0u) {
+                return (struct cxcore_System_Nullable){0};
+            }
+            if ((underlyingType->Flags &
+                 (CX_REFLECTION_FLAG_TYPE_CLASS |
+                  CX_REFLECTION_FLAG_TYPE_DELEGATE)) != 0u) {
+                return cx_nullable_wrap_payload(nullableItem->_obj);
+            }
+            if ((underlyingType->Flags &
+                 CX_REFLECTION_FLAG_TYPE_INTERFACE) != 0u) {
+                return cx_nullable_interface_to_object(
+                    (const struct cxcore_System_Nullable *)nullableItem);
+            }
+            return cx_nullable_wrap_payload(cx_box_value(
+                nullableItem->_obj, underlyingType->Size, underlyingType));
+        }
+        if ((elementType->Flags &
+             (CX_REFLECTION_FLAG_TYPE_CLASS |
+              CX_REFLECTION_FLAG_TYPE_DELEGATE)) != 0u) {
+            return cx_nullable_wrap_payload(*(cx_ptr *)item);
+        }
+        return cx_nullable_wrap_payload(cx_box_value(
+            item, elementType->Size, elementType));
     }
 
     declaringType = __this;
@@ -670,18 +1283,25 @@ struct cxcore_System_Object *cxcore_System_Reflection_TypeInfo_Invoke(
 
         if (runtimeTypeInfo != CX_NULL) {
             if (runtimeTypeInfo->functionCount != 0 && runtimeTypeInfo->functions == CX_NULL) {
-                return CX_NULL;
+                return (struct cxcore_System_Nullable){0};
             }
 
             for (cx_uint index = 0; index < runtimeTypeInfo->functionCount; index++) {
                 const struct cx_reflection_function *function =
                     &runtimeTypeInfo->functions[index];
+                const cx_ptr *candidateArgumentData;
+                struct cxcore_System_Collections_Array *candidateAdaptedArguments = CX_NULL;
                 if (function->parameterCount != argumentCount ||
                     !cx_reflection_function_name_matches(function, name) ||
                     (function->parameters == CX_NULL && function->parameterCount != 0) ||
                     runtimeTypeInfo->invokers == CX_NULL ||
-                    runtimeTypeInfo->invokers[index] == CX_NULL ||
-                    !cx_reflection_arguments_match(function, argumentData)) {
+                    runtimeTypeInfo->invokers[index] == CX_NULL) {
+                    continue;
+                }
+                candidateArgumentData = cx_reflection_adapt_nullable_arguments(
+                    declaringType, function, argumentData, argumentCount,
+                    &candidateAdaptedArguments);
+                if (!cx_reflection_arguments_match(declaringType, function, candidateArgumentData)) {
                     continue;
                 }
 
@@ -708,58 +1328,96 @@ struct cxcore_System_Object *cxcore_System_Reflection_TypeInfo_Invoke(
                 }
 
                 if (match != CX_NULL) {
-                    return CX_NULL;
+                    return (struct cxcore_System_Nullable){0};
                 }
                 match = function;
                 invoker = runtimeTypeInfo->invokers[index];
+                matchedArgumentData = candidateArgumentData;
+                matchedAdaptedArguments = candidateAdaptedArguments;
             }
 
             if (match != CX_NULL) {
-                return invoker(target, argumentData, argumentCount);
+                // Keep the adapted argument array live while the argument pointer
+                // into its storage is passed to the managed invoker.
+                (void)matchedAdaptedArguments;
+                return cx_nullable_wrap_payload(cx_reflection_invoke_checked(
+                    match, invoker, target, matchedArgumentData, argumentCount));
             }
         }
 
-        if (declaringType->BaseType._obj == CX_NULL) {
-            break;
-        }
-        const cx_type_info *baseType =
-            (const cx_type_info *)declaringType->BaseType._obj;
+        const cx_type_info *baseType = cx_typeinfo_base_type(declaringType);
+        if (baseType == CX_NULL) break;
         if (baseType->Hash == declaringType->Hash) {
             break;
         }
         declaringType = baseType;
     }
 
-    return CX_NULL;
+    return (struct cxcore_System_Nullable){0};
 }
 
 struct cxcore_System_Reflection_FunctionInfo cxcore_System_Reflection_TypeInfo_GetFunction(
     const cx_type_info *self, cx_uint index) {
     const struct cx_runtime_type_info *runtime = self == CX_NULL ? CX_NULL : self->RuntimeTypeInfo;
+    const struct cx_reflection_function *function;
     if (runtime == CX_NULL || runtime->functions == CX_NULL || index >= runtime->functionCount)
         cx_reflection_reject_invocation();
-    return cx_reflection_get_function_info(&runtime->functions[index]);
+    function = &runtime->functions[index];
+    if (function->name == CX_NULL || function->returnTypeInfo == CX_NULL ||
+        (function->parameterCount != 0u && function->parameters == CX_NULL)) {
+        cx_reflection_reject_invalid_metadata();
+    }
+    for (cx_uint parameterIndex = 0u;
+         parameterIndex < function->parameterCount; ++parameterIndex) {
+        if (function->parameters[parameterIndex].typeInfo == CX_NULL ||
+            function->parameters[parameterIndex].name == CX_NULL) {
+            cx_reflection_reject_invalid_metadata();
+        }
+    }
+    return cx_reflection_get_function_info(function);
+}
+
+struct cxcore_System_String *cxcore_System_Reflection_TypeInfo_GetFunctionName(
+    const cx_type_info *self, cx_uint index) {
+    const struct cx_runtime_type_info *runtime = self == CX_NULL ? CX_NULL : self->RuntimeTypeInfo;
+    const struct cx_reflection_function *function;
+    if (runtime == CX_NULL || runtime->functions == CX_NULL || index >= runtime->functionCount)
+        cx_reflection_reject_invocation();
+    function = &runtime->functions[index];
+    if (function->name == CX_NULL) cx_reflection_reject_invalid_metadata();
+    return cx_reflection_copy_name(function->name);
 }
 
 cx_bool cxcore_System_Reflection_TypeInfo_CanInvokeFunction(const cx_type_info *self, cx_uint index) {
     const struct cx_runtime_type_info *runtime = self == CX_NULL ? CX_NULL : self->RuntimeTypeInfo;
-    return runtime != CX_NULL && index < runtime->functionCount && runtime->invokers != CX_NULL &&
+    return runtime != CX_NULL && runtime->functions != CX_NULL &&
+        index < runtime->functionCount && runtime->invokers != CX_NULL &&
         runtime->invokers[index] != CX_NULL;
 }
 
-struct cxcore_System_Object *cxcore_System_Reflection_TypeInfo_InvokeFunction(
-    const cx_type_info *self, struct cxcore_System_Object *target, cx_uint index,
+struct cxcore_System_Nullable cxcore_System_Reflection_TypeInfo_InvokeFunction(
+    const cx_type_info *self, struct cxcore_System_Nullable nullableTarget, cx_uint index,
     const struct cxcore_System_Collections_Array *arguments) {
     const struct cx_runtime_type_info *runtime = self == CX_NULL ? CX_NULL : self->RuntimeTypeInfo;
     const struct cx_reflection_function *function;
-    cx_uint argumentCount = arguments == CX_NULL ? 0u : arguments->_length;
-    const cx_ptr *argumentData = arguments == CX_NULL ? CX_NULL : arguments->_data;
+    struct cxcore_System_Object *target =
+        (struct cxcore_System_Object *)cx_nullable_get_reference(&nullableTarget);
+    cx_uint argumentCount;
+    const cx_ptr *argumentData;
+    struct cxcore_System_Collections_Array *adaptedArguments = CX_NULL;
+    if (arguments == CX_NULL) cx_text_argument_null("arguments");
+    argumentCount = arguments->_length;
+    argumentData = arguments->_data;
     if (!cxcore_System_Reflection_TypeInfo_CanInvokeFunction(self, index) || runtime->functions == CX_NULL)
         cx_reflection_reject_invocation();
     function = &runtime->functions[index];
     if (argumentCount != function->parameterCount ||
-        (argumentCount != 0u && (argumentData == CX_NULL || function->parameters == CX_NULL)) ||
-        !cx_reflection_arguments_match(function, argumentData)) cx_reflection_reject_invocation();
+        (argumentCount != 0u && (argumentData == CX_NULL || function->parameters == CX_NULL)))
+        cx_reflection_reject_invocation();
+    argumentData = cx_reflection_adapt_nullable_arguments(
+        self, function, argumentData, argumentCount, &adaptedArguments);
+    if (!cx_reflection_arguments_match(self, function, argumentData))
+        cx_reflection_reject_invocation();
     if ((function->flags & CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR) != 0u) {
         if (target != CX_NULL) cx_reflection_reject_invocation();
     } else if ((function->flags & CX_REFLECTION_FLAG_STATIC) == 0u) {
@@ -771,5 +1429,6 @@ struct cxcore_System_Object *cxcore_System_Reflection_TypeInfo_InvokeFunction(
         if (actualType == CX_NULL || !cxcore_System_Reflection_TypeInfo_IsAssignableFrom(self, *actualType))
             cx_reflection_reject_invocation();
     }
-    return runtime->invokers[index](target, argumentData, argumentCount);
+    return cx_nullable_wrap_payload(cx_reflection_invoke_checked(
+        function, runtime->invokers[index], target, argumentData, argumentCount));
 }

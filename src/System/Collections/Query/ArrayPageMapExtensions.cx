@@ -1,8 +1,13 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>Fuses mapping directly into an indexed array page.</summary>
+/// summary: "Fuses mapping directly into an indexed array page."
+/// typeparams: { T: "The array element type." }
 public extension ArrayPageMapExtensions<T> : ArrayPageEnumerable<T> {
+    /// summary: "Projects each element within the array page."
+    /// typeparams: { TResult: "The projected result type." }
+    /// params: { selector: "The function that converts each page element." }
+    /// returns: "A deferred mapped array page."
     public ArrayPageMapEnumerable<T, TResult> Map<TResult>(
         delegate(T) => TResult selector) const {
         if (this == null) {

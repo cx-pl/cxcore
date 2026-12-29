@@ -1,3 +1,5 @@
+import System.Interop;
+
 namespace System.IO;
 
 internal class DirectoryEnumerator {
@@ -6,28 +8,51 @@ internal class DirectoryEnumerator {
     private string _currentName;
     private bool _currentIsDirectory;
     private bool _currentIsLink;
+    private bool _hasCurrent;
     private bool _finished;
     private bool _disposed;
 
     public constructor(string path) {
         _path = path;
         _handle = OpenNative(path);
-        _currentName = null;
+        _currentName = "";
         _currentIsDirectory = false;
         _currentIsLink = false;
+        _hasCurrent = false;
         _finished = false;
         _disposed = false;
     }
 
-    private static extern ptr OpenNative(string path);
+    @DurablePointerReturn private static extern ptr OpenNative(string path);
     private static extern bool MoveNextNative(
         ptr handle, string path, DirectoryEnumerator owner);
     private static extern void CloseNative(ptr handle, string path);
 
     public string PathValue { const get { return _path; } }
-    public string CurrentName { const get { return _currentName; } }
-    public bool CurrentIsDirectory { const get { return _currentIsDirectory; } }
-    public bool CurrentIsLink { const get { return _currentIsLink; } }
+    public string CurrentName {
+        const get {
+            if (!_hasCurrent) {
+                throw new System.InvalidOperationException();
+            }
+            return _currentName;
+        }
+    }
+    public bool CurrentIsDirectory {
+        const get {
+            if (!_hasCurrent) {
+                throw new System.InvalidOperationException();
+            }
+            return _currentIsDirectory;
+        }
+    }
+    public bool CurrentIsLink {
+        const get {
+            if (!_hasCurrent) {
+                throw new System.InvalidOperationException();
+            }
+            return _currentIsLink;
+        }
+    }
 
     public bool MoveNext() {
         if (_finished) {
@@ -36,7 +61,12 @@ internal class DirectoryEnumerator {
         if (_disposed) {
             throw new System.ObjectDisposedException("DirectoryEnumerator");
         }
+        _hasCurrent = false;
+        _currentName = "";
+        _currentIsDirectory = false;
+        _currentIsLink = false;
         if (MoveNextNative(_handle, _path, this)) {
+            _hasCurrent = true;
             return true;
         }
         _finished = true;
@@ -49,11 +79,14 @@ internal class DirectoryEnumerator {
             return;
         }
         _disposed = true;
+        _hasCurrent = false;
+        _currentName = "";
+        _currentIsDirectory = false;
+        _currentIsLink = false;
         if (_handle != null) {
             ptr handle = _handle;
             _handle = null;
             CloseNative(handle, _path);
         }
-        _currentName = null;
     }
 }

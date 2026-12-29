@@ -1,12 +1,21 @@
 namespace System.IO;
 
+/// summary: "Specifies access that other file handles may have while a file is open."
 public enum FileShare {
+    /// summary: "Other handles receive no additional sharing permission."
     None = 0,
+    /// summary: "Other handles may read the file."
     Read = 1,
+    /// summary: "Other handles may write the file."
     Write = 2,
+    /// summary: "Other handles may delete the file."
     Delete = 4,
+    /// summary: "Other handles may read and write the file."
     ReadWrite = 3,
+    /// summary: "Other handles may read and delete the file."
     ReadDelete = 5,
+    /// summary: "Other handles may write and delete the file."
     WriteDelete = 6,
+    /// summary: "Other handles may read, write, and delete the file."
     ReadWriteDelete = 7
 }

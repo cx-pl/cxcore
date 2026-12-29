@@ -11,6 +11,7 @@ CX_NORETURN void cx_text_argument_range_at(
     const char *parameterName, const char *fileName, int line);
 CX_NORETURN void cx_text_index_range_at(const char *fileName, int line);
 CX_NORETURN void cx_text_overflow_at(const char *fileName, int line);
+CX_NORETURN void cx_text_out_of_memory_at(const char *fileName, int line);
 CX_NORETURN void cx_text_format_at(const char *fileName, int line);
 CX_NORETURN void cx_text_io_at(
     const char *operation, const char *errorDomain, int errorCode,
@@ -29,6 +30,8 @@ CX_NORETURN void cx_encoding_error(cx_uint position);
     cx_text_index_range_at(__FILE__, __LINE__)
 #define cx_text_overflow() \
     cx_text_overflow_at(__FILE__, __LINE__)
+#define cx_text_out_of_memory() \
+    cx_text_out_of_memory_at(__FILE__, __LINE__)
 #define cx_text_format() \
     cx_text_format_at(__FILE__, __LINE__)
 #define cx_text_io(operation, errorDomain, errorCode) \

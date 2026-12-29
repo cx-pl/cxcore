@@ -2,7 +2,7 @@ import System;
 import System.Diagnostics;
 
 public static class RequestCache {
-    public static string Response;
+    public static string? Response;
 }
 
 public class JsonCursor {
@@ -63,16 +63,16 @@ public class JsonCursor {
 
 public static class JsonRequestProcessor {
     public static void Fail(string message) {
-        Exception failure = null;
+        Exception? failure = null;
         Memory.WithDurable(() => { failure = new Exception(message); });
-        throw failure;
+        throw failure.Value;
     }
 
     public static string ParseAndSerialize(string requestText, bool durableResponse) {
         uint requestLength = requestText.Length;
         WideString wideRequest = requestText.ToWideString();
         JsonCursor cursor = new JsonCursor(wideRequest, requestLength);
-        int[] parsedValues = new int[requestLength];
+        int[] parsedValues = new int[requestLength](index => 0);
         uint parsedCount = 0u;
         int selectedSum = 0;
 
@@ -121,9 +121,9 @@ public static class JsonRequestProcessor {
         }
 
         if (durableResponse) {
-            string response = null;
+            string? response = null;
             Memory.WithDurable(() => { response = BuildResponse(parsedCount, selectedSum); });
-            return response;
+            return response.Value;
         }
         return BuildResponse(parsedCount, selectedSum);
     }
@@ -191,8 +191,8 @@ public int Main() {
     string expected = "{\"count\":100,\"sum\":10100}";
     const uint iterations = 500u;
     const uint samples = 7u;
-    ulong[] heapSamples = new ulong[samples];
-    ulong[] arenaSamples = new ulong[samples];
+    ulong[] heapSamples = new ulong[samples](index => 0ul);
+    ulong[] arenaSamples = new ulong[samples](index => 0ul);
 
     if (JsonRequestProcessor.ParseAndSerialize(request, false) != expected) return 1;
     if (!JsonRequestProcessor.Rejects("{\"values\":[-1]}")) return 2;
@@ -238,7 +238,7 @@ public int Main() {
         }
     }
 
-    if (RequestCache.Response != expected) return 9;
+    if (RequestCache.Response.Value != expected) return 9;
     Console.WriteLine("compiled CX JSON request benchmark pass");
     StringBuilder report = new StringBuilder(64u);
     report.Append("heap median us/request=").Append(heapSamples[samples / 2u] / iterations)

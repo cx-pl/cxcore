@@ -1,34 +1,46 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "Enumerates mapped array values accepted by a predicate."
+/// typeparams:
+///   T: "The source element type."
+///   TResult: "The mapped result type."
 public final class IndexedMapFilterEnumerator<T, TResult>
     : IEnumerator<TResult> {
-    private Array<T> _source;
+    private Array<T>? _source;
     private delegate(T) => TResult _selector;
     private delegate(TResult) => bool _predicate;
     private uint _index;
-    private uint _length;
     private uint _remaining;
+    private bool _hasCurrent;
     private TResult _current;
-    private bool _disposed;
 
-    public TResult Current { const get { return _current; } }
+    /// summary: "Gets the current mapped value accepted by the predicate."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The enumerator is not positioned on a value.
+    public TResult Current { const get {
+        if (!_hasCurrent) throw new System.InvalidOperationException();
+        return _current;
+    } }
 
     internal constructor(
         Array<T> source,
         delegate(T) => TResult selector,
         delegate(TResult) => bool predicate,
-        uint length,
         uint count) {
         _source = source;
         _selector = selector;
         _predicate = predicate;
-        _length = length;
         _remaining = count;
+        _hasCurrent = false;
     }
 
+    /// summary: "Maps and advances until a result satisfies the predicate."
+    /// returns: "True when an accepted mapped value is available; otherwise false."
     public bool MoveNext() {
-        if (_disposed) {
+        _hasCurrent = false;
+        if (_source == null) {
             Dispose();
             return false;
         }
@@ -37,12 +49,13 @@ public final class IndexedMapFilterEnumerator<T, TResult>
             return false;
         }
         try {
-            while (_index < _length) {
-                T value = _source.Get(_index);
+            while (_index < _source.Value.Length) {
+                T value = _source.Value.Get(_index);
                 _index += 1u;
                 TResult mapped = _selector(value);
                 if (!_predicate(mapped)) { continue; }
                 _current = mapped;
+                _hasCurrent = true;
                 _remaining -= 1u;
                 if (_remaining == 0u) { ReleaseSource(); }
                 return true;
@@ -56,16 +69,17 @@ public final class IndexedMapFilterEnumerator<T, TResult>
     }
 
     private void ReleaseSource() {
-        if (!_disposed) {
-            _disposed = true;
+        if (_source != null) {
             _source = null;
-            _selector = default;
-            _predicate = default;
+            System.Memory.ClearField(this, "_selector");
+            System.Memory.ClearField(this, "_predicate");
         }
     }
 
+    /// summary: "Releases the source, selector, predicate, and current value."
     public void Dispose() {
         ReleaseSource();
-        _current = default;
+        _hasCurrent = false;
+        System.Memory.ClearField(this, "_current", typeof(TResult));
     }
 }

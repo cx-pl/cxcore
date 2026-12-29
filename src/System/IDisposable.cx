@@ -1,5 +1,6 @@
 namespace System;
 
+/// summary: "Provides a method for releasing resources."
 public interface IDisposable {
     void Dispose();
 }

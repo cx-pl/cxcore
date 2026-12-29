@@ -1,19 +1,33 @@
 namespace System;
+/** summary: Reports an invalid argument supplied to an operation. */
 public class ArgumentException : Exception {
-    private string _paramName;
+    private string? _paramName;
 
-    public string ParamName { const get { return _paramName; } }
+    /// summary: Gets the name of the parameter associated with the error, when available.
+    public string? ParamName { const get { return _paramName; } }
 
+    /// summary: Creates an argument exception with the default message.
     public constructor() : this(null, null) { }
 
-    public constructor(const string message) : this(message, null) { }
+    /// summary: Creates an argument exception with a message.
+    /// params: { message: Description of the argument error. }
+    public constructor(const string? message) : this(message, null) { }
 
-    public constructor(const string message, const string paramName) : base(message) {
+    /// summary: Creates an argument exception with a message and parameter name.
+    /// params:
+    ///   message: Description of the argument error.
+    ///   paramName: Name of the parameter associated with the error, when available.
+    public constructor(const string? message, const string? paramName) : base(message) {
         _paramName = paramName;
     }
 
-    public constructor(const string message, const string paramName,
-        const Exception innerException) : base(message, innerException) {
+    /// summary: Creates an argument exception with a message, parameter name, and inner exception.
+    /// params:
+    ///   message: Description of the argument error.
+    ///   paramName: Name of the parameter associated with the error, when available.
+    ///   innerException: Exception that caused this error, when available.
+    public constructor(const string? message, const string? paramName,
+        const Exception? innerException) : base(message, innerException) {
         _paramName = paramName;
     }
 }

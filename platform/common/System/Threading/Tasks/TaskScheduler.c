@@ -1070,6 +1070,7 @@ cx_bool cxcore_System_Threading_Tasks_TaskScheduler_RunOne(void) {
     item = cx_task_scheduler_head;
     cx_task_scheduler_store_reference(
         (cx_ptr *)&cx_task_scheduler_head, (cx_ptr)item->next);
+    cx_task_scheduler_store_reference((cx_ptr *)&item->next, NULL);
     if (cx_task_scheduler_head == NULL) {
         cx_task_scheduler_tail = NULL;
     }

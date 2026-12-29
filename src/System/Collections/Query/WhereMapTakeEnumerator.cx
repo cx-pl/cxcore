@@ -1,17 +1,28 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "Enumerates up to a requested count of filtered and mapped values."
+/// typeparams:
+///   T: "The source element type."
+///   TResult: "The mapped result type."
 public final class WhereMapTakeEnumerator<T, TResult> : IEnumerator<TResult> {
-    private IEnumerable<T> _source;
-    private IEnumerator<T> _enumerator;
+    private IEnumerable<T>? _source;
+    private IEnumerator<T>? _enumerator;
     private delegate(T) => bool _predicate;
+    private bool _hasPredicate;
     private delegate(T) => TResult _selector;
+    private bool _hasSelector;
     private uint _remaining;
-    private TResult _current;
+    private TResult? _current;
+    private bool _hasCurrent;
     private bool _started;
     private bool _disposed;
 
-    public TResult Current { const get { return _current; } }
+    /// summary: "Gets the current mapped value."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The enumerator is not positioned on a value.
+    public TResult Current { const get { if (!_hasCurrent) throw new System.InvalidOperationException(); return _current.Value; } }
 
     internal constructor(
         IEnumerable<T> source,
@@ -19,14 +30,21 @@ public final class WhereMapTakeEnumerator<T, TResult> : IEnumerator<TResult> {
         delegate(T) => TResult selector,
         uint count) {
         _source = source;
+        _enumerator = null;
         _predicate = predicate;
+        _hasPredicate = true;
         _selector = selector;
+        _hasSelector = true;
         _remaining = count;
         _started = false;
         _disposed = false;
     }
 
+    /// summary: "Advances until another value passes the predicate or the limit is reached."
+    /// returns: "True when a mapped value is available; otherwise false."
     public bool MoveNext() {
+        _hasCurrent = false;
+        _current = null;
         if (_disposed) {
             Dispose();
             return false;
@@ -35,17 +53,21 @@ public final class WhereMapTakeEnumerator<T, TResult> : IEnumerator<TResult> {
             Dispose();
             return false;
         }
+        if (!_hasPredicate || !_hasSelector) {
+            throw new System.InvalidOperationException();
+        }
         try {
             if (!_started) {
-                _enumerator = _source.GetEnumerator();
+                _enumerator = _source.Value.GetEnumerator();
                 _started = true;
             }
-            while (_enumerator.MoveNext()) {
-                T value = _enumerator.Current;
+            while (_enumerator.Value.MoveNext()) {
+                T value = _enumerator.Value.Current;
                 if (!_predicate(value)) {
                     continue;
                 }
                 _current = _selector(value);
+                _hasCurrent = true;
                 _remaining -= 1u;
                 if (_remaining == 0u) {
                     ReleaseSource();
@@ -61,20 +83,27 @@ public final class WhereMapTakeEnumerator<T, TResult> : IEnumerator<TResult> {
     }
 
     private void ReleaseSource() {
-        if (!_disposed) {
-            _disposed = true;
-            if (_started) {
-                _enumerator.Dispose();
-            }
+        if (_disposed) {
+            return;
         }
-        _source = default;
-        _enumerator = default;
+        _disposed = true;
+        IEnumerator<T>? enumerator = _enumerator;
+        bool disposeEnumerator = _started && enumerator.HasValue;
+        _source = null;
+        _enumerator = null;
+        _hasPredicate = false;
         _predicate = default;
+        _hasSelector = false;
         _selector = default;
+        if (disposeEnumerator) {
+            enumerator.Value.Dispose();
+        }
     }
 
+    /// summary: "Disposes the source enumerator and releases query state."
     public void Dispose() {
+        _current = null;
+        _hasCurrent = false;
         ReleaseSource();
-        _current = default;
     }
 }

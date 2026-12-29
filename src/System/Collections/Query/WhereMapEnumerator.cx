@@ -1,43 +1,76 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "Enumerates values accepted by a filter and maps each accepted value."
+/// typeparams:
+///   T: "The source element type."
+///   TResult: "The mapped result type."
 public final class WhereMapEnumerator<T, TResult> : IEnumerator<TResult> {
-    private IEnumerable<T> _source;
-    private IEnumerator<T> _enumerator;
-    private delegate(T) => bool _predicate;
-    private delegate(T) => TResult _selector;
+    private WhereMapEnumerable<T, TResult>? _owner;
+    private IEnumerator<T>? _enumerator;
+    private IIndexedEnumerable<T>? _indexedSource;
+    private uint _index;
+    private uint _length;
+    private bool _hasCurrent;
     private TResult _current;
     private bool _started;
     private bool _disposed;
 
-    public TResult Current { const get { return _current; } }
+    /// summary: "Gets the current mapped value."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The enumerator is not positioned on a value.
+    public TResult Current { const get { if (!_hasCurrent) throw new System.InvalidOperationException(); return _current; } }
 
-    internal constructor(
-        IEnumerable<T> source,
-        delegate(T) => bool predicate,
-        delegate(T) => TResult selector) {
-        _source = source;
-        _predicate = predicate;
-        _selector = selector;
+    internal constructor(WhereMapEnumerable<T, TResult> owner) {
+        _owner = owner;
+        _enumerator = null;
+        _indexedSource = null;
+        _index = 0u;
+        _length = 0u;
+        _hasCurrent = false;
         _started = false;
         _disposed = false;
     }
 
+    /// summary: "Advances until the source contains another value accepted by the filter."
+    /// returns: "True when a mapped accepted value is available; otherwise false."
     public bool MoveNext() {
+        _hasCurrent = false;
         if (_disposed) {
             return false;
         }
+        WhereMapEnumerable<T, TResult> owner = _owner.Value;
         try {
             if (!_started) {
-                _enumerator = _source.GetEnumerator();
+                IIndexedEnumerable<T>? indexedSource = owner.Source.IndexedSource;
+                if (indexedSource != null) {
+                    _indexedSource = indexedSource;
+                    _length = indexedSource.Value.Length;
+                } else {
+                    _enumerator = owner.Source.Source.GetEnumerator();
+                }
                 _started = true;
             }
-            while (_enumerator.MoveNext()) {
-                T value = _enumerator.Current;
-                if (!_predicate(value)) {
+            while (true) {
+                T value;
+                if (_indexedSource != null) {
+                    if (_index >= _length) {
+                        break;
+                    }
+                    value = _indexedSource.Value.Get(_index);
+                    _index += 1u;
+                } else {
+                    if (!_enumerator.Value.MoveNext()) {
+                        break;
+                    }
+                    value = _enumerator.Value.Current;
+                }
+                if (!owner.Source.Test(value)) {
                     continue;
                 }
-                _current = _selector(value);
+                _current = owner.Project(value);
+                _hasCurrent = true;
                 return true;
             }
         } catch (System.Exception) {
@@ -48,17 +81,21 @@ public final class WhereMapEnumerator<T, TResult> : IEnumerator<TResult> {
         return false;
     }
 
+    /// summary: "Disposes the source enumerator and releases query state."
     public void Dispose() {
         if (!_disposed) {
             _disposed = true;
-            if (_started) {
-                _enumerator.Dispose();
+            IEnumerator<T>? enumerator = _enumerator;
+            _owner = null;
+            _enumerator = null;
+            _indexedSource = null;
+            _index = 0u;
+            _length = 0u;
+            _hasCurrent = false;
+            if (_started && enumerator.HasValue) {
+                enumerator.Value.Dispose();
             }
-            _source = default;
-            _enumerator = default;
-            _predicate = default;
-            _selector = default;
-            _current = default;
         }
+        System.Memory.ClearField(this, "_current", typeof(TResult));
     }
 }

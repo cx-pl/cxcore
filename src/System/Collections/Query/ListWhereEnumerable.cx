@@ -1,6 +1,8 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "A deferred filter over a concrete list snapshot."
+/// typeparams: { T: "The list element type." }
 public final class ListWhereEnumerable<T> : IEnumerable<T> {
     internal List<T> _source;
     internal delegate(T) => bool _predicate;
@@ -11,11 +13,16 @@ public final class ListWhereEnumerable<T> : IEnumerable<T> {
         _predicate = predicate;
     }
 
+    /// summary: "Creates an enumerator over the list values accepted by the predicate."
+    /// returns: "An enumerator over accepted values in list order."
     public IEnumerator<T> GetEnumerator() const {
         return new ListWhereEnumerator<T>(
             _source.GetQueryStorage(), _predicate, _source.Count);
     }
 
+    /// summary: "Limits the filtered list sequence to a number of values."
+    /// params: { count: "The maximum number of accepted values to include." }
+    /// returns: "A deferred sequence containing at most count accepted values."
     public ListWhereTakeEnumerable<T> Take(uint count) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -23,6 +30,9 @@ public final class ListWhereEnumerable<T> : IEnumerable<T> {
         return new ListWhereTakeEnumerable<T>(this, count);
     }
 
+    /// summary: "Skips a number of accepted values from the beginning."
+    /// params: { count: "The number of accepted values to skip." }
+    /// returns: "A deferred sequence over the remaining accepted values."
     public ListWhereSkipEnumerable<T> Skip(uint count) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");

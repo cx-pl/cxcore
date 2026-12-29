@@ -1,19 +1,23 @@
 namespace System.DependencyInjection;
 
+/// summary: "Controls validation performed by a service provider."
 public final class ServiceProviderOptions {
     private bool _validateScopes;
     private bool _validateOnBuild;
 
+    /// summary: "Gets or sets whether scoped services are checked against the active scope."
     public bool ValidateScopes {
         get { return _validateScopes; }
         set { _validateScopes = value; }
     }
 
+    /// summary: "Gets or sets whether registrations are checked while building the provider."
     public bool ValidateOnBuild {
         get { return _validateOnBuild; }
         set { _validateOnBuild = value; }
     }
 
+    /// summary: "Creates options with scope and registration validation enabled."
     public constructor() {
         _validateScopes = true;
         _validateOnBuild = true;

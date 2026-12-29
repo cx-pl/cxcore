@@ -1,13 +1,20 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "Enumerates a source after advancing past a fixed number of values."
+/// typeparams: { T: "The source element type." }
 public final class SkipEnumerator<T> : IEnumerator<T> {
-    private IEnumerator<T> _source;
+    private IEnumerator<T>? _source;
     private uint _remaining;
-    private T _current;
+    private T? _current;
+    private bool _hasCurrent;
     private bool _disposed;
 
-    public T Current { const get { return _current; } }
+    /// summary: "Gets the current source value; requires a successful MoveNext call."
+    public T Current { const get {
+        if (!_hasCurrent) throw new System.InvalidOperationException();
+        return _current.Value;
+    } }
 
     internal constructor(IEnumerator<T> source, uint count) {
         _source = source;
@@ -15,24 +22,28 @@ public final class SkipEnumerator<T> : IEnumerator<T> {
         _disposed = false;
     }
 
+    /// summary: "Advances past the skipped prefix to the next source value."
     public bool MoveNext() {
+        _hasCurrent = false;
+        _current = null;
         if (_disposed) {
             Dispose();
             return false;
         }
         try {
             while (_remaining > 0u) {
-                if (!_source.MoveNext()) {
+                if (!_source.Value.MoveNext()) {
                     Dispose();
                     return false;
                 }
                 _remaining -= 1u;
             }
-            if (!_source.MoveNext()) {
+            if (!_source.Value.MoveNext()) {
                 Dispose();
                 return false;
             }
-            _current = _source.Current;
+            _current = _source.Value.Current;
+            _hasCurrent = true;
             return true;
         } catch (System.Exception) {
             Dispose();
@@ -40,18 +51,21 @@ public final class SkipEnumerator<T> : IEnumerator<T> {
         }
     }
 
+    /// summary: "Disposes the source enumerator and clears the current value."
     public void Dispose() {
         if (!_disposed) {
             _disposed = true;
-            IEnumerator<T> source = _source;
-            _source = default;
+            IEnumerator<T>? source = _source;
+            _source = null;
             try {
-                source.Dispose();
+                if (source.HasValue) source.Value.Dispose();
             } finally {
-                _current = default;
+                _current = null;
+                _hasCurrent = false;
             }
         } else {
-            _current = default;
+            _current = null;
+            _hasCurrent = false;
         }
     }
 }

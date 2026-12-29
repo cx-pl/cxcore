@@ -1,8 +1,16 @@
 namespace System;
+/** summary: Reports an arithmetic error. */
 public class ArithmeticException : Exception {
+    /// summary: Creates an arithmetic exception with the default message.
     public constructor() : this(null) { }
-    public constructor(const string message)
-        : base(message ?? "An arithmetic error occurred.") { }
-    public constructor(const string message, const Exception innerException)
-        : base(message ?? "An arithmetic error occurred.", innerException) { }
+    /// summary: Creates an arithmetic exception with a message.
+    /// params: { message: Description of the arithmetic error; null selects the default message. }
+    public constructor(const string? message)
+        : base(System.Exception.NormalizeMessage(message, "An arithmetic error occurred.")) { }
+    /// summary: Creates an arithmetic exception with an inner cause.
+    /// params:
+    ///   message: Description of the arithmetic error; null selects the default message.
+    ///   innerException: Exception that caused this error, when available.
+    public constructor(const string? message, const Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "An arithmetic error occurred."), innerException) { }
 }

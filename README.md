@@ -21,7 +21,7 @@ guaranteed.
 | Memory | A non-moving conservative garbage collector, scoped allocation arenas, reusable `MemoryArena`, and durable copies |
 | Collections | Arrays, lists, dictionaries, stacks, queues, linked lists, and synchronous and asynchronous query APIs |
 | Execution | Exceptions, OS threads, mutexes, atomic integers, tasks, cancellation, and a cooperative task scheduler |
-| Reflection | Type and module metadata, annotation metadata, and invocation and construction through supported compiled adapters |
+| Reflection | Type and module metadata, field metadata through `TypeInfo.GetFields()`, annotation metadata, and invocation and construction through supported compiled adapters |
 | Services | Dependency injection with transient, scoped, and singleton lifetimes and explicit disposal |
 | Networking primitives | Generic hierarchical `System.Uri` parsing and formatting, with the current supported subset described in [URI design](docs/uri-design.md) |
 | Platform and interop | Environment access, dates and times, monotonic timing, UUIDs, native buffers, library loading, and callbacks |

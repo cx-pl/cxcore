@@ -1,6 +1,9 @@
 namespace System;
 
+/** summary: Exposes basic values for the current operating system. */
 public static class Environment {
+    /// summary: Gets the name of the current operating system.
     public static const string SystemName { extern const get; }
+    /// summary: Gets the newline sequence used by the current operating system.
     public static const string NewLine { extern const get; }
 }

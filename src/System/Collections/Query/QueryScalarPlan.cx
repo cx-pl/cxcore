@@ -2,17 +2,26 @@ import System.Collections;
 import System.Threading.Tasks;
 
 namespace System.Collections.Query;
-/// <summary>A typed scalar terminal over a provider query plan.</summary>
+/// summary: "A typed scalar terminal over a provider query plan."
+/// typeparams: { TResult: "The result type produced by the scalar terminal." }
 public final class QueryScalarPlan<TResult> : IQueryScalarPlanNode {
     private string _kind;
-    private object _source;
+    private object? _source;
     private uint _index;
 
+    /// summary: "Gets the scalar terminal operation kind."
     public string Kind { const get { return _kind; } }
-    public IQueryPlanNode Source { const get { return _source as IQueryPlanNode; } }
+    /// summary: "Gets the source plan node when the terminal has one."
+    public IQueryPlanNode? Source { const get { return _source as IQueryPlanNode?; } }
+    /// summary: "Gets the element index used by an indexed terminal."
     public uint Index { const get { return _index; } }
 
-    public constructor(string kind, object source, uint index) {
+    /// summary: "Creates a scalar terminal plan node."
+    /// params:
+    ///   kind: "The scalar terminal operation kind."
+    ///   source: "The optional source plan node."
+    ///   index: "The index used by an indexed terminal."
+    public constructor(string kind, object? source, uint index) {
         _kind = kind;
         _source = source;
         _index = index;

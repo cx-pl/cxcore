@@ -66,7 +66,9 @@ struct cxcore_System_String *cxcore_System_String_ToString(const struct cxcore_S
 
 cx_bool cxcore_System_String_Equals(
     const struct cxcore_System_String * __this,
-    struct cxcore_System_Object *other) {
+    struct cxcore_System_Nullable nullableOther) {
+    struct cxcore_System_Object *other =
+        (struct cxcore_System_Object *)cx_nullable_get_reference(&nullableOther);
     if (other == CX_NULL ||
         CX_GET_TYPEINFO(other).Hash != 0x39E2CB3A11136EA4ULL) {
         return 0;

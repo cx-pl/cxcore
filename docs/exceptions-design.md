@@ -19,6 +19,7 @@ not inherited.
 | `System.ArgumentNullException` | `ArgumentException` | `ParamName` |
 | `System.ArgumentOutOfRangeException` | `ArgumentException` | `ParamName`, optional boxed `ActualValue` |
 | `System.InvalidOperationException` | `Exception` | Invalid current state |
+| `System.OutOfMemoryException` | `Exception` | NativeBuffer-owned `malloc` storage could not be allocated |
 | `System.ObjectDisposedException` | `InvalidOperationException` | `ObjectName` |
 | `System.NotSupportedException` | `Exception` | Capability/platform limitation |
 | `System.NotImplementedException` | `Exception` | Explicitly unfinished implementation |
@@ -231,10 +232,10 @@ through unsupported frames.
 
 ## Current implementation status
 
-The shared hierarchy, contextual properties, the in-development ABI 1 exception
+The shared hierarchy, contextual properties, the in-development ABI 2 exception
 layout, compiler fallback declarations, uncaught diagnostics, selected
 decimal/math/task/scheduler/reflection/interop/cast and arena migrations, and
-typed `cxnet` validation/native failures are present. ABI remains version 1;
+typed `cxnet` validation/native failures are present. ABI is now version 2;
 the checkout is unpublished and the exception layout is still in development.
 The compiler suite passes 1,537/1,537. Core CTest passes 164/164 on Windows
 x86/x64 static/shared and 165/165 on Linux x64 static/shared. Socket CTest
@@ -257,10 +258,11 @@ between `bench.c` and `cxcore.lib`.
 Native socket operations preserve the backend error domain and numeric code;
 the CX completion path constructs `SocketException`, while the native C test
 harness supplies a base exception to its test-only task callback. Fatal GC
-corruption, native allocation failure, and arena capacity exhaustion remain
-outside allocating exception recovery. The legacy generic `cx_text_error`
-helper has been removed. `NativeBuffer` validation now throws argument,
-overflow, disposed-object, or I/O exceptions by condition; stream failures
+corruption, managed heap exhaustion while constructing an exception, and arena
+capacity exhaustion remain outside allocating exception recovery. The legacy
+generic `cx_text_error` helper has been removed. `NativeBuffer` validation now
+throws argument, overflow, disposed-object, I/O, or native allocation
+`OutOfMemoryException`s by condition; stream failures
 retain operation, native error domain, and numeric code. `StringBuilder`
 throws null-reference, argument, overflow, and format exceptions at its
 checked boundaries. `WideString` reports argument, index, and overflow

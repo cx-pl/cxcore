@@ -2,8 +2,13 @@ import System.Collections;
 import System.Threading.Tasks;
 
 namespace System.Collections.Query;
-/// <summary>Boolean expression composition with statically typed operands.</summary>
+/// summary: "Boolean expression composition with statically typed operands."
 public static class QueryExpressions {
+    /// summary: "Creates a short-circuiting conjunction of two boolean expressions."
+    /// params:
+    ///   left: "The first expression, evaluated before right."
+    ///   right: "The expression evaluated only when left is true."
+    /// returns: "A boolean expression representing logical conjunction."
     public static QueryExpression<bool> AndAlso(
         QueryExpression<bool> left,
         QueryExpression<bool> right) {
@@ -11,6 +16,11 @@ public static class QueryExpressions {
             "AndAlso", null, null, left, right);
     }
 
+    /// summary: "Creates a short-circuiting disjunction of two boolean expressions."
+    /// params:
+    ///   left: "The first expression, evaluated before right."
+    ///   right: "The expression evaluated only when left is false."
+    /// returns: "A boolean expression representing logical disjunction."
     public static QueryExpression<bool> OrElse(
         QueryExpression<bool> left,
         QueryExpression<bool> right) {
@@ -18,6 +28,9 @@ public static class QueryExpressions {
             "OrElse", null, null, left, right);
     }
 
+    /// summary: "Creates a logical negation of a boolean expression."
+    /// params: { operand: "The expression whose result is negated." }
+    /// returns: "A boolean expression representing logical negation."
     public static QueryExpression<bool> Not(QueryExpression<bool> operand) {
         return new QueryExpression<bool>(
             "Not", null, null, operand, null);

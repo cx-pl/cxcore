@@ -1,60 +1,81 @@
 namespace System;
 
+/**
+ * summary: Represents a signed duration stored as a whole number of milliseconds.
+ * remarks: Component properties use integer division and remainder, so fractional units are truncated toward zero.
+ */
 public struct TimeSpan {
     private long _milliseconds;
 
+    /// summary: Gets the hour component remaining after whole days are removed.
     public long Hours {
         const get {
             return TotalHours % 24;
         }
     }
 
+    /// summary: Gets the minute component remaining after whole hours are removed.
     public long Minutes {
         const get {
             return TotalMinutes % 60;
         }
     }
 
+    /// summary: Gets the second component remaining after whole minutes are removed.
     public long Seconds {
         const get {
             return TotalSeconds % 60;
         }
     }
 
+    /// summary: Gets the stored duration in milliseconds.
     public long Milliseconds {
         const get {
             return _milliseconds;
         }
     }
 
+    /// summary: Gets the whole number of days in the duration.
     public long TotalDays {
         const get {
             return _milliseconds / (24 * 60 * 60 * 1000);
         }
     }
 
+    /// summary: Gets the whole number of hours in the duration.
     public long TotalHours {
         const get {
             return _milliseconds / (60 * 60 * 1000);
         }
     }
 
+    /// summary: Gets the whole number of minutes in the duration.
     public long TotalMinutes {
         const get {
             return _milliseconds / (60 * 1000);
         }
     }
 
+    /// summary: Gets the whole number of seconds in the duration.
     public long TotalSeconds {
         const get {
             return _milliseconds / 1000;
         }
     }
 
+    /// summary: Creates a duration from a millisecond count.
+    /// params: { milliseconds: Signed duration in milliseconds. }
     public constructor(long milliseconds) {
         _milliseconds = milliseconds;
     }
 
+    /// summary: Creates a duration by summing the supplied time components.
+    /// params:
+    ///   days: Day component.
+    ///   hours: Hour component.
+    ///   minutes: Minute component.
+    ///   seconds: Second component.
+    ///   milliseconds: Millisecond component.
     public constructor(
         long days,
         long hours,
@@ -70,26 +91,46 @@ public struct TimeSpan {
             milliseconds;
     }
 
+    /// summary: Creates the elapsed duration from one date and time to another.
+    /// params:
+    ///   from: Starting date and time.
+    ///   to: Ending date and time.
+    /// remarks: The result is the ending value's millisecond count minus the starting value's count, so it can be negative.
     public constructor(const DateTime from, const DateTime to) {
         _milliseconds = to.Milliseconds - from.Milliseconds;
     }
 
+    /// summary: Returns a duration increased by a number of days.
+    /// params: { days: Number of days to add. }
+    /// returns: A new duration with the day count converted to milliseconds and added.
     public TimeSpan AddDays(long days) const {
         return new TimeSpan(_milliseconds + days * (24 * 60 * 60 * 1000));
     }
 
+    /// summary: Returns a duration increased by a number of hours.
+    /// params: { hours: Number of hours to add. }
+    /// returns: A new duration with the hour count converted to milliseconds and added.
     public TimeSpan AddHours(long hours) const {
         return new TimeSpan(_milliseconds + hours * (60 * 60 * 1000));
     }
 
+    /// summary: Returns a duration increased by a number of minutes.
+    /// params: { minutes: Number of minutes to add. }
+    /// returns: A new duration with the minute count converted to milliseconds and added.
     public TimeSpan AddMinutes(long minutes) const {
         return new TimeSpan(_milliseconds + minutes * (60 * 1000));
     }
 
+    /// summary: Returns a duration increased by a number of seconds.
+    /// params: { seconds: Number of seconds to add. }
+    /// returns: A new duration with the second count converted to milliseconds and added.
     public TimeSpan AddSeconds(long seconds) const {
         return new TimeSpan(_milliseconds + seconds * 1000);
     }
 
+    /// summary: Returns a duration increased by a number of milliseconds.
+    /// params: { milliseconds: Number of milliseconds to add. }
+    /// returns: A new duration with the supplied millisecond count added.
     public TimeSpan AddMilliseconds(long milliseconds) const {
         return new TimeSpan(_milliseconds + milliseconds);
     }

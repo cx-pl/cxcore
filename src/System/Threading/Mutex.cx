@@ -2,9 +2,13 @@ namespace System.Threading;
 
 // Copies refer to the same recursive mutex. Pair every successful Lock with
 // Unlock, normally in finally. Mutex state has no persistent native handle.
+/// summary: "A recursive mutex whose copied values share the same lock state."
 public struct Mutex {
     private ptr _state;
+    /// summary: "Creates a recursive mutex. Copies of the value share its mutex state."
     public extern constructor();
+    /// summary: "Acquires the mutex, recursively when already held by the current thread."
     public extern void Lock() const;
+    /// summary: "Releases one acquisition of the mutex held by the current thread."
     public extern void Unlock() const;
 }

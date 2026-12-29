@@ -4,6 +4,7 @@
 #define __CXSTRINGBUILDER_API_H__
 
 #include <cx.h>
+#include <stdlib.h>
 
 #if defined(CX_CXCORE_BUILD)
 #define CX_CXCORE_API CX_EXPORT

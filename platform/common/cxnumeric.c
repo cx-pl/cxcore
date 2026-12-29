@@ -19,7 +19,7 @@ static int bounds(const string *text, const unsigned char **start, const unsigne
 nullable cx_numeric_store(const void *value, cx_uint size) {
     cx_ptr storage = cxcore_System_Memory_Alloc(size);
     memcpy(storage, value, size);
-    return (nullable){storage};
+    return (nullable){._hasValue = CX_TRUE, ._obj = storage};
 }
 int cx_numeric_integer(const string *text, uint64_t positiveMax, uint64_t negativeMax, uint64_t *value, int *negative) {
     const unsigned char *p, *end;

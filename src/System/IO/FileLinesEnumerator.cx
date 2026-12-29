@@ -4,9 +4,10 @@ namespace System.IO;
 
 internal final class FileLinesEnumerator : IEnumerator<string> {
     private string _path;
-    private FileStream _stream;
-    private MemoryStream _lineBytes;
-    private string _current;
+    private FileStream? _stream;
+    private MemoryStream? _lineBytes;
+    private string? _current;
+    private bool _hasCurrent;
     private bool _started;
     private bool _firstLine;
     private bool _disposed;
@@ -17,18 +18,28 @@ internal final class FileLinesEnumerator : IEnumerator<string> {
         _stream = null;
         _lineBytes = null;
         _current = null;
+        _hasCurrent = false;
         _started = false;
         _firstLine = true;
         _disposed = false;
         _pending = -1;
     }
 
-    public string Current { const get { return _current; } }
+    public string Current {
+        const get {
+            if (!_hasCurrent) {
+                throw new System.InvalidOperationException();
+            }
+            return _current.Value;
+        }
+    }
 
     public bool MoveNext() {
         if (_disposed) {
             return false;
         }
+        _hasCurrent = false;
+        _current = null;
         try {
             if (!_started) {
                 _stream = new FileStream(
@@ -36,53 +47,59 @@ internal final class FileLinesEnumerator : IEnumerator<string> {
                 _lineBytes = new MemoryStream();
                 _started = true;
             }
-            string line = ReadLine();
-            if (line != null) {
-                _current = line;
+            string? line = ReadLine();
+            if (line.HasValue) {
+                _current = line.Value;
+                _hasCurrent = true;
                 return true;
             }
             Dispose();
             return false;
         } catch (System.Exception) {
-            Dispose();
+            // Cleanup can itself fail (for example, closing the native file
+            // handle). Keep the read/decode error as the operation failure.
+            try {
+                Dispose();
+            } catch (System.Exception) {
+            }
             throw;
         }
     }
 
-    private string ReadLine() {
+    private string? ReadLine() {
         while (true) {
             int value;
             if (_pending >= 0) {
                 value = _pending;
                 _pending = -1;
             } else {
-                value = _stream.ReadByte();
+                value = _stream.Value.ReadByte();
             }
             if (value < 0) {
-                if (_lineBytes.Length == 0) {
+                if (_lineBytes.Value.Length == 0) {
                     return null;
                 }
                 return DecodeLine();
             }
             if (value == 0x0A || value == 0x0D) {
                 if (value == 0x0D) {
-                    int next = _stream.ReadByte();
+                    int next = _stream.Value.ReadByte();
                     if (next >= 0 && next != 0x0A) {
                         _pending = next;
                     }
                 }
                 return DecodeLine();
             }
-            _lineBytes.WriteByte((byte)value);
+            _lineBytes.Value.WriteByte((byte)value);
         }
         return null;
     }
 
     private string DecodeLine() {
-        string result = Utf8FileCodec.Decode(_lineBytes.ToArray(), _firstLine);
+        string result = Utf8FileCodec.Decode(_lineBytes.Value.ToArray(), _firstLine);
         _firstLine = false;
-        _lineBytes.SetLength(0);
-        _lineBytes.Position = 0;
+        _lineBytes.Value.SetLength(0);
+        _lineBytes.Value.Position = 0;
         return result;
     }
 
@@ -91,15 +108,23 @@ internal final class FileLinesEnumerator : IEnumerator<string> {
             return;
         }
         _disposed = true;
+        _hasCurrent = false;
         _current = null;
-        _path = null;
-        if (_stream != null) {
-            _stream.Dispose();
-            _stream = null;
+        FileStream? stream = _stream;
+        MemoryStream? lineBytes = _lineBytes;
+        _stream = null;
+        _lineBytes = null;
+        System.Exception? firstException = null;
+        try {
+            if (stream.HasValue) stream.Value.Dispose();
+        } catch (System.Exception exception) {
+            firstException = exception;
         }
-        if (_lineBytes != null) {
-            _lineBytes.Dispose();
-            _lineBytes = null;
+        try {
+            if (lineBytes.HasValue) lineBytes.Value.Dispose();
+        } catch (System.Exception exception) {
+            if (!firstException.HasValue) firstException = exception;
         }
+        if (firstException.HasValue) throw firstException.Value;
     }
 }

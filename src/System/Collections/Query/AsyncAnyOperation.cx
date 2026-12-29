@@ -3,36 +3,51 @@ import System.Threading.Tasks;
 
 namespace System.Collections.Query;
 internal final class AsyncAnyOperation<T, TLayout> {
-    private IAsyncEnumerable<T> _source;
+    private IAsyncEnumerable<T>? _source;
+    private bool _hasSource;
     private delegate(T) => bool _predicate;
+    private bool _hasPredicate;
     private CancellationToken _cancellationToken;
-    private IAsyncEnumerator<T> _enumerator;
+    private IAsyncEnumerator<T>? _enumerator;
+    private bool _hasEnumerator;
     private Task<bool> _completion;
     private bool _isDisposing;
 
-    internal constructor() { }
+    private IAsyncEnumerator<T> CreateEnumerator(
+        IAsyncEnumerable<T> source,
+        CancellationToken cancellationToken) {
+        return source.GetAsyncEnumerator(cancellationToken);
+    }
 
     internal constructor(
         IAsyncEnumerable<T> source,
         delegate(T) => bool predicate,
         CancellationToken cancellationToken,
-        IAsyncEnumerator<T> enumerator,
         Task<bool> completion) {
+        _enumerator = null;
         _source = source;
+        _hasSource = true;
         _predicate = predicate;
+        _hasPredicate = true;
         _cancellationToken = cancellationToken;
-        _enumerator = enumerator;
         _completion = completion;
     }
 
     internal Task<bool> Start() {
+        if (!_hasSource) {
+            Complete(new System.InvalidOperationException(
+                "The async operation has no active source."), false);
+            return _completion;
+        }
         try {
-            _enumerator = _source.GetAsyncEnumerator(_cancellationToken);
-            if (_enumerator == null) {
+            _enumerator = CreateEnumerator(_source.Value, _cancellationToken);
+            if (!_enumerator.HasValue) {
+                _hasEnumerator = false;
                 Complete(new System.InvalidOperationException(
                     "The async source returned a null enumerator."), false);
                 return _completion;
             }
+            _hasEnumerator = true;
         } catch (System.Exception exception) {
             Complete(exception, false);
             return _completion;
@@ -42,10 +57,11 @@ internal final class AsyncAnyOperation<T, TLayout> {
     }
 
     private void Advance() {
+        if (!_hasPredicate || !_hasEnumerator) { return; }
         while (true) {
             Task<bool> moveTask;
             try {
-                moveTask = _enumerator.MoveNextAsync().AsTask();
+                moveTask = _enumerator.Value.MoveNextAsync().AsTask();
             } catch (System.Exception exception) {
                 BeginDispose(exception, false);
                 return;
@@ -68,8 +84,7 @@ internal final class AsyncAnyOperation<T, TLayout> {
             }
             bool matches;
             try {
-                matches = _predicate == null ||
-                    _predicate(_enumerator.Current);
+                matches = _predicate(_enumerator.Value.Current);
             } catch (System.Exception exception) {
                 BeginDispose(exception, false);
                 return;
@@ -82,6 +97,7 @@ internal final class AsyncAnyOperation<T, TLayout> {
     }
 
     private void CompleteMove(Task<bool> moveTask) {
+        if (!_hasPredicate) { return; }
         bool moved;
         try {
             moved = moveTask.GetResult();
@@ -95,8 +111,7 @@ internal final class AsyncAnyOperation<T, TLayout> {
         }
         bool matches;
         try {
-            matches = _predicate == null ||
-                _predicate(_enumerator.Current);
+            matches = _predicate(_enumerator.Value.Current);
         } catch (System.Exception exception) {
             BeginDispose(exception, false);
             return;
@@ -109,13 +124,17 @@ internal final class AsyncAnyOperation<T, TLayout> {
     }
 
     private void BeginDispose(
-        System.Exception failure,
+        System.Exception? failure,
         bool found) {
         if (_isDisposing) { return; }
+        if (!_hasEnumerator) {
+            Complete(failure, found);
+            return;
+        }
         _isDisposing = true;
         TaskHandle disposeTask;
         try {
-            disposeTask = _enumerator.DisposeAsync().AsTask();
+            disposeTask = _enumerator.Value.DisposeAsync().AsTask();
         } catch (System.Exception exception) {
             Complete(exception, false);
             return;
@@ -131,7 +150,7 @@ internal final class AsyncAnyOperation<T, TLayout> {
 
     private void CompleteDispose(
         TaskHandle disposeTask,
-        System.Exception failure,
+        System.Exception? failure,
         bool found) {
         try {
             disposeTask.GetResult();
@@ -142,18 +161,21 @@ internal final class AsyncAnyOperation<T, TLayout> {
     }
 
     private void Complete(
-        System.Exception failure,
+        System.Exception? failure,
         bool found) {
-        if (failure is OperationCanceledException) {
+        if (failure.HasValue && failure.Value is OperationCanceledException) {
             _completion.SetCanceled();
-        } else if (failure != null) {
-            _completion.SetFault(failure);
+        } else if (failure.HasValue) {
+            _completion.SetFault(failure.Value);
         } else {
             _completion.SetResult(found);
         }
-        _source = default;
+        _hasSource = false;
+        _source = null;
+        _hasPredicate = false;
         _predicate = default;
         _cancellationToken = default;
-        _enumerator = default;
+        _hasEnumerator = false;
+        _enumerator = null;
     }
 }

@@ -2,6 +2,9 @@ import System;
 
 namespace System.DependencyInjection;
 
+/// summary: "Reports an error while resolving a registered service."
 public class ServiceResolutionException : Exception {
-    public constructor(const string message) : base(message) { }
+    /// summary: "Creates a service-resolution exception with a message."
+    /// params: { message: "Description of the resolution error." }
+    public constructor(const string? message) : base(message) { }
 }

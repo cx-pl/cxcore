@@ -2,26 +2,80 @@ import System.Interop;
 
 namespace System.Reflection;
 
+/// summary: "Provides metadata about a loaded CX module and its references."
+/// remarks: |
+///   Indexed accessors validate module metadata and may reject invalid indices
+///   or malformed descriptors with an exception.
 public struct ModuleInfo {
+    /// summary: "Gets the module flags recorded in its metadata."
     public const uint Flags;
+    /// summary: "Gets the module name recorded in its metadata."
     public const string Name;
+    /// summary: "Gets the module version recorded in its metadata."
     public const VersionInfo Version;
+    /// summary: "Gets the module description recorded in its metadata."
     public const string Description;
+    /// summary: "Gets the module author recorded in its metadata."
     public const string Author;
+    /// summary: "Gets type metadata exported by the module."
     public const TypeInfo[] Types;
     private ptr _descriptor;
 
-    /// Descriptor for the module containing this call.
+    /// summary: "Gets metadata for the module containing the current call."
     public static extern ModuleInfo Current();
+    /// summary: "Gets the module version as formatted text."
     public string VersionText { extern const get; }
+    /// summary: "Gets the number of modules referenced by this module."
     public uint ReferenceCount { extern const get; }
+    /// summary: "Gets a referenced module by index."
+    /// params: { index: "The zero-based index of a module reference." }
+    /// returns: "The referenced module metadata."
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The index is greater than or equal to ReferenceCount.
+    ///   - type: System.InvalidOperationException
+    ///     when: The referenced module metadata is invalid.
     @NoEscape public extern ModuleInfo GetReference(uint index) const;
+    /// summary: "Gets the number of annotations recorded by the module."
     public uint AnnotationCount { extern const get; }
+    /// summary: "Gets an annotation recorded by the module."
+    /// params: { index: "The zero-based index of an annotation." }
+    /// returns: "The annotation metadata at the requested index."
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The index is greater than or equal to AnnotationCount.
     @NoEscape public extern AnnotationInfo GetAnnotation(uint index) const;
-    /// Closed argument metadata recorded by this module; empty if unavailable.
+    /// summary: "Gets the closed generic arguments recorded for a type."
+    /// params: { type: "The type whose recorded generic arguments are requested." }
+    /// returns: "The recorded generic arguments, or an empty array when unavailable."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The recorded generic argument metadata is malformed.
     @NoEscape public extern TypeInfo[] GetGenericArguments(TypeInfo type) const;
+    /// summary: "Checks whether the module can read an array returned by a function."
+    /// params:
+    ///   owner: "The type that owns the function."
+    ///   functionIndex: "The zero-based function index."
+    /// returns: "True when a compatible array reader is available; otherwise false."
     @NoEscape public extern bool CanReadFunctionArray(TypeInfo owner, uint functionIndex) const;
+    /// summary: "Gets the element type of an array returned by a function."
+    /// params:
+    ///   owner: "The type that owns the function."
+    ///   functionIndex: "The zero-based function index."
+    /// returns: "The array element type."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The module has no valid array reader for the function.
     @NoEscape public extern TypeInfo GetFunctionArrayElementType(TypeInfo owner, uint functionIndex) const;
-    /// Snapshots a compatible array value without invoking its producing function.
+    /// summary: "Copies a compatible array value without invoking its producing function."
+    /// params:
+    ///   owner: "The type that owns the function."
+    ///   functionIndex: "The zero-based function index."
+    ///   value: "The array value to copy."
+    ///   maximumLength: "The largest array length accepted by the reader."
+    /// returns: "A copy of the array elements."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The module has no valid array reader for the function.
     @NoEscape public extern object[] ReadFunctionArray(TypeInfo owner, uint functionIndex, object value, uint maximumLength) const;
 }

@@ -1,7 +1,12 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>A deferred stable three-key ordering.</summary>
+/// summary: "A deferred stable three-key ordering."
+/// typeparams:
+///   T: "The element type in the ordered sequence."
+///   TKey: "The first ordering key type."
+///   TNextKey: "The second ordering key type."
+///   TThirdKey: "The third ordering key type."
 public final class ThenSort3Enumerable<T, TKey, TNextKey, TThirdKey> : IEnumerable<T> {
     private IEnumerable<T> _source;
     private delegate(T) => TKey _keySelector;
@@ -37,6 +42,8 @@ public final class ThenSort3Enumerable<T, TKey, TNextKey, TThirdKey> : IEnumerab
         _thirdDescending = thirdDescending;
     }
 
+    /// summary: "Creates an enumerator that orders elements by all three keys."
+    /// returns: "An enumerator over the ordered elements."
     public IEnumerator<T> GetEnumerator() const {
         return new ThenSort3Enumerator<T, TKey, TNextKey, TThirdKey>(
             _source, _keySelector, _comparer, _descending,
@@ -44,6 +51,12 @@ public final class ThenSort3Enumerable<T, TKey, TNextKey, TThirdKey> : IEnumerab
             _thirdKeySelector, _thirdComparer, _thirdDescending);
     }
 
+    /// summary: "Adds an ascending fourth key to the deferred ordering."
+    /// typeparams: { TFourthKey: "The fourth ordering key type." }
+    /// params:
+    ///   keySelector: "Selects the fourth key from an element."
+    ///   comparer: "Compares two fourth-key values."
+    /// returns: "A deferred ordering that compares the fourth key after the first three keys."
     public ThenSort4Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey>
     ThenSort<TFourthKey>(
         delegate(T) => TFourthKey keySelector,
@@ -61,6 +74,12 @@ public final class ThenSort3Enumerable<T, TKey, TNextKey, TThirdKey> : IEnumerab
             keySelector, comparer, false);
     }
 
+    /// summary: "Adds a descending fourth key to the deferred ordering."
+    /// typeparams: { TFourthKey: "The fourth ordering key type." }
+    /// params:
+    ///   keySelector: "Selects the fourth key from an element."
+    ///   comparer: "Compares two fourth-key values."
+    /// returns: "A deferred ordering that compares the fourth key in descending order after the first three keys."
     public ThenSort4Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey>
     ThenSortDescending<TFourthKey>(
         delegate(T) => TFourthKey keySelector,

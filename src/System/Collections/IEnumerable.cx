@@ -1,5 +1,7 @@
 namespace System.Collections;
 
+/// summary: "Provides an enumerator over a sequence of values."
+/// typeparams: { T: "The element type produced by the sequence." }
 public interface IEnumerable<T> {
     IEnumerator<T> GetEnumerator() const;
 }

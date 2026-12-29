@@ -1,21 +1,25 @@
 namespace System;
 
+/// summary: Calendar date and time value stored as milliseconds from the start of year one with an offset field.
 public struct DateTime {
     private long _milliseconds;
     private short _offset;
 
+    /// summary: Gets the stored millisecond count from the start of year one.
     public long Milliseconds {
         const get {
             return _milliseconds;
         }
     }
 
+    /// summary: Gets the offset value stored with this date and time.
     public short Offset {
         const get {
             return _offset;
         }
     }
 
+    /// summary: Gets the one-based Gregorian calendar year.
     public long Year {
         const get {
             const long gregorianCycleDays = 146097;
@@ -37,6 +41,7 @@ public struct DateTime {
         }
     }
 
+    /// summary: Gets the one-based month within the Gregorian calendar year.
     public long Month {
         const get {
             const long gregorianCycleDays = 146097;
@@ -64,6 +69,7 @@ public struct DateTime {
         }
     }
 
+    /// summary: Gets the one-based day within the Gregorian calendar month.
     public long Day {
         const get {
             const long gregorianCycleDays = 146097;
@@ -91,60 +97,73 @@ public struct DateTime {
         }
     }
 
+    /// summary: Gets the weekday index derived from the stored day count.
     public long DayOfWeek {
         const get {
             return (TotalDays + 1) % 7;
         }
     }
 
+    /// summary: Gets the hour component within the day.
     public long Hour {
         const get {
             return TotalHours % 24;
         }
     }
 
+    /// summary: Gets the minute component within the hour.
     public long Minute {
         const get {
             return TotalMinutes % 60;
         }
     }
 
+    /// summary: Gets the second component within the minute.
     public long Second {
         const get {
             return TotalSeconds % 60;
         }
     }
 
+    /// summary: Gets the millisecond component within the second.
     public long Millisecond {
         const get {
             return _milliseconds % 1000;
         }
     }
 
+    /// summary: Gets the whole-day portion of the stored millisecond count.
     public long TotalDays {
         const get {
             return _milliseconds / (24 * 60 * 60 * 1000);
         }
     }
 
+    /// summary: Gets the whole-hour portion of the stored millisecond count.
     public long TotalHours {
         const get {
             return _milliseconds / (60 * 60 * 1000);
         }
     }
 
+    /// summary: Gets the whole-minute portion of the stored millisecond count.
     public long TotalMinutes {
         const get {
             return _milliseconds / (60 * 1000);
         }
     }
 
+    /// summary: Gets the whole-second portion of the stored millisecond count.
     public long TotalSeconds {
         const get {
             return _milliseconds / 1000;
         }
     }
 
+    /// summary: Returns the number of days in a Gregorian calendar month, or zero for an invalid month.
+    /// params:
+    ///   month: The one-based month number.
+    ///   year: The calendar year used to determine February's length.
     public static long DaysInMonth(long month, long year) {
         switch (month) {
             case 1l: // January
@@ -176,15 +195,32 @@ public struct DateTime {
         }
     }
 
+    /// summary: Reports whether a Gregorian calendar year is a leap year.
+    /// params:
+    ///   year: The calendar year to check.
     public static bool IsLeapYear(long year) {
         return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
     }
 
+    /// summary: Creates a date and time from a millisecond count and stored offset.
+    /// params:
+    ///   milliseconds: Milliseconds from the start of year one.
+    ///   offset: The offset value to store with the date and time.
     public constructor(long milliseconds, short offset = 0) {
         _milliseconds = milliseconds;
         _offset = offset;
     }
 
+    /// summary: Creates a date and time from Gregorian calendar components and a stored offset.
+    /// params:
+    ///   year: The one-based calendar year.
+    ///   month: The one-based month number.
+    ///   day: The one-based day of the month.
+    ///   hour: The hour from zero through twenty-three.
+    ///   minute: The minute from zero through fifty-nine.
+    ///   second: The second from zero through fifty-nine.
+    ///   millisecond: The millisecond from zero through nine hundred ninety-nine.
+    ///   offset: The offset value to store with the date and time.
     public extern constructor(
         int year,
         int month,
@@ -196,28 +232,49 @@ public struct DateTime {
         short offset
     );
 
+    /// summary: Returns a copy shifted by a number of calendar years.
+    /// params:
+    ///   years: The number of years to add; negative values subtract years.
     public DateTime AddYears(long years) const {
         return AddMonths(years * 12);
     }
 
+    /// summary: Returns a copy shifted by a number of calendar months, clamping the day to the target month.
+    /// params:
+    ///   months: The number of months to add; negative values subtract months.
     public extern DateTime AddMonths(long months) const;
 
+    /// summary: Returns a copy shifted by a number of whole days.
+    /// params:
+    ///   days: The number of days to add; negative values subtract days.
     public DateTime AddDays(long days) const {
         return new DateTime(_milliseconds + days * (24 * 60 * 60 * 1000), _offset);
     }
 
+    /// summary: Returns a copy shifted by a number of whole hours.
+    /// params:
+    ///   hours: The number of hours to add; negative values subtract hours.
     public DateTime AddHours(long hours) const {
         return new DateTime(_milliseconds + hours * (60 * 60 * 1000), _offset);
     }
 
+    /// summary: Returns a copy shifted by a number of whole minutes.
+    /// params:
+    ///   minutes: The number of minutes to add; negative values subtract minutes.
     public DateTime AddMinutes(long minutes) const {
         return new DateTime(_milliseconds + minutes * (60 * 1000), _offset);
     }
 
+    /// summary: Returns a copy shifted by a number of whole seconds.
+    /// params:
+    ///   seconds: The number of seconds to add; negative values subtract seconds.
     public DateTime AddSeconds(long seconds) const {
         return new DateTime(_milliseconds + seconds * 1000, _offset);
     }
 
+    /// summary: Returns a copy shifted by a number of milliseconds.
+    /// params:
+    ///   milliseconds: The number of milliseconds to add; negative values subtract milliseconds.
     public DateTime AddMilliseconds(long milliseconds) const {
         return new DateTime(_milliseconds + milliseconds, _offset);
     }

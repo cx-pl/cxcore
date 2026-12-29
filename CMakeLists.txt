@@ -1,7 +1,8 @@
 cmake_minimum_required(VERSION 3.31)
 project(cxcore)
 
-set(CXCORE_ABI_VERSION 1 CACHE INTERNAL "CX generated-code ABI version" FORCE)
+set(CXCORE_ABI_VERSION 6 CACHE INTERNAL "CX generated-code ABI version" FORCE)
+option(CXCORE_USE_GENERATED_CORE "Build CXCore from generated core sources when available" ON)
 
 include(CTest)
 include(cmake/CheckSourceLayout.cmake)
@@ -16,6 +17,7 @@ else()
     target_compile_definitions(cxcore PRIVATE CX_STATIC_LINK)
 endif()
 target_compile_definitions(cxcore PRIVATE CX_CXCORE_BUILD)
+target_compile_features(cxcore PRIVATE c_std_11)
 add_subdirectory(include)
 add_subdirectory(platform)
 add_subdirectory(src)

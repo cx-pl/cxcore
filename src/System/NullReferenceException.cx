@@ -1,8 +1,16 @@
 namespace System;
+/** summary: Reports an attempt to use a required object reference that is null. */
 public class NullReferenceException : Exception {
+    /// summary: Creates a null-reference exception with the default message.
     public constructor() : this(null) { }
-    public constructor(const string message)
-        : base(message ?? "A required object reference is null.") { }
-    public constructor(const string message, const Exception innerException)
-        : base(message ?? "A required object reference is null.", innerException) { }
+    /// summary: Creates a null-reference exception with a message.
+    /// params: { message: Description of the invalid reference; null selects the default message. }
+    public constructor(const string? message)
+        : base(System.Exception.NormalizeMessage(message, "A required object reference is null.")) { }
+    /// summary: Creates a null-reference exception with an inner cause.
+    /// params:
+    ///   message: Description of the invalid reference; null selects the default message.
+    ///   innerException: Exception that caused this error, when available.
+    public constructor(const string? message, const Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "A required object reference is null."), innerException) { }
 }

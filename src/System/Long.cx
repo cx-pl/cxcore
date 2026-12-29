@@ -1,10 +1,16 @@
 namespace System;
 
+/** summary: Represents a signed 64-bit integer. */
 public struct Long {
+    /// summary: Parses a signed 64-bit integer from decimal text.
+    /// params: { text: Text containing the integer to parse. }
+    /// returns: The parsed value, or null when the text is invalid or outside the type's range.
     public static extern long? TryParse(string text);
 
     private long _value;
 
+    /// summary: Gets the smallest value of the signed 64-bit integer type.
     public static extern const long MinValue;
+    /// summary: Gets the largest value of the signed 64-bit integer type.
     public static extern const long MaxValue;
 }

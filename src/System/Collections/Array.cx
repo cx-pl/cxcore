@@ -1,32 +1,64 @@
 namespace System.Collections;
+/**
+ * summary: Stores a fixed-length sequence of values of one element type.
+ * typeparams: { T: Element type stored in the array. }
+ */
 public final class Array<T> : ICollection<T> {
     private uint _length;
     private ptr _data;
 
+    /// summary: Gets the number of elements in the array.
     public uint Length { const get { return _length; } }
+    /// summary: Gets the number of elements in the collection.
     public uint Count { const get { return Length; } }
 
+    /// summary: Creates an array with the requested length.
+    /// params: { length: Number of elements in the array. }
     public constructor(uint length) {}
+
+    /// summary: Creates an array and initializes each element with a callback.
+    /// params:
+    ///   length: Number of elements in the array.
+    ///   initializer: Function that supplies the value for each element index.
+    /// returns: A new array whose elements are initialized from the callback.
+    public static Array<T> Create(uint length, delegate(uint) => T initializer) {
+        return new T[length](initializer);
+    }
 
     internal Array<T> CreateForOwner(uint length) {
         return new Array<T>(length);
     }
 
+    /// summary: Gets the element at an index.
+    /// params: { index: Zero-based element index. }
+    /// returns: The value stored at the requested index.
     public T Get(uint index) const {
         return this[index];
     }
 
-    public T GetOrDefault(uint index) const {
+    /// summary: Gets the element at an index or returns null when the index is outside the array.
+    /// params: { index: Zero-based element index. }
+    /// returns: The element value when the index is in range; otherwise null.
+    public T? GetOrDefault(uint index) const {
         if (index >= Length) {
-            return default;
+            return null;
         }
         return this[index];
     }
 
+    /// summary: Replaces the element at an index.
+    /// params:
+    ///   index: Zero-based element index.
+    ///   value: Value to store at the index.
     public void Set(uint index, T value) {
         this[index] = value;
     }
 
+    /// summary: Replaces the element at an index when the index is in range.
+    /// params:
+    ///   index: Zero-based element index.
+    ///   value: Value to store at the index.
+    /// returns: True when the value was stored; otherwise false.
     public bool TrySet(uint index, T value) {
         if (index >= Length) {
             return false;
@@ -35,12 +67,19 @@ public final class Array<T> : ICollection<T> {
         return true;
     }
 
+    /// summary: Sets every element to the same value.
+    /// params: { value: Value stored in every element. }
     public void Fill(T value) {
         for (uint index = 0u; index < Length; index += 1u) {
             this[index] = value;
         }
     }
 
+    /// summary: Copies all elements into a destination array when the requested range fits.
+    /// params:
+    ///   destination: Array that receives the copied elements.
+    ///   destinationIndex: Zero-based starting index in the destination.
+    /// returns: True when the entire source fits and is copied; otherwise false without copying.
     public bool TryCopyTo(Array<T> destination, uint destinationIndex) const {
         if (destinationIndex > destination.Length ||
             Length > destination.Length - destinationIndex) {
@@ -52,12 +91,22 @@ public final class Array<T> : ICollection<T> {
         return true;
     }
 
+    /// summary: Creates an enumerator over every element in the array.
+    /// returns: An enumerator that visits the array elements in index order.
     public IEnumerator<T> GetEnumerator() const {
         return new ArrayEnumerator<T>(this, Length);
     }
 
+    /// summary: Creates an enumerator over a prefix of the array.
+    /// params:
+    ///   count: Number of elements to include, starting at index zero.
+    /// returns: An enumerator that visits the first count elements in index order.
     public ArrayEnumerator<T> GetEnumerator(uint count) const {
+        if (count > Length) {
+            throw new System.ArgumentOutOfRangeException("count");
+        }
         return new ArrayEnumerator<T>(this, count);
     }
 
 }
+

@@ -1,8 +1,16 @@
 namespace System;
+/** summary: Reports that an index was outside the valid range. */
 public class IndexOutOfRangeException : Exception {
+    /// summary: Creates an index-range exception with the default message.
     public constructor() : this(null) { }
-    public constructor(const string message)
-        : base(message ?? "The index is outside the valid range.") { }
-    public constructor(const string message, const Exception innerException)
-        : base(message ?? "The index is outside the valid range.", innerException) { }
+    /// summary: Creates an index-range exception with a message.
+    /// params: { message: Description of the invalid index; null selects the default message. }
+    public constructor(const string? message)
+        : base(System.Exception.NormalizeMessage(message, "The index is outside the valid range.")) { }
+    /// summary: Creates an index-range exception with an inner cause.
+    /// params:
+    ///   message: Description of the invalid index; null selects the default message.
+    ///   innerException: Exception that caused this error, when available.
+    public constructor(const string? message, const Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "The index is outside the valid range."), innerException) { }
 }

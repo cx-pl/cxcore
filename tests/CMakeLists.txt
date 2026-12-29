@@ -63,6 +63,20 @@ add_test(
 cxcore_add_test_executable(cxcore_exception_tests exception_tests.c)
 add_test(NAME cxcore_exception_tests COMMAND cxcore_exception_tests)
 
+cxcore_add_test_executable(cxcore_native_symbol_tests native_symbol_tests.c)
+add_test(NAME cxcore_native_symbol_accepts_callable
+    COMMAND cxcore_native_symbol_tests valid)
+foreach(invalid_symbol IN ITEMS
+        null sentinel-1 sentinel-2 sentinel-3 max-address short-size long-size)
+    add_test(
+        NAME cxcore_native_symbol_rejects_${invalid_symbol}
+        COMMAND ${CMAKE_COMMAND}
+            -DTEST_EXECUTABLE=$<TARGET_FILE:cxcore_native_symbol_tests>
+            -DTEST_ARGUMENT=${invalid_symbol}
+            "-DEXPECTED_DIAGNOSTIC=Native function symbol is null"
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/verify_uncaught_exception.cmake)
+endforeach()
+
 cxcore_add_test_executable(
     cxcore_exception_constructor_store_failure_test
     exception_constructor_store_failure_test.c)
@@ -102,6 +116,15 @@ add_test(
         -P ${CMAKE_CURRENT_SOURCE_DIR}/verify_throw_null.cmake)
 
 cxcore_add_test_executable(cxcore_standard_library_tests standard_library_tests.c)
+cxcore_add_test_executable(cxcore_nullable_invariant_test nullable_invariant_test.c)
+foreach(nullable_invariant IN ITEMS invalid-tag absent-with-payload present-without-payload)
+    add_test(
+        NAME cxcore_nullable_rejects_${nullable_invariant}
+        COMMAND ${CMAKE_COMMAND}
+            -DTEST_EXECUTABLE=$<TARGET_FILE:cxcore_nullable_invariant_test>
+            -DTEST_ARGUMENT=${nullable_invariant}
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/verify_nullable_invariant.cmake)
+endforeach()
 cxcore_add_test_executable(cxcore_path_tests path_tests.c)
 add_test(NAME cxcore_path_tests COMMAND cxcore_path_tests)
 cxcore_add_test_executable(cxcore_memory_stream_tests memory_stream_tests.c)
@@ -115,7 +138,7 @@ endif()
 add_test(NAME cxcore_file_stream_tests COMMAND cxcore_file_stream_tests)
 cxcore_add_test_executable(cxcore_wide_string_tests wide_string_tests.c)
 add_test(NAME cxcore_wide_string_tests COMMAND cxcore_wide_string_tests)
-foreach(library_area IN ITEMS array char math_typed memory nullable object reflection string)
+foreach(library_area IN ITEMS array char math_typed memory nullable null_boundary object reflection string)
     add_test(
         NAME cxcore_${library_area}_tests
         COMMAND cxcore_standard_library_tests ${library_area})
@@ -172,6 +195,12 @@ add_test(NAME cxcore_arena_string_builder_to_string_follows_context
     COMMAND cxcore_managed_memory_tests arena-string-builder-to-string-follows-context)
 add_test(NAME cxcore_arena_native_library_wrapper_is_durable
     COMMAND cxcore_managed_memory_tests arena-native-library-wrapper-is-durable)
+add_test(NAME cxcore_native_library_rejects_null_path
+    COMMAND cxcore_managed_memory_tests native-library-null-path)
+add_test(NAME cxcore_native_library_resolve_rejects_null_name
+    COMMAND cxcore_managed_memory_tests native-library-resolve-null-name)
+add_test(NAME cxcore_native_library_rejects_empty_and_embedded_zero_names
+    COMMAND cxcore_managed_memory_tests native-library-invalid-name)
 add_test(NAME cxcore_arena_string_buffers_follow_owner
     COMMAND cxcore_managed_memory_tests arena-string-buffers-follow-owner)
 add_test(NAME cxcore_arena_array_rejects_padding_owner
@@ -249,10 +278,10 @@ add_test(NAME cxcore_arena_managed_reference_store_rejects_durable_escape
         -P ${CMAKE_CURRENT_SOURCE_DIR}/verify_arena_store_failure.cmake)
 add_test(NAME cxcore_arena_managed_reference_store_allows_same_arena
     COMMAND cxcore_managed_memory_tests arena-managed-reference-store-allows-same-arena)
-add_test(NAME cxcore_arena_boxed_type_info_store_rejects_durable_escape
+add_test(NAME cxcore_arena_boxed_type_info_copy_rejects_scoped_generic_arguments
     COMMAND ${CMAKE_COMMAND}
         -DTEST_EXECUTABLE=$<TARGET_FILE:cxcore_managed_memory_tests>
-        -DTEST_ARGUMENT=arena-boxed-type-info-store-escape
+        -DTEST_ARGUMENT=arena-boxed-type-info-copy-scoped-arguments
         -P ${CMAKE_CURRENT_SOURCE_DIR}/verify_arena_store_failure.cmake)
 add_test(NAME cxcore_arena_boxed_type_info_store_allows_same_arena
     COMMAND cxcore_managed_memory_tests arena-boxed-type-info-store-allows-same-arena)
@@ -284,10 +313,10 @@ add_test(NAME cxcore_arena_rejects_typed_aggregate_escape
         -DTEST_EXECUTABLE=$<TARGET_FILE:cxcore_managed_memory_tests>
         -DTEST_ARGUMENT=arena-typed-copy-escape
         -P ${CMAKE_CURRENT_SOURCE_DIR}/verify_arena_store_failure.cmake)
-add_test(NAME cxcore_arena_rejects_nullable_return_escape
+add_test(NAME cxcore_arena_rejects_nullable_store_escape
     COMMAND ${CMAKE_COMMAND}
         -DTEST_EXECUTABLE=$<TARGET_FILE:cxcore_managed_memory_tests>
-        -DTEST_ARGUMENT=arena-nullable-return-escape
+        -DTEST_ARGUMENT=arena-nullable-store-escape
         "-DEXPECTED_DIAGNOSTIC=CX scoped reference cannot escape its arena"
         -P ${CMAKE_CURRENT_SOURCE_DIR}/verify_memory_failure.cmake)
 add_test(NAME cxcore_arena_rejects_raw_copy

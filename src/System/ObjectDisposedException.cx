@@ -1,22 +1,37 @@
 namespace System;
+/** summary: Reports that an operation was attempted on a disposed object. */
 public class ObjectDisposedException : InvalidOperationException {
-    private string _objectName;
+    private string? _objectName;
 
-    public string ObjectName { const get { return _objectName; } }
+    /// summary: Gets the name of the disposed object, when available.
+    public string? ObjectName { const get { return _objectName; } }
 
+    /// summary: Creates a disposed-object exception with the default message.
     public constructor() : this(null) { }
 
-    public constructor(const string objectName)
+    /// summary: Creates a disposed-object exception for a named object.
+    /// params:
+    ///   objectName: Name of the disposed object, when available.
+    public constructor(const string? objectName)
         : this("The object has been disposed.", objectName) { }
 
-    public constructor(const string message, const string objectName)
-        : base(message ?? "The object has been disposed.") {
+    /// summary: Creates a disposed-object exception with a message and object name.
+    /// params:
+    ///   message: Description of the disposed-object error; null selects the default message.
+    ///   objectName: Name of the disposed object, when available.
+    public constructor(const string? message, const string? objectName)
+        : base(System.Exception.NormalizeMessage(message, "The object has been disposed.")) {
         _objectName = objectName;
     }
 
-    public constructor(const string message, const string objectName,
-        const Exception innerException)
-        : base(message ?? "The object has been disposed.", innerException) {
+    /// summary: Creates a disposed-object exception with an inner exception.
+    /// params:
+    ///   message: Description of the disposed-object error; null selects the default message.
+    ///   objectName: Name of the disposed object, when available.
+    ///   innerException: Exception that caused this error, when available.
+    public constructor(const string? message, const string? objectName,
+        const Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "The object has been disposed."), innerException) {
         _objectName = objectName;
     }
 }

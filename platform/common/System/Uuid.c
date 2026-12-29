@@ -12,7 +12,7 @@ static CX_NORETURN void uuid_error(void) {
         cx_exception_allocate_durable(
             cxcore_System_InvalidOperationException___typeinfo.Size);
     cxcore_System_InvalidOperationException___constructor__2(
-        error, &uuid_error_message);
+        error, cx_nullable_wrap_payload((cx_ptr)&uuid_error_message));
     cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
 }
 
@@ -22,7 +22,8 @@ static CX_NORETURN void uuid_null_name(void) {
     struct cxcore_System_ArgumentNullException *error =
         cx_exception_allocate_durable(cxcore_System_ArgumentNullException___typeinfo.Size);
     cxcore_System_ArgumentNullException___constructor__3(
-        error, &uuid_null_name_message, &uuid_name_parameter);
+        error, cx_nullable_wrap_payload((cx_ptr)&uuid_null_name_message),
+        cx_nullable_wrap_payload((cx_ptr)&uuid_name_parameter));
     cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
 }
 
@@ -30,7 +31,8 @@ CX_STRING_DEF(uuid_bad_name_message, "UUID name data is invalid.");
 static CX_NORETURN void uuid_bad_name(void) {
     struct cxcore_System_ArgumentException *error =
         cx_exception_allocate_durable(cxcore_System_ArgumentException___typeinfo.Size);
-    cxcore_System_ArgumentException___constructor__2(error, &uuid_bad_name_message);
+    cxcore_System_ArgumentException___constructor__2(
+        error, cx_nullable_wrap_payload((cx_ptr)&uuid_bad_name_message));
     cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
 }
 

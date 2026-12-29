@@ -2,13 +2,13 @@
 
 #include "../platform.h"
 #ifdef CX_PLATFORM_LINUX
+#include <stdlib.h>
 #include "../stdlib.h"
 #include <errno.h>
 #include <locale.h>
 #include <math.h>
 #include <pthread.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <sys/random.h>
 #include <time.h>
 

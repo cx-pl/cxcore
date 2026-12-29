@@ -1,33 +1,60 @@
 import System;
 
 namespace System.Threading.Tasks;
+/// summary: "Represents an operation canceled through a cancellation request."
 public class OperationCanceledException : Exception {
     private CancellationToken _cancellationToken;
 
+    /// summary: "Gets the token associated with the cancellation."
     public CancellationToken CancellationToken {
         const get => _cancellationToken;
     }
 
+    /// summary: "Creates a cancellation exception with no associated token."
     public constructor() : this(null, null, CancellationToken.None) { }
 
+    /// summary: "Creates a cancellation exception associated with a token."
+    /// params: { cancellationToken: "The token associated with the cancellation." }
     public constructor(CancellationToken cancellationToken) : base() {
         _cancellationToken = cancellationToken;
     }
 
-    public constructor(const string message) : this(message, null, CancellationToken.None) { }
+    /// summary: "Creates a cancellation exception with a message and no associated token."
+    /// params: { message: "The cancellation message, or null to use the default." }
+    public constructor(const string? message) : this(message, null, CancellationToken.None) { }
 
-    public constructor(const string message, const Exception innerException)
+    /// summary: "Creates a cancellation exception with a message and inner exception."
+    /// params:
+    ///   message: "The cancellation message, or null to use the default."
+    ///   innerException: "The exception that caused the cancellation, when available."
+    public constructor(const string? message, const Exception? innerException)
         : this(message, innerException, CancellationToken.None) { }
 
-    public constructor(const string message, CancellationToken cancellationToken)
+    /// summary: "Creates a cancellation exception with a message and token."
+    /// params:
+    ///   message: "The cancellation message, or null to use the default."
+    ///   cancellationToken: "The token associated with the cancellation."
+    public constructor(const string? message, CancellationToken cancellationToken)
         : this(message, null, cancellationToken) { }
 
-    public constructor(const string message, const Exception innerException,
+    /// summary: "Creates a cancellation exception with a message, inner exception, and token."
+    /// params:
+    ///   message: "The cancellation message, or null to use the default."
+    ///   innerException: "The exception that caused the cancellation, when available."
+    ///   cancellationToken: "The token associated with the cancellation."
+    public constructor(const string? message, const Exception? innerException,
         CancellationToken cancellationToken)
         : base(message ?? "The operation was canceled.", innerException) {
         _cancellationToken = cancellationToken;
     }
 
+    /// summary: "Throws a cancellation exception when the supplied state is canceled."
+    /// params:
+    ///   isCanceled: "Whether the operation has been canceled."
+    ///   cancellationToken: "The token to associate with the exception."
+    /// exceptions:
+    ///   - type: System.Threading.Tasks.OperationCanceledException
+    ///     when: The cancellation state is true.
     public static void ThrowIfCanceled(
         bool isCanceled,
         CancellationToken cancellationToken) {

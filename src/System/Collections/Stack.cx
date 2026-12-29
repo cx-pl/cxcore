@@ -1,28 +1,46 @@
 namespace System.Collections;
 
+/// summary: "Stores values using last-in, first-out ordering."
+/// typeparams: { T: "The type of values stored in the stack." }
 public final class Stack<T> : ICollection<T> {
     private List<T> _items;
     private uint _count;
 
+    /// summary: "Gets the number of values in the stack."
     public uint Count { const get { return _count; } }
 
+    /// summary: "Creates an enumerator that visits values from newest to oldest."
+    /// returns: "An enumerator over the stack in pop order."
     public IEnumerator<T> GetEnumerator() const {
         return _items.GetReverseEnumerator();
     }
 
+    /// summary: "Creates an empty stack."
     public constructor() {
         _items = new List<T>();
     }
 
+    /// summary: "Adds a value to the top of the stack."
+    /// params: { value: "The value to push." }
     public void Push(T value) {
         _items.Add(value);
         _count += 1u;
     }
 
+    /// summary: "Gets the value at the top without removing it."
+    /// returns: "The most recently pushed value."
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The stack is empty.
     public T Peek() const {
         return _items.Get(_items.Count - 1u);
     }
 
+    /// summary: "Removes and returns the value at the top of the stack."
+    /// returns: "The most recently pushed value."
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The stack is empty.
     public T Pop() {
         uint last = _items.Count - 1u;
         T value = _items.Get(last);
@@ -31,6 +49,7 @@ public final class Stack<T> : ICollection<T> {
         return value;
     }
 
+    /// summary: "Removes all values from the stack."
     public void Clear() {
         _items.Clear();
         _count = 0u;

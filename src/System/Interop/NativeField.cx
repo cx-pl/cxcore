@@ -1,4 +1,7 @@
 namespace System.Interop;
+/// summary: "Marks a field as having a specified offset in a native layout."
 public final class NativeField : System.Annotation {
+    /// summary: "Creates metadata for a field at a native layout offset."
+    /// params: { offset: Byte offset of the field in the native layout. }
     public extern constructor(int offset);
 }

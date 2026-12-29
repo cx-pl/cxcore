@@ -2,7 +2,8 @@ import System.Collections;
 import System.Threading.Tasks;
 
 namespace System.Collections.Query;
-/// <summary>A replayable asynchronous Take query.</summary>
+/// summary: "A replayable asynchronous Take query."
+/// typeparams: { T: "The source and result element type." }
 public final class AsyncTakeEnumerable<T> : IAsyncEnumerable<T> {
     private IAsyncEnumerable<T> _source;
     private uint _count;
@@ -12,6 +13,9 @@ public final class AsyncTakeEnumerable<T> : IAsyncEnumerable<T> {
         _count = count;
     }
 
+    /// summary: "Creates an asynchronous enumerator limited to the configured count."
+    /// params: { cancellationToken: "The token passed to the source enumerator." }
+    /// returns: "An asynchronous enumerator over at most the configured number of values."
     public IAsyncEnumerator<T> GetAsyncEnumerator(
         CancellationToken cancellationToken) {
         return new AsyncTakeEnumerator<T>(

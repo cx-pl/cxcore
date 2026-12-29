@@ -1,10 +1,20 @@
 import System;
 
 namespace System.Collections;
+/// summary: "Stores a key and its associated value."
+/// typeparams:
+///   TKey: "The type of the key."
+///   TValue: "The type of the associated value."
 public struct KeyValuePair<TKey, TValue> {
+    /// summary: "Gets or sets the key."
     public TKey Key;
+    /// summary: "Gets or sets the value associated with the key."
     public TValue Value;
 
+    /// summary: "Creates a key and value pair."
+    /// params:
+    ///   key: "The key stored in the pair."
+    ///   value: "The value associated with the key."
     public constructor(TKey key, TValue value) {
         Key = key;
         Value = value;

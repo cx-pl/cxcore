@@ -92,6 +92,13 @@ cancellation token to the source enumerator.
 | `FirstAsync`, `LastAsync`, `SingleAsync` and their `OrDefaultAsync` forms | Position and cardinality terminals, with synchronous and awaited predicates |
 | `ElementAtAsync`, `ElementAtOrDefaultAsync` | Zero-based position terminals |
 
+Each `OrDefaultAsync` method returns `Task<T?>`. A matching element completes
+the task with a present optional containing that element; no matching element
+completes it with absence. When `T` is itself nullable, the result remains a
+nested optional: absence of a matching element is an absent outer value, while
+a matching element whose value is absent is a present outer value containing
+an absent inner value.
+
 Repeated `Current` reads on async `Map` invoke the selector only once per
 successful move. `MapAsync` processes one source element while its selector is
 pending and rejects overlapping `MoveNextAsync` calls.

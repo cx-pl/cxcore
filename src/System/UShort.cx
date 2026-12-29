@@ -1,10 +1,16 @@
 namespace System;
 
+/** summary: Represents an unsigned 16-bit integer. */
 public struct UShort {
+    /// summary: Parses an unsigned 16-bit integer from decimal text.
+    /// params: { text: Text containing the integer to parse. }
+    /// returns: The parsed value, or null when the text is invalid or outside the type's range.
     public static extern ushort? TryParse(string text);
 
     private ushort _value;
 
+    /// summary: Gets the smallest value of the unsigned 16-bit integer type.
     public static extern ushort MinValue;
+    /// summary: Gets the largest value of the unsigned 16-bit integer type.
     public static extern ushort MaxValue;
 }

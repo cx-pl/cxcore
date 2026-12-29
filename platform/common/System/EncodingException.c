@@ -26,11 +26,13 @@ static void cx_encoding_exception_initialize(
 #endif
     if (innerException == CX_NULL) {
         cxcore_System_Exception___constructor(
-            &self->__base, message == CX_NULL ? &cx_encoding_default : message);
+            &self->__base, cx_nullable_wrap_payload((cx_ptr)(
+                message == CX_NULL ? &cx_encoding_default : message)));
     } else {
         cxcore_System_Exception___constructor__2(
-            &self->__base, message == CX_NULL ? &cx_encoding_default : message,
-            innerException);
+            &self->__base, cx_nullable_wrap_payload((cx_ptr)(
+                message == CX_NULL ? &cx_encoding_default : message)),
+            cx_nullable_wrap_payload((cx_ptr)innerException));
     }
     CX_INIT_VTABLE(self, cxcore_System_EncodingException);
     self->_position = position;
@@ -48,22 +50,29 @@ void cxcore_System_EncodingException___constructor__2(
 
 void cxcore_System_EncodingException___constructor__3(
     struct cxcore_System_EncodingException *self,
-    const struct cxcore_System_String *message) {
-    cx_encoding_exception_initialize(self, message, CX_NULL, 0u);
+    const struct cxcore_System_Nullable message) {
+    cx_encoding_exception_initialize(self,
+        (const struct cxcore_System_String *)cx_nullable_get_reference(&message),
+        CX_NULL, 0u);
 }
 
 void cxcore_System_EncodingException___constructor__4(
     struct cxcore_System_EncodingException *self,
-    const struct cxcore_System_String *message,
-    const struct cxcore_System_Exception *innerException) {
-    cx_encoding_exception_initialize(self, message, innerException, 0u);
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException) {
+    cx_encoding_exception_initialize(self,
+        (const struct cxcore_System_String *)cx_nullable_get_reference(&message),
+        (const struct cxcore_System_Exception *)cx_nullable_get_reference(&innerException),
+        0u);
 }
 
 void cxcore_System_EncodingException___constructor__5(
     struct cxcore_System_EncodingException *self,
-    const struct cxcore_System_String *message,
+    const struct cxcore_System_Nullable message,
     cx_uint position) {
-    cx_encoding_exception_initialize(self, message, CX_NULL, position);
+    cx_encoding_exception_initialize(self,
+        (const struct cxcore_System_String *)cx_nullable_get_reference(&message),
+        CX_NULL, position);
 }
 
 cx_uint cxcore_System_EncodingException_Position___const_get(

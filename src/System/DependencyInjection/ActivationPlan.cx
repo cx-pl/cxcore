@@ -25,10 +25,10 @@ internal final class ActivationPlan {
         uint parameterCount = HasFunction
             ? implementationType.GetFunctionParameterCount(FunctionIndex)
             : 0u;
-        ParameterTypes = new Array<TypeInfoHolder>(parameterCount);
-        for (uint index = 0u; index < parameterCount; index += 1u) {
-            ParameterTypes.Set(index, new TypeInfoHolder(
-                implementationType.GetFunctionParameterType(FunctionIndex, index)));
-        }
+        uint functionIndex = FunctionIndex;
+        TypeInfo activeImplementationType = implementationType;
+        ParameterTypes = new TypeInfoHolder[parameterCount](index =>
+            new TypeInfoHolder(
+                activeImplementationType.GetFunctionParameterType(functionIndex, index)));
     }
 }

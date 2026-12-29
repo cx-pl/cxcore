@@ -1,23 +1,44 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "Enumerates elements after applying a stable two-key ordering."
+/// typeparams:
+///   T: "The element type in the ordered sequence."
+///   TKey: "The first ordering key type."
+///   TNextKey: "The second ordering key type."
 public final class ThenSortEnumerator<T, TKey, TNextKey> : IEnumerator<T> {
     private IEnumerable<T> _source;
+    private bool _hasSource;
     private delegate(T) => TKey _keySelector;
+    private bool _hasKeySelector;
     private delegate(TKey, TKey) => int _comparer;
+    private bool _hasComparer;
     private bool _descending;
     private delegate(T) => TNextKey _nextKeySelector;
+    private bool _hasNextKeySelector;
     private delegate(TNextKey, TNextKey) => int _nextComparer;
+    private bool _hasNextComparer;
     private bool _nextDescending;
     private List<T> _items;
+    private bool _hasItems;
     private List<TKey> _keys;
+    private bool _hasKeys;
     private List<TNextKey> _nextKeys;
+    private bool _hasNextKeys;
     private uint _index;
-    private T _current;
+    private T? _current;
+    private bool _hasCurrent;
     private bool _started;
     private bool _disposed;
 
-    public T Current { const get { return _current; } }
+    /// summary: "Gets the current element in the ordered sequence."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The enumerator is not positioned on an element.
+    public T Current { const get {
+        if (!_hasCurrent) throw new System.InvalidOperationException();
+        return _current.Value;
+    } }
 
     internal constructor(
         IEnumerable<T> source,
@@ -28,23 +49,38 @@ public final class ThenSortEnumerator<T, TKey, TNextKey> : IEnumerator<T> {
         delegate(TNextKey, TNextKey) => int nextComparer,
         bool nextDescending) {
         _source = source;
+        _hasSource = true;
         _keySelector = keySelector;
+        _hasKeySelector = true;
         _comparer = comparer;
+        _hasComparer = true;
         _descending = descending;
         _nextKeySelector = nextKeySelector;
+        _hasNextKeySelector = true;
         _nextComparer = nextComparer;
+        _hasNextComparer = true;
         _nextDescending = nextDescending;
         _items = new List<T>();
+        _hasItems = true;
         _keys = new List<TKey>();
+        _hasKeys = true;
         _nextKeys = new List<TNextKey>();
+        _hasNextKeys = true;
         _index = 0u;
         _started = false;
         _disposed = false;
     }
 
+    /// summary: "Advances to the next element in the stable two-key ordering."
+    /// returns: "True when an element is available; otherwise false."
     public bool MoveNext() {
+        _hasCurrent = false;
+        _current = null;
         if (_disposed) {
             return false;
+        }
+        if (!_hasItems) {
+            throw new System.InvalidOperationException();
         }
         if (!_started) {
             _started = true;
@@ -60,24 +96,28 @@ public final class ThenSortEnumerator<T, TKey, TNextKey> : IEnumerator<T> {
             return false;
         }
         _current = _items.Get(_index);
+        _hasCurrent = true;
         _index += 1u;
         return true;
     }
 
     private void LoadAndSort() {
-        Array<T> arraySource = _source as Array<T>;
-        List<T> listSource = _source as List<T>;
-        ArrayEnumerator<T> indexedEnumerator = default;
-        if (arraySource != null) {
-            indexedEnumerator = arraySource.GetEnumerator(arraySource.Length);
-        } else if (listSource != null) {
-            Array<T> listStorage = listSource.GetQueryStorage();
-            indexedEnumerator = listStorage.GetEnumerator(listSource.Count);
+        if (!_hasSource || !_hasKeySelector || !_hasComparer || !_hasNextKeySelector || !_hasNextComparer || !_hasItems || !_hasKeys || !_hasNextKeys) {
+            throw new System.InvalidOperationException();
         }
-        if (indexedEnumerator != null) {
+        Array<T>? arraySource = _source as Array<T>;
+        List<T>? listSource = _source as List<T>;
+        ArrayEnumerator<T>? indexedEnumerator = null;
+        if (arraySource.HasValue) {
+            indexedEnumerator = arraySource.Value.GetEnumerator(arraySource.Value.Length);
+        } else if (listSource.HasValue) {
+            Array<T> listStorage = listSource.Value.GetQueryStorage();
+            indexedEnumerator = listStorage.GetEnumerator(listSource.Value.Count);
+        }
+        if (indexedEnumerator.HasValue) {
             try {
-                while (indexedEnumerator.MoveNext()) {
-                    T item = indexedEnumerator.Current;
+                while (indexedEnumerator.Value.MoveNext()) {
+                    T item = indexedEnumerator.Value.Current;
                     TKey key = _keySelector(item);
                     TNextKey nextKey = _nextKeySelector(item);
                     _items.Add(item);
@@ -85,7 +125,7 @@ public final class ThenSortEnumerator<T, TKey, TNextKey> : IEnumerator<T> {
                     _nextKeys.Add(nextKey);
                 }
             } finally {
-                indexedEnumerator.Dispose();
+                indexedEnumerator.Value.Dispose();
             }
         } else {
             IEnumerator<T> enumerator = _source.GetEnumerator();
@@ -106,6 +146,9 @@ public final class ThenSortEnumerator<T, TKey, TNextKey> : IEnumerator<T> {
     }
 
     private void SortBufferedItems() {
+        if (!_hasComparer || !_hasNextComparer || !_hasItems || !_hasKeys || !_hasNextKeys) {
+            throw new System.InvalidOperationException();
+        }
         uint count = _items.Count;
         if (count < 2u) {
             return;
@@ -113,13 +156,10 @@ public final class ThenSortEnumerator<T, TKey, TNextKey> : IEnumerator<T> {
         List<T> scratchItems = new List<T>();
         List<TKey> scratchKeys = new List<TKey>();
         List<TNextKey> scratchNextKeys = new List<TNextKey>();
-        T emptyItem = default;
-        TKey emptyKey = default;
-        TNextKey emptyNextKey = default;
         for (uint index = 0u; index < count; index += 1u) {
-            scratchItems.Add(emptyItem);
-            scratchKeys.Add(emptyKey);
-            scratchNextKeys.Add(emptyNextKey);
+            scratchItems.Add(_items.Get(index));
+            scratchKeys.Add(_keys.Get(index));
+            scratchNextKeys.Add(_nextKeys.Get(index));
         }
         uint width = 1u;
         while (width < count) {
@@ -175,8 +215,11 @@ public final class ThenSortEnumerator<T, TKey, TNextKey> : IEnumerator<T> {
             List<TKey> previousKeys = _keys;
             List<TNextKey> previousNextKeys = _nextKeys;
             _items = scratchItems;
+            _hasItems = true;
             _keys = scratchKeys;
+            _hasKeys = true;
             _nextKeys = scratchNextKeys;
+            _hasNextKeys = true;
             scratchItems = previousItems;
             scratchKeys = previousKeys;
             scratchNextKeys = previousNextKeys;
@@ -188,18 +231,28 @@ public final class ThenSortEnumerator<T, TKey, TNextKey> : IEnumerator<T> {
         }
     }
 
+    /// summary: "Releases the enumerator's cached elements and ordering keys."
     public void Dispose() {
         if (!_disposed) {
             _disposed = true;
+            _hasSource = false;
             _source = default;
+            _hasKeySelector = false;
             _keySelector = default;
+            _hasComparer = false;
             _comparer = default;
+            _hasNextKeySelector = false;
             _nextKeySelector = default;
+            _hasNextComparer = false;
             _nextComparer = default;
+            _hasItems = false;
             _items = default;
+            _hasKeys = false;
             _keys = default;
+            _hasNextKeys = false;
             _nextKeys = default;
-            _current = default;
+            _hasCurrent = false;
+            _current = null;
         }
     }
 }

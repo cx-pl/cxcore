@@ -1,32 +1,57 @@
 import System;
 
 namespace System.Threading.Tasks;
+/// summary: "Represents a void asynchronous operation and its completion state."
 public final class TaskHandle {
     private TaskState _state;
 
+    /// summary: "Gets whether the task has completed."
     public bool IsCompleted { const get => _state.IsCompleted; }
+    /// summary: "Gets whether the completed task was canceled."
     public bool IsCanceled { const get => _state.IsCanceled; }
+    /// summary: "Gets whether the completed task ended with a fault."
     public bool IsFaulted { const get => _state.IsFaulted; }
+    /// summary: "Observes successful completion or throws the task's fault or cancellation."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The task has not completed.
+    ///   - type: System.Threading.Tasks.OperationCanceledException
+    ///     when: The task was canceled.
+    ///   - type: System.Exception
+    ///     when: The task faulted.
     public void GetResult() const {
         TaskState.ThrowIfNotCompleted(_state.IsCompleted);
         _state.MarkFaultObserved();
         OperationCanceledException.ThrowIfCanceled(
             _state.IsCanceled, CancellationToken.None);
-        VoidTask.ThrowIfFaulted(_state.IsFaulted, _state.Exception);
+        if (_state.IsFaulted) {
+            VoidTask.ThrowIfFaulted(true, _state.Exception.Value);
+        }
     }
 
+    /// summary: "Creates a task that has completed with a fault."
+    /// params: { exception: "The exception stored as the task fault." }
+    /// returns: "A completed task that reports the supplied exception from GetResult."
     public static TaskHandle Faulted(Exception exception) {
         var task = new TaskHandle(false);
         task.SetFault(exception);
         return task;
     }
 
+    /// summary: "Creates a task that completes after a delay."
+    /// params: { milliseconds: "The delay duration in milliseconds." }
+    /// returns: "A task that completes after the delay."
     public static TaskHandle Delay(uint milliseconds) {
         var completion = new TaskCompletionSourceVoid();
         TaskScheduler.PostAfter(milliseconds, () => completion.SetResult());
         return completion.Task;
     }
 
+    /// summary: "Creates a task that completes after a delay or cancellation."
+    /// params:
+    ///   milliseconds: "The delay duration in milliseconds."
+    ///   cancellationToken: "A token that can cancel the task before the delay completes."
+    /// returns: "A task that completes after the delay or becomes canceled when the token is canceled first."
     public static TaskHandle Delay(
         uint milliseconds,
         CancellationToken cancellationToken) {
@@ -55,8 +80,13 @@ public final class TaskHandle {
     // Completes only after every input completes, even when a child faults or
     // is canceled. This keeps a scoped async parent from finishing while a
     // sibling child still owns arena references.
+    /// summary: "Creates a task that completes after both supplied tasks complete."
+    /// params:
+    ///   first: "The first task to wait for."
+    ///   second: "The second task to wait for."
+    /// returns: "A task that completes after both input tasks, including when either faults or is canceled."
     public static TaskHandle WhenAll(TaskHandle first, TaskHandle second) {
-        TaskHandle[] children = new TaskHandle[2u];
+        TaskHandle[] children = new TaskHandle[2u](index => new TaskHandle());
         children[0u] = first;
         children[1u] = second;
         return WhenAll(children);
@@ -65,17 +95,42 @@ public final class TaskHandle {
     // A variable-size overload lets an async arena join every child started by
     // an operation, rather than relying on pairwise completion as a lifetime
     // proof.
+    /// summary: "Creates a task that completes after every task in an array completes."
+    /// params: { children: "The tasks to wait for." }
+    /// returns: "A task that completes after every input task, including when an input faults or is canceled."
     public static TaskHandle WhenAll(TaskHandle[] children) {
         TaskHandleWhenAllState state = new TaskHandleWhenAllState(children);
         state.Start();
         return state.Task;
     }
 
+    /// summary: "Creates a task that completes after every present task in an array completes."
+    /// params: { children: "The non-null tasks to wait for." }
+    /// returns: "A task that completes after every input task, including when an input faults or is canceled."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: Any array element is null.
+    public static TaskHandle WhenAll(TaskHandle?[] children) {
+        TaskHandle[] validated = new TaskHandle[children.Length](index => {
+            TaskHandle? child = children[index];
+            if (!child.HasValue) throw new System.ArgumentNullException("children");
+            return child.Value;
+        });
+        return WhenAll(validated);
+    }
+
+    /// summary: "Completes the task successfully."
     public void SetResult() { _state.SetResult(null); }
+    /// summary: "Completes the task with a fault."
+    /// params: { exception: "The exception stored as the task fault." }
     public void SetFault(Exception exception) { _state.SetFault(exception); }
+    /// summary: "Completes the task as canceled."
     public void SetCanceled() { _state.SetCanceled(); }
+    /// summary: "Registers a callback to run when the task completes."
+    /// params: { continuation: "The callback invoked after task completion." }
     public extern void OnCompleted(delegate() => void continuation);
 
+    /// summary: "Creates a task that is already completed successfully."
     public constructor() {
         _state = new TaskState();
         _state.SetResult(null);
@@ -86,3 +141,4 @@ public final class TaskHandle {
         if (completed) _state.SetResult(null);
     }
 }
+

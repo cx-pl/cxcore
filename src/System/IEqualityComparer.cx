@@ -2,6 +2,8 @@ import System.Interop;
 
 namespace System;
 
+/// summary: "Provides hash-code and equality operations for values of a type."
+/// typeparams: { T: "The type of values compared." }
 public interface IEqualityComparer<T> {
     @NoEscape int GetHashCode(T value) const;
     @NoEscape bool Equals(T first, T second) const;

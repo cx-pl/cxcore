@@ -1,7 +1,10 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>A fused map over a concrete filter.</summary>
+/// summary: "A fused map over a concrete filter."
+/// typeparams:
+///   T: The source element type.
+///   TResult: The projected result type.
 public final class WhereMapEnumerable<T, TResult> : IEnumerable<TResult> {
     internal WhereEnumerable<T> Source;
     internal delegate(T) => TResult Selector;
@@ -13,11 +16,19 @@ public final class WhereMapEnumerable<T, TResult> : IEnumerable<TResult> {
         Selector = selector;
     }
 
+    /// summary: "Creates an enumerator over projected values accepted by the source filter."
     public IEnumerator<TResult> GetEnumerator() const {
         return new WhereMapEnumerator<T, TResult>(
-            Source.Source, Source.Predicate, Selector);
+            this);
     }
 
+    internal TResult Project(T value) const {
+        return Selector(value);
+    }
+
+    /// summary: "Limits the filtered and projected sequence to a number of values."
+    /// params: { count: "The maximum number of accepted projected values to include." }
+    /// returns: "A deferred sequence containing at most count projected values."
     public WhereMapTakeEnumerable<T, TResult> Take(uint count) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");

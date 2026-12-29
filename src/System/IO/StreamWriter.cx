@@ -1,5 +1,9 @@
 namespace System.IO;
 
+/// summary: "Writes UTF-8 text to a writable stream using a buffered encoder."
+/// remarks: |
+///   Disposing the writer flushes its buffer. The underlying stream is also
+///   disposed unless leaveOpen was set to true.
 public class StreamWriter : TextWriter {
     private Stream _stream;
     private bool _leaveOpen;
@@ -7,8 +11,24 @@ public class StreamWriter : TextWriter {
     private uint _bufferCount;
     private bool _disposed;
 
+    /// summary: "Creates a writer that owns the supplied stream."
+    /// params: { stream: "The writable stream that receives encoded text." }
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The stream is null.
+    ///   - type: System.ArgumentException
+    ///     when: The stream does not support writing.
     public constructor(Stream stream) : this(stream, false) { }
 
+    /// summary: "Creates a writer over a stream with optional stream ownership."
+    /// params:
+    ///   stream: "The writable stream that receives encoded text."
+    ///   leaveOpen: "True to keep the stream open when the writer is disposed."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The stream is null.
+    ///   - type: System.ArgumentException
+    ///     when: The stream does not support writing.
     public constructor(Stream stream, bool leaveOpen) {
         if (stream == null) {
             throw new System.ArgumentNullException("stream");
@@ -18,11 +38,12 @@ public class StreamWriter : TextWriter {
         }
         _stream = stream;
         _leaveOpen = leaveOpen;
-        _buffer = new byte[4096u];
+        _buffer = new byte[4096u](index => default);
         _bufferCount = 0u;
         _disposed = false;
     }
 
+    /// summary: "Gets the stream that receives encoded output."
     public Stream BaseStream { const get { return _stream; } }
 
     private void EnsureOpen() {
@@ -46,6 +67,13 @@ public class StreamWriter : TextWriter {
         _bufferCount += 1u;
     }
 
+    /// summary: "Encodes and writes one Unicode scalar value."
+    /// params: { value: "The character to encode and write." }
+    /// exceptions:
+    ///   - type: System.EncodingException
+    ///     when: The character is a UTF-16 surrogate rather than a scalar value.
+    ///   - type: System.ObjectDisposedException
+    ///     when: The writer has been disposed.
     public override void Write(char value) {
         EnsureOpen();
         uint codePoint = (uint)value;
@@ -69,12 +97,17 @@ public class StreamWriter : TextWriter {
         }
     }
 
+    /// summary: "Writes buffered bytes and flushes the underlying stream."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The writer has been disposed.
     public override void Flush() {
         EnsureOpen();
         FlushBuffer();
         _stream.Flush();
     }
 
+    /// summary: "Flushes and disposes the writer and, unless leaveOpen is true, its stream."
     public override void Dispose() {
         if (_disposed) {
             return;
@@ -83,11 +116,10 @@ public class StreamWriter : TextWriter {
             Flush();
         } finally {
             _disposed = true;
-            _buffer = null;
             if (!_leaveOpen) {
                 _stream.Dispose();
             }
-            _stream = null;
         }
     }
 }
+

@@ -1,11 +1,18 @@
 namespace System;
 
+/** summary: Represents a 64-bit floating-point number. */
 public struct Double {
+    /// summary: Parses a floating-point value from decimal text.
+    /// params: { text: Text containing the floating-point value to parse. }
+    /// returns: The parsed value, or null when the text is invalid or outside the supported range.
     public static extern double? TryParse(string text);
 
     private double _value;
 
+    /// summary: Gets the smallest finite value of the floating-point type.
     public static extern const double MinValue;
+    /// summary: Gets the largest finite value of the floating-point type.
     public static extern const double MaxValue;
+    /// summary: Gets the sign classification of the stored value.
     public int Sign { extern const get; }
 }

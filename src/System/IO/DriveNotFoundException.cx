@@ -1,11 +1,23 @@
 namespace System.IO;
+/// summary: "Represents an attempt to access a drive that could not be found."
 public class DriveNotFoundException : IOException {
+    /// summary: "Creates a drive-not-found exception with the default message."
     public constructor() : this(null) { }
-    public constructor(const string message)
-        : base(message ?? "The specified drive was not found.") { }
-    public constructor(const string message, const System.Exception innerException)
-        : base(message ?? "The specified drive was not found.", innerException) { }
-    public constructor(const string message, const string path)
-        : base(message ?? "The specified drive was not found.", null,
+    /// summary: "Creates a drive-not-found exception with a message."
+    /// params: { message: "The error message, or null to use the default message." }
+    public constructor(const string? message)
+        : base(System.Exception.NormalizeMessage(message, "The specified drive was not found.")) { }
+    /// summary: "Creates a drive-not-found exception with a message and inner exception."
+    /// params:
+    ///   message: "The error message, or null to use the default message."
+    ///   innerException: "The exception that caused this error, when available."
+    public constructor(const string? message, const System.Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "The specified drive was not found."), innerException) { }
+    /// summary: "Creates a drive-not-found exception with the affected path."
+    /// params:
+    ///   message: "The error message, or null to use the default message."
+    ///   path: "The path whose drive could not be found."
+    public constructor(const string? message, const string path)
+        : base(System.Exception.NormalizeMessage(message, "The specified drive was not found."), null,
             path, null, 0) { }
 }

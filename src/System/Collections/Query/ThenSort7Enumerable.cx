@@ -1,8 +1,18 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>A deferred stable seven-key ordering.</summary>
-/// <remarks>The seventh key is compared after the first six cached keys.</remarks>
+/// summary: "A deferred stable seven-key ordering."
+/// typeparams:
+///   T: "The element type in the ordered sequence."
+///   TKey: "The first ordering key type."
+///   TNextKey: "The second ordering key type."
+///   TThirdKey: "The third ordering key type."
+///   TFourthKey: "The fourth ordering key type."
+///   TFifthKey: "The fifth ordering key type."
+///   TSixthKey: "The sixth ordering key type."
+///   TSeventhKey: "The seventh ordering key type."
+/// remarks: |
+///   The seventh key is compared after the first six cached keys.
 public final class ThenSort7Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey, TFifthKey, TSixthKey, TSeventhKey>
     : IEnumerable<T> {
     private ThenSort6Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey, TFifthKey, TSixthKey> _source;
@@ -21,6 +31,8 @@ public final class ThenSort7Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey,
         _seventhDescending = seventhDescending;
     }
 
+    /// summary: "Creates an enumerator that orders elements by all seven keys."
+    /// returns: "An enumerator over the ordered elements."
     public IEnumerator<T> GetEnumerator() const {
         return new ThenSort7Enumerator<T, TKey, TNextKey, TThirdKey, TFourthKey, TFifthKey, TSixthKey, TSeventhKey>(
             _source._source._source._source,
@@ -33,6 +45,12 @@ public final class ThenSort7Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey,
             _seventhKeySelector, _seventhComparer, _seventhDescending);
     }
 
+    /// summary: "Adds an ascending eighth key to the deferred ordering."
+    /// typeparams: { TEighthKey: "The eighth ordering key type." }
+    /// params:
+    ///   keySelector: "Selects the eighth key from an element."
+    ///   comparer: "Compares two eighth-key values."
+    /// returns: "A deferred ordering that compares the eighth key after the first seven keys."
     public ThenSort8Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey, TFifthKey, TSixthKey, TSeventhKey, TEighthKey>
     ThenSort<TEighthKey>(
         delegate(T) => TEighthKey keySelector,
@@ -41,6 +59,12 @@ public final class ThenSort7Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey,
             this, keySelector, comparer, false);
     }
 
+    /// summary: "Adds a descending eighth key to the deferred ordering."
+    /// typeparams: { TEighthKey: "The eighth ordering key type." }
+    /// params:
+    ///   keySelector: "Selects the eighth key from an element."
+    ///   comparer: "Compares two eighth-key values."
+    /// returns: "A deferred ordering that compares the eighth key in descending order after the first seven keys."
     public ThenSort8Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey, TFifthKey, TSixthKey, TSeventhKey, TEighthKey>
     ThenSortDescending<TEighthKey>(
         delegate(T) => TEighthKey keySelector,

@@ -62,6 +62,7 @@ int main(void) {
     cx_string *path1 = make_string("alpha");
     cx_string *path2 = make_string("beta");
     cx_string *value;
+    struct cxcore_System_Nullable optionalPath;
 
     (void)snprintf(combined, sizeof(combined), "alpha%sbeta", separator);
     value = cxcore_System_IO_Path_Combine(path1, path2);
@@ -91,10 +92,16 @@ int main(void) {
     assert_string(value, ".hidden");
     value = cxcore_System_IO_Path_GetExtension(make_string("dir.name/file.txt"));
     assert_string(value, ".txt");
-    value = cxcore_System_IO_Path_GetDirectoryName(make_string("dir/sub/file"));
+    optionalPath = cxcore_System_IO_Path_GetDirectoryName(make_string("dir/sub/file"));
+    assert(optionalPath._hasValue && optionalPath._obj != CX_NULL);
+    value = (cx_string *)optionalPath._obj;
     assert_string(value, "dir/sub");
-    value = cxcore_System_IO_Path_GetDirectoryName(make_string("/file"));
+    optionalPath = cxcore_System_IO_Path_GetDirectoryName(make_string("/file"));
+    assert(optionalPath._hasValue && optionalPath._obj != CX_NULL);
+    value = (cx_string *)optionalPath._obj;
     assert_string(value, "/");
+    optionalPath = cxcore_System_IO_Path_GetDirectoryName(make_string("file"));
+    assert(!optionalPath._hasValue && optionalPath._obj == CX_NULL);
     value = cxcore_System_IO_Path_ChangeExtension(
         make_string("dir/file.old"), make_string("new"));
     assert_string(value, "dir/file.new");

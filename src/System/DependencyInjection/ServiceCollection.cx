@@ -3,15 +3,25 @@ import System;
 
 namespace System.DependencyInjection;
 
+/// summary: "Stores service descriptors used to create a service provider."
 public final class ServiceCollection : IServiceCollection {
     private List<ServiceDescriptor> _descriptors;
 
+    /// summary: "Gets the number of registered service descriptors."
     public uint Count { const get { return _descriptors.Count; } }
 
+    /// summary: "Creates an empty service collection."
     public constructor() {
         _descriptors = new List<ServiceDescriptor>();
     }
 
+    /// summary: "Adds a validated service descriptor."
+    /// params: { descriptor: "The service registration to add." }
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The descriptor is null.
+    ///   - type: System.ArgumentException
+    ///     when: The descriptor contains an invalid registration.
     public void Add(ServiceDescriptor descriptor) {
         if (descriptor == null) {
             throw new ArgumentNullException("descriptor");
@@ -20,18 +30,32 @@ public final class ServiceCollection : IServiceCollection {
         _descriptors.Add(descriptor);
     }
 
+    /// summary: "Gets a service descriptor by index."
+    /// params: { index: "The zero-based index of the descriptor." }
+    /// returns: "The descriptor at the requested index."
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The index is greater than or equal to Count.
     public ServiceDescriptor Get(uint index) const {
         return _descriptors.Get(index);
     }
 
+    /// summary: "Creates an enumerator over the registered descriptors."
+    /// returns: "An enumerator that visits descriptors in registration order."
     public IEnumerator<ServiceDescriptor> GetEnumerator() const {
         return _descriptors.GetEnumerator();
     }
 
+    /// summary: "Removes the descriptor at an index."
+    /// params: { index: "The zero-based index of the descriptor to remove." }
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The index is greater than or equal to Count.
     public void RemoveAt(uint index) {
         _descriptors.RemoveAt(index);
     }
 
+    /// summary: "Removes all descriptors from the collection."
     public void Clear() {
         _descriptors.Clear();
     }

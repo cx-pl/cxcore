@@ -31,7 +31,8 @@ static CX_NORETURN void cx_path_invalid_value(void) {
     struct cxcore_System_ArgumentException *error =
         cx_exception_allocate_durable(cxcore_System_ArgumentException___typeinfo.Size);
     cxcore_System_ArgumentException___constructor__3(
-        error, &cx_path_invalid, &cx_path_parameter);
+        error, cx_nullable_wrap_payload((cx_ptr)&cx_path_invalid),
+        cx_nullable_wrap_payload((cx_ptr)&cx_path_parameter));
     cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
 }
 
@@ -39,7 +40,8 @@ static CX_NORETURN void cx_path_empty_value(void) {
     struct cxcore_System_ArgumentException *error =
         cx_exception_allocate_durable(cxcore_System_ArgumentException___typeinfo.Size);
     cxcore_System_ArgumentException___constructor__3(
-        error, &cx_path_empty, &cx_path_parameter);
+        error, cx_nullable_wrap_payload((cx_ptr)&cx_path_empty),
+        cx_nullable_wrap_payload((cx_ptr)&cx_path_parameter));
     cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
 }
 
@@ -207,7 +209,10 @@ static CX_NORETURN void cx_path_throw_native_error(
     cx_string *durablePath = path == CX_NULL ? CX_NULL
         : (cx_string *)cx_exception_copy_durable((cx_ptr)path);
     cxcore_System_IO_IOException___constructor__5(error,
-        &cx_path_error_message, operation, durablePath, domain, nativeErrorCode);
+        cx_nullable_wrap_payload((cx_ptr)&cx_path_error_message),
+        cx_nullable_wrap_payload((cx_ptr)operation),
+        cx_nullable_wrap_payload((cx_ptr)durablePath),
+        cx_nullable_wrap_payload((cx_ptr)domain), nativeErrorCode);
     cx_exception_throw((cx_ptr)error, __FILE__, __LINE__);
 }
 
@@ -449,25 +454,36 @@ cx_string *cxcore_System_IO_Path_GetFileNameWithoutExtension(cx_string *path) {
     return cx_path_substring(name, 0, length);
 }
 
-cx_string *cxcore_System_IO_Path_GetDirectoryName(cx_string *path) {
+struct cxcore_System_Nullable cxcore_System_IO_Path_GetDirectoryName(cx_string *path) {
     CX_PATH_METADATA_INIT();
     const cx_byte *bytes;
     cx_uint end;
     cx_uint index;
+    cx_string *result;
     cx_path_require(path, "path");
     bytes = (const cx_byte *)path->_data;
     end = path->_length;
     while (end != 0 && cx_path_is_separator(bytes[end - 1])) --end;
-    if (end == 0) return CX_NULL;
-    if (end < path->_length) return cx_path_substring(path, 0, end);
+    if (end == 0) return (struct cxcore_System_Nullable){0};
+    if (end < path->_length) {
+        result = cx_path_substring(path, 0, end);
+        return cx_nullable_wrap_payload((cx_ptr)result);
+    }
     index = end;
     while (index != 0 && !cx_path_is_separator(bytes[index - 1])) --index;
-    if (index == 0) return CX_NULL;
-    if (index == 1) return cx_path_substring(path, 0, 1);
+    if (index == 0) return (struct cxcore_System_Nullable){0};
+    if (index == 1) {
+        result = cx_path_substring(path, 0, 1);
+        return cx_nullable_wrap_payload((cx_ptr)result);
+    }
 #if defined(CX_PLATFORM_WIN)
-    if (index == 3 && bytes[1] == ':') return cx_path_substring(path, 0, index);
+    if (index == 3 && bytes[1] == ':') {
+        result = cx_path_substring(path, 0, index);
+        return cx_nullable_wrap_payload((cx_ptr)result);
+    }
 #endif
-    return cx_path_substring(path, 0, index - 1);
+    result = cx_path_substring(path, 0, index - 1);
+    return cx_nullable_wrap_payload((cx_ptr)result);
 }
 
 cx_string *cxcore_System_IO_Path_ChangeExtension(

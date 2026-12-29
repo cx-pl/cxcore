@@ -1,6 +1,14 @@
 namespace System.Interop;
+/// summary: "Provides access to the most recent native callback failure and registration."
 public static class NativeCallback {
-    public static extern System.Exception GetLastException();
+    /// summary: "Gets the most recent exception captured from a native callback."
+    /// returns: "The captured exception, or null when no callback exception is recorded."
+    public static extern System.Exception? GetLastException();
+    /// summary: "Clears the most recent captured callback exception."
     public static extern void ClearLastException();
+    /// summary: "Registers a callback function pointer and roots its managed state."
+    /// typeparams: { T: "The native function pointer type matching the callback signature." }
+    /// params: { callback: "The native callback function pointer." }
+    /// returns: "A registration that unregisters the callback and releases its roots."
     public static unsafe extern NativeCallbackRegistration Register<T>(ptr callback);
 }

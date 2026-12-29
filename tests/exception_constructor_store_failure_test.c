@@ -1,6 +1,6 @@
 #include <stddef.h>
 
-#include "../src/cxcore.h"
+#include "cxcore.h"
 #include "../platform/common/cxarena.h"
 
 int main(int argc, char **argv) {
@@ -12,7 +12,8 @@ int main(int argc, char **argv) {
     (void)argc;
     (void)argv;
     outer = cxcore_System_Memory_Alloc((cx_uint)sizeof(*outer));
-    cxcore_System_Exception___constructor(outer, CX_NULL);
+    cxcore_System_Exception___constructor(outer,
+        (struct cxcore_System_Nullable){0});
 
     arena = cx_arena_create(4096u, 4096u, CX_TRUE);
     if (arena == NULL) return 2;
@@ -20,9 +21,12 @@ int main(int argc, char **argv) {
     inner = (struct cxcore_System_Exception *)cx_arena_allocate_current(
         sizeof(*inner), _Alignof(struct cxcore_System_Exception));
     if (inner == NULL) return 3;
-    cxcore_System_Exception___constructor(inner, CX_NULL);
+    cxcore_System_Exception___constructor(inner,
+        (struct cxcore_System_Nullable){0});
 
     // A durable Exception must not retain an exception from a temporary arena.
-    cxcore_System_Exception___constructor__2(outer, CX_NULL, inner);
+    cxcore_System_Exception___constructor__2(outer,
+        (struct cxcore_System_Nullable){0},
+        (struct cxcore_System_Nullable){ ._hasValue = CX_TRUE, ._obj = (cx_ptr)inner });
     return 4;
 }

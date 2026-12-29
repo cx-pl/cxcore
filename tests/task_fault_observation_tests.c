@@ -60,7 +60,7 @@ int main(int argc, char **argv) {
         strcmp(argv[1], "forwarded-observed") == 0;
     forwarded_case = strncmp(argv[1], "forwarded-", 9) == 0;
     exception = (struct cxcore_System_Exception *)cxcore_System_Memory_Alloc((cx_uint)sizeof(*exception));
-    cxcore_System_Exception___constructor(exception, NULL);
+    cxcore_System_Exception___constructor(exception, cx_nullable_wrap_payload((cx_ptr)NULL));
     source = (struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid *)cxcore_System_Memory_Alloc((cx_uint)sizeof(*source));
     cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___constructor(source);
     task = cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_Task___const_get(source);

@@ -1,7 +1,10 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>Fuses indexed mapping with a skipped prefix and bounded output.</summary>
+/// summary: "Fuses indexed mapping with a skipped prefix and bounded output."
+/// typeparams:
+///   T: The array element type.
+///   TResult: The projected result type.
 public final class ArrayMapSkipEnumerable<T, TResult> : IEnumerable<TResult> {
     private ArrayMapEnumerable<T, TResult> _source;
     private uint _skip;
@@ -11,12 +14,15 @@ public final class ArrayMapSkipEnumerable<T, TResult> : IEnumerable<TResult> {
         _skip = skip;
     }
 
+    /// summary: "Creates an enumerator over mapped values after the skipped prefix."
     public IEnumerator<TResult> GetEnumerator() const {
         return new IndexedMapSkipTakeEnumerator<T, TResult>(
-            _source._source, _source._selector, _source._source.Length,
-            _skip, 4294967295u);
+            _source._source, _source._selector, _skip, 4294967295u);
     }
 
+    /// summary: "Limits the remaining mapped sequence to a number of values."
+    /// params: { count: "The maximum number of values to include." }
+    /// returns: "A deferred sequence with the skip and take limits applied."
     public ArrayMapSkipTakeEnumerable<T, TResult> Take(uint count) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");

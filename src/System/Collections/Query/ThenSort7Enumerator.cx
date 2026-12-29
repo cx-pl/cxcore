@@ -1,44 +1,85 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "Enumerates elements after applying a stable seven-key ordering."
+/// typeparams:
+///   T: "The element type in the ordered sequence."
+///   TKey: "The first ordering key type."
+///   TNextKey: "The second ordering key type."
+///   TThirdKey: "The third ordering key type."
+///   TFourthKey: "The fourth ordering key type."
+///   TFifthKey: "The fifth ordering key type."
+///   TSixthKey: "The sixth ordering key type."
+///   TSeventhKey: "The seventh ordering key type."
 public final class ThenSort7Enumerator<T, TKey, TNextKey, TThirdKey, TFourthKey, TFifthKey, TSixthKey, TSeventhKey>
     : IEnumerator<T> {
     private IEnumerable<T> _source;
+    private bool _hasSource;
     private delegate(T) => TKey _keySelector;
+    private bool _hasKeySelector;
     private delegate(TKey, TKey) => int _comparer;
+    private bool _hasComparer;
     private bool _descending;
     private delegate(T) => TNextKey _nextKeySelector;
+    private bool _hasNextKeySelector;
     private delegate(TNextKey, TNextKey) => int _nextComparer;
+    private bool _hasNextComparer;
     private bool _nextDescending;
     private delegate(T) => TThirdKey _thirdKeySelector;
+    private bool _hasThirdKeySelector;
     private delegate(TThirdKey, TThirdKey) => int _thirdComparer;
+    private bool _hasThirdComparer;
     private bool _thirdDescending;
     private delegate(T) => TFourthKey _fourthKeySelector;
+    private bool _hasFourthKeySelector;
     private delegate(TFourthKey, TFourthKey) => int _fourthComparer;
+    private bool _hasFourthComparer;
     private bool _fourthDescending;
     private delegate(T) => TFifthKey _fifthKeySelector;
+    private bool _hasFifthKeySelector;
     private delegate(TFifthKey, TFifthKey) => int _fifthComparer;
+    private bool _hasFifthComparer;
     private bool _fifthDescending;
     private delegate(T) => TSixthKey _sixthKeySelector;
+    private bool _hasSixthKeySelector;
     private delegate(TSixthKey, TSixthKey) => int _sixthComparer;
+    private bool _hasSixthComparer;
     private bool _sixthDescending;
     private delegate(T) => TSeventhKey _seventhKeySelector;
+    private bool _hasSeventhKeySelector;
     private delegate(TSeventhKey, TSeventhKey) => int _seventhComparer;
+    private bool _hasSeventhComparer;
     private bool _seventhDescending;
     private List<T> _items;
+    private bool _hasItems;
     private List<TKey> _keys;
+    private bool _hasKeys;
     private List<TNextKey> _nextKeys;
+    private bool _hasNextKeys;
     private List<TThirdKey> _thirdKeys;
+    private bool _hasThirdKeys;
     private List<TFourthKey> _fourthKeys;
+    private bool _hasFourthKeys;
     private List<TFifthKey> _fifthKeys;
+    private bool _hasFifthKeys;
     private List<TSixthKey> _sixthKeys;
+    private bool _hasSixthKeys;
     private List<TSeventhKey> _seventhKeys;
+    private bool _hasSeventhKeys;
     private uint _index;
-    private T _current;
+    private T? _current;
+    private bool _hasCurrent;
     private bool _started;
     private bool _disposed;
 
-    public T Current { const get { return _current; } }
+    /// summary: "Gets the current element in the ordered sequence."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The enumerator is not positioned on an element.
+    public T Current { const get {
+        if (!_hasCurrent) throw new System.InvalidOperationException();
+        return _current.Value;
+    } }
 
     internal constructor(
         IEnumerable<T> source,
@@ -64,43 +105,73 @@ public final class ThenSort7Enumerator<T, TKey, TNextKey, TThirdKey, TFourthKey,
         delegate(TSeventhKey, TSeventhKey) => int seventhComparer,
         bool seventhDescending) {
         _source = source;
+        _hasSource = true;
         _keySelector = keySelector;
+        _hasKeySelector = true;
         _comparer = comparer;
+        _hasComparer = true;
         _descending = descending;
         _nextKeySelector = nextKeySelector;
+        _hasNextKeySelector = true;
         _nextComparer = nextComparer;
+        _hasNextComparer = true;
         _nextDescending = nextDescending;
         _thirdKeySelector = thirdKeySelector;
+        _hasThirdKeySelector = true;
         _thirdComparer = thirdComparer;
+        _hasThirdComparer = true;
         _thirdDescending = thirdDescending;
         _fourthKeySelector = fourthKeySelector;
+        _hasFourthKeySelector = true;
         _fourthComparer = fourthComparer;
+        _hasFourthComparer = true;
         _fourthDescending = fourthDescending;
         _fifthKeySelector = fifthKeySelector;
+        _hasFifthKeySelector = true;
         _fifthComparer = fifthComparer;
+        _hasFifthComparer = true;
         _fifthDescending = fifthDescending;
         _sixthKeySelector = sixthKeySelector;
+        _hasSixthKeySelector = true;
         _sixthComparer = sixthComparer;
+        _hasSixthComparer = true;
         _sixthDescending = sixthDescending;
         _seventhKeySelector = seventhKeySelector;
+        _hasSeventhKeySelector = true;
         _seventhComparer = seventhComparer;
+        _hasSeventhComparer = true;
         _seventhDescending = seventhDescending;
         _items = new List<T>();
+        _hasItems = true;
         _keys = new List<TKey>();
+        _hasKeys = true;
         _nextKeys = new List<TNextKey>();
+        _hasNextKeys = true;
         _thirdKeys = new List<TThirdKey>();
+        _hasThirdKeys = true;
         _fourthKeys = new List<TFourthKey>();
+        _hasFourthKeys = true;
         _fifthKeys = new List<TFifthKey>();
+        _hasFifthKeys = true;
         _sixthKeys = new List<TSixthKey>();
+        _hasSixthKeys = true;
         _seventhKeys = new List<TSeventhKey>();
+        _hasSeventhKeys = true;
         _index = 0u;
         _started = false;
         _disposed = false;
     }
 
+    /// summary: "Advances to the next element in the stable seven-key ordering."
+    /// returns: "True when an element is available; otherwise false."
     public bool MoveNext() {
+        _hasCurrent = false;
+        _current = null;
         if (_disposed) {
             return false;
+        }
+        if (!_hasItems) {
+            throw new System.InvalidOperationException();
         }
         if (!_started) {
             _started = true;
@@ -116,24 +187,28 @@ public final class ThenSort7Enumerator<T, TKey, TNextKey, TThirdKey, TFourthKey,
             return false;
         }
         _current = _items.Get(_index);
+        _hasCurrent = true;
         _index += 1u;
         return true;
     }
 
     private void LoadAndSort() {
-        Array<T> arraySource = _source as Array<T>;
-        List<T> listSource = _source as List<T>;
-        ArrayEnumerator<T> indexedEnumerator = default;
-        if (arraySource != null) {
-            indexedEnumerator = arraySource.GetEnumerator(arraySource.Length);
-        } else if (listSource != null) {
-            Array<T> listStorage = listSource.GetQueryStorage();
-            indexedEnumerator = listStorage.GetEnumerator(listSource.Count);
+        if (!_hasSource || !_hasKeySelector || !_hasComparer || !_hasNextKeySelector || !_hasNextComparer || !_hasThirdKeySelector || !_hasThirdComparer || !_hasFourthKeySelector || !_hasFourthComparer || !_hasFifthKeySelector || !_hasFifthComparer || !_hasSixthKeySelector || !_hasSixthComparer || !_hasSeventhKeySelector || !_hasSeventhComparer || !_hasItems || !_hasKeys || !_hasNextKeys || !_hasThirdKeys || !_hasFourthKeys || !_hasFifthKeys || !_hasSixthKeys || !_hasSeventhKeys) {
+            throw new System.InvalidOperationException();
         }
-        if (indexedEnumerator != null) {
+        Array<T>? arraySource = _source as Array<T>;
+        List<T>? listSource = _source as List<T>;
+        ArrayEnumerator<T>? indexedEnumerator = null;
+        if (arraySource.HasValue) {
+            indexedEnumerator = arraySource.Value.GetEnumerator(arraySource.Value.Length);
+        } else if (listSource.HasValue) {
+            Array<T> listStorage = listSource.Value.GetQueryStorage();
+            indexedEnumerator = listStorage.GetEnumerator(listSource.Value.Count);
+        }
+        if (indexedEnumerator.HasValue) {
             try {
-                while (indexedEnumerator.MoveNext()) {
-                    T item = indexedEnumerator.Current;
+                while (indexedEnumerator.Value.MoveNext()) {
+                    T item = indexedEnumerator.Value.Current;
                     TKey key = _keySelector(item);
                     TNextKey nextKey = _nextKeySelector(item);
                     TThirdKey thirdKey = _thirdKeySelector(item);
@@ -151,7 +226,7 @@ public final class ThenSort7Enumerator<T, TKey, TNextKey, TThirdKey, TFourthKey,
                     _seventhKeys.Add(seventhKey);
                 }
             } finally {
-                indexedEnumerator.Dispose();
+                indexedEnumerator.Value.Dispose();
             }
         } else {
             IEnumerator<T> enumerator = _source.GetEnumerator();
@@ -182,6 +257,9 @@ public final class ThenSort7Enumerator<T, TKey, TNextKey, TThirdKey, TFourthKey,
     }
 
     private void SortBufferedItems() {
+        if (!_hasComparer || !_hasNextComparer || !_hasThirdComparer || !_hasFourthComparer || !_hasFifthComparer || !_hasSixthComparer || !_hasSeventhComparer || !_hasItems || !_hasKeys || !_hasNextKeys || !_hasThirdKeys || !_hasFourthKeys || !_hasFifthKeys || !_hasSixthKeys || !_hasSeventhKeys) {
+            throw new System.InvalidOperationException();
+        }
         uint count = _items.Count;
         if (count < 2u) {
             return;
@@ -194,23 +272,15 @@ public final class ThenSort7Enumerator<T, TKey, TNextKey, TThirdKey, TFourthKey,
         List<TFifthKey> scratchFifthKeys = new List<TFifthKey>();
         List<TSixthKey> scratchSixthKeys = new List<TSixthKey>();
         List<TSeventhKey> scratchSeventhKeys = new List<TSeventhKey>();
-        T emptyItem = default;
-        TKey emptyKey = default;
-        TNextKey emptyNextKey = default;
-        TThirdKey emptyThirdKey = default;
-        TFourthKey emptyFourthKey = default;
-        TFifthKey emptyFifthKey = default;
-        TSixthKey emptySixthKey = default;
-        TSeventhKey emptySeventhKey = default;
         for (uint index = 0u; index < count; index += 1u) {
-            scratchItems.Add(emptyItem);
-            scratchKeys.Add(emptyKey);
-            scratchNextKeys.Add(emptyNextKey);
-            scratchThirdKeys.Add(emptyThirdKey);
-            scratchFourthKeys.Add(emptyFourthKey);
-            scratchFifthKeys.Add(emptyFifthKey);
-            scratchSixthKeys.Add(emptySixthKey);
-            scratchSeventhKeys.Add(emptySeventhKey);
+            scratchItems.Add(_items.Get(index));
+            scratchKeys.Add(_keys.Get(index));
+            scratchNextKeys.Add(_nextKeys.Get(index));
+            scratchThirdKeys.Add(_thirdKeys.Get(index));
+            scratchFourthKeys.Add(_fourthKeys.Get(index));
+            scratchFifthKeys.Add(_fifthKeys.Get(index));
+            scratchSixthKeys.Add(_sixthKeys.Get(index));
+            scratchSeventhKeys.Add(_seventhKeys.Get(index));
         }
         uint width = 1u;
         while (width < count) {
@@ -320,13 +390,21 @@ public final class ThenSort7Enumerator<T, TKey, TNextKey, TThirdKey, TFourthKey,
             List<TSixthKey> previousSixthKeys = _sixthKeys;
             List<TSeventhKey> previousSeventhKeys = _seventhKeys;
             _items = scratchItems;
+            _hasItems = true;
             _keys = scratchKeys;
+            _hasKeys = true;
             _nextKeys = scratchNextKeys;
+            _hasNextKeys = true;
             _thirdKeys = scratchThirdKeys;
+            _hasThirdKeys = true;
             _fourthKeys = scratchFourthKeys;
+            _hasFourthKeys = true;
             _fifthKeys = scratchFifthKeys;
+            _hasFifthKeys = true;
             _sixthKeys = scratchSixthKeys;
+            _hasSixthKeys = true;
             _seventhKeys = scratchSeventhKeys;
+            _hasSeventhKeys = true;
             scratchItems = previousItems;
             scratchKeys = previousKeys;
             scratchNextKeys = previousNextKeys;
@@ -343,33 +421,58 @@ public final class ThenSort7Enumerator<T, TKey, TNextKey, TThirdKey, TFourthKey,
         }
     }
 
+    /// summary: "Releases the enumerator's cached elements and ordering keys."
     public void Dispose() {
         if (!_disposed) {
             _disposed = true;
+            _hasSource = false;
             _source = default;
+            _hasKeySelector = false;
             _keySelector = default;
+            _hasComparer = false;
             _comparer = default;
+            _hasNextKeySelector = false;
             _nextKeySelector = default;
+            _hasNextComparer = false;
             _nextComparer = default;
+            _hasThirdKeySelector = false;
             _thirdKeySelector = default;
+            _hasThirdComparer = false;
             _thirdComparer = default;
+            _hasFourthKeySelector = false;
             _fourthKeySelector = default;
+            _hasFifthKeySelector = false;
             _fifthKeySelector = default;
+            _hasSixthKeySelector = false;
             _sixthKeySelector = default;
+            _hasSeventhKeySelector = false;
             _seventhKeySelector = default;
+            _hasSeventhComparer = false;
             _seventhComparer = default;
+            _hasSixthComparer = false;
             _sixthComparer = default;
+            _hasFifthComparer = false;
             _fifthComparer = default;
+            _hasFourthComparer = false;
             _fourthComparer = default;
+            _hasItems = false;
             _items = default;
+            _hasKeys = false;
             _keys = default;
+            _hasNextKeys = false;
             _nextKeys = default;
+            _hasThirdKeys = false;
             _thirdKeys = default;
+            _hasFourthKeys = false;
             _fourthKeys = default;
+            _hasFifthKeys = false;
             _fifthKeys = default;
+            _hasSixthKeys = false;
             _sixthKeys = default;
+            _hasSeventhKeys = false;
             _seventhKeys = default;
-            _current = default;
+            _hasCurrent = false;
+            _current = null;
         }
     }
 }

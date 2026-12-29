@@ -1,12 +1,30 @@
 namespace System.IO;
 
+/// summary: "Provides a base class for reading characters and lines from a source."
+/// remarks: |
+///   ReadLine recognizes LF and CRLF line endings and returns null when no
+///   character remains at end of input.
 public abstract class TextReader : System.IDisposable {
     private bool _hasPendingCharacter;
     private int _pendingCharacter;
 
+    /// summary: "Reads the next character value, or returns -1 at the end."
+    /// returns: "The character value, or -1 when no character remains."
     public abstract int Read();
+    /// summary: "Releases resources owned by the reader."
     public abstract void Dispose();
 
+    /// summary: "Reads up to the requested number of characters into an array."
+    /// params:
+    ///   buffer: "The array that receives characters."
+    ///   index: "The zero-based index to start writing in the array."
+    ///   count: "The maximum number of characters to read."
+    /// returns: "The number of characters read, or zero when no character remains."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The buffer is null.
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The requested range is outside the array.
     public virtual int Read(char[] buffer, uint index, uint count) {
         if (buffer == null) {
             throw new System.ArgumentNullException("buffer");
@@ -41,7 +59,9 @@ public abstract class TextReader : System.IDisposable {
         return Read();
     }
 
-    public virtual string ReadLine() {
+    /// summary: "Reads a line, excluding its line terminator."
+    /// returns: "The line text, or null when the reader is already at end of input."
+    public virtual string? ReadLine() {
         System.StringBuilder result = new System.StringBuilder();
         bool readAny = false;
         int value = ReadCore();
@@ -67,6 +87,8 @@ public abstract class TextReader : System.IDisposable {
         return result.ToString();
     }
 
+    /// summary: "Reads all remaining characters into a string."
+    /// returns: "The characters remaining in the source."
     public virtual string ReadToEnd() {
         System.StringBuilder result = new System.StringBuilder();
         int value = ReadCore();
@@ -77,6 +99,7 @@ public abstract class TextReader : System.IDisposable {
         return result.ToString();
     }
 
+    /// summary: "Closes the reader by calling Dispose."
     public virtual void Close() {
         Dispose();
     }

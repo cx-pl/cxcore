@@ -2,6 +2,7 @@ import System.Reflection;
 
 namespace System;
 
+/// summary: "Resolves service instances from a dependency injection container."
 public interface IServiceProvider {
-    object GetService(TypeInfo serviceType);
+    object? GetService(TypeInfo serviceType);
 }

@@ -1,10 +1,16 @@
 namespace System.IO;
 
+/// summary: "Reads characters and lines from an in-memory string."
 public final class StringReader : TextReader {
     private string _text;
     private uint _position;
     private bool _disposed;
 
+    /// summary: "Creates a reader over a string."
+    /// params: { text: "The text to read." }
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The text is null.
     public constructor(string text) {
         if (text == null) {
             throw new System.ArgumentNullException("text");
@@ -20,6 +26,11 @@ public final class StringReader : TextReader {
         }
     }
 
+    /// summary: "Reads the next character, or returns -1 at the end."
+    /// returns: "The character value, or -1 when no character remains."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The reader has been disposed.
     public override int Read() {
         EnsureOpen();
         if (_position >= _text.Length) {
@@ -30,6 +41,11 @@ public final class StringReader : TextReader {
         return value;
     }
 
+    /// summary: "Reads all remaining characters into a string."
+    /// returns: "The remaining text."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The reader has been disposed.
     public override string ReadToEnd() {
         EnsureOpen();
         System.StringBuilder result = new System.StringBuilder();
@@ -40,8 +56,8 @@ public final class StringReader : TextReader {
         return result.ToString();
     }
 
+    /// summary: "Marks the reader as disposed."
     public override void Dispose() {
         _disposed = true;
-        _text = null;
     }
 }

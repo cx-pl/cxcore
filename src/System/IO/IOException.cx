@@ -1,32 +1,59 @@
 namespace System.IO;
+/// summary: "Represents an error that occurs while performing an input or output operation."
 public class IOException : System.Exception {
-    private string _operation;
-    private string _path;
-    private string _nativeErrorDomain;
+    private string? _operation;
+    private string? _path;
+    private string? _nativeErrorDomain;
     private int _nativeErrorCode;
 
-    public string Operation { const get { return _operation; } }
-    public string Path { const get { return _path; } }
-    public string NativeErrorDomain { const get { return _nativeErrorDomain; } }
+    /// summary: "Gets the operation associated with the I/O error, when known."
+    public string? Operation { const get { return _operation; } }
+    /// summary: "Gets the path associated with the I/O error, when known."
+    public string? Path { const get { return _path; } }
+    /// summary: "Gets the native error domain associated with the I/O error, when known."
+    public string? NativeErrorDomain { const get { return _nativeErrorDomain; } }
+    /// summary: "Gets the native error code associated with the I/O error."
     public int NativeErrorCode { const get { return _nativeErrorCode; } }
 
+    /// summary: "Creates an I/O exception with the default message."
     public constructor() : this(null) { }
-    public constructor(const string message)
-        : base(message ?? "An I/O error occurred.") { }
-    public constructor(const string message, const System.Exception innerException)
-        : base(message ?? "An I/O error occurred.", innerException) { }
+    /// summary: "Creates an I/O exception with a message."
+    /// params: { message: "The error message, or null to use the default message." }
+    public constructor(const string? message)
+        : base(System.Exception.NormalizeMessage(message, "An I/O error occurred.")) { }
+    /// summary: "Creates an I/O exception with a message and inner exception."
+    /// params:
+    ///   message: "The error message, or null to use the default message."
+    ///   innerException: "The exception that caused this I/O error, when available."
+    public constructor(const string? message, const System.Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "An I/O error occurred."), innerException) { }
 
-    public constructor(const string message, const string operation,
-        const string path, const string nativeErrorDomain,
-        int nativeErrorCode, const System.Exception innerException)
-        : base(message ?? "An I/O error occurred.", innerException) {
+    /// summary: "Creates an I/O exception with operation and native error details."
+    /// params:
+    ///   message: "The error message, or null to use the default message."
+    ///   operation: "The operation that failed, when known."
+    ///   path: "The affected path, when known."
+    ///   nativeErrorDomain: "The platform or subsystem that produced the native error, when known."
+    ///   nativeErrorCode: "The native error code."
+    ///   innerException: "The exception that caused this I/O error, when available."
+    public constructor(const string? message, const string? operation,
+        const string? path, const string? nativeErrorDomain,
+        int nativeErrorCode, const System.Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "An I/O error occurred."), innerException) {
         _operation = operation;
         _path = path;
         _nativeErrorDomain = nativeErrorDomain;
         _nativeErrorCode = nativeErrorCode;
     }
 
-    public constructor(const string message, const string operation,
-        const string path, const string nativeErrorDomain, int nativeErrorCode)
+    /// summary: "Creates an I/O exception with operation and native error details."
+    /// params:
+    ///   message: "The error message, or null to use the default message."
+    ///   operation: "The operation that failed, when known."
+    ///   path: "The affected path, when known."
+    ///   nativeErrorDomain: "The platform or subsystem that produced the native error, when known."
+    ///   nativeErrorCode: "The native error code."
+    public constructor(const string? message, const string? operation,
+        const string? path, const string? nativeErrorDomain, int nativeErrorCode)
         : this(message, operation, path, nativeErrorDomain, nativeErrorCode, null) { }
 }

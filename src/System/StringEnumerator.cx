@@ -1,0 +1,43 @@
+import System.Collections;
+import System.Interop;
+
+namespace System;
+
+internal final class StringEnumerator : IEnumerator<char> {
+    private string? _value;
+    private uint _nextIndex;
+    private char _current;
+    private bool _hasCurrent;
+
+    public char Current {
+        const get {
+            if (!_hasCurrent) throw new InvalidOperationException();
+            return _current;
+        }
+    }
+
+    internal constructor(const string value) {
+        _value = value;
+        _nextIndex = 0u;
+        _hasCurrent = false;
+    }
+
+    @NoEscape public bool MoveNext() {
+        _hasCurrent = false;
+        string? value = _value;
+        if (value == null) throw new ObjectDisposedException("StringEnumerator");
+        if (_nextIndex >= value.Value.Length) return false;
+
+        _current = value.Value.Item[_nextIndex];
+        _nextIndex += 1u;
+        _hasCurrent = true;
+        return true;
+    }
+
+    public void Dispose() {
+        _hasCurrent = false;
+        _current = default;
+        _nextIndex = 0u;
+        _value = null;
+    }
+}

@@ -3,36 +3,43 @@ import System.Threading.Tasks;
 
 namespace System.Collections.Query;
 internal final class AsyncListMaterializer<T, TLayout> {
-    private IAsyncEnumerable<T> _source;
+    private IAsyncEnumerable<T>? _source;
+    private bool _hasSource;
     private CancellationToken _cancellationToken;
-    private IAsyncEnumerator<T> _enumerator;
-    private List<T> _values;
+    private IAsyncEnumerator<T>? _enumerator;
+    private bool _hasEnumerator;
+    private List<T>? _values;
+    private bool _hasValues;
     private Task<List<T>> _completion;
-
-    internal constructor() {
-    }
 
     internal constructor(
         IAsyncEnumerable<T> source,
         CancellationToken cancellationToken,
-        IAsyncEnumerator<T> enumerator,
         List<T> values,
         Task<List<T>> completion) {
         _source = source;
+        _hasSource = true;
         _cancellationToken = cancellationToken;
-        _enumerator = enumerator;
         _values = values;
+        _hasValues = true;
         _completion = completion;
     }
 
     internal Task<List<T>> Start() {
+        if (!_hasSource || !_hasValues) {
+            _completion.SetFault(new System.InvalidOperationException(
+                "The async list materializer is missing active state."));
+            return _completion;
+        }
         try {
-            _enumerator = _source.GetAsyncEnumerator(_cancellationToken);
-            if (_enumerator == null) {
+            _enumerator = _source.Value.GetAsyncEnumerator(_cancellationToken);
+            if (!_enumerator.HasValue) {
+                _hasEnumerator = false;
                 Complete(new System.InvalidOperationException(
                     "The async source returned a null enumerator."));
                 return _completion;
             }
+            _hasEnumerator = true;
         } catch (System.Exception exception) {
             Complete(exception);
             return _completion;
@@ -42,10 +49,11 @@ internal final class AsyncListMaterializer<T, TLayout> {
     }
 
     private void Advance() {
+        if (!_hasEnumerator) { return; }
         while (true) {
             Task<bool> moveTask;
             try {
-                moveTask = _enumerator.MoveNextAsync().AsTask();
+                moveTask = _enumerator.Value.MoveNextAsync().AsTask();
             } catch (System.Exception exception) {
                 BeginDispose(exception);
                 return;
@@ -67,7 +75,7 @@ internal final class AsyncListMaterializer<T, TLayout> {
                 return;
             }
             try {
-                _values.Add(_enumerator.Current);
+                _values.Value.Add(_enumerator.Value.Current);
             } catch (System.Exception exception) {
                 BeginDispose(exception);
                 return;
@@ -88,7 +96,7 @@ internal final class AsyncListMaterializer<T, TLayout> {
             return;
         }
         try {
-            _values.Add(_enumerator.Current);
+            _values.Value.Add(_enumerator.Value.Current);
         } catch (System.Exception exception) {
             BeginDispose(exception);
             return;
@@ -96,10 +104,14 @@ internal final class AsyncListMaterializer<T, TLayout> {
         Advance();
     }
 
-    private void BeginDispose(System.Exception failure) {
+    private void BeginDispose(System.Exception? failure) {
+        if (!_hasEnumerator) {
+            Complete(failure);
+            return;
+        }
         TaskHandle disposeTask;
         try {
-            disposeTask = _enumerator.DisposeAsync().AsTask();
+            disposeTask = _enumerator.Value.DisposeAsync().AsTask();
         } catch (System.Exception exception) {
             Complete(exception);
             return;
@@ -115,7 +127,7 @@ internal final class AsyncListMaterializer<T, TLayout> {
 
     private void CompleteDispose(
         TaskHandle disposeTask,
-        System.Exception failure) {
+        System.Exception? failure) {
         try {
             disposeTask.GetResult();
         } catch (System.Exception disposeException) {
@@ -124,17 +136,20 @@ internal final class AsyncListMaterializer<T, TLayout> {
         Complete(failure);
     }
 
-    private void Complete(System.Exception failure) {
-        if (failure is OperationCanceledException) {
+    private void Complete(System.Exception? failure) {
+        if (failure.HasValue && failure.Value is OperationCanceledException) {
             _completion.SetCanceled();
-        } else if (failure != null) {
-            _completion.SetFault(failure);
+        } else if (failure.HasValue) {
+            _completion.SetFault(failure.Value);
         } else {
-            _completion.SetResult(_values);
+            _completion.SetResult(_values.Value);
         }
-        _source = default;
+        _hasSource = false;
+        _source = null;
         _cancellationToken = default;
-        _enumerator = default;
-        _values = default;
+        _hasEnumerator = false;
+        _enumerator = null;
+        _hasValues = false;
+        _values = null;
     }
 }

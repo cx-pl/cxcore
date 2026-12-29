@@ -1,29 +1,63 @@
 namespace System;
 
+/// summary: A 128-bit universally unique identifier with parsing, formatting, and version-specific generators.
 public struct Uuid {
     private uint _a;
     private uint _b;
     private uint _c;
     private uint _d;
 
+    /// summary: The all-zero UUID.
     public static extern Uuid Zero;
+    /// summary: The standard namespace identifier for DNS names.
     public static extern const Uuid NamespaceDns;
+    /// summary: The standard namespace identifier for URLs.
     public static extern const Uuid NamespaceUrl;
+    /// summary: The standard namespace identifier for object identifiers.
     public static extern const Uuid NamespaceOid;
+    /// summary: The standard namespace identifier for X.500 distinguished names.
     public static extern const Uuid NamespaceX500;
 
+    /// summary: Creates a time-based version 1 UUID.
     public static extern Uuid NewUuidV1();
+    /// summary: Creates a DCE security version 2 UUID with a local domain and identifier.
+    /// params:
+    ///   localDomain: The DCE security domain byte; values zero through two denote person, group, and organization.
+    ///   localIdentifier: The identifier associated with the selected domain.
     public static extern Uuid NewUuidV2(byte localDomain, uint localIdentifier);
+    /// summary: Creates a deterministic version 3 UUID by hashing a namespace and name with MD5.
+    /// params:
+    ///   namespaceId: The namespace UUID used as the name's context.
+    ///   name: The name bytes hashed with the namespace.
     public static extern Uuid NewUuidV3(Uuid namespaceId, string name);
+    /// summary: Creates a random version 4 UUID.
     public static extern Uuid NewUuidV4();
+    /// summary: Creates a deterministic version 5 UUID by hashing a namespace and name with SHA-1.
+    /// params:
+    ///   namespaceId: The namespace UUID used as the name's context.
+    ///   name: The name bytes hashed with the namespace.
     public static extern Uuid NewUuidV5(Uuid namespaceId, string name);
+    /// summary: Creates a time-based version 6 UUID with reordered timestamp fields.
     public static extern Uuid NewUuidV6();
+    /// summary: Creates a time-ordered version 7 UUID using a Unix millisecond timestamp.
     public static extern Uuid NewUuidV7();
+    /// summary: Creates a version 8 UUID with implementation-generated custom data.
     public static extern Uuid NewUuidV8();
+    /// summary: Creates a version 8 UUID from caller-supplied custom fields.
+    /// params:
+    ///   customA: A 48-bit custom field.
+    ///   customB: A 12-bit custom field.
+    ///   customC: A 62-bit custom field.
     public static extern Uuid NewUuidV8(ulong customA, ushort customB, ulong customC);
+    /// summary: Gets the UUID version encoded in the identifier.
     public uint Version { extern const get; }
+    /// summary: Formats the UUID in lowercase canonical hexadecimal form with hyphens.
     public extern string ToString() const;
 
+    /// summary: Parses a canonical UUID string containing 32 hexadecimal digits and four hyphens.
+    /// remarks: Hexadecimal digits may be uppercase or lowercase; the returned value formats in lowercase.
+    /// params:
+    ///   text: The 36-character UUID string to parse.
     public static Uuid Parse(string text) {
         if (text == null || text.Length != 36u)
             throw new FormatException("The input is not a canonical UUID.");
@@ -67,6 +101,12 @@ public struct Uuid {
         return new Uuid(a, b, c, d);
     }
 
+    /// summary: Creates a UUID from its four 32-bit words in canonical textual order.
+    /// params:
+    ///   a: The first 32 bits.
+    ///   b: The second 32 bits.
+    ///   c: The third 32 bits.
+    ///   d: The final 32 bits.
     public constructor(uint a, uint b, uint c, uint d) {
         _a = a;
         _b = b;

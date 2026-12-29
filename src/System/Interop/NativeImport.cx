@@ -1,7 +1,19 @@
 namespace System.Interop;
 // Compiler metadata annotation. Its constructor is never executed during binding.
+/// summary: "Describes a function imported from a native library."
+/// remarks: |
+///   The annotation supplies binding metadata for the compiler. It does not
+///   load the library or execute its constructor during source binding.
 public final class NativeImport : System.Annotation {
-    public extern constructor(string library, string entryPoint = null,
+    /// summary: "Specifies the native library and call behavior for an import."
+    /// params:
+    ///   library: "The native library name or path."
+    ///   entryPoint: "The exported symbol name, or null to use the CX function name."
+    ///   callingConvention: "The convention used by the native function."
+    ///   captureError: "The native error state captured after the call."
+    ///   blocking: "Whether the native call may block the calling thread."
+    ///   noEscape: "Whether pointer arguments are guaranteed not to outlive the call."
+    public extern constructor(string library, string? entryPoint = null,
         NativeCallingConvention callingConvention = NativeCallingConvention.PlatformDefault,
         NativeErrorPolicy captureError = NativeErrorPolicy.None, bool blocking = false,
         bool noEscape = false);

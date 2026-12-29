@@ -1,22 +1,67 @@
 namespace System.IO;
 
+/// summary: Provides platform-aware path composition, inspection, and normalization helpers.
+/// remarks: Path strings are interpreted using the conventions of the current platform. These helpers manipulate names; they do not verify that a file or directory exists.
 public static class Path {
+    /// summary: Gets the platform's primary directory separator character.
     public static const char DirectorySeparatorChar { extern const get; }
+    /// summary: Gets the platform's alternate directory separator character.
     public static const char AltDirectorySeparatorChar { extern const get; }
+    /// summary: Gets the platform's path-list separator character.
     public static const char PathSeparator { extern const get; }
+    /// summary: Gets the platform's volume separator character.
     public static const char VolumeSeparatorChar { extern const get; }
 
+    /// summary: Combines two paths, replacing the first path when the second path is rooted.
+    /// params:
+    ///   path1: The initial path.
+    ///   path2: The path to append, or a rooted path that replaces the initial path.
     public static extern string Combine(string path1, string path2);
+    /// summary: Joins two paths, inserting a separator only when neither boundary already has one.
+    /// params:
+    ///   path1: The first path, or an empty path to return the second path.
+    ///   path2: The second path, or an empty path to return the first path.
     public static extern string Join(string path1, string path2);
+    /// summary: Resolves a path to an absolute path using the current working directory for relative paths.
+    /// params:
+    ///   path: The path to resolve; it must not be null or empty.
     public static extern string GetFullPath(string path);
+    /// summary: Resolves a path to an absolute path using a fully qualified base path for relative paths.
+    /// params:
+    ///   path: The path to resolve; it must not be null or empty.
+    ///   basePath: The fully qualified base path used to resolve a relative path.
     public static extern string GetFullPath(string path, string basePath);
+    /// summary: Determines whether a path begins with a platform-recognized root.
+    /// params:
+    ///   path: The path to inspect.
     public static extern bool IsPathRooted(string path);
+    /// summary: Determines whether a path identifies an absolute location on the current platform.
+    /// params:
+    ///   path: The path to inspect.
     public static extern bool IsPathFullyQualified(string path);
+    /// summary: Returns the final path component, or an empty string when the path ends in a separator.
+    /// params:
+    ///   path: The path to inspect.
     public static extern string GetFileName(string path);
+    /// summary: Returns the final path component without its extension.
+    /// params:
+    ///   path: The path to inspect.
     public static extern string GetFileNameWithoutExtension(string path);
-    public static extern string GetDirectoryName(string path);
+    /// summary: Returns the directory portion of a path, or null when it has no directory portion.
+    /// params:
+    ///   path: The path to inspect.
+    public static extern string? GetDirectoryName(string path);
+    /// summary: Returns the final path component's extension, including its leading period, or an empty string.
+    /// params:
+    ///   path: The path to inspect.
     public static extern string GetExtension(string path);
+    /// summary: Replaces the extension of a path, adding a period when the new extension does not start with one.
+    /// params:
+    ///   path: The path whose extension will be replaced.
+    ///   newExtension: The replacement extension; an empty value leaves a trailing period.
     public static extern string ChangeExtension(string path, string newExtension);
+    /// summary: Returns the current platform's temporary directory as a fully qualified path.
     public static extern string GetTempPath();
+    /// summary: Creates and returns the fully qualified path of a unique temporary file.
     public static extern string GetTempFileName();
 }

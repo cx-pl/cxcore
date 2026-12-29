@@ -86,7 +86,7 @@ internal static class Utf8FileCodec {
             }
         }
 
-        byte[] result = new byte[length];
+        byte[] result = new byte[length](index => default);
         uint output = 0u;
         for (uint index = 0u; index < value.Length; index += 1u) {
             uint codePoint = (uint)value.Item[index];
@@ -113,3 +113,4 @@ internal static class Utf8FileCodec {
         return result;
     }
 }
+

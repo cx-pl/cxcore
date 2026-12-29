@@ -1,10 +1,16 @@
 namespace System;
 
+/** summary: Represents an unsigned 64-bit integer. */
 public struct ULong {
+    /// summary: Parses an unsigned 64-bit integer from decimal text.
+    /// params: { text: Text containing the integer to parse. }
+    /// returns: The parsed value, or null when the text is invalid or outside the type's range.
     public static extern ulong? TryParse(string text);
 
     private ulong _value;
 
+    /// summary: Gets the smallest value of the unsigned 64-bit integer type.
     public static extern ulong MinValue;
+    /// summary: Gets the largest value of the unsigned 64-bit integer type.
     public static extern ulong MaxValue;
 }

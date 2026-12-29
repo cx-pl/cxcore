@@ -1,14 +1,27 @@
 namespace System;
+/** summary: Reports that a required argument was null. */
 public class ArgumentNullException : ArgumentException {
+    /// summary: Creates an argument-null exception with the default message.
     public constructor() : this(null) { }
 
-    public constructor(const string paramName)
+    /// summary: Creates an argument-null exception for a named parameter.
+    /// params: { paramName: Name of the parameter whose value was null. }
+    public constructor(const string? paramName)
         : base("Value cannot be null.", paramName) { }
 
-    public constructor(const string message, const string paramName)
+    /// summary: Creates an argument-null exception with a message and parameter name.
+    /// params:
+    ///   message: Description of the null argument error; null selects the default message.
+    ///   paramName: Name of the parameter whose value was null, when available.
+    public constructor(const string? message, const string? paramName)
         : base(message ?? "Value cannot be null.", paramName) { }
 
-    public constructor(const string message, const string paramName,
-        const Exception innerException)
+    /// summary: Creates an argument-null exception with an inner exception.
+    /// params:
+    ///   message: Description of the null argument error; null selects the default message.
+    ///   paramName: Name of the parameter whose value was null, when available.
+    ///   innerException: Exception that caused this error, when available.
+    public constructor(const string? message, const string? paramName,
+        const Exception? innerException)
         : base(message ?? "Value cannot be null.", paramName, innerException) { }
 }

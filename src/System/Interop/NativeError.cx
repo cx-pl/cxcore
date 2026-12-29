@@ -1,5 +1,8 @@
 namespace System.Interop;
+/// summary: "Reads operating-system error values captured by native calls."
 public static class NativeError {
+    /// summary: "Gets the platform's last-error value."
     public static extern uint GetLastError();
+    /// summary: "Gets the process errno value."
     public static extern int GetErrno();
 }

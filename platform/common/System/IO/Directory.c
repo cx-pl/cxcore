@@ -4,6 +4,7 @@
 #include "../../../platform.h"
 #include "../../../../include/cxruntime.h"
 #include "../Utf8.h"
+#include "../../cxgc.h"
 #include <errno.h>
 #include <limits.h>
 #include <stdlib.h>
@@ -72,7 +73,8 @@ static CX_NORETURN void cx_directory_invalid_value(const char *parameter) {
     if (strcmp(parameter, "source") == 0) name = &cx_directory_parameter_source;
     else if (strcmp(parameter, "destination") == 0) name = &cx_directory_parameter_destination;
     cxcore_System_ArgumentException___constructor__3(error,
-        &cx_directory_invalid_path, name);
+        cx_nullable_wrap_payload((cx_ptr)&cx_directory_invalid_path),
+        cx_nullable_wrap_payload((cx_ptr)name));
     cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
 }
 
@@ -177,8 +179,8 @@ static CX_NORETURN void cx_directory_throw_durable_error(
             cx_exception_allocate_durable(
                 cxcore_System_IO_PathTooLongException___typeinfo.Size);
         cxcore_System_IO_PathTooLongException___constructor__5(error,
-            &cx_directory_error_message, durablePath, operation, domain,
-            nativeErrorCode);
+            cx_nullable_wrap_payload((cx_ptr)&cx_directory_error_message),
+            durablePath, operation, domain, nativeErrorCode);
         cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
     }
     if (nativeErrorCode == ERROR_PATH_NOT_FOUND ||
@@ -187,7 +189,10 @@ static CX_NORETURN void cx_directory_throw_durable_error(
             cx_exception_allocate_durable(
                 cxcore_System_IO_DirectoryNotFoundException___typeinfo.Size);
         cxcore_System_IO_DirectoryNotFoundException___constructor__5(error,
-            &cx_directory_error_message, durablePath, operation, domain, nativeErrorCode);
+            cx_nullable_wrap_payload((cx_ptr)&cx_directory_error_message),
+            cx_nullable_wrap_payload((cx_ptr)durablePath),
+            cx_nullable_wrap_payload((cx_ptr)operation),
+            cx_nullable_wrap_payload((cx_ptr)domain), nativeErrorCode);
         cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
     }
     if (nativeErrorCode == ERROR_ACCESS_DENIED) {
@@ -195,7 +200,7 @@ static CX_NORETURN void cx_directory_throw_durable_error(
             cx_exception_allocate_durable(
                 cxcore_System_UnauthorizedAccessException___typeinfo.Size);
         cxcore_System_UnauthorizedAccessException___constructor__2(
-            error, &cx_directory_error_message);
+            error, cx_nullable_wrap_payload((cx_ptr)&cx_directory_error_message));
         cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
     }
 #else
@@ -204,7 +209,10 @@ static CX_NORETURN void cx_directory_throw_durable_error(
             cx_exception_allocate_durable(
                 cxcore_System_IO_DirectoryNotFoundException___typeinfo.Size);
         cxcore_System_IO_DirectoryNotFoundException___constructor__5(error,
-            &cx_directory_error_message, durablePath, operation, domain, nativeErrorCode);
+            cx_nullable_wrap_payload((cx_ptr)&cx_directory_error_message),
+            cx_nullable_wrap_payload((cx_ptr)durablePath),
+            cx_nullable_wrap_payload((cx_ptr)operation),
+            cx_nullable_wrap_payload((cx_ptr)domain), nativeErrorCode);
         cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
     }
     if (nativeErrorCode == ENAMETOOLONG) {
@@ -212,7 +220,8 @@ static CX_NORETURN void cx_directory_throw_durable_error(
             cx_exception_allocate_durable(
                 cxcore_System_IO_PathTooLongException___typeinfo.Size);
         cxcore_System_IO_PathTooLongException___constructor__5(error,
-            &cx_directory_error_message, durablePath, operation, domain, nativeErrorCode);
+            cx_nullable_wrap_payload((cx_ptr)&cx_directory_error_message),
+            durablePath, operation, domain, nativeErrorCode);
         cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
     }
     if (nativeErrorCode == EACCES || nativeErrorCode == EPERM) {
@@ -220,14 +229,17 @@ static CX_NORETURN void cx_directory_throw_durable_error(
             cx_exception_allocate_durable(
                 cxcore_System_UnauthorizedAccessException___typeinfo.Size);
         cxcore_System_UnauthorizedAccessException___constructor__2(
-            error, &cx_directory_error_message);
+            error, cx_nullable_wrap_payload((cx_ptr)&cx_directory_error_message));
         cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
     }
 #endif
     struct cxcore_System_IO_IOException *error = cx_exception_allocate_durable(
         cxcore_System_IO_IOException___typeinfo.Size);
     cxcore_System_IO_IOException___constructor__5(error,
-        &cx_directory_error_message, operation, durablePath, domain, nativeErrorCode);
+        cx_nullable_wrap_payload((cx_ptr)&cx_directory_error_message),
+        cx_nullable_wrap_payload((cx_ptr)operation),
+        cx_nullable_wrap_payload((cx_ptr)durablePath),
+        cx_nullable_wrap_payload((cx_ptr)domain), nativeErrorCode);
     cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
 }
 
@@ -415,6 +427,22 @@ typedef struct cx_directory_enumerator_call {
     int nativeErrorCode;
 } cx_directory_enumerator_call;
 
+#if defined(CXCORE_TESTING)
+static int cx_directory_enumerator_test_move_error;
+static int cx_directory_enumerator_test_close_error;
+
+CX_API void cx_io_test_inject_directory_enumerator_errors(
+    int moveErrorCode, int closeErrorCode) {
+    cx_directory_enumerator_test_move_error = moveErrorCode;
+    cx_directory_enumerator_test_close_error = closeErrorCode;
+}
+
+CX_API int cx_io_test_directory_enumerator_errors_pending(void) {
+    return cx_directory_enumerator_test_move_error != 0 ||
+        cx_directory_enumerator_test_close_error != 0;
+}
+#endif
+
 static void cx_directory_enumerator_open_call(void *state) {
     cx_directory_enumerator_call *call =
         (cx_directory_enumerator_call *)state;
@@ -426,6 +454,14 @@ static void cx_directory_enumerator_open_call(void *state) {
 static void cx_directory_enumerator_next_call(void *state) {
     cx_directory_enumerator_call *call =
         (cx_directory_enumerator_call *)state;
+#if defined(CXCORE_TESTING)
+    if (cx_directory_enumerator_test_move_error != 0) {
+        call->result = -1;
+        call->nativeErrorCode = cx_directory_enumerator_test_move_error;
+        cx_directory_enumerator_test_move_error = 0;
+        return;
+    }
+#endif
     call->result = cx_platform_directory_enumerator_next(
         call->handle, &call->name, &call->nameLength, &call->isDirectory,
         &call->isLink, &call->nativeErrorCode);
@@ -436,6 +472,13 @@ static void cx_directory_enumerator_close_call(void *state) {
         (cx_directory_enumerator_call *)state;
     call->result = cx_platform_directory_enumerator_close(
         call->handle, &call->nativeErrorCode);
+#if defined(CXCORE_TESTING)
+    if (call->result && cx_directory_enumerator_test_close_error != 0) {
+        call->result = 0;
+        call->nativeErrorCode = cx_directory_enumerator_test_close_error;
+        cx_directory_enumerator_test_close_error = 0;
+    }
+#endif
 }
 
 cx_ptr cxcore_System_IO_DirectoryEnumerator_OpenNative(cx_string *path) {
@@ -490,7 +533,6 @@ cx_bool cxcore_System_IO_DirectoryEnumerator_MoveNextNative(
     free(call);
     if (result < 0)
         cx_directory_throw_error(path, &cx_directory_operation_enumerate, errorCode);
-    (void)cx_gc_store_reference((cx_ptr *)&owner->_currentName, CX_NULL);
     owner->_currentIsDirectory = CX_FALSE;
     owner->_currentIsLink = CX_FALSE;
     return CX_FALSE;
@@ -521,6 +563,250 @@ cx_bool cxcore_System_IO_DirectoryEntriesEnumerator_IsCaseSensitiveNative(void) 
     return CX_TRUE;
 #endif
 }
+
+#if !defined(CX_USE_GENERATED_CORE)
+typedef struct cx_directory_entries_frame {
+    cx_directory_enumerator enumerator;
+    struct cx_gc_root_handle *pathRoot;
+    struct cx_gc_root_handle *nameRoot;
+    struct cx_directory_entries_frame *previous;
+} cx_directory_entries_frame;
+
+typedef struct cx_directory_entries_state {
+    cx_directory_entries_frame *top;
+    cx_bool started;
+} cx_directory_entries_state;
+
+static cx_directory_entries_frame *cx_directory_entries_open_frame(
+    cx_string *path) {
+    cx_directory_entries_frame *frame;
+    cx_ptr nativeHandle = cxcore_System_IO_DirectoryEnumerator_OpenNative(path);
+    frame = (cx_directory_entries_frame *)calloc(1, sizeof(*frame));
+    if (frame == NULL) {
+        cxcore_System_IO_DirectoryEnumerator_CloseNative(nativeHandle, path);
+        cx_text_overflow();
+    }
+    frame->enumerator._handle = nativeHandle;
+    frame->enumerator._path = path;
+    frame->pathRoot = cx_gc_add_root(&frame->enumerator._path,
+        (cx_uint)sizeof(frame->enumerator._path));
+    frame->nameRoot = cx_gc_add_root(&frame->enumerator._currentName,
+        (cx_uint)sizeof(frame->enumerator._currentName));
+    return frame;
+}
+
+static void cx_directory_entries_push(
+    cx_directory_entries_state *state, cx_string *path) {
+    cx_directory_entries_frame *frame = cx_directory_entries_open_frame(path);
+    frame->previous = state->top;
+    state->top = frame;
+}
+
+static void cx_directory_entries_close_frame(cx_directory_entries_frame *frame) {
+    cx_directory_enumerator_call call = {0};
+    call.handle = (void *)frame->enumerator._handle;
+    cx_gc_run_blocking(cx_directory_enumerator_close_call, &call);
+    cx_gc_remove_root(frame->nameRoot);
+    cx_gc_remove_root(frame->pathRoot);
+    free(frame);
+}
+
+static void cx_directory_entries_close_raw(cx_ptr handle) {
+    cx_directory_entries_state *state = (cx_directory_entries_state *)handle;
+    if (state == NULL) return;
+    while (state->top != NULL) {
+        cx_directory_entries_frame *frame = state->top;
+        state->top = frame->previous;
+        cx_directory_entries_close_frame(frame);
+    }
+    free(state);
+}
+
+cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator_OpenNative(
+    cx_string *path, cx_string *pattern, cx_int kind, cx_bool recursive) {
+    cx_directory_entries_state *state;
+    (void)path;
+    (void)pattern;
+    (void)kind;
+    (void)recursive;
+    state = (cx_directory_entries_state *)calloc(1, sizeof(*state));
+    if (state == NULL) cx_text_overflow();
+    return (cx_ptr)state;
+}
+
+cx_bool cxcore_System_IO_DirectoryEntriesEnumerator_MoveNextNative(
+    cx_ptr handle, cx_string *rootPath, cx_string *pattern, cx_int kind,
+    cx_bool recursive, struct cxcore_System_IO_DirectoryEntriesEnumerator *owner) {
+    cx_directory_entries_state *state = (cx_directory_entries_state *)handle;
+    if (state == NULL) cx_text_argument_range("handle");
+    if (!state->started) {
+        state->started = CX_TRUE;
+        cx_directory_entries_push(state, rootPath);
+    }
+    while (state->top != NULL) {
+        cx_directory_entries_frame *frame = state->top;
+        cx_string *name;
+        cx_string *fullPath = CX_NULL;
+        struct cx_gc_root_handle *fullPathRoot;
+        int isDirectory;
+        int isLink;
+        if (!cxcore_System_IO_DirectoryEnumerator_MoveNextNative(
+                frame->enumerator._handle, frame->enumerator._path,
+                &frame->enumerator)) {
+            state->top = frame->previous;
+            cx_directory_entries_close_frame(frame);
+            continue;
+        }
+        name = frame->enumerator._currentName;
+        isDirectory = frame->enumerator._currentIsDirectory ? 1 : 0;
+        isLink = frame->enumerator._currentIsLink ? 1 : 0;
+        if (recursive && isDirectory && !isLink) {
+            cx_string *childPath = CX_NULL;
+            struct cx_gc_root_handle *childPathRoot = cx_gc_add_root(
+                &childPath, (cx_uint)sizeof(childPath));
+            childPath = cxcore_System_IO_Path_Combine(
+                frame->enumerator._path, name);
+            cx_directory_entries_push(state, childPath);
+            cx_gc_remove_root(childPathRoot);
+        }
+        if (kind != 0 && ((kind == 1 && isDirectory) ||
+                          (kind == 2 && !isDirectory))) {
+            continue;
+        }
+        fullPathRoot = cx_gc_add_root(&fullPath, (cx_uint)sizeof(fullPath));
+        fullPath = cxcore_System_IO_Path_Combine(frame->enumerator._path, name);
+        (void)cx_gc_store_reference((cx_ptr *)&owner->_current, (cx_ptr)fullPath);
+        cx_gc_remove_root(fullPathRoot);
+        (void)pattern;
+        return CX_TRUE;
+    }
+    return CX_FALSE;
+}
+
+void cxcore_System_IO_DirectoryEntriesEnumerator_CloseNative(cx_ptr handle) {
+    cx_directory_entries_close_raw(handle);
+}
+
+static struct cxcore_System_IO_DirectoryEntriesEnumerator *
+cx_directory_entries_create_iterator(
+    cx_string *path, cx_string *pattern, cx_int kind,
+    cxcore_System_IO_SearchOption option,
+    struct cxcore_System_IO_DirectoryEntriesEnumerator **iteratorSlot,
+    struct cx_gc_root_handle **iteratorRoot) {
+    struct cx_iface_ref enumerable = cxcore_System_IO_Directory_Enumerate(
+        path, pattern, kind, option);
+    struct cx_gc_root_handle *enumerableRoot = cx_gc_add_root(
+        &enumerable.instance, (cx_uint)sizeof(enumerable.instance));
+    struct cx_gc_root_handle *enumerableOwnerRoot = cx_gc_add_root(
+        &enumerable.owner, (cx_uint)sizeof(enumerable.owner));
+    struct cx_iface_ref iteratorInterface =
+        cxcore_System_IO_DirectoryEntriesEnumerable_GetEnumerator(
+            (const struct cxcore_System_IO_DirectoryEntriesEnumerable *)enumerable.instance);
+    struct cx_gc_root_handle *iteratorOwnerRoot = cx_gc_add_root(
+        &iteratorInterface.owner, (cx_uint)sizeof(iteratorInterface.owner));
+    *iteratorSlot =
+        (struct cxcore_System_IO_DirectoryEntriesEnumerator *)iteratorInterface.instance;
+    *iteratorRoot = cx_gc_add_root(iteratorSlot, (cx_uint)sizeof(*iteratorSlot));
+    cx_gc_remove_root(iteratorOwnerRoot);
+    cx_gc_remove_root(enumerableOwnerRoot);
+    cx_gc_remove_root(enumerableRoot);
+    return *iteratorSlot;
+}
+
+typedef struct cx_directory_get_entries_call {
+    struct cxcore_System_IO_DirectoryEntriesEnumerator *iterator;
+    struct cxcore_System_Collections_Array *array;
+    cx_ptr *entries;
+    struct cx_gc_root_handle *iteratorRoot;
+    struct cx_gc_root_handle *arrayRoot;
+    struct cx_gc_root_handle *entriesRoot;
+    size_t count;
+    size_t capacity;
+} cx_directory_get_entries_call;
+
+static void cx_directory_get_entries_cleanup(
+    cx_directory_get_entries_call *call, int disposeIterator) {
+    if (call->iterator != NULL) {
+        if (disposeIterator) {
+            cxcore_System_IO_DirectoryEntriesEnumerator_Dispose(call->iterator);
+        } else {
+            cx_directory_entries_close_raw(call->iterator->_handle);
+            call->iterator->_handle = CX_NULL;
+        }
+    }
+    if (call->iteratorRoot != NULL) cx_gc_remove_root(call->iteratorRoot);
+    if (call->arrayRoot != NULL) cx_gc_remove_root(call->arrayRoot);
+    if (call->entriesRoot != NULL) cx_gc_remove_root(call->entriesRoot);
+    free(call->entries);
+    free(call);
+}
+
+struct cxcore_System_Collections_Array *cxcore_System_IO_Directory_GetEntriesNative(
+    cx_string *path, cx_string *pattern, cx_int kind,
+    cxcore_System_IO_SearchOption option) {
+    cx_directory_get_entries_call *call =
+        (cx_directory_get_entries_call *)calloc(1, sizeof(*call));
+    struct cx_exception_frame exceptionFrame;
+    size_t index;
+    if (call == NULL) cx_text_overflow();
+    cx_exception_push(&exceptionFrame);
+    if (setjmp(exceptionFrame.environment) != 0) {
+        cx_exception_pop(&exceptionFrame);
+        cx_directory_get_entries_cleanup(call, 0);
+        CX_RETHROW();
+    }
+    (void)cx_directory_entries_create_iterator(path, pattern, kind, option,
+        &call->iterator, &call->iteratorRoot);
+    while (cxcore_System_IO_DirectoryEntriesEnumerator_MoveNext(call->iterator)) {
+        if (call->count == call->capacity) {
+            size_t nextCapacity = call->capacity == 0 ? 16u : call->capacity * 2u;
+            cx_ptr *nextEntries;
+            struct cx_gc_root_handle *nextRoot;
+            if (nextCapacity < call->capacity ||
+                nextCapacity > UINT_MAX / sizeof(cx_ptr)) cx_text_overflow();
+            nextEntries = (cx_ptr *)calloc(nextCapacity, sizeof(cx_ptr));
+            if (nextEntries == NULL) cx_text_overflow();
+            if (call->count != 0)
+                memcpy(nextEntries, call->entries, call->count * sizeof(cx_ptr));
+            nextRoot = cx_gc_add_root(nextEntries,
+                (cx_uint)(nextCapacity * sizeof(cx_ptr)));
+            if (call->entriesRoot != NULL) cx_gc_remove_root(call->entriesRoot);
+            free(call->entries);
+            call->entries = nextEntries;
+            call->entriesRoot = nextRoot;
+            call->capacity = nextCapacity;
+        }
+        call->entries[call->count] = (cx_ptr)
+            cxcore_System_IO_DirectoryEntriesEnumerator_Current___const_get(
+                call->iterator);
+        call->count += 1u;
+    }
+    cxcore_System_IO_DirectoryEntriesEnumerator_Dispose(call->iterator);
+    call->iterator->_handle = CX_NULL;
+    cx_gc_remove_root(call->iteratorRoot);
+    call->iteratorRoot = NULL;
+    if (call->count > UINT_MAX) cx_text_overflow();
+    call->array = cx_array_new((cx_uint)call->count, (cx_uint)sizeof(cx_ptr));
+    call->arrayRoot = cx_gc_add_root(&call->array, (cx_uint)sizeof(call->array));
+    for (index = 0; index < call->count; ++index) {
+        cx_ptr *slot = (cx_ptr *)cx_array_at(call->array, (cx_uint)index,
+            (cx_uint)sizeof(cx_ptr));
+        (void)cx_gc_store_reference(slot, call->entries[index]);
+    }
+    cx_gc_remove_root(call->arrayRoot);
+    call->arrayRoot = NULL;
+    if (call->entriesRoot != NULL) cx_gc_remove_root(call->entriesRoot);
+    call->entriesRoot = NULL;
+    free(call->entries);
+    call->entries = NULL;
+    cx_exception_pop(&exceptionFrame);
+    {
+        struct cxcore_System_Collections_Array *array = call->array;
+        free(call);
+        return array;
+    }
+}
+#endif
 
 typedef struct cx_file_system_info_call {
     void *path;
@@ -689,7 +975,7 @@ void cxcore_System_IO_FileSystemInfo_SetReadOnlyNative(
             cx_exception_allocate_durable(
                 cxcore_System_NotSupportedException___typeinfo.Size);
         cxcore_System_NotSupportedException___constructor__2(
-            error, &cx_file_system_attributes_unsupported);
+            error, cx_nullable_wrap_payload((cx_ptr)&cx_file_system_attributes_unsupported));
         cx_exception_throw((struct cxcore_System_Exception *)error,
             __FILE__, __LINE__);
     }

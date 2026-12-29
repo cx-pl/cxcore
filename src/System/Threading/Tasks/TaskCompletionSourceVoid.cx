@@ -1,14 +1,21 @@
 import System;
 
 namespace System.Threading.Tasks;
+/// summary: "Provides a void task whose completion is controlled by its producer."
 public final class TaskCompletionSourceVoid {
     private TaskHandle _task;
 
+    /// summary: "Gets the task that consumers observe."
     public TaskHandle Task { const get => _task; }
 
+    /// summary: "Completes the task successfully."
     public void SetResult() { _task.SetResult(); }
+    /// summary: "Completes the task with a fault."
+    /// params: { exception: "The exception stored as the task fault." }
     public void SetException(Exception exception) { _task.SetFault(exception); }
+    /// summary: "Completes the task as canceled."
     public void SetCanceled() { _task.SetCanceled(); }
 
+    /// summary: "Creates a completion source with an incomplete task."
     public constructor() { _task = new TaskHandle(false); }
 }

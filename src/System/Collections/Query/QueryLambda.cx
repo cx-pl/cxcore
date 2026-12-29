@@ -2,13 +2,22 @@ import System.Collections;
 import System.Threading.Tasks;
 
 namespace System.Collections.Query;
-/// <summary>A typed expression with one explicitly bound parameter.</summary>
+/// summary: "A typed expression with one explicitly bound parameter."
+/// typeparams:
+///   TParameter: "The type of the bound parameter."
+///   TResult: "The type produced by the lambda body."
 public final class QueryLambda<TParameter, TResult> {
     private QueryExpression<TParameter> _parameter;
     private QueryExpression<TResult> _body;
 
+    /// summary: "Gets the expression representing the bound parameter."
     public QueryExpression<TParameter> Parameter { const get { return _parameter; } }
+    /// summary: "Gets the expression representing the lambda body."
     public QueryExpression<TResult> Body { const get { return _body; } }
+    /// summary: "Creates a typed query lambda from its parameter and body expressions."
+    /// params:
+    ///   parameter: "The expression bound as the lambda parameter."
+    ///   body: "The expression evaluated for that parameter."
     public constructor(
         QueryExpression<TParameter> parameter,
         QueryExpression<TResult> body) {

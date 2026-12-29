@@ -3,17 +3,45 @@ import System;
 namespace System.Threading.Tasks;
 // A reusable value source permits one continuation per generation. Reset is
 // valid only after consumption and scheduler acknowledgment of that callback.
+/// summary: "Represents one generation of a reusable asynchronous operation."
+/// typeparams: { T: "The result type produced by the operation." }
 public struct ReusableValueTask<T> {
-    private ReusableValueTaskSource<T> _source;
+    private ReusableValueTaskSource<T>? _source;
     private uint _version;
 
+    /// summary: "Gets whether the represented source generation has completed."
     public bool IsCompleted {
-        const get => TaskRuntime.ReusableSourceIsCompleted(_source, _version);
+        const get => _source.HasValue &&
+            TaskRuntime.ReusableSourceIsCompleted(_source.Value, _version);
     }
-    public T GetResult() { return _source.GetResult(_version); }
+    /// summary: "Consumes and returns the result of the completed generation."
+    /// returns: "The result produced by the source generation."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: No source generation is associated with this value task.
+    ///   - type: System.Threading.Tasks.OperationCanceledException
+    ///     when: The generation was canceled.
+    ///   - type: System.Exception
+    ///     when: The generation faulted.
+    public T GetResult() {
+        if (!_source.HasValue) {
+            throw new System.InvalidOperationException(
+                "The reusable value task has no active source.");
+        }
+        return _source.Value.GetResult(_version);
+    }
+    /// summary: "Returns a task that represents the source generation."
+    /// returns: "A task that provides the same result, fault, or cancellation."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: No source generation is associated with this value task.
     public Task<T> AsTask() {
+        if (!_source.HasValue) {
+            throw new System.InvalidOperationException(
+                "The reusable value task has no active source.");
+        }
         var completion = new TaskCompletionSource<T>();
-        var source = _source;
+        var source = _source.Value;
         var version = _version;
         source.OnCompleted(version, () => {
             try {
@@ -26,15 +54,29 @@ public struct ReusableValueTask<T> {
         });
         return completion.Task;
     }
+    /// summary: "Registers a callback with the source generation."
+    /// params: { continuation: "The callback invoked when the generation completes." }
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: No source generation is associated with this value task.
     public void OnCompleted(delegate() => void continuation) {
-        _source.OnCompleted(_version, continuation);
+        if (!_source.HasValue) {
+            throw new System.InvalidOperationException(
+                "The reusable value task has no active source.");
+        }
+        _source.Value.OnCompleted(_version, continuation);
     }
 
+    /// summary: "Associates this value task with a source generation."
+    /// params:
+    ///   source: "The reusable source that provides the operation."
+    ///   version: "The source generation represented by this value task."
     public void SetSource(ReusableValueTaskSource<T> source, uint version) {
         _source = source;
         _version = version;
     }
 
+    /// summary: "Creates a value task with no active source generation."
     public constructor() {
         _source = null;
         _version = 0u;

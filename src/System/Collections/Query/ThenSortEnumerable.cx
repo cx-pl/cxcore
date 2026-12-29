@@ -1,7 +1,11 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>A deferred stable two-key ordering.</summary>
+/// summary: "A deferred stable two-key ordering."
+/// typeparams:
+///   T: "The element type in the ordered sequence."
+///   TKey: "The type produced by the primary key selector."
+///   TNextKey: "The type produced by the secondary key selector."
 public final class ThenSortEnumerable<T, TKey, TNextKey> : IEnumerable<T> {
     private IEnumerable<T> _source;
     private delegate(T) => TKey _keySelector;
@@ -28,12 +32,23 @@ public final class ThenSortEnumerable<T, TKey, TNextKey> : IEnumerable<T> {
         _nextDescending = nextDescending;
     }
 
+    /// summary: "Creates an enumerator that sorts the source by both keys."
+    /// returns: "An enumerator over the ordered elements."
     public IEnumerator<T> GetEnumerator() const {
         return new ThenSortEnumerator<T, TKey, TNextKey>(
             _source, _keySelector, _comparer, _descending,
             _nextKeySelector, _nextComparer, _nextDescending);
     }
 
+    /// summary: "Adds an ascending third key to the ordering."
+    /// typeparams: { TThirdKey: "The type produced by the third key selector." }
+    /// params:
+    ///   keySelector: "Selects the third key from an element."
+    ///   comparer: "Compares two third-key values."
+    /// returns: "A deferred ordering that compares the third key after the first two keys."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The key selector or comparer is null.
     public ThenSort3Enumerable<T, TKey, TNextKey, TThirdKey> ThenSort<TThirdKey>(
         delegate(T) => TThirdKey keySelector,
         delegate(TThirdKey, TThirdKey) => int comparer) const {
@@ -49,6 +64,15 @@ public final class ThenSortEnumerable<T, TKey, TNextKey> : IEnumerable<T> {
             keySelector, comparer, false);
     }
 
+    /// summary: "Adds a descending third key to the ordering."
+    /// typeparams: { TThirdKey: "The type produced by the third key selector." }
+    /// params:
+    ///   keySelector: "Selects the third key from an element."
+    ///   comparer: "Compares two third-key values."
+    /// returns: "A deferred ordering that compares the third key in descending order after the first two keys."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The key selector or comparer is null.
     public ThenSort3Enumerable<T, TKey, TNextKey, TThirdKey> ThenSortDescending<TThirdKey>(
         delegate(T) => TThirdKey keySelector,
         delegate(TThirdKey, TThirdKey) => int comparer) const {

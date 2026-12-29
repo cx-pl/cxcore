@@ -1,5 +1,6 @@
 namespace System;
 
+/// summary: "Provides current UTC and local date and time values."
 public interface IDateTimeProvider {
     DateTime GetUtcNow() const;
     DateTime GetLocalNow() const;

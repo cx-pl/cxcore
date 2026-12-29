@@ -1,7 +1,10 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>Fuses mapping before filtering for concrete arrays.</summary>
+/// summary: "Fuses mapping before filtering for concrete arrays."
+/// typeparams:
+///   T: The array element type.
+///   TResult: The projected value type tested by the predicate.
 public final class ArrayMapFilterEnumerable<T, TResult> : IEnumerable<TResult> {
     internal ArrayMapEnumerable<T, TResult> _source;
     internal delegate(TResult) => bool _predicate;
@@ -13,12 +16,15 @@ public final class ArrayMapFilterEnumerable<T, TResult> : IEnumerable<TResult> {
         _predicate = predicate;
     }
 
+    /// summary: "Creates an enumerator over mapped values that pass the predicate."
     public IEnumerator<TResult> GetEnumerator() const {
         return new IndexedMapFilterEnumerator<T, TResult>(
-            _source._source, _source._selector, _predicate,
-            _source._source.Length, 4294967295u);
+            _source._source, _source._selector, _predicate, 4294967295u);
     }
 
+    /// summary: "Limits the mapped and filtered array sequence to a number of values."
+    /// params: { count: "The maximum number of matching values to include." }
+    /// returns: "A deferred sequence containing at most count matching values."
     public ArrayMapFilterTakeEnumerable<T, TResult> Take(uint count) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");

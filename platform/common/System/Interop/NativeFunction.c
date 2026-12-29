@@ -11,11 +11,11 @@ void cx_interop_callback_failed(cx_ptr exception) {
     (void)cx_gc_store_reference(&cx_callback_exception, exception);
 }
 
-struct cxcore_System_Exception *cxcore_System_Interop_NativeCallback_GetLastException(void) {
+struct cxcore_System_Nullable cxcore_System_Interop_NativeCallback_GetLastException(void) {
     cx_ptr exception;
     cx_gc_check_thread();
     cx_gc_runtime_lock(); exception = cx_callback_exception; cx_gc_runtime_unlock();
-    return exception;
+    return cx_nullable_wrap_payload(exception);
 }
 void cxcore_System_Interop_NativeCallback_ClearLastException(void) {
     cx_gc_check_thread();

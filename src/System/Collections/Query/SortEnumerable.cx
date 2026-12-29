@@ -1,7 +1,10 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>A deferred stable sort that evaluates each key once per input.</summary>
+/// summary: "A deferred stable sort that evaluates each key once per input."
+/// typeparams:
+///   T: "The element type in the ordered sequence."
+///   TKey: "The type produced by the primary key selector."
 public final class SortEnumerable<T, TKey> : IEnumerable<T> {
     private IEnumerable<T> _source;
     private delegate(T) => TKey _keySelector;
@@ -24,11 +27,22 @@ public final class SortEnumerable<T, TKey> : IEnumerable<T> {
         _descending = descending;
     }
 
+    /// summary: "Creates an enumerator that sorts the source by its primary key."
+    /// returns: "An enumerator over the ordered elements."
     public IEnumerator<T> GetEnumerator() const {
         return new SortEnumerator<T, TKey>(
             _source, _keySelector, _comparer, _descending);
     }
 
+    /// summary: "Adds an ascending secondary key to the ordering."
+    /// typeparams: { TNextKey: "The type produced by the secondary key selector." }
+    /// params:
+    ///   keySelector: "Selects the secondary key from an element."
+    ///   comparer: "Compares two secondary-key values."
+    /// returns: "A deferred ordering that compares the secondary key after the primary key."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The key selector or comparer is null.
     public ThenSortEnumerable<T, TKey, TNextKey> ThenSort<TNextKey>(
         delegate(T) => TNextKey keySelector,
         delegate(TNextKey, TNextKey) => int comparer) const {
@@ -43,6 +57,15 @@ public final class SortEnumerable<T, TKey> : IEnumerable<T> {
             keySelector, comparer, false);
     }
 
+    /// summary: "Adds a descending secondary key to the ordering."
+    /// typeparams: { TNextKey: "The type produced by the secondary key selector." }
+    /// params:
+    ///   keySelector: "Selects the secondary key from an element."
+    ///   comparer: "Compares two secondary-key values."
+    /// returns: "A deferred ordering that compares the secondary key in descending order after the primary key."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The key selector or comparer is null.
     public ThenSortEnumerable<T, TKey, TNextKey> ThenSortDescending<TNextKey>(
         delegate(T) => TNextKey keySelector,
         delegate(TNextKey, TNextKey) => int comparer) const {

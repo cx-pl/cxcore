@@ -1,8 +1,14 @@
 namespace System;
 
+/** summary: Represents a base-10 decimal number. */
 public struct Decimal {
     private decimal _value;
+    /// summary: Gets the smallest value of the decimal type.
     public static extern const decimal MinValue;
+    /// summary: Gets the largest value of the decimal type.
     public static extern const decimal MaxValue;
+    /// summary: Parses a decimal value from text.
+    /// params: { text: Text containing the decimal value to parse. }
+    /// returns: The parsed value, or null when the text is invalid or outside the decimal range.
     public static extern decimal? TryParse(string text);
 }

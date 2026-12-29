@@ -1,30 +1,41 @@
 import System;
 
 namespace System.Threading.Tasks;
+/// summary: "Carries a cancellation request from a source to an operation."
 public struct CancellationToken {
-    private CancellationTokenSource _source;
+    private CancellationTokenSource? _source;
 
+    /// summary: "Gets a token that cannot be canceled."
     public static CancellationToken None {
         const get { return new CancellationToken(null); }
     }
 
+    /// summary: "Gets whether the associated source has requested cancellation."
     public bool IsCancellationRequested {
-        const get => _source != null && _source.IsCancellationRequested;
+        const get => _source.HasValue && _source.Value.IsCancellationRequested;
     }
 
+    /// summary: "Throws when cancellation has been requested."
+    /// exceptions:
+    ///   - type: System.Threading.Tasks.OperationCanceledException
+    ///     when: The associated source has requested cancellation.
     public void ThrowIfCancellationRequested() {
         OperationCanceledException.ThrowIfCanceled(
             IsCancellationRequested, new CancellationToken(_source));
     }
 
+    /// summary: "Registers a callback with the associated source."
+    /// params: { callback: "The callback invoked when cancellation is requested." }
+    /// returns: "A registration that can unregister the callback before cancellation."
+    /// remarks: "A token without a source returns an empty registration."
     public CancellationTokenRegistration Register(delegate() => void callback) {
-        if (_source != null) {
-            return _source.Register(callback);
+        if (_source.HasValue) {
+            return _source.Value.Register(callback);
         }
         return CancellationTokenRegistration.None;
     }
 
-    internal constructor(CancellationTokenSource source) {
+    internal constructor(CancellationTokenSource? source) {
         _source = source;
     }
 }

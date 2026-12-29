@@ -1,8 +1,15 @@
 namespace System.IO;
 
+/// summary: Provides metadata and stream operations for an individual file.
+/// remarks: The path is normalized by FileSystemInfo. Metadata properties are refreshed lazily and can be refreshed explicitly.
 public class FileInfo : FileSystemInfo {
+    /// summary: Creates a file information object for the specified path.
+    /// params:
+    ///   path: The file path to inspect.
     public constructor(string path) : base(path, false) {}
+    /// summary: Gets the extension of the file name, including its leading period when present.
     public string Extension { const get { return Path.GetExtension(_fullName); } }
+    /// summary: Gets whether the file currently exists.
     public bool Exists {
         get {
             EnsureInitialized();
@@ -10,6 +17,8 @@ public class FileInfo : FileSystemInfo {
         }
     }
 
+    /// summary: Gets the file length in bytes.
+    /// remarks: Throws FileNotFoundException when the file does not exist.
     public long Length {
         get {
             EnsureInitialized();
@@ -20,45 +29,71 @@ public class FileInfo : FileSystemInfo {
         }
     }
 
+    /// summary: Opens the file for reading.
     public FileStream OpenRead() {
         return File.OpenRead(_fullName);
     }
 
+    /// summary: Opens the file using the requested creation mode and default access and sharing.
+    /// params:
+    ///   mode: The mode that controls how the file is opened or created.
     public FileStream Open(FileMode mode) {
         return File.Open(_fullName, mode);
     }
 
+    /// summary: Opens the file using the requested mode and access with default sharing.
+    /// params:
+    ///   mode: The mode that controls how the file is opened or created.
+    ///   access: The requested read and write access.
     public FileStream Open(FileMode mode, FileAccess access) {
         return File.Open(_fullName, mode, access);
     }
 
+    /// summary: Opens the file using the requested mode, access, and sharing policy.
+    /// params:
+    ///   mode: The mode that controls how the file is opened or created.
+    ///   access: The requested read and write access.
+    ///   share: The access that other file handles may have while this stream is open.
     public FileStream Open(FileMode mode, FileAccess access, FileShare share) {
         return File.Open(_fullName, mode, access, share);
     }
 
+    /// summary: Opens the file for writing.
     public FileStream OpenWrite() {
         return File.OpenWrite(_fullName);
     }
 
+    /// summary: Creates or truncates the file and opens it for reading and writing.
     public FileStream Create() {
         return File.Create(_fullName);
     }
 
+    /// summary: Copies the file to a destination and returns information for the new path.
+    /// params:
+    ///   destination: The path to the copied file; it must not already exist.
     public FileInfo CopyTo(string destination) {
         File.Copy(_fullName, destination);
         return new FileInfo(destination);
     }
 
+    /// summary: Copies the file to a destination and returns information for the new path.
+    /// params:
+    ///   destination: The path to the copied file.
+    ///   overwrite: Whether an existing destination file may be replaced.
     public FileInfo CopyTo(string destination, bool overwrite) {
         File.Copy(_fullName, destination, overwrite);
         return new FileInfo(destination);
     }
 
+    /// summary: Moves the file to a destination and updates this instance to the new path.
+    /// params:
+    ///   destination: The destination path for the file.
     public void MoveTo(string destination) {
         File.Move(_fullName, destination);
         SetFullName(destination);
     }
 
+    /// summary: Deletes the file and refreshes the cached existence state.
     public override void Delete() {
         File.Delete(_fullName);
         Refresh();

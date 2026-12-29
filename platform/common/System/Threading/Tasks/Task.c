@@ -2,8 +2,10 @@
 #include "Task.internal.h"
 #include "TaskScheduler.internal.h"
 #include "../../../cxarena.h"
+#include "cxruntime.h"
 
 #include <string.h>
+#include <stdlib.h>
 
 CX_STRING_DEF(cx_task_faulted, "The asynchronous operation failed");
 CX_STRING_DEF(cx_task_not_completed, "The asynchronous operation has not completed");
@@ -13,6 +15,7 @@ CX_STRING_DEF(cx_task_continuation_parameter, "continuation");
 CX_STRING_DEF(cx_task_invalid_forward, "Task.ForwardTo requires valid source and destination tasks");
 CX_STRING_DEF(cx_task_null_fault, "Task.SetFault requires a non-null exception");
 CX_STRING_DEF(cx_task_invalid_fault_state, "Task.SetFault requires a valid task state");
+CX_STRING_DEF(cx_task_result_field, "_result");
 CX_STRING_DEF(cx_task_exception_parameter, "exception");
 CX_STRING_DEF(cx_task_scoped_suspend, "A synchronous allocation arena cannot retain a task continuation unless it is logically retained");
 CX_STRING_DEF(cx_task_scoped_cancellation, "Cancellation callback registration requires a durable or retained arena");
@@ -75,6 +78,12 @@ static void cx_task_store_reference(cx_ptr *destination, cx_ptr value) {
     (void)cx_gc_store_reference(destination, value);
 }
 
+static void cx_task_store_nullable(
+    struct cxcore_System_Nullable *destination,
+    struct cxcore_System_Nullable value) {
+    (void)cx_nullable_assign((cx_ptr)destination, &value);
+}
+
 static void cx_task_store_action(cx_action *destination, cx_action value) {
     destination->__function = value.__function;
     cx_task_store_reference(
@@ -131,6 +140,7 @@ static cx_bool cx_task_store_action_with_logical_arena(
 CX_API void cxcore_System_Threading_Tasks_TaskRuntime_StoreCancellationCallback(
     struct cxcore_System_Collections_Array *callbacks,
     cx_uint index,
+    cx_bool has_callback,
     cx_action callback,
     cx_ptr logical_arena) {
     cx_action *destination = (cx_action *)cx_array_at(
@@ -138,6 +148,7 @@ CX_API void cxcore_System_Threading_Tasks_TaskRuntime_StoreCancellationCallback(
     if (destination == NULL) {
         cx_threading_raise(&cx_task_scoped_cancellation);
     }
+    if (!has_callback) callback = (cx_action){0};
     if (!cx_task_store_action_with_logical_arena(
             destination, NULL, callback, NULL,
             (struct cx_arena *)logical_arena)) {
@@ -208,14 +219,13 @@ struct cx_task_unobserved_fault_node {
     struct cx_task_unobserved_fault_node *next;
 };
 
-/* Must match Task<T>'s common prefix before its typed _result field. */
+/* Must match Task<T>'s common prefix before its result tag and _result. */
 struct cx_task_generic_state {
     struct cxcore_System_Object __base;
     cx_bool _isCompleted;
     cx_bool _isFaulted;
     cx_bool _isCanceled;
-    struct cxcore_System_Exception *_exception;
-    cx_ptr _continuations;
+    cx_ptr _exceptionOrContinuations;
 };
 
 static struct cx_task_unobserved_fault_node *cx_task_unobserved_faults;
@@ -304,7 +314,10 @@ static void cx_task_mark_fault_observed(void *owner) {
 CX_API void cxcore_System_Threading_Tasks_TaskState_RegisterUnobservedFault(
     struct cxcore_System_Threading_Tasks_TaskState *state) {
     if (state != NULL) {
-        cx_task_register_unobserved_fault(state, state->_exception);
+        cx_ptr exception = cx_nullable_get_reference(&state->_exception);
+        if (exception == NULL) abort();
+        cx_task_register_unobserved_fault(
+            state, (struct cxcore_System_Exception *)exception);
     }
 }
 
@@ -348,7 +361,8 @@ CX_API void cxcore_System_Threading_Tasks_TaskState_SetFault(
     }
     cxcore_System_Threading_Tasks_TaskState_ThrowIfAlreadyCompleted(
         state->_isCompleted);
-    cx_task_store_reference((cx_ptr *)&state->_exception, (cx_ptr)exception);
+    cx_task_store_nullable(
+        &state->_exception, cx_nullable_wrap_payload((cx_ptr)exception));
     state->_isFaulted = CX_TRUE;
     state->_isCompleted = CX_TRUE;
     cxcore_System_Threading_Tasks_TaskState_RegisterUnobservedFault(state);
@@ -449,11 +463,10 @@ static void cx_task_on_completed(
     cx_task_store_reference((cx_ptr *)&queue->tail, (cx_ptr)item);
 }
 
-static void cx_task_schedule(cx_ptr *continuations) {
+static void cx_task_schedule_detached(cx_ptr continuations) {
     struct cx_task_continuation_queue *queue =
-        (struct cx_task_continuation_queue *)*continuations;
+        (struct cx_task_continuation_queue *)continuations;
     struct cx_task_continuation *item;
-    cx_task_store_reference(continuations, NULL);
     if (queue == NULL) {
         return;
     }
@@ -471,6 +484,12 @@ static void cx_task_schedule(cx_ptr *continuations) {
             (cx_ptr *)&item->logical_arena, NULL);
         item = next;
     }
+}
+
+static void cx_task_schedule(cx_ptr *continuations) {
+    cx_ptr detached = *continuations;
+    cx_task_store_reference(continuations, NULL);
+    cx_task_schedule_detached(detached);
 }
 
 struct cx_task_forward_context {
@@ -508,12 +527,10 @@ static void cx_task_forward_completed(void *environment) {
         context->source;
     struct cxcore_System_Threading_Tasks_TaskState *destination =
         context->destination;
-    cx_task_store_reference(
-        (cx_ptr *)&destination->_value, (cx_ptr)source->_value);
+    cx_task_store_nullable(&destination->_value, source->_value);
     destination->_isFaulted = source->_isFaulted;
     destination->_isCanceled = source->_isCanceled;
-    cx_task_store_reference(
-        (cx_ptr *)&destination->_exception, (cx_ptr)source->_exception);
+    cx_task_store_nullable(&destination->_exception, source->_exception);
     destination->_isCompleted = CX_TRUE;
     if (source->_isFaulted) {
         cxcore_System_Threading_Tasks_TaskState_MarkFaultObserved(source);
@@ -532,7 +549,8 @@ void cxcore_System_Threading_Tasks_Task_OnCompleted(
         cx_threading_raise(&cx_task_null_continuation);
     }
     cx_task_on_completed(
-        state->_isCompleted, &state->_continuations, continuation, NULL, NULL);
+        state->_isCompleted, &state->_exceptionOrContinuations,
+        continuation, NULL, NULL);
 }
 
 void cxcore_System_Threading_Tasks_TaskRuntime_OnCompleted(
@@ -544,7 +562,8 @@ void cxcore_System_Threading_Tasks_TaskRuntime_OnCompleted(
         cx_threading_raise(&cx_task_null_continuation);
     }
     cx_task_on_completed(
-        state->_isCompleted, &state->_continuations, continuation, NULL, NULL);
+        state->_isCompleted, &state->_exceptionOrContinuations,
+        continuation, NULL, NULL);
 }
 
 CX_API void cxcore_System_Threading_Tasks_TaskRuntime_ThrowIfAlreadyCompleted(
@@ -565,7 +584,7 @@ CX_API void cxcore_System_Threading_Tasks_TaskRuntime_ScheduleContinuations(
     if (state == NULL) {
         return;
     }
-    cx_task_schedule(&state->_continuations);
+    cx_task_schedule(&state->_exceptionOrContinuations);
 }
 
 CX_API void cxcore_System_Threading_Tasks_TaskRuntime_MarkFaultObserved(
@@ -573,11 +592,25 @@ CX_API void cxcore_System_Threading_Tasks_TaskRuntime_MarkFaultObserved(
     cx_task_mark_fault_observed(taskObject);
 }
 
+CX_API struct cxcore_System_Exception *
+cxcore_System_Threading_Tasks_TaskRuntime_GetFaultException(
+    struct cxcore_System_Object *taskObject) {
+    struct cx_task_generic_state *state =
+        (struct cx_task_generic_state *)taskObject;
+    if (state == NULL || !state->_isFaulted ||
+        state->_exceptionOrContinuations == NULL) {
+        cx_threading_raise(&cx_task_invalid_fault_state);
+    }
+    return (struct cxcore_System_Exception *)
+        state->_exceptionOrContinuations;
+}
+
 CX_API void cxcore_System_Threading_Tasks_TaskRuntime_SetFault(
     struct cxcore_System_Object *taskObject,
     struct cxcore_System_Exception *exception) {
     struct cx_task_generic_state *state =
         (struct cx_task_generic_state *)taskObject;
+    cx_ptr detached_continuations;
     cx_gc_check_thread();
     if (state == NULL) cx_threading_raise(&cx_task_invalid_fault_state);
     if (exception == NULL) {
@@ -586,37 +619,49 @@ CX_API void cxcore_System_Threading_Tasks_TaskRuntime_SetFault(
     }
     cxcore_System_Threading_Tasks_TaskState_ThrowIfAlreadyCompleted(
         state->_isCompleted);
-    cx_task_store_reference((cx_ptr *)&state->_exception, (cx_ptr)exception);
+    detached_continuations = state->_exceptionOrContinuations;
+    cx_task_store_reference(
+        &state->_exceptionOrContinuations, (cx_ptr)exception);
     state->_isFaulted = CX_TRUE;
     state->_isCanceled = CX_FALSE;
     state->_isCompleted = CX_TRUE;
     cx_task_register_unobserved_fault(taskObject, exception);
-    cx_task_schedule(&state->_continuations);
+    cx_task_schedule_detached(detached_continuations);
 }
 
 CX_API void cxcore_System_Threading_Tasks_TaskRuntime_SetCanceled(
     struct cxcore_System_Object *taskObject) {
     struct cx_task_generic_state *state =
         (struct cx_task_generic_state *)taskObject;
+    cx_ptr detached_continuations;
     cx_gc_check_thread();
     if (state == NULL) {
         cx_threading_raise(&cx_task_already_completed);
     }
     cxcore_System_Threading_Tasks_TaskState_ThrowIfAlreadyCompleted(
         state->_isCompleted);
+    detached_continuations = state->_exceptionOrContinuations;
+    cx_task_store_reference(&state->_exceptionOrContinuations, NULL);
     state->_isFaulted = CX_FALSE;
     state->_isCanceled = CX_TRUE;
-    cx_task_store_reference((cx_ptr *)&state->_exception, NULL);
     state->_isCompleted = CX_TRUE;
-    cx_task_schedule(&state->_continuations);
+    cx_task_schedule_detached(detached_continuations);
 }
 
-struct cx_reusable_value_task_source_callback_state {
-    struct cxcore_System_Object __base;
-    cx_action continuation;
-    struct cxcore_System_Object *scheduler_item;
-    struct cx_arena *logical_arena;
-};
+CX_API void cxcore_System_Threading_Tasks_TaskRuntime_ClearResult(
+    struct cxcore_System_Object *taskObject) {
+    const struct cxcore_System_Reflection_TypeInfo *taskType;
+    const struct cxcore_System_Reflection_TypeInfo *resultType;
+    if (taskObject == NULL) abort();
+    taskType = &CX_GET_TYPEINFO(taskObject);
+    resultType = cx_module_get_generic_argument(
+        (const struct cx_module_info *)taskType->_module,
+        taskType,
+        0u);
+    if (resultType == NULL) abort();
+    cxcore_System_Memory_ClearField__2(
+        taskObject, &cx_task_result_field, *resultType);
+}
 
 struct cx_reusable_value_task_source_prefix {
     struct cxcore_System_Object __base;
@@ -626,8 +671,8 @@ struct cx_reusable_value_task_source_prefix {
     cx_bool is_retired;
     cx_uint pending_callbacks;
     cx_bool continuation_registered;
-    struct cx_reusable_value_task_source_callback_state *continuation_state;
-    struct cxcore_System_Object *native_wait_state;
+    struct cxcore_System_Nullable continuation_state;
+    struct cxcore_System_Nullable native_wait_state;
 };
 
 static void cx_reusable_source_callback_acknowledged(void *environment) {
@@ -642,10 +687,12 @@ static void cx_reusable_source_schedule_registered(
     struct cx_reusable_value_task_source_prefix *source) {
     struct cx_exception_frame frame;
     struct cx_exception failure;
-    struct cx_reusable_value_task_source_callback_state *state =
-        source->continuation_state;
-    cx_action continuation = state == NULL ? (cx_action){0} : state->continuation;
-    struct cx_arena *logical_arena = state == NULL ? NULL : state->logical_arena;
+    struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState *state =
+        (struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState *)
+            cx_nullable_get_reference(&source->continuation_state);
+    cx_action continuation = state == NULL ? (cx_action){0} : state->_continuation;
+    struct cx_arena *logical_arena = state == NULL
+        ? NULL : (struct cx_arena *)state->_logicalArena;
     if (continuation.__function == NULL) {
         return;
     }
@@ -655,20 +702,20 @@ static void cx_reusable_source_schedule_registered(
             continuation,
             cx_reusable_source_callback_acknowledged,
             source,
-            (cx_ptr *)&state->scheduler_item,
+            (cx_ptr *)&state->_schedulerItem,
             logical_arena);
-        cx_task_store_action(&state->continuation, (cx_action){0});
+        cx_task_store_action(&state->_continuation, (cx_action){0});
         (void)cx_gc_store_native_pointer(
-            (cx_ptr *)&state->logical_arena, NULL);
+            (cx_ptr *)&state->_logicalArena, NULL);
         cx_exception_pop(&frame);
         return;
     }
     failure = *cx_exception_thread_state();
     cx_exception_pop(&frame);
     if (state != NULL) {
-        cx_task_store_action(&state->continuation, (cx_action){0});
+        cx_task_store_action(&state->_continuation, (cx_action){0});
         (void)cx_gc_store_native_pointer(
-            (cx_ptr *)&state->logical_arena, NULL);
+            (cx_ptr *)&state->_logicalArena, NULL);
     }
     if (logical_arena != NULL) cx_arena_release_logical(logical_arena);
     source->pending_callbacks = 0u;
@@ -695,11 +742,14 @@ CX_API void cxcore_System_Threading_Tasks_TaskRuntime_RegisterReusableSourceCont
     cx_action continuation) {
     struct cx_reusable_value_task_source_prefix *source =
         (struct cx_reusable_value_task_source_prefix *)sourceObject;
+    struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState *state;
     cx_gc_check_thread();
     if (source == NULL || source->is_retired || source->version != version) {
         cxcore_System_Threading_Tasks_TaskState_ThrowIfAlreadyCompleted(CX_TRUE);
     }
-    if (continuation.__function == NULL || source->continuation_state == NULL) {
+    state = (struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState *)
+        cx_nullable_get_reference(&source->continuation_state);
+    if (continuation.__function == NULL || state == NULL) {
         cx_threading_raise(&cx_task_null_continuation);
     }
     cx_task_require_async_use_allowed();
@@ -709,7 +759,7 @@ CX_API void cxcore_System_Threading_Tasks_TaskRuntime_RegisterReusableSourceCont
     {
         struct cx_arena *logical_arena = cx_arena_capture_logical_context();
         if (!cx_task_store_action_with_logical_arena(
-                &source->continuation_state->continuation,
+                &state->_continuation,
                 NULL,
                 continuation,
                 NULL,
@@ -718,7 +768,7 @@ CX_API void cxcore_System_Threading_Tasks_TaskRuntime_RegisterReusableSourceCont
             cx_threading_raise(&cx_task_scoped_suspend);
         }
         (void)cx_gc_store_native_pointer(
-            (cx_ptr *)&source->continuation_state->logical_arena,
+            (cx_ptr *)&state->_logicalArena,
             (cx_ptr)logical_arena);
     }
     source->continuation_registered = CX_TRUE;
@@ -777,7 +827,8 @@ cxcore_System_Threading_Tasks_TaskRuntime_GetReusableSourceNativeWaitState(
     if (source == NULL) {
         cxcore_System_Threading_Tasks_TaskState_ThrowIfAlreadyCompleted(CX_TRUE);
     }
-    return source->native_wait_state;
+    return (struct cxcore_System_Object *)
+        cx_nullable_get_reference(&source->native_wait_state);
 }
 
 CX_API void cxcore_System_Threading_Tasks_TaskRuntime_SetReusableSourceNativeWaitState(
@@ -788,7 +839,9 @@ CX_API void cxcore_System_Threading_Tasks_TaskRuntime_SetReusableSourceNativeWai
     if (source == NULL) {
         cxcore_System_Threading_Tasks_TaskState_ThrowIfAlreadyCompleted(CX_TRUE);
     }
-    cx_task_store_reference((cx_ptr *)&source->native_wait_state, (cx_ptr)item);
+    cx_task_store_nullable(
+        &source->native_wait_state,
+        cx_nullable_wrap_payload((cx_ptr)item));
 }
 
 void cxcore_System_Threading_Tasks_TaskHandle_OnCompleted(

@@ -1,2 +1,10 @@
 namespace System.Interop;
-public enum NativeErrorPolicy { None, LastError, Errno }
+/// summary: "Specifies how a native call reports operating-system errors."
+public enum NativeErrorPolicy {
+    /// summary: "Does not capture an operating-system error value."
+    None,
+    /// summary: "Captures the platform's last-error value after the call."
+    LastError,
+    /// summary: "Captures the process errno value after the call."
+    Errno
+}

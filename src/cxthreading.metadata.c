@@ -2,26 +2,43 @@
 
 #include "cxcore.h"
 #include "cxruntime.h"
+CX_API struct cxcore_System_Reflection_ModuleInfo cx_module_info_wrap(const struct cx_module_info *descriptor);
 #if defined(_MSC_VER)
 #pragma warning(disable:4100 4101) /* unused generated parameters and temporaries */
 #elif defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__)
+#pragma clang diagnostic ignored "-Wparentheses-equality"
+#endif
 #pragma GCC diagnostic ignored "-Wunused-parameter"
 #pragma GCC diagnostic ignored "-Wunused-variable"
 #pragma GCC diagnostic ignored "-Wunused-function"
 #pragma GCC diagnostic ignored "-Wunused-value"
+#if !defined(__clang__)
 #pragma GCC diagnostic ignored "-Wclobbered"
+#endif
 #pragma GCC diagnostic ignored "-Wmissing-braces"
 #endif
 #include <stdlib.h>
 #include <string.h>
-#if !defined(CX_RUNTIME_ABI_VERSION) || CX_RUNTIME_ABI_VERSION != 1
-#error This generated code requires cxcore runtime ABI version 1.
+#if !defined(CX_RUNTIME_ABI_VERSION) || CX_RUNTIME_ABI_VERSION != 6
+#error This generated code requires cxcore runtime ABI version 6.
 #endif
 #if defined(_WIN32)
 #define NOMINMAX
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #endif
+
+static inline void __cx_delegate_invoke_CX_FN_136FFEE706DF35B2(CX_FN_136FFEE706DF35B2 value);
+static inline CX_FN_136FFEE706DF35B2 __cx_delegate_store_CX_FN_136FFEE706DF35B2(CX_FN_136FFEE706DF35B2 *destination, CX_FN_136FFEE706DF35B2 value);
+static inline cxcore_System_Threading_Tasks_CancellationCallback __cx_delegate_invoke_CX_FN_06E791FCC8D39321(CX_FN_06E791FCC8D39321 value, cx_uint);
+static inline CX_FN_06E791FCC8D39321 __cx_delegate_store_CX_FN_06E791FCC8D39321(CX_FN_06E791FCC8D39321 *destination, CX_FN_06E791FCC8D39321 value);
+static inline cx_uint __cx_delegate_invoke_CX_FN_16A524A33D079FA6(CX_FN_16A524A33D079FA6 value, cx_uint);
+static inline CX_FN_16A524A33D079FA6 __cx_delegate_store_CX_FN_16A524A33D079FA6(CX_FN_16A524A33D079FA6 *destination, CX_FN_16A524A33D079FA6 value);
+static inline cx_ptr __cx_delegate_invoke_CX_FN_179BE1751F4F3CB3(CX_FN_179BE1751F4F3CB3 value, cx_uint);
+static inline CX_FN_179BE1751F4F3CB3 __cx_delegate_store_CX_FN_179BE1751F4F3CB3(CX_FN_179BE1751F4F3CB3 *destination, CX_FN_179BE1751F4F3CB3 value);
+static inline struct cxcore_System_Threading_Tasks_TaskHandle* __cx_delegate_invoke_CX_FN_625ECEEF1946654C(CX_FN_625ECEEF1946654C value, cx_uint);
+static inline CX_FN_625ECEEF1946654C __cx_delegate_store_CX_FN_625ECEEF1946654C(CX_FN_625ECEEF1946654C *destination, CX_FN_625ECEEF1946654C value);
 
 //
 // Strings
@@ -51,6 +68,7 @@ CX_STRING_DEF(__name_System_Threading_Tasks_OperationCanceledException, "Operati
 CX_STRING_DEF(__name_System_Threading_Tasks_CancellationCallback, "CancellationCallback");
 CX_STRING_DEF(__namespace_System_Threading, "System.Threading");
 CX_STRING_DEF(__namespace_System_Threading_Tasks, "System.Threading.Tasks");
+CX_STRING_DEF(cxcore___string_C1762A6E796E082A, "The reusable value task has no active source.");
 CX_STRING_DEF(cxcore___string_23DDB743A4BB5546, "children");
 CX_STRING_DEF(cxcore___string_7192FE2222EE9854, "The operation was canceled.");
 
@@ -108,7 +126,7 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_AtomicInt___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_AtomicInt, _state), CX_NULL, "_state", (cx_uint)sizeof(((struct cxcore_System_Threading_AtomicInt*)0)->_state) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_AtomicInt, _state), CX_NULL, "_state", (cx_uint)sizeof(((struct cxcore_System_Threading_AtomicInt*)0)->_state), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Threading_AtomicInt___reflection_fields[1];
@@ -125,29 +143,29 @@ static const cx_reflection_invoker cxcore_System_Threading_AtomicInt___reflectio
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_AtomicInt___reflection_params_0[] = {
-    { 0, &cxcore_System_Int___typeinfo, "value", CX_NULL },
+    { 0u, &cxcore_System_Int___typeinfo, "value", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_AtomicInt___reflection_params_0[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_AtomicInt___reflection_params_4[] = {
-    { 0, &cxcore_System_Int___typeinfo, "value", CX_NULL },
+    { 0u, &cxcore_System_Int___typeinfo, "value", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_AtomicInt___reflection_params_4[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_AtomicInt___reflection_params_5[] = {
-    { 0, &cxcore_System_Int___typeinfo, "value", CX_NULL },
-    { 0, &cxcore_System_Int___typeinfo, "comparand", CX_NULL },
+    { 0u, &cxcore_System_Int___typeinfo, "value", CX_NULL },
+    { 0u, &cxcore_System_Int___typeinfo, "comparand", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_AtomicInt___reflection_params_5[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_AtomicInt___reflection_params_7[] = {
-    { 0, &cxcore_System_Int___typeinfo, "value", CX_NULL },
+    { 0u, &cxcore_System_Int___typeinfo, "value", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_AtomicInt___reflection_params_7[1];
@@ -168,6 +186,7 @@ static struct cx_reflection_function cxcore_System_Threading_AtomicInt___reflect
 #endif
 static cx_ptr cxcore_System_Threading_AtomicInt___reflection_create_instance(void) {
     struct cxcore_System_Threading_AtomicInt __instance = { 0 };
+    cxcore_System_Threading_AtomicInt___constructor__2(&__instance);
     return cx_box_value(&__instance, (cx_uint)sizeof(__instance), &cxcore_System_Threading_AtomicInt___typeinfo);
 }
 static const struct cx_runtime_type_info cxcore_System_Threading_AtomicInt___runtime_type_info = {
@@ -188,7 +207,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_AtomicInt___typ
     .Size = sizeof(struct cxcore_System_Threading_AtomicInt),
     .Name = &__name_System_Threading_AtomicInt,
     .Namespace = &__namespace_System_Threading,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_AtomicInt___runtime_type_info,
     .GenericArity = 0,
 };
@@ -200,7 +219,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_AtomicInt___typ
     .Size = sizeof(struct cxcore_System_Threading_AtomicInt),
     .Name = &__name_System_Threading_AtomicInt,
     .Namespace = &__namespace_System_Threading,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_AtomicInt___runtime_type_info,
     .GenericArity = 0,
 };
@@ -217,7 +236,7 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_Mutex___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Mutex, _state), CX_NULL, "_state", (cx_uint)sizeof(((struct cxcore_System_Threading_Mutex*)0)->_state) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Mutex, _state), CX_NULL, "_state", (cx_uint)sizeof(((struct cxcore_System_Threading_Mutex*)0)->_state), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Threading_Mutex___reflection_fields[1];
@@ -238,6 +257,7 @@ static struct cx_reflection_function cxcore_System_Threading_Mutex___reflection_
 #endif
 static cx_ptr cxcore_System_Threading_Mutex___reflection_create_instance(void) {
     struct cxcore_System_Threading_Mutex __instance = { 0 };
+    cxcore_System_Threading_Mutex___constructor(&__instance);
     return cx_box_value(&__instance, (cx_uint)sizeof(__instance), &cxcore_System_Threading_Mutex___typeinfo);
 }
 static const struct cx_runtime_type_info cxcore_System_Threading_Mutex___runtime_type_info = {
@@ -258,7 +278,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Mutex___typeinf
     .Size = sizeof(struct cxcore_System_Threading_Mutex),
     .Name = &__name_System_Threading_Mutex,
     .Namespace = &__namespace_System_Threading,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Mutex___runtime_type_info,
     .GenericArity = 0,
 };
@@ -270,7 +290,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Mutex___typeinf
     .Size = sizeof(struct cxcore_System_Threading_Mutex),
     .Name = &__name_System_Threading_Mutex,
     .Namespace = &__namespace_System_Threading,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Mutex___runtime_type_info,
     .GenericArity = 0,
 };
@@ -287,7 +307,7 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_Tasks_CancellationToken___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationToken, _source), &cxcore_System_Threading_Tasks_CancellationTokenSource___typeinfo, "_source", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationToken*)0)->_source) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationToken, _source), CX_NULL, "_source", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationToken*)0)->_source), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Threading_Tasks_CancellationToken___reflection_fields[1];
@@ -312,14 +332,14 @@ static const cx_reflection_invoker cxcore_System_Threading_Tasks_CancellationTok
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_CancellationToken___reflection_params_1[] = {
-    { 0, CX_NULL, "callback", CX_NULL },
+    { 0u, CX_NULL, "callback", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_CancellationToken___reflection_params_1[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_CancellationToken___reflection_params_2[] = {
-    { 0, &cxcore_System_Threading_Tasks_CancellationTokenSource___typeinfo, "source", CX_NULL },
+    { CX_REFLECTION_PARAMETER_NULLABLE_REFERENCE, &cxcore_System_Threading_Tasks_CancellationTokenSource___typeinfo, "source", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_CancellationToken___reflection_params_2[1];
@@ -357,7 +377,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_Cancellat
     .Size = sizeof(struct cxcore_System_Threading_Tasks_CancellationToken),
     .Name = &__name_System_Threading_Tasks_CancellationToken,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_CancellationToken___runtime_type_info,
     .GenericArity = 0,
 };
@@ -369,7 +389,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_Cancellat
     .Size = sizeof(struct cxcore_System_Threading_Tasks_CancellationToken),
     .Name = &__name_System_Threading_Tasks_CancellationToken,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_CancellationToken___runtime_type_info,
     .GenericArity = 0,
 };
@@ -386,8 +406,8 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_Tasks_CancellationTokenRegistration___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenRegistration, _source), &cxcore_System_Threading_Tasks_CancellationTokenSource___typeinfo, "_source", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenRegistration*)0)->_source) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenRegistration, _registrationId), &cxcore_System_UInt___typeinfo, "_registrationId", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenRegistration*)0)->_registrationId) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenRegistration, _source), CX_NULL, "_source", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenRegistration*)0)->_source), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenRegistration, _registrationId), &cxcore_System_UInt___typeinfo, "_registrationId", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenRegistration*)0)->_registrationId), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Threading_Tasks_CancellationTokenRegistration___reflection_fields[2];
@@ -410,8 +430,8 @@ static const cx_reflection_invoker cxcore_System_Threading_Tasks_CancellationTok
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_CancellationTokenRegistration___reflection_params_1[] = {
-    { 0, &cxcore_System_Threading_Tasks_CancellationTokenSource___typeinfo, "source", CX_NULL },
-    { 0, &cxcore_System_UInt___typeinfo, "registrationId", CX_NULL },
+    { CX_REFLECTION_PARAMETER_NULLABLE_REFERENCE, &cxcore_System_Threading_Tasks_CancellationTokenSource___typeinfo, "source", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "registrationId", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_CancellationTokenRegistration___reflection_params_1[2];
@@ -447,7 +467,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_Cancellat
     .Size = sizeof(struct cxcore_System_Threading_Tasks_CancellationTokenRegistration),
     .Name = &__name_System_Threading_Tasks_CancellationTokenRegistration,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_CancellationTokenRegistration___runtime_type_info,
     .GenericArity = 0,
 };
@@ -459,7 +479,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_Cancellat
     .Size = sizeof(struct cxcore_System_Threading_Tasks_CancellationTokenRegistration),
     .Name = &__name_System_Threading_Tasks_CancellationTokenRegistration,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_CancellationTokenRegistration___runtime_type_info,
     .GenericArity = 0,
 };
@@ -476,8 +496,8 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_Tasks_ReusableValueTask___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTask, _source), CX_NULL, "_source", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTask*)0)->_source) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTask, _version), &cxcore_System_UInt___typeinfo, "_version", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTask*)0)->_version) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTask, _source), CX_NULL, "_source", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTask*)0)->_source), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTask, _version), &cxcore_System_UInt___typeinfo, "_version", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTask*)0)->_version), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Threading_Tasks_ReusableValueTask___reflection_fields[2];
@@ -492,15 +512,15 @@ static const cx_reflection_invoker cxcore_System_Threading_Tasks_ReusableValueTa
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTask___reflection_params_2[] = {
-    { 0, CX_NULL, "continuation", CX_NULL },
+    { 0u, CX_NULL, "continuation", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTask___reflection_params_2[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTask___reflection_params_3[] = {
-    { 0, CX_NULL, "source", CX_NULL },
-    { 0, CX_NULL, "version", CX_NULL },
+    { 0u, CX_NULL, "source", CX_NULL },
+    { 0u, CX_NULL, "version", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTask___reflection_params_3[2];
@@ -535,7 +555,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_ReusableV
     .Size = sizeof(struct cxcore_System_Threading_Tasks_ReusableValueTask),
     .Name = &__name_System_Threading_Tasks_ReusableValueTask,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_ReusableValueTask___runtime_type_info,
     .GenericArity = 1,
 };
@@ -547,7 +567,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_ReusableV
     .Size = sizeof(struct cxcore_System_Threading_Tasks_ReusableValueTask),
     .Name = &__name_System_Threading_Tasks_ReusableValueTask,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_ReusableValueTask___runtime_type_info,
     .GenericArity = 1,
 };
@@ -564,7 +584,7 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskCompletionSource, _task), CX_NULL, "_task", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskCompletionSource*)0)->_task) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskCompletionSource, _task), CX_NULL, "_task", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskCompletionSource*)0)->_task), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_fields[1];
@@ -579,14 +599,14 @@ static const cx_reflection_invoker cxcore_System_Threading_Tasks_TaskCompletionS
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_params_1[] = {
-    { 0, CX_NULL, "result", CX_NULL },
+    { 0u, CX_NULL, "result", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_params_1[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_params_2[] = {
-    { 0, CX_NULL, "exception", CX_NULL },
+    { 0u, CX_NULL, "exception", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_params_2[1];
@@ -621,7 +641,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_TaskCompl
     .Size = sizeof(struct cxcore_System_Threading_Tasks_TaskCompletionSource),
     .Name = &__name_System_Threading_Tasks_TaskCompletionSource,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_TaskCompletionSource___runtime_type_info,
     .GenericArity = 1,
 };
@@ -633,7 +653,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_TaskCompl
     .Size = sizeof(struct cxcore_System_Threading_Tasks_TaskCompletionSource),
     .Name = &__name_System_Threading_Tasks_TaskCompletionSource,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_TaskCompletionSource___runtime_type_info,
     .GenericArity = 1,
 };
@@ -660,137 +680,154 @@ static const cx_reflection_invoker cxcore_System_Threading_Tasks_TaskRuntime___r
     CX_NULL,
     CX_NULL,
     CX_NULL,
+    CX_NULL,
+    CX_NULL,
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_1[] = {
-    { 0, CX_NULL, "action", CX_NULL },
+    { 0u, CX_NULL, "action", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_1[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_4[] = {
-    { 0, &cxcore_System_Collections_Array___typeinfo, "callbacks", CX_NULL },
-    { 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL },
-    { 0, CX_NULL, "callback", CX_NULL },
-    { 0, CX_NULL, "logicalArena", CX_NULL },
+    { 0u, &cxcore_System_Collections_Array___typeinfo, "callbacks", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "index", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "hasCallback", CX_NULL },
+    { 0u, CX_NULL, "callback", CX_NULL },
+    { 0u, CX_NULL, "logicalArena", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_4[4];
+static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_4[5];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_5[] = {
-    { 0, CX_NULL, "callback", CX_NULL },
-    { 0, CX_NULL, "logicalArena", CX_NULL },
+    { 0u, CX_NULL, "callback", CX_NULL },
+    { 0u, CX_NULL, "logicalArena", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_5[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_6[] = {
-    { 0, CX_NULL, "logicalArena", CX_NULL },
+    { 0u, CX_NULL, "logicalArena", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_6[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_7[] = {
-    { 0, &cxcore_System_Object___typeinfo, "task", CX_NULL },
-    { 0, CX_NULL, "continuation", CX_NULL },
+    { 0u, &cxcore_System_Object___typeinfo, "task", CX_NULL },
+    { 0u, CX_NULL, "continuation", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_7[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_8[] = {
-    { 0, &cxcore_System_Object___typeinfo, "task", CX_NULL },
+    { 0u, &cxcore_System_Object___typeinfo, "task", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_8[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_9[] = {
-    { 0, &cxcore_System_Object___typeinfo, "task", CX_NULL },
+    { 0u, &cxcore_System_Object___typeinfo, "task", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_9[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_10[] = {
-    { 0, &cxcore_System_Object___typeinfo, "task", CX_NULL },
+    { 0u, &cxcore_System_Object___typeinfo, "task", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_10[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_11[] = {
-    { 0, &cxcore_System_Object___typeinfo, "task", CX_NULL },
-    { 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL },
+    { 0u, &cxcore_System_Object___typeinfo, "task", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_11[2];
+static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_11[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_12[] = {
-    { 0, &cxcore_System_Object___typeinfo, "task", CX_NULL },
+    { 0u, &cxcore_System_Object___typeinfo, "task", CX_NULL },
+    { 0u, &cxcore_System_Exception___typeinfo, "exception", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_12[1];
+static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_12[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_13[] = {
-    { 0, &cxcore_System_Object___typeinfo, "source", CX_NULL },
-    { 0, &cxcore_System_Object___typeinfo, "destination", CX_NULL },
+    { 0u, &cxcore_System_Object___typeinfo, "task", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_13[2];
+static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_13[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_14[] = {
-    { 0, &cxcore_System_Object___typeinfo, "source", CX_NULL },
-    { 0, &cxcore_System_UInt___typeinfo, "version", CX_NULL },
+    { 0u, &cxcore_System_Object___typeinfo, "task", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_14[2];
+static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_14[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_15[] = {
-    { 0, &cxcore_System_Object___typeinfo, "source", CX_NULL },
-    { 0, &cxcore_System_UInt___typeinfo, "version", CX_NULL },
-    { 0, CX_NULL, "continuation", CX_NULL },
+    { 0u, &cxcore_System_Object___typeinfo, "source", CX_NULL },
+    { 0u, &cxcore_System_Object___typeinfo, "destination", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_15[3];
+static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_15[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_16[] = {
-    { 0, &cxcore_System_Object___typeinfo, "source", CX_NULL },
-    { 0, &cxcore_System_UInt___typeinfo, "version", CX_NULL },
+    { 0u, &cxcore_System_Object___typeinfo, "source", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "version", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_16[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_17[] = {
-    { 0, &cxcore_System_Object___typeinfo, "source", CX_NULL },
+    { 0u, &cxcore_System_Object___typeinfo, "source", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "version", CX_NULL },
+    { 0u, CX_NULL, "continuation", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_17[1];
+static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_17[3];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_18[] = {
-    { 0, &cxcore_System_Object___typeinfo, "source", CX_NULL },
-    { 0, &cxcore_System_Object___typeinfo, "item", CX_NULL },
+    { 0u, &cxcore_System_Object___typeinfo, "source", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "version", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_18[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_19[] = {
-    { 0, &cxcore_System_Object___typeinfo, "source", CX_NULL },
+    { 0u, &cxcore_System_Object___typeinfo, "source", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_19[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_20[] = {
+    { 0u, &cxcore_System_Object___typeinfo, "source", CX_NULL },
+    { 0u, &cxcore_System_Object___typeinfo, "item", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_20[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_21[] = {
+    { 0u, &cxcore_System_Object___typeinfo, "source", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_21[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_function cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[] = {
@@ -798,25 +835,27 @@ static const struct cx_reflection_function cxcore_System_Threading_Tasks_TaskRun
     { CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "WithDurable", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_1, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "RequireCancellationRegistrationAllowed", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "CaptureCancellationCallbackArena", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StoreCancellationCallback", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_4, 4 },
+    { CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StoreCancellationCallback", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_4, 5 },
     { CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvokeCancellationCallback", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_5, 2 },
     { CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ReleaseCancellationCallbackArena", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_6, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OnCompleted", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_7, 2 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ThrowIfAlreadyCompleted", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_8, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ScheduleContinuations", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_9, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "MarkFaultObserved", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_10, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetFault", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_11, 2 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetCanceled", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_12, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ForwardVoid", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_13, 2 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "ReusableSourceIsCompleted", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_14, 2 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "RegisterReusableSourceContinuation", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_15, 3 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ScheduleReusableSourceContinuation", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_16, 2 },
-    { CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Object___typeinfo, "GetReusableSourceNativeWaitState", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_17, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetReusableSourceNativeWaitState", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_18, 2 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Object___typeinfo, "GetVoidTask", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_19, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Exception___typeinfo, "GetFaultException", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_11, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetFault", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_12, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetCanceled", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_13, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ClearResult", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_14, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ForwardVoid", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_15, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "ReusableSourceIsCompleted", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_16, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "RegisterReusableSourceContinuation", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_17, 3 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ScheduleReusableSourceContinuation", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_18, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Object___typeinfo, "GetReusableSourceNativeWaitState", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_19, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetReusableSourceNativeWaitState", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_20, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Object___typeinfo, "GetVoidTask", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_21, 1 },
 };
 #else
-static struct cx_reflection_function cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[20];
+static struct cx_reflection_function cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[22];
 #endif
 static const struct cx_runtime_type_info cxcore_System_Threading_Tasks_TaskRuntime___runtime_type_info = {
     .interfaces = CX_NULL,
@@ -824,7 +863,7 @@ static const struct cx_runtime_type_info cxcore_System_Threading_Tasks_TaskRunti
     .fields = CX_NULL,
     .fieldCount = 0,
     .functions = (const struct cx_reflection_function*)cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions,
-    .functionCount = 20,
+    .functionCount = 22,
     .createInstance = CX_NULL,
     .invokers = (const cx_reflection_invoker*)cxcore_System_Threading_Tasks_TaskRuntime___reflection_invokers,
 };
@@ -836,7 +875,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_TaskRunti
     .Size = 0,
     .Name = &__name_System_Threading_Tasks_TaskRuntime,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_TaskRuntime___runtime_type_info,
     .GenericArity = 0,
 };
@@ -848,7 +887,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_TaskRunti
     .Size = 0,
     .Name = &__name_System_Threading_Tasks_TaskRuntime,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_TaskRuntime___runtime_type_info,
     .GenericArity = 0,
 };
@@ -861,40 +900,51 @@ static const cx_reflection_invoker cxcore_System_Threading_Tasks_TaskScheduler__
     CX_NULL,
     CX_NULL,
     CX_NULL,
+    CX_NULL,
+    CX_NULL,
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_0[] = {
-    { 0, CX_NULL, "continuation", CX_NULL },
+    { 0u, CX_NULL, "continuation", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_0[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_1[] = {
-    { 0, &cxcore_System_UInt___typeinfo, "milliseconds", CX_NULL },
-    { 0, CX_NULL, "continuation", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "milliseconds", CX_NULL },
+    { 0u, CX_NULL, "continuation", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_1[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_5[] = {
-    { 0, &cxcore_System_Object___typeinfo, "task", CX_NULL },
+static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_3[] = {
+    { 0u, CX_NULL, "continuation", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_5[1];
+static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_3[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_7[] = {
+    { 0u, &cxcore_System_Object___typeinfo, "task", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_7[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_function cxcore_System_Threading_Tasks_TaskScheduler___reflection_functions[] = {
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Post", cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_0, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "PostAfter", cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_1, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "CanRunContinuationsOnCurrentThread", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "PostFromThread", cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_3, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "RunOne", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_UInt___typeinfo, "Run", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Shutdown", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "RunUntil", cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_5, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "RunUntil", cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_7, 1 },
 };
 #else
-static struct cx_reflection_function cxcore_System_Threading_Tasks_TaskScheduler___reflection_functions[6];
+static struct cx_reflection_function cxcore_System_Threading_Tasks_TaskScheduler___reflection_functions[8];
 #endif
 static const struct cx_runtime_type_info cxcore_System_Threading_Tasks_TaskScheduler___runtime_type_info = {
     .interfaces = CX_NULL,
@@ -902,7 +952,7 @@ static const struct cx_runtime_type_info cxcore_System_Threading_Tasks_TaskSched
     .fields = CX_NULL,
     .fieldCount = 0,
     .functions = (const struct cx_reflection_function*)cxcore_System_Threading_Tasks_TaskScheduler___reflection_functions,
-    .functionCount = 6,
+    .functionCount = 8,
     .createInstance = CX_NULL,
     .invokers = (const cx_reflection_invoker*)cxcore_System_Threading_Tasks_TaskScheduler___reflection_invokers,
 };
@@ -914,7 +964,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_TaskSched
     .Size = 0,
     .Name = &__name_System_Threading_Tasks_TaskScheduler,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_TaskScheduler___runtime_type_info,
     .GenericArity = 0,
 };
@@ -926,7 +976,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_TaskSched
     .Size = 0,
     .Name = &__name_System_Threading_Tasks_TaskScheduler,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_TaskScheduler___runtime_type_info,
     .GenericArity = 0,
 };
@@ -943,15 +993,16 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_Tasks_ValueTask___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _task), CX_NULL, "_task", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_task) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _source), CX_NULL, "_source", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_source) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _version), &cxcore_System_UInt___typeinfo, "_version", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_version) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _hasSource), &cxcore_System_Bool___typeinfo, "_hasSource", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_hasSource) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _consumed), &cxcore_System_Bool___typeinfo, "_consumed", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_consumed) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _result), CX_NULL, "_result", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_result) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _task), CX_NULL, "_task", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_task), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _source), CX_NULL, "_source", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_source), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _version), &cxcore_System_UInt___typeinfo, "_version", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_version), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _hasSource), &cxcore_System_Bool___typeinfo, "_hasSource", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_hasSource), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _consumed), &cxcore_System_Bool___typeinfo, "_consumed", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_consumed), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _hasResult), &cxcore_System_Bool___typeinfo, "_hasResult", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_hasResult), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _result), CX_NULL, "_result", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_result), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
-static struct cx_reflection_field cxcore_System_Threading_Tasks_ValueTask___reflection_fields[6];
+static struct cx_reflection_field cxcore_System_Threading_Tasks_ValueTask___reflection_fields[7];
 #endif
 static const cx_reflection_invoker cxcore_System_Threading_Tasks_ValueTask___reflection_invokers[] = {
     CX_NULL,
@@ -965,29 +1016,29 @@ static const cx_reflection_invoker cxcore_System_Threading_Tasks_ValueTask___ref
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_ValueTask___reflection_params_2[] = {
-    { 0, CX_NULL, "continuation", CX_NULL },
+    { 0u, CX_NULL, "continuation", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_ValueTask___reflection_params_2[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_ValueTask___reflection_params_3[] = {
-    { 0, CX_NULL, "task", CX_NULL },
+    { 0u, CX_NULL, "task", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_ValueTask___reflection_params_3[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_ValueTask___reflection_params_4[] = {
-    { 0, CX_NULL, "source", CX_NULL },
-    { 0, CX_NULL, "version", CX_NULL },
+    { 0u, CX_NULL, "source", CX_NULL },
+    { 0u, CX_NULL, "version", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_ValueTask___reflection_params_4[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_ValueTask___reflection_params_5[] = {
-    { 0, CX_NULL, "result", CX_NULL },
+    { 0u, CX_NULL, "result", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_ValueTask___reflection_params_5[1];
@@ -1010,7 +1061,7 @@ static const struct cx_runtime_type_info cxcore_System_Threading_Tasks_ValueTask
     .interfaces = CX_NULL,
     .interfaceCount = 0,
     .fields = (const struct cx_reflection_field*)cxcore_System_Threading_Tasks_ValueTask___reflection_fields,
-    .fieldCount = 6,
+    .fieldCount = 7,
     .functions = (const struct cx_reflection_function*)cxcore_System_Threading_Tasks_ValueTask___reflection_functions,
     .functionCount = 8,
     .createInstance = CX_NULL,
@@ -1024,7 +1075,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_ValueTask
     .Size = sizeof(struct cxcore_System_Threading_Tasks_ValueTask),
     .Name = &__name_System_Threading_Tasks_ValueTask,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_ValueTask___runtime_type_info,
     .GenericArity = 1,
 };
@@ -1036,7 +1087,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_ValueTask
     .Size = sizeof(struct cxcore_System_Threading_Tasks_ValueTask),
     .Name = &__name_System_Threading_Tasks_ValueTask,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_ValueTask___runtime_type_info,
     .GenericArity = 1,
 };
@@ -1053,9 +1104,9 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTaskHandle, _task), &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "_task", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTaskHandle*)0)->_task) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTaskHandle, _hasTask), &cxcore_System_Bool___typeinfo, "_hasTask", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTaskHandle*)0)->_hasTask) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTaskHandle, _consumed), &cxcore_System_Bool___typeinfo, "_consumed", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTaskHandle*)0)->_consumed) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTaskHandle, _task), CX_NULL, "_task", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTaskHandle*)0)->_task), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTaskHandle, _hasTask), &cxcore_System_Bool___typeinfo, "_hasTask", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTaskHandle*)0)->_hasTask), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTaskHandle, _consumed), &cxcore_System_Bool___typeinfo, "_consumed", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTaskHandle*)0)->_consumed), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_fields[3];
@@ -1116,14 +1167,14 @@ static const cx_reflection_invoker cxcore_System_Threading_Tasks_ValueTaskHandle
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_params_2[] = {
-    { 0, CX_NULL, "continuation", CX_NULL },
+    { 0u, CX_NULL, "continuation", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_params_2[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_params_4[] = {
-    { 0, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "task", CX_NULL },
+    { 0u, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "task", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_params_4[1];
@@ -1142,6 +1193,7 @@ static struct cx_reflection_function cxcore_System_Threading_Tasks_ValueTaskHand
 #endif
 static cx_ptr cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_create_instance(void) {
     struct cxcore_System_Threading_Tasks_ValueTaskHandle __instance = { 0 };
+    cxcore_System_Threading_Tasks_ValueTaskHandle___constructor(&__instance);
     return cx_box_value(&__instance, (cx_uint)sizeof(__instance), &cxcore_System_Threading_Tasks_ValueTaskHandle___typeinfo);
 }
 static const struct cx_runtime_type_info cxcore_System_Threading_Tasks_ValueTaskHandle___runtime_type_info = {
@@ -1162,7 +1214,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_ValueTask
     .Size = sizeof(struct cxcore_System_Threading_Tasks_ValueTaskHandle),
     .Name = &__name_System_Threading_Tasks_ValueTaskHandle,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_ValueTaskHandle___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1174,7 +1226,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_ValueTask
     .Size = sizeof(struct cxcore_System_Threading_Tasks_ValueTaskHandle),
     .Name = &__name_System_Threading_Tasks_ValueTaskHandle,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_ValueTaskHandle___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1191,10 +1243,10 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_Tasks_VoidTask___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_VoidTask, _value), CX_NULL, "_value", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_VoidTask*)0)->_value) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_VoidTask, _isCompleted), &cxcore_System_Bool___typeinfo, "_isCompleted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_VoidTask*)0)->_isCompleted) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_VoidTask, _isFaulted), &cxcore_System_Bool___typeinfo, "_isFaulted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_VoidTask*)0)->_isFaulted) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_VoidTask, _exception), &cxcore_System_Exception___typeinfo, "_exception", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_VoidTask*)0)->_exception) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_VoidTask, _value), CX_NULL, "_value", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_VoidTask*)0)->_value), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_VoidTask, _isCompleted), &cxcore_System_Bool___typeinfo, "_isCompleted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_VoidTask*)0)->_isCompleted), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_VoidTask, _isFaulted), &cxcore_System_Bool___typeinfo, "_isFaulted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_VoidTask*)0)->_isFaulted), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_VoidTask, _exception), CX_NULL, "_exception", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_VoidTask*)0)->_exception), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Threading_Tasks_VoidTask___reflection_fields[4];
@@ -1244,23 +1296,23 @@ static const cx_reflection_invoker cxcore_System_Threading_Tasks_VoidTask___refl
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_VoidTask___reflection_params_0[] = {
-    { 0, &cxcore_System_Bool___typeinfo, "isFaulted", CX_NULL },
-    { 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "isFaulted", CX_NULL },
+    { 0u, &cxcore_System_Exception___typeinfo, "exception", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_VoidTask___reflection_params_0[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_VoidTask___reflection_params_2[] = {
-    { 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL },
+    { 0u, &cxcore_System_Exception___typeinfo, "exception", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_VoidTask___reflection_params_2[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_VoidTask___reflection_params_4[] = {
-    { 0, &cxcore_System_Bool___typeinfo, "isFaulted", CX_NULL },
-    { 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "isFaulted", CX_NULL },
+    { 0u, &cxcore_System_Exception___typeinfo, "exception", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_VoidTask___reflection_params_4[2];
@@ -1279,6 +1331,7 @@ static struct cx_reflection_function cxcore_System_Threading_Tasks_VoidTask___re
 #endif
 static cx_ptr cxcore_System_Threading_Tasks_VoidTask___reflection_create_instance(void) {
     struct cxcore_System_Threading_Tasks_VoidTask __instance = { 0 };
+    cxcore_System_Threading_Tasks_VoidTask___constructor(&__instance);
     return cx_box_value(&__instance, (cx_uint)sizeof(__instance), &cxcore_System_Threading_Tasks_VoidTask___typeinfo);
 }
 static const struct cx_runtime_type_info cxcore_System_Threading_Tasks_VoidTask___runtime_type_info = {
@@ -1299,7 +1352,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_VoidTask_
     .Size = sizeof(struct cxcore_System_Threading_Tasks_VoidTask),
     .Name = &__name_System_Threading_Tasks_VoidTask,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_VoidTask___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1311,7 +1364,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_VoidTask_
     .Size = sizeof(struct cxcore_System_Threading_Tasks_VoidTask),
     .Name = &__name_System_Threading_Tasks_VoidTask,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_VoidTask___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1328,7 +1381,7 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_Thread___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Thread, _state), CX_NULL, "_state", (cx_uint)sizeof(((struct cxcore_System_Threading_Thread*)0)->_state) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Thread, _state), CX_NULL, "_state", (cx_uint)sizeof(((struct cxcore_System_Threading_Thread*)0)->_state), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Threading_Thread___reflection_fields[1];
@@ -1345,14 +1398,14 @@ static const cx_reflection_invoker cxcore_System_Threading_Thread___reflection_i
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Thread___reflection_params_1[] = {
-    { 0, CX_NULL, "action", CX_NULL },
+    { 0u, CX_NULL, "action", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Thread___reflection_params_1[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Thread___reflection_params_3[] = {
-    { 0, &cxcore_System_Int___typeinfo, "milliseconds", CX_NULL },
+    { 0u, &cxcore_System_Int___typeinfo, "milliseconds", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Thread___reflection_params_3[1];
@@ -1373,6 +1426,7 @@ static struct cx_reflection_function cxcore_System_Threading_Thread___reflection
 #endif
 static cx_ptr cxcore_System_Threading_Thread___reflection_create_instance(void) {
     struct cxcore_System_Threading_Thread __instance = { 0 };
+    cxcore_System_Threading_Thread___constructor(&__instance);
     return cx_box_value(&__instance, (cx_uint)sizeof(__instance), &cxcore_System_Threading_Thread___typeinfo);
 }
 static const struct cx_runtime_type_info cxcore_System_Threading_Thread___runtime_type_info = {
@@ -1393,7 +1447,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Thread___typein
     .Size = sizeof(struct cxcore_System_Threading_Thread),
     .Name = &__name_System_Threading_Thread,
     .Namespace = &__namespace_System_Threading,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Thread___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1405,7 +1459,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Thread___typein
     .Size = sizeof(struct cxcore_System_Threading_Thread),
     .Name = &__name_System_Threading_Thread,
     .Namespace = &__namespace_System_Threading,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Thread___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1425,18 +1479,30 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _isCancellationRequested), &cxcore_System_Bool___typeinfo, "_isCancellationRequested", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_isCancellationRequested) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _callbacks), &cxcore_System_Collections_Array___typeinfo, "_callbacks", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_callbacks) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _callbackIds), &cxcore_System_Collections_Array___typeinfo, "_callbackIds", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_callbackIds) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _callbackArenas), &cxcore_System_Collections_Array___typeinfo, "_callbackArenas", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_callbackArenas) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _callbackCount), &cxcore_System_UInt___typeinfo, "_callbackCount", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_callbackCount) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _nextCallbackId), &cxcore_System_UInt___typeinfo, "_nextCallbackId", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_nextCallbackId) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _isCancellationRequested), &cxcore_System_Bool___typeinfo, "_isCancellationRequested", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_isCancellationRequested), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _callbacks), &cxcore_System_Collections_Array___typeinfo, "_callbacks", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_callbacks), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _callbackIds), &cxcore_System_Collections_Array___typeinfo, "_callbackIds", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_callbackIds), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _callbackArenas), &cxcore_System_Collections_Array___typeinfo, "_callbackArenas", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_callbackArenas), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _callbackCount), &cxcore_System_UInt___typeinfo, "_callbackCount", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_callbackCount), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _nextCallbackId), &cxcore_System_UInt___typeinfo, "_nextCallbackId", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_nextCallbackId), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_fields[6];
 #endif
-static cx_ptr cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
-static cx_ptr cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+static cx_ptr cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    (void)__arguments;
+    cxcore_System_Threading_Tasks_CancellationTokenSource_NoopCancellationCallback();
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
 {
     if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
     {
@@ -1446,8 +1512,8 @@ static cx_ptr cxcore_System_Threading_Tasks_CancellationTokenSource___reflection
     cxcore_System_Threading_Tasks_CancellationTokenSource_Unregister((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)__target, __cx_value_argument_0);
     return CX_NULL;
 }
-static cx_ptr cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
-static cx_ptr cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+static cx_ptr cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
 {
     if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
     {
@@ -1457,8 +1523,8 @@ static cx_ptr cxcore_System_Threading_Tasks_CancellationTokenSource___reflection
     cxcore_System_Threading_Tasks_CancellationTokenSource_Cancel((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)__target);
     return CX_NULL;
 }
-static cx_ptr cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
-static cx_ptr cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+static cx_ptr cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
 {
     if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
     {
@@ -1471,38 +1537,40 @@ static cx_ptr cxcore_System_Threading_Tasks_CancellationTokenSource___reflection
     return (cx_ptr)__instance;
 }
 static const cx_reflection_invoker cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invokers[] = {
+    cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_0,
     CX_NULL,
-    cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_1,
     cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_2,
     cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_3,
+    cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invoke_4,
     CX_NULL,
     CX_NULL,
 };
-#if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_params_0[] = {
-    { 0, CX_NULL, "callback", CX_NULL },
-};
-#else
-static struct cx_reflection_parameter cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_params_0[1];
-#endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_params_1[] = {
-    { 0, &cxcore_System_UInt___typeinfo, "registrationId", CX_NULL },
+    { 0u, CX_NULL, "callback", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_params_1[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_params_2[] = {
+    { 0u, &cxcore_System_UInt___typeinfo, "registrationId", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_params_2[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_function cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_functions[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_CancellationTokenRegistration___typeinfo, "Register", cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_params_0, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_INTERNAL, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Unregister", cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NoopCancellationCallback", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_CancellationTokenRegistration___typeinfo, "Register", cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_INTERNAL, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Unregister", cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_params_2, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Cancel", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "CancellationTokenSource", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCancellationRequested", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "Token", CX_NULL, 0 },
 };
 #else
-static struct cx_reflection_function cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_functions[6];
+static struct cx_reflection_function cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_functions[7];
 #endif
 static cx_ptr cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_create_instance(void) {
     struct cxcore_System_Threading_Tasks_CancellationTokenSource *__instance = (struct cxcore_System_Threading_Tasks_CancellationTokenSource*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_CancellationTokenSource));
@@ -1516,7 +1584,7 @@ static const struct cx_runtime_type_info cxcore_System_Threading_Tasks_Cancellat
     .fields = (const struct cx_reflection_field*)cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_fields,
     .fieldCount = 6,
     .functions = (const struct cx_reflection_function*)cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_functions,
-    .functionCount = 6,
+    .functionCount = 7,
     .createInstance = cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_create_instance,
     .invokers = (const cx_reflection_invoker*)cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_invokers,
 };
@@ -1528,7 +1596,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_Cancellat
     .Size = sizeof(struct cxcore_System_Threading_Tasks_CancellationTokenSource),
     .Name = &__name_System_Threading_Tasks_CancellationTokenSource,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_CancellationTokenSource___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1540,7 +1608,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_Cancellat
     .Size = sizeof(struct cxcore_System_Threading_Tasks_CancellationTokenSource),
     .Name = &__name_System_Threading_Tasks_CancellationTokenSource,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_CancellationTokenSource___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1560,9 +1628,9 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_FUNCTION_VALUE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState, _continuation), CX_NULL, "_continuation", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState*)0)->_continuation) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState, _schedulerItem), &cxcore_System_Object___typeinfo, "_schedulerItem", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState*)0)->_schedulerItem) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState, _logicalArena), CX_NULL, "_logicalArena", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState*)0)->_logicalArena) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_FUNCTION_VALUE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState, _continuation), CX_NULL, "_continuation", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState*)0)->_continuation), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState, _schedulerItem), &cxcore_System_Object___typeinfo, "_schedulerItem", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState*)0)->_schedulerItem), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState, _logicalArena), CX_NULL, "_logicalArena", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState*)0)->_logicalArena), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState___reflection_fields[3];
@@ -1603,7 +1671,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_ReusableV
     .Size = sizeof(struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState),
     .Name = &__name_System_Threading_Tasks_ReusableValueTaskContinuationState,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1615,7 +1683,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_ReusableV
     .Size = sizeof(struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState),
     .Name = &__name_System_Threading_Tasks_ReusableValueTaskContinuationState,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1635,21 +1703,22 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _version), &cxcore_System_UInt___typeinfo, "_version", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_version) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isCompleted), &cxcore_System_Bool___typeinfo, "_isCompleted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isCompleted) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isConsumed), &cxcore_System_Bool___typeinfo, "_isConsumed", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isConsumed) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isRetired), &cxcore_System_Bool___typeinfo, "_isRetired", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isRetired) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _pendingCallbacks), &cxcore_System_UInt___typeinfo, "_pendingCallbacks", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_pendingCallbacks) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _continuationRegistered), &cxcore_System_Bool___typeinfo, "_continuationRegistered", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_continuationRegistered) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _continuationState), &cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState___typeinfo, "_continuationState", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_continuationState) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _nativeWaitState), &cxcore_System_Object___typeinfo, "_nativeWaitState", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_nativeWaitState) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _result), CX_NULL, "_result", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_result) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _exception), &cxcore_System_Exception___typeinfo, "_exception", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_exception) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isFaulted), &cxcore_System_Bool___typeinfo, "_isFaulted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isFaulted) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isCanceled), &cxcore_System_Bool___typeinfo, "_isCanceled", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isCanceled) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _version), &cxcore_System_UInt___typeinfo, "_version", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_version), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isCompleted), &cxcore_System_Bool___typeinfo, "_isCompleted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isCompleted), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isConsumed), &cxcore_System_Bool___typeinfo, "_isConsumed", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isConsumed), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isRetired), &cxcore_System_Bool___typeinfo, "_isRetired", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isRetired), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _pendingCallbacks), &cxcore_System_UInt___typeinfo, "_pendingCallbacks", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_pendingCallbacks), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _continuationRegistered), &cxcore_System_Bool___typeinfo, "_continuationRegistered", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_continuationRegistered), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _continuationState), CX_NULL, "_continuationState", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_continuationState), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _nativeWaitState), CX_NULL, "_nativeWaitState", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_nativeWaitState), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _hasResult), &cxcore_System_Bool___typeinfo, "_hasResult", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_hasResult), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _result), CX_NULL, "_result", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_result), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _exception), CX_NULL, "_exception", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_exception), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isFaulted), &cxcore_System_Bool___typeinfo, "_isFaulted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isFaulted), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isCanceled), &cxcore_System_Bool___typeinfo, "_isCanceled", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isCanceled), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
-static struct cx_reflection_field cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[12];
+static struct cx_reflection_field cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[13];
 #endif
 static const cx_reflection_invoker cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_invokers[] = {
     CX_NULL,
@@ -1668,59 +1737,59 @@ static const cx_reflection_invoker cxcore_System_Threading_Tasks_ReusableValueTa
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_0[] = {
-    { 0, CX_NULL, "version", CX_NULL },
+    { 0u, CX_NULL, "version", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_0[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_1[] = {
-    { 0, CX_NULL, "version", CX_NULL },
+    { 0u, CX_NULL, "version", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_1[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_2[] = {
-    { 0, CX_NULL, "result", CX_NULL },
+    { 0u, CX_NULL, "result", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_2[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_3[] = {
-    { 0, CX_NULL, "version", CX_NULL },
-    { 0, CX_NULL, "result", CX_NULL },
+    { 0u, CX_NULL, "version", CX_NULL },
+    { 0u, CX_NULL, "result", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_3[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_4[] = {
-    { 0, CX_NULL, "exception", CX_NULL },
+    { 0u, CX_NULL, "exception", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_4[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_5[] = {
-    { 0, CX_NULL, "version", CX_NULL },
-    { 0, CX_NULL, "exception", CX_NULL },
+    { 0u, CX_NULL, "version", CX_NULL },
+    { 0u, CX_NULL, "exception", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_5[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_7[] = {
-    { 0, CX_NULL, "version", CX_NULL },
+    { 0u, CX_NULL, "version", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_7[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_8[] = {
-    { 0, CX_NULL, "version", CX_NULL },
-    { 0, CX_NULL, "continuation", CX_NULL },
+    { 0u, CX_NULL, "version", CX_NULL },
+    { 0u, CX_NULL, "continuation", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_8[2];
@@ -1748,7 +1817,7 @@ static const struct cx_runtime_type_info cxcore_System_Threading_Tasks_ReusableV
     .interfaces = CX_NULL,
     .interfaceCount = 0,
     .fields = (const struct cx_reflection_field*)cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields,
-    .fieldCount = 12,
+    .fieldCount = 13,
     .functions = (const struct cx_reflection_function*)cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_functions,
     .functionCount = 13,
     .createInstance = CX_NULL,
@@ -1762,7 +1831,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_ReusableV
     .Size = sizeof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource),
     .Name = &__name_System_Threading_Tasks_ReusableValueTaskSource,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_ReusableValueTaskSource___runtime_type_info,
     .GenericArity = 1,
 };
@@ -1774,7 +1843,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_ReusableV
     .Size = sizeof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource),
     .Name = &__name_System_Threading_Tasks_ReusableValueTaskSource,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_ReusableValueTaskSource___runtime_type_info,
     .GenericArity = 1,
 };
@@ -1794,12 +1863,12 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_Tasks_Task___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _isCompleted), &cxcore_System_Bool___typeinfo, "_isCompleted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_isCompleted) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _isFaulted), &cxcore_System_Bool___typeinfo, "_isFaulted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_isFaulted) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _isCanceled), &cxcore_System_Bool___typeinfo, "_isCanceled", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_isCanceled) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _exception), &cxcore_System_Exception___typeinfo, "_exception", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_exception) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _continuations), CX_NULL, "_continuations", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_continuations) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _result), CX_NULL, "_result", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_result) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _isCompleted), &cxcore_System_Bool___typeinfo, "_isCompleted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_isCompleted), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _isFaulted), &cxcore_System_Bool___typeinfo, "_isFaulted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_isFaulted), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _isCanceled), &cxcore_System_Bool___typeinfo, "_isCanceled", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_isCanceled), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _exceptionOrContinuations), CX_NULL, "_exceptionOrContinuations", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_exceptionOrContinuations), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _hasResult), &cxcore_System_Bool___typeinfo, "_hasResult", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_hasResult), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _result), CX_NULL, "_result", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_result), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Threading_Tasks_Task___reflection_fields[6];
@@ -1816,38 +1885,39 @@ static const cx_reflection_invoker cxcore_System_Threading_Tasks_Task___reflecti
     CX_NULL,
     CX_NULL,
     CX_NULL,
+    CX_NULL,
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_Task___reflection_params_1[] = {
-    { 0, CX_NULL, "result", CX_NULL },
+    { 0u, CX_NULL, "result", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_Task___reflection_params_1[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_Task___reflection_params_3[] = {
-    { 0, CX_NULL, "result", CX_NULL },
+    { 0u, CX_NULL, "result", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_Task___reflection_params_3[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_Task___reflection_params_4[] = {
-    { 0, CX_NULL, "result", CX_NULL },
+    { 0u, CX_NULL, "result", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_Task___reflection_params_4[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_Task___reflection_params_6[] = {
-    { 0, CX_NULL, "exception", CX_NULL },
+    { 0u, CX_NULL, "exception", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_Task___reflection_params_6[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_Task___reflection_params_8[] = {
-    { 0, CX_NULL, "continuation", CX_NULL },
+    { 0u, CX_NULL, "continuation", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_Task___reflection_params_8[1];
@@ -1865,9 +1935,10 @@ static const struct cx_reflection_function cxcore_System_Threading_Tasks_Task___
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "OnCompleted", cxcore_System_Threading_Tasks_Task___reflection_params_8, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "IsCompleted", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "IsCanceled", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "IsFaulted", CX_NULL, 0 },
 };
 #else
-static struct cx_reflection_function cxcore_System_Threading_Tasks_Task___reflection_functions[11];
+static struct cx_reflection_function cxcore_System_Threading_Tasks_Task___reflection_functions[12];
 #endif
 static const struct cx_runtime_type_info cxcore_System_Threading_Tasks_Task___runtime_type_info = {
     .interfaces = CX_NULL,
@@ -1875,7 +1946,7 @@ static const struct cx_runtime_type_info cxcore_System_Threading_Tasks_Task___ru
     .fields = (const struct cx_reflection_field*)cxcore_System_Threading_Tasks_Task___reflection_fields,
     .fieldCount = 6,
     .functions = (const struct cx_reflection_function*)cxcore_System_Threading_Tasks_Task___reflection_functions,
-    .functionCount = 11,
+    .functionCount = 12,
     .createInstance = CX_NULL,
     .invokers = (const cx_reflection_invoker*)cxcore_System_Threading_Tasks_Task___reflection_invokers,
 };
@@ -1887,7 +1958,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_Task___ty
     .Size = sizeof(struct cxcore_System_Threading_Tasks_Task),
     .Name = &__name_System_Threading_Tasks_Task,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_Task___runtime_type_info,
     .GenericArity = 1,
 };
@@ -1899,7 +1970,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_Task___ty
     .Size = sizeof(struct cxcore_System_Threading_Tasks_Task),
     .Name = &__name_System_Threading_Tasks_Task,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_Task___runtime_type_info,
     .GenericArity = 1,
 };
@@ -1919,7 +1990,7 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid, _task), &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "_task", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid*)0)->_task) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid, _task), &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "_task", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid*)0)->_task), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___reflection_fields[1];
@@ -1978,7 +2049,7 @@ static const cx_reflection_invoker cxcore_System_Threading_Tasks_TaskCompletionS
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___reflection_params_1[] = {
-    { 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL },
+    { 0u, &cxcore_System_Exception___typeinfo, "exception", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___reflection_params_1[1];
@@ -2018,7 +2089,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_TaskCompl
     .Size = sizeof(struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid),
     .Name = &__name_System_Threading_Tasks_TaskCompletionSourceVoid,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___runtime_type_info,
     .GenericArity = 0,
 };
@@ -2030,7 +2101,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_TaskCompl
     .Size = sizeof(struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid),
     .Name = &__name_System_Threading_Tasks_TaskCompletionSourceVoid,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___runtime_type_info,
     .GenericArity = 0,
 };
@@ -2050,7 +2121,7 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_Tasks_TaskHandle___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandle, _state), &cxcore_System_Threading_Tasks_TaskState___typeinfo, "_state", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandle*)0)->_state) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandle, _state), &cxcore_System_Threading_Tasks_TaskState___typeinfo, "_state", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandle*)0)->_state), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Threading_Tasks_TaskHandle___reflection_fields[1];
@@ -2122,6 +2193,16 @@ static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_5(cx_
 static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_6(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
 static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_6(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
 {
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    return (cx_ptr)cxcore_System_Threading_Tasks_TaskHandle_WhenAll__3((struct cxcore_System_Collections_Array*)__arguments[0]);
+}
+static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_7(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_7(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
     if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
     {
         return CX_NULL;
@@ -2130,8 +2211,8 @@ static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_6(cx_
     cxcore_System_Threading_Tasks_TaskHandle_SetResult((struct cxcore_System_Threading_Tasks_TaskHandle*)__target);
     return CX_NULL;
 }
-static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_7(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
-static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_7(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_8(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_8(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
 {
     if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
     {
@@ -2140,8 +2221,8 @@ static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_7(cx_
     cxcore_System_Threading_Tasks_TaskHandle_SetFault((struct cxcore_System_Threading_Tasks_TaskHandle*)__target, (struct cxcore_System_Exception*)__arguments[0]);
     return CX_NULL;
 }
-static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_8(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
-static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_8(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_9(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_9(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
 {
     if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
     {
@@ -2151,8 +2232,8 @@ static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_8(cx_
     cxcore_System_Threading_Tasks_TaskHandle_SetCanceled((struct cxcore_System_Threading_Tasks_TaskHandle*)__target);
     return CX_NULL;
 }
-static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_10(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
-static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_10(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_11(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_11(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
 {
     if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
     {
@@ -2174,69 +2255,78 @@ static const cx_reflection_invoker cxcore_System_Threading_Tasks_TaskHandle___re
     cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_6,
     cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_7,
     cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_8,
+    cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_9,
     CX_NULL,
-    cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_10,
+    cxcore_System_Threading_Tasks_TaskHandle___reflection_invoke_11,
+    CX_NULL,
     CX_NULL,
     CX_NULL,
     CX_NULL,
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_1[] = {
-    { 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL },
+    { 0u, &cxcore_System_Exception___typeinfo, "exception", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_1[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_2[] = {
-    { 0, &cxcore_System_UInt___typeinfo, "milliseconds", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "milliseconds", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_2[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_3[] = {
-    { 0, &cxcore_System_UInt___typeinfo, "milliseconds", CX_NULL },
-    { 0, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "milliseconds", CX_NULL },
+    { 0u, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_3[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_4[] = {
-    { 0, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "first", CX_NULL },
-    { 0, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "second", CX_NULL },
+    { 0u, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "first", CX_NULL },
+    { 0u, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "second", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_4[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_5[] = {
-    { 0, &cxcore_System_Collections_Array___typeinfo, "children", CX_NULL },
+    { 0u, &cxcore_System_Collections_Array___typeinfo, "children", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_5[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_7[] = {
-    { 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL },
+static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_6[] = {
+    { 0u, &cxcore_System_Collections_Array___typeinfo, "children", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_7[1];
+static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_6[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_9[] = {
-    { 0, CX_NULL, "continuation", CX_NULL },
+static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_8[] = {
+    { 0u, &cxcore_System_Exception___typeinfo, "exception", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_9[1];
+static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_8[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_11[] = {
-    { 0, &cxcore_System_Bool___typeinfo, "completed", CX_NULL },
+static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_10[] = {
+    { 0u, CX_NULL, "continuation", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_11[1];
+static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_10[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_12[] = {
+    { 0u, &cxcore_System_Bool___typeinfo, "completed", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandle___reflection_params_12[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_function cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[] = {
@@ -2246,17 +2336,19 @@ static const struct cx_reflection_function cxcore_System_Threading_Tasks_TaskHan
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "Delay", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_3, 2 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "WhenAll", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_4, 2 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "WhenAll", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_5, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "WhenAll", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_6, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetResult", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetFault", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_7, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetFault", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_8, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetCanceled", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OnCompleted", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_9, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OnCompleted", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_10, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TaskHandle", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TaskHandle", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_11, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TaskHandle", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_12, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCompleted", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCanceled", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsFaulted", CX_NULL, 0 },
 };
 #else
-static struct cx_reflection_function cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[14];
+static struct cx_reflection_function cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[16];
 #endif
 static cx_ptr cxcore_System_Threading_Tasks_TaskHandle___reflection_create_instance(void) {
     struct cxcore_System_Threading_Tasks_TaskHandle *__instance = (struct cxcore_System_Threading_Tasks_TaskHandle*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle));
@@ -2270,7 +2362,7 @@ static const struct cx_runtime_type_info cxcore_System_Threading_Tasks_TaskHandl
     .fields = (const struct cx_reflection_field*)cxcore_System_Threading_Tasks_TaskHandle___reflection_fields,
     .fieldCount = 1,
     .functions = (const struct cx_reflection_function*)cxcore_System_Threading_Tasks_TaskHandle___reflection_functions,
-    .functionCount = 14,
+    .functionCount = 16,
     .createInstance = cxcore_System_Threading_Tasks_TaskHandle___reflection_create_instance,
     .invokers = (const cx_reflection_invoker*)cxcore_System_Threading_Tasks_TaskHandle___reflection_invokers,
 };
@@ -2282,7 +2374,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_TaskHandl
     .Size = sizeof(struct cxcore_System_Threading_Tasks_TaskHandle),
     .Name = &__name_System_Threading_Tasks_TaskHandle,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_TaskHandle___runtime_type_info,
     .GenericArity = 0,
 };
@@ -2294,7 +2386,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_TaskHandl
     .Size = sizeof(struct cxcore_System_Threading_Tasks_TaskHandle),
     .Name = &__name_System_Threading_Tasks_TaskHandle,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_TaskHandle___runtime_type_info,
     .GenericArity = 0,
 };
@@ -2314,11 +2406,11 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _children), &cxcore_System_Collections_Array___typeinfo, "_children", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_children) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _completion), &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "_completion", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_completion) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _remaining), &cxcore_System_UInt___typeinfo, "_remaining", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_remaining) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _firstException), &cxcore_System_Exception___typeinfo, "_firstException", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_firstException) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _wasCanceled), &cxcore_System_Bool___typeinfo, "_wasCanceled", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_wasCanceled) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _children), &cxcore_System_Collections_Array___typeinfo, "_children", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_children), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _completion), &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "_completion", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_completion), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _remaining), &cxcore_System_UInt___typeinfo, "_remaining", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_remaining), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _firstException), CX_NULL, "_firstException", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_firstException), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _wasCanceled), &cxcore_System_Bool___typeinfo, "_wasCanceled", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_wasCanceled), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_fields[5];
@@ -2377,21 +2469,21 @@ static const cx_reflection_invoker cxcore_System_Threading_Tasks_TaskHandleWhenA
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_params_0[] = {
-    { 0, &cxcore_System_Collections_Array___typeinfo, "children", CX_NULL },
+    { 0u, &cxcore_System_Collections_Array___typeinfo, "children", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_params_0[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_params_2[] = {
-    { 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "index", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_params_2[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_params_3[] = {
-    { 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "index", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_params_3[1];
@@ -2425,7 +2517,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_TaskHandl
     .Size = sizeof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState),
     .Name = &__name_System_Threading_Tasks_TaskHandleWhenAllState,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_TaskHandleWhenAllState___runtime_type_info,
     .GenericArity = 0,
 };
@@ -2437,7 +2529,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_TaskHandl
     .Size = sizeof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState),
     .Name = &__name_System_Threading_Tasks_TaskHandleWhenAllState,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_TaskHandleWhenAllState___runtime_type_info,
     .GenericArity = 0,
 };
@@ -2457,12 +2549,12 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_Tasks_TaskState___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _value), &cxcore_System_Object___typeinfo, "_value", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_value) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _isCompleted), &cxcore_System_Bool___typeinfo, "_isCompleted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_isCompleted) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _isFaulted), &cxcore_System_Bool___typeinfo, "_isFaulted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_isFaulted) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _isCanceled), &cxcore_System_Bool___typeinfo, "_isCanceled", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_isCanceled) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _exception), &cxcore_System_Exception___typeinfo, "_exception", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_exception) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _continuations), CX_NULL, "_continuations", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_continuations) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _value), CX_NULL, "_value", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_value), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _isCompleted), &cxcore_System_Bool___typeinfo, "_isCompleted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_isCompleted), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _isFaulted), &cxcore_System_Bool___typeinfo, "_isFaulted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_isFaulted), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _isCanceled), &cxcore_System_Bool___typeinfo, "_isCanceled", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_isCanceled), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _exception), CX_NULL, "_exception", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_exception), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _continuations), CX_NULL, "_continuations", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_continuations), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Threading_Tasks_TaskState___reflection_fields[6];
@@ -2474,7 +2566,8 @@ static cx_ptr cxcore_System_Threading_Tasks_TaskState___reflection_invoke_6(cx_p
     {
         return CX_NULL;
     }
-    cxcore_System_Threading_Tasks_TaskState_SetResult((struct cxcore_System_Threading_Tasks_TaskState*)__target, (struct cxcore_System_Object*)__arguments[0]);
+    struct cxcore_System_Nullable __cx_nullable_argument_0 = { ._hasValue = (__arguments[0] != CX_NULL), ._obj = __arguments[0] };
+    cxcore_System_Threading_Tasks_TaskState_SetResult((struct cxcore_System_Threading_Tasks_TaskState*)__target, __cx_nullable_argument_0);
     return CX_NULL;
 }
 static cx_ptr cxcore_System_Threading_Tasks_TaskState___reflection_invoke_8(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
@@ -2520,42 +2613,42 @@ static const cx_reflection_invoker cxcore_System_Threading_Tasks_TaskState___ref
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskState___reflection_params_0[] = {
-    { 0, &cxcore_System_Threading_Tasks_TaskState___typeinfo, "state", CX_NULL },
+    { 0u, &cxcore_System_Threading_Tasks_TaskState___typeinfo, "state", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskState___reflection_params_0[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskState___reflection_params_2[] = {
-    { 0, &cxcore_System_Bool___typeinfo, "isCompleted", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "isCompleted", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskState___reflection_params_2[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskState___reflection_params_3[] = {
-    { 0, &cxcore_System_Bool___typeinfo, "isCompleted", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "isCompleted", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskState___reflection_params_3[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskState___reflection_params_4[] = {
-    { 0, CX_NULL, "continuation", CX_NULL },
+    { 0u, CX_NULL, "continuation", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskState___reflection_params_4[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskState___reflection_params_6[] = {
-    { 0, &cxcore_System_Object___typeinfo, "value", CX_NULL },
+    { CX_REFLECTION_PARAMETER_NULLABLE_REFERENCE, &cxcore_System_Object___typeinfo, "value", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskState___reflection_params_6[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskState___reflection_params_7[] = {
-    { 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL },
+    { 0u, &cxcore_System_Exception___typeinfo, "exception", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_TaskState___reflection_params_7[1];
@@ -2573,10 +2666,10 @@ static const struct cx_reflection_function cxcore_System_Threading_Tasks_TaskSta
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetCanceled", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TaskState", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCompleted", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Object___typeinfo, "Value", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "Value", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsFaulted", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCanceled", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Exception___typeinfo, "Exception", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "Exception", CX_NULL, 0 },
 };
 #else
 static struct cx_reflection_function cxcore_System_Threading_Tasks_TaskState___reflection_functions[15];
@@ -2605,7 +2698,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_TaskState
     .Size = sizeof(struct cxcore_System_Threading_Tasks_TaskState),
     .Name = &__name_System_Threading_Tasks_TaskState,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_TaskState___runtime_type_info,
     .GenericArity = 0,
 };
@@ -2617,7 +2710,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_TaskState
     .Size = sizeof(struct cxcore_System_Threading_Tasks_TaskState),
     .Name = &__name_System_Threading_Tasks_TaskState,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_TaskState___runtime_type_info,
     .GenericArity = 0,
 };
@@ -2637,7 +2730,7 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Threading_Tasks_OperationCanceledException___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_OperationCanceledException, _cancellationToken), &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "_cancellationToken", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_OperationCanceledException*)0)->_cancellationToken) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_OperationCanceledException, _cancellationToken), &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "_cancellationToken", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_OperationCanceledException*)0)->_cancellationToken), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Threading_Tasks_OperationCanceledException___reflection_fields[1];
@@ -2677,7 +2770,8 @@ static cx_ptr cxcore_System_Threading_Tasks_OperationCanceledException___reflect
     }
     if (__target != CX_NULL) return CX_NULL;
     struct cxcore_System_Threading_Tasks_OperationCanceledException *__instance = (struct cxcore_System_Threading_Tasks_OperationCanceledException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_OperationCanceledException));
-    cxcore_System_Threading_Tasks_OperationCanceledException___constructor__3(__instance, (const struct cxcore_System_String*)__arguments[0]);
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_Threading_Tasks_OperationCanceledException___constructor__3(__instance, __cx_value_argument_0);
     return (cx_ptr)__instance;
 }
 static cx_ptr cxcore_System_Threading_Tasks_OperationCanceledException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
@@ -2689,7 +2783,9 @@ static cx_ptr cxcore_System_Threading_Tasks_OperationCanceledException___reflect
     }
     if (__target != CX_NULL) return CX_NULL;
     struct cxcore_System_Threading_Tasks_OperationCanceledException *__instance = (struct cxcore_System_Threading_Tasks_OperationCanceledException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_OperationCanceledException));
-    cxcore_System_Threading_Tasks_OperationCanceledException___constructor__4(__instance, (const struct cxcore_System_String*)__arguments[0], (const struct cxcore_System_Exception*)__arguments[1]);
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_Threading_Tasks_OperationCanceledException___constructor__4(__instance, __cx_value_argument_0, __cx_value_argument_1);
     return (cx_ptr)__instance;
 }
 static cx_ptr cxcore_System_Threading_Tasks_OperationCanceledException___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
@@ -2701,8 +2797,9 @@ static cx_ptr cxcore_System_Threading_Tasks_OperationCanceledException___reflect
     }
     if (__target != CX_NULL) return CX_NULL;
     struct cxcore_System_Threading_Tasks_OperationCanceledException *__instance = (struct cxcore_System_Threading_Tasks_OperationCanceledException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_OperationCanceledException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
     const struct cxcore_System_Threading_Tasks_CancellationToken __cx_value_argument_1 = *((const struct cxcore_System_Threading_Tasks_CancellationToken*)cx_unbox_value(__arguments[1], &cxcore_System_Threading_Tasks_CancellationToken___typeinfo));
-    cxcore_System_Threading_Tasks_OperationCanceledException___constructor__5(__instance, (const struct cxcore_System_String*)__arguments[0], __cx_value_argument_1);
+    cxcore_System_Threading_Tasks_OperationCanceledException___constructor__5(__instance, __cx_value_argument_0, __cx_value_argument_1);
     return (cx_ptr)__instance;
 }
 static cx_ptr cxcore_System_Threading_Tasks_OperationCanceledException___reflection_invoke_5(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
@@ -2714,8 +2811,10 @@ static cx_ptr cxcore_System_Threading_Tasks_OperationCanceledException___reflect
     }
     if (__target != CX_NULL) return CX_NULL;
     struct cxcore_System_Threading_Tasks_OperationCanceledException *__instance = (struct cxcore_System_Threading_Tasks_OperationCanceledException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_OperationCanceledException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
     const struct cxcore_System_Threading_Tasks_CancellationToken __cx_value_argument_2 = *((const struct cxcore_System_Threading_Tasks_CancellationToken*)cx_unbox_value(__arguments[2], &cxcore_System_Threading_Tasks_CancellationToken___typeinfo));
-    cxcore_System_Threading_Tasks_OperationCanceledException___constructor__6(__instance, (const struct cxcore_System_String*)__arguments[0], (const struct cxcore_System_Exception*)__arguments[1], __cx_value_argument_2);
+    cxcore_System_Threading_Tasks_OperationCanceledException___constructor__6(__instance, __cx_value_argument_0, __cx_value_argument_1, __cx_value_argument_2);
     return (cx_ptr)__instance;
 }
 static cx_ptr cxcore_System_Threading_Tasks_OperationCanceledException___reflection_invoke_6(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
@@ -2743,47 +2842,47 @@ static const cx_reflection_invoker cxcore_System_Threading_Tasks_OperationCancel
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_1[] = {
-    { 0, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL },
+    { 0u, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_1[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_2[] = {
-    { 0, &cxcore_System_String___typeinfo, "message", CX_NULL },
+    { 0u, CX_NULL, "message", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_2[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_3[] = {
-    { 0, &cxcore_System_String___typeinfo, "message", CX_NULL },
-    { 0, &cxcore_System_Exception___typeinfo, "innerException", CX_NULL },
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_3[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_4[] = {
-    { 0, &cxcore_System_String___typeinfo, "message", CX_NULL },
-    { 0, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL },
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_4[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_5[] = {
-    { 0, &cxcore_System_String___typeinfo, "message", CX_NULL },
-    { 0, &cxcore_System_Exception___typeinfo, "innerException", CX_NULL },
-    { 0, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL },
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+    { 0u, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_5[3];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_6[] = {
-    { 0, &cxcore_System_Bool___typeinfo, "isCanceled", CX_NULL },
-    { 0, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "isCanceled", CX_NULL },
+    { 0u, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_6[2];
@@ -2826,7 +2925,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_Operation
     .Size = sizeof(struct cxcore_System_Threading_Tasks_OperationCanceledException),
     .Name = &__name_System_Threading_Tasks_OperationCanceledException,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = &cxcore_System_Exception___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Exception___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_OperationCanceledException___runtime_type_info,
     .GenericArity = 0,
 };
@@ -2838,11 +2937,144 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Threading_Tasks_Operation
     .Size = sizeof(struct cxcore_System_Threading_Tasks_OperationCanceledException),
     .Name = &__name_System_Threading_Tasks_OperationCanceledException,
     .Namespace = &__namespace_System_Threading_Tasks,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Threading_Tasks_OperationCanceledException___runtime_type_info,
     .GenericArity = 0,
 };
 #endif
+
+static struct cxcore_System_Collections_Array* __cx_array_create_4(cx_uint length, CX_FN_06E791FCC8D39321 initializer)
+{
+    struct cxcore_System_Collections_Array* values = cx_array_with_type(cx_array_new((cx_uint)(length), (cx_uint)sizeof(cxcore_System_Threading_Tasks_CancellationCallback)), "cx_generic_79019360533cdbee41395db26a0a9e6479924b7eb2b0d90451ddfe21b175c74e");
+    for (cx_uint index = 0; index < length; ++index)
+    {
+        cxcore_System_Threading_Tasks_CancellationCallback *__cx_slot = (cxcore_System_Threading_Tasks_CancellationCallback*)cx_array_at((cx_ptr)values, index, (cx_uint)sizeof(cxcore_System_Threading_Tasks_CancellationCallback));
+        __cx_delegate_store_CX_FN_136FFEE706DF35B2(&((*__cx_slot)), __cx_delegate_invoke_CX_FN_06E791FCC8D39321(initializer, index));
+    }
+    return values;
+}
+
+static struct cxcore_System_Collections_Array* __cx_array_create_8(cx_uint length, CX_FN_16A524A33D079FA6 initializer)
+{
+    struct cxcore_System_Collections_Array* values = cx_array_with_type(cx_array_new((cx_uint)(length), (cx_uint)sizeof(cx_uint)), "cx_generic_d41e0cce6e36f4ef45edb011c9c977063d015f98401029cb83b9b170d8a5d3ab");
+    for (cx_uint index = 0; index < length; ++index)
+    {
+        cx_uint *__cx_slot = (cx_uint*)cx_array_at((cx_ptr)values, index, (cx_uint)sizeof(cx_uint));
+        (*__cx_slot) = __cx_delegate_invoke_CX_FN_16A524A33D079FA6(initializer, index);
+    }
+    return values;
+}
+
+static struct cxcore_System_Collections_Array* __cx_array_create_12(cx_uint length, CX_FN_179BE1751F4F3CB3 initializer)
+{
+    struct cxcore_System_Collections_Array* values = cx_array_with_type(cx_array_new((cx_uint)(length), (cx_uint)sizeof(cx_ptr)), "cx_generic_75df35d3457f6a80c2eb3c633abe31755e4365e423bcc12a00638931191b1315");
+    for (cx_uint index = 0; index < length; ++index)
+    {
+        cx_ptr *__cx_slot = (cx_ptr*)cx_array_at((cx_ptr)values, index, (cx_uint)sizeof(cx_ptr));
+        ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&((*__cx_slot)), (cx_ptr)(__cx_delegate_invoke_CX_FN_179BE1751F4F3CB3(initializer, index))));
+    }
+    return values;
+}
+
+static struct cxcore_System_Collections_Array* __cx_array_create_16(cx_uint length, CX_FN_06E791FCC8D39321 initializer)
+{
+    struct cxcore_System_Collections_Array* values = cx_array_with_type(cx_array_new((cx_uint)(length), (cx_uint)sizeof(cxcore_System_Threading_Tasks_CancellationCallback)), "cx_generic_79019360533cdbee41395db26a0a9e6479924b7eb2b0d90451ddfe21b175c74e");
+    for (cx_uint index = 0; index < length; ++index)
+    {
+        cxcore_System_Threading_Tasks_CancellationCallback *__cx_slot = (cxcore_System_Threading_Tasks_CancellationCallback*)cx_array_at((cx_ptr)values, index, (cx_uint)sizeof(cxcore_System_Threading_Tasks_CancellationCallback));
+        __cx_delegate_store_CX_FN_136FFEE706DF35B2(&((*__cx_slot)), __cx_delegate_invoke_CX_FN_06E791FCC8D39321(initializer, index));
+    }
+    return values;
+}
+
+static struct cxcore_System_Collections_Array* __cx_array_create_20(cx_uint length, CX_FN_16A524A33D079FA6 initializer)
+{
+    struct cxcore_System_Collections_Array* values = cx_array_with_type(cx_array_new((cx_uint)(length), (cx_uint)sizeof(cx_uint)), "cx_generic_d41e0cce6e36f4ef45edb011c9c977063d015f98401029cb83b9b170d8a5d3ab");
+    for (cx_uint index = 0; index < length; ++index)
+    {
+        cx_uint *__cx_slot = (cx_uint*)cx_array_at((cx_ptr)values, index, (cx_uint)sizeof(cx_uint));
+        (*__cx_slot) = __cx_delegate_invoke_CX_FN_16A524A33D079FA6(initializer, index);
+    }
+    return values;
+}
+
+static struct cxcore_System_Collections_Array* __cx_array_create_24(cx_uint length, CX_FN_179BE1751F4F3CB3 initializer)
+{
+    struct cxcore_System_Collections_Array* values = cx_array_with_type(cx_array_new((cx_uint)(length), (cx_uint)sizeof(cx_ptr)), "cx_generic_75df35d3457f6a80c2eb3c633abe31755e4365e423bcc12a00638931191b1315");
+    for (cx_uint index = 0; index < length; ++index)
+    {
+        cx_ptr *__cx_slot = (cx_ptr*)cx_array_at((cx_ptr)values, index, (cx_uint)sizeof(cx_ptr));
+        ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&((*__cx_slot)), (cx_ptr)(__cx_delegate_invoke_CX_FN_179BE1751F4F3CB3(initializer, index))));
+    }
+    return values;
+}
+
+static struct cxcore_System_Collections_Array* __cx_array_create_29(cx_uint length, CX_FN_06E791FCC8D39321 initializer)
+{
+    struct cxcore_System_Collections_Array* values = cx_array_with_type(cx_array_new((cx_uint)(length), (cx_uint)sizeof(cxcore_System_Threading_Tasks_CancellationCallback)), "cx_generic_79019360533cdbee41395db26a0a9e6479924b7eb2b0d90451ddfe21b175c74e");
+    for (cx_uint index = 0; index < length; ++index)
+    {
+        cxcore_System_Threading_Tasks_CancellationCallback *__cx_slot = (cxcore_System_Threading_Tasks_CancellationCallback*)cx_array_at((cx_ptr)values, index, (cx_uint)sizeof(cxcore_System_Threading_Tasks_CancellationCallback));
+        __cx_delegate_store_CX_FN_136FFEE706DF35B2(&((*__cx_slot)), __cx_delegate_invoke_CX_FN_06E791FCC8D39321(initializer, index));
+    }
+    return values;
+}
+
+static struct cxcore_System_Collections_Array* __cx_array_create_33(cx_uint length, CX_FN_16A524A33D079FA6 initializer)
+{
+    struct cxcore_System_Collections_Array* values = cx_array_with_type(cx_array_new((cx_uint)(length), (cx_uint)sizeof(cx_uint)), "cx_generic_d41e0cce6e36f4ef45edb011c9c977063d015f98401029cb83b9b170d8a5d3ab");
+    for (cx_uint index = 0; index < length; ++index)
+    {
+        cx_uint *__cx_slot = (cx_uint*)cx_array_at((cx_ptr)values, index, (cx_uint)sizeof(cx_uint));
+        (*__cx_slot) = __cx_delegate_invoke_CX_FN_16A524A33D079FA6(initializer, index);
+    }
+    return values;
+}
+
+static struct cxcore_System_Collections_Array* __cx_array_create_37(cx_uint length, CX_FN_179BE1751F4F3CB3 initializer)
+{
+    struct cxcore_System_Collections_Array* values = cx_array_with_type(cx_array_new((cx_uint)(length), (cx_uint)sizeof(cx_ptr)), "cx_generic_75df35d3457f6a80c2eb3c633abe31755e4365e423bcc12a00638931191b1315");
+    for (cx_uint index = 0; index < length; ++index)
+    {
+        cx_ptr *__cx_slot = (cx_ptr*)cx_array_at((cx_ptr)values, index, (cx_uint)sizeof(cx_ptr));
+        ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&((*__cx_slot)), (cx_ptr)(__cx_delegate_invoke_CX_FN_179BE1751F4F3CB3(initializer, index))));
+    }
+    return values;
+}
+
+static struct cxcore_System_Collections_Array* __cx_array_create_46(cx_uint length, CX_FN_625ECEEF1946654C initializer)
+{
+    struct cxcore_System_Collections_Array* values = cx_array_with_type(cx_array_new((cx_uint)(length), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*)), "cx_generic_a4ee102a8b4fc412f30bd855347cab3d0d639754d052b9c5a004cf4f3c875b76");
+    for (cx_uint index = 0; index < length; ++index)
+    {
+        struct cxcore_System_Threading_Tasks_TaskHandle* *__cx_slot = (struct cxcore_System_Threading_Tasks_TaskHandle**)cx_array_at((cx_ptr)values, index, (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*));
+        ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&((*__cx_slot)), (cx_ptr)(__cx_delegate_invoke_CX_FN_625ECEEF1946654C(initializer, index))));
+    }
+    return values;
+}
+
+static struct cxcore_System_Collections_Array* __cx_array_create_50(cx_uint length, CX_FN_625ECEEF1946654C initializer)
+{
+    struct cxcore_System_Collections_Array* values = cx_array_with_type(cx_array_new((cx_uint)(length), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*)), "cx_generic_a4ee102a8b4fc412f30bd855347cab3d0d639754d052b9c5a004cf4f3c875b76");
+    for (cx_uint index = 0; index < length; ++index)
+    {
+        struct cxcore_System_Threading_Tasks_TaskHandle* *__cx_slot = (struct cxcore_System_Threading_Tasks_TaskHandle**)cx_array_at((cx_ptr)values, index, (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*));
+        ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&((*__cx_slot)), (cx_ptr)(__cx_delegate_invoke_CX_FN_625ECEEF1946654C(initializer, index))));
+    }
+    return values;
+}
+
+static struct cxcore_System_Collections_Array* __cx_array_create_54(cx_uint length, CX_FN_625ECEEF1946654C initializer)
+{
+    struct cxcore_System_Collections_Array* values = cx_array_with_type(cx_array_new((cx_uint)(length), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*)), "cx_generic_a4ee102a8b4fc412f30bd855347cab3d0d639754d052b9c5a004cf4f3c875b76");
+    for (cx_uint index = 0; index < length; ++index)
+    {
+        struct cxcore_System_Threading_Tasks_TaskHandle* *__cx_slot = (struct cxcore_System_Threading_Tasks_TaskHandle**)cx_array_at((cx_ptr)values, index, (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*));
+        ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&((*__cx_slot)), (cx_ptr)(__cx_delegate_invoke_CX_FN_625ECEEF1946654C(initializer, index))));
+    }
+    return values;
+}
+
 static struct cx_runtime_once __cx_module_once_CXCORE;
 void CX_API __cx_module_init_CXCORE(void)
 {
@@ -2879,350 +3111,367 @@ void CX_API __cx_module_init_CXCORE(void)
         __namespace_System_Threading.__base.__vtable = cxcore_System_String___vtable;
         __namespace_System_Threading_Tasks.__base.__vtable = cxcore_System_String___vtable;
         cxcore___string_23DDB743A4BB5546.__base.__vtable = cxcore_System_String___vtable;
-        cxcore_System_Threading_AtomicInt___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_AtomicInt, _state), CX_NULL, "_state", (cx_uint)sizeof(((struct cxcore_System_Threading_AtomicInt*)0)->_state) };
-        cxcore_System_Threading_AtomicInt___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Int___typeinfo, "value", CX_NULL };
+        cxcore___string_7192FE2222EE9854.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_C1762A6E796E082A.__base.__vtable = cxcore_System_String___vtable;
+        cxcore_System_Threading_AtomicInt___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_AtomicInt, _state), CX_NULL, "_state", (cx_uint)sizeof(((struct cxcore_System_Threading_AtomicInt*)0)->_state), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_AtomicInt___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Int___typeinfo, "value", CX_NULL };
         cxcore_System_Threading_AtomicInt___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "AtomicInt", cxcore_System_Threading_AtomicInt___reflection_params_0, 1 };
         cxcore_System_Threading_AtomicInt___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "AtomicInt", CX_NULL, 0 };
         cxcore_System_Threading_AtomicInt___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, &cxcore_System_Int___typeinfo, "Increment", CX_NULL, 0 };
         cxcore_System_Threading_AtomicInt___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, &cxcore_System_Int___typeinfo, "Decrement", CX_NULL, 0 };
-        cxcore_System_Threading_AtomicInt___reflection_params_4[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Int___typeinfo, "value", CX_NULL };
+        cxcore_System_Threading_AtomicInt___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Int___typeinfo, "value", CX_NULL };
         cxcore_System_Threading_AtomicInt___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, &cxcore_System_Int___typeinfo, "Exchange", cxcore_System_Threading_AtomicInt___reflection_params_4, 1 };
-        cxcore_System_Threading_AtomicInt___reflection_params_5[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Int___typeinfo, "value", CX_NULL };
-        cxcore_System_Threading_AtomicInt___reflection_params_5[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Int___typeinfo, "comparand", CX_NULL };
+        cxcore_System_Threading_AtomicInt___reflection_params_5[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Int___typeinfo, "value", CX_NULL };
+        cxcore_System_Threading_AtomicInt___reflection_params_5[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Int___typeinfo, "comparand", CX_NULL };
         cxcore_System_Threading_AtomicInt___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, &cxcore_System_Int___typeinfo, "CompareExchange", cxcore_System_Threading_AtomicInt___reflection_params_5, 2 };
         cxcore_System_Threading_AtomicInt___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Int___typeinfo, "Value", CX_NULL, 0 };
-        cxcore_System_Threading_AtomicInt___reflection_params_7[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Int___typeinfo, "value", CX_NULL };
+        cxcore_System_Threading_AtomicInt___reflection_params_7[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Int___typeinfo, "value", CX_NULL };
         cxcore_System_Threading_AtomicInt___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_SET, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Value", cxcore_System_Threading_AtomicInt___reflection_params_7, 1 };
-        cxcore_System_Threading_Mutex___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Mutex, _state), CX_NULL, "_state", (cx_uint)sizeof(((struct cxcore_System_Threading_Mutex*)0)->_state) };
+        cxcore_System_Threading_Mutex___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Mutex, _state), CX_NULL, "_state", (cx_uint)sizeof(((struct cxcore_System_Threading_Mutex*)0)->_state), CX_REFLECTION_NO_GENERIC_PARAMETER };
         cxcore_System_Threading_Mutex___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Mutex", CX_NULL, 0 };
         cxcore_System_Threading_Mutex___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Lock", CX_NULL, 0 };
         cxcore_System_Threading_Mutex___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Unlock", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_CancellationToken___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationToken, _source), &cxcore_System_Threading_Tasks_CancellationTokenSource___typeinfo, "_source", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationToken*)0)->_source) };
+        cxcore_System_Threading_Tasks_CancellationToken___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationToken, _source), CX_NULL, "_source", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationToken*)0)->_source), CX_REFLECTION_NO_GENERIC_PARAMETER };
         cxcore_System_Threading_Tasks_CancellationToken___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ThrowIfCancellationRequested", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_CancellationToken___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "callback", CX_NULL };
+        cxcore_System_Threading_Tasks_CancellationToken___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "callback", CX_NULL };
         cxcore_System_Threading_Tasks_CancellationToken___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_CancellationTokenRegistration___typeinfo, "Register", cxcore_System_Threading_Tasks_CancellationToken___reflection_params_1, 1 };
-        cxcore_System_Threading_Tasks_CancellationToken___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Threading_Tasks_CancellationTokenSource___typeinfo, "source", CX_NULL };
+        cxcore_System_Threading_Tasks_CancellationToken___reflection_params_2[0] = (struct cx_reflection_parameter){ CX_REFLECTION_PARAMETER_NULLABLE_REFERENCE, &cxcore_System_Threading_Tasks_CancellationTokenSource___typeinfo, "source", CX_NULL };
         cxcore_System_Threading_Tasks_CancellationToken___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "CancellationToken", cxcore_System_Threading_Tasks_CancellationToken___reflection_params_2, 1 };
         cxcore_System_Threading_Tasks_CancellationToken___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "None", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_CancellationToken___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCancellationRequested", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_CancellationTokenRegistration___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenRegistration, _source), &cxcore_System_Threading_Tasks_CancellationTokenSource___typeinfo, "_source", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenRegistration*)0)->_source) };
-        cxcore_System_Threading_Tasks_CancellationTokenRegistration___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenRegistration, _registrationId), &cxcore_System_UInt___typeinfo, "_registrationId", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenRegistration*)0)->_registrationId) };
+        cxcore_System_Threading_Tasks_CancellationTokenRegistration___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenRegistration, _source), CX_NULL, "_source", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenRegistration*)0)->_source), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_CancellationTokenRegistration___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenRegistration, _registrationId), &cxcore_System_UInt___typeinfo, "_registrationId", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenRegistration*)0)->_registrationId), CX_REFLECTION_NO_GENERIC_PARAMETER };
         cxcore_System_Threading_Tasks_CancellationTokenRegistration___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_CancellationTokenRegistration___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Threading_Tasks_CancellationTokenSource___typeinfo, "source", CX_NULL };
-        cxcore_System_Threading_Tasks_CancellationTokenRegistration___reflection_params_1[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "registrationId", CX_NULL };
+        cxcore_System_Threading_Tasks_CancellationTokenRegistration___reflection_params_1[0] = (struct cx_reflection_parameter){ CX_REFLECTION_PARAMETER_NULLABLE_REFERENCE, &cxcore_System_Threading_Tasks_CancellationTokenSource___typeinfo, "source", CX_NULL };
+        cxcore_System_Threading_Tasks_CancellationTokenRegistration___reflection_params_1[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "registrationId", CX_NULL };
         cxcore_System_Threading_Tasks_CancellationTokenRegistration___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "CancellationTokenRegistration", cxcore_System_Threading_Tasks_CancellationTokenRegistration___reflection_params_1, 2 };
         cxcore_System_Threading_Tasks_CancellationTokenRegistration___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_CancellationTokenRegistration___typeinfo, "None", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_ReusableValueTask___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTask, _source), CX_NULL, "_source", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTask*)0)->_source) };
-        cxcore_System_Threading_Tasks_ReusableValueTask___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTask, _version), &cxcore_System_UInt___typeinfo, "_version", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTask*)0)->_version) };
+        cxcore_System_Threading_Tasks_ReusableValueTask___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTask, _source), CX_NULL, "_source", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTask*)0)->_source), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ReusableValueTask___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTask, _version), &cxcore_System_UInt___typeinfo, "_version", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTask*)0)->_version), CX_REFLECTION_NO_GENERIC_PARAMETER };
         cxcore_System_Threading_Tasks_ReusableValueTask___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "GetResult", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_ReusableValueTask___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "AsTask", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_ReusableValueTask___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "continuation", CX_NULL };
+        cxcore_System_Threading_Tasks_ReusableValueTask___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "continuation", CX_NULL };
         cxcore_System_Threading_Tasks_ReusableValueTask___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OnCompleted", cxcore_System_Threading_Tasks_ReusableValueTask___reflection_params_2, 1 };
-        cxcore_System_Threading_Tasks_ReusableValueTask___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "source", CX_NULL };
-        cxcore_System_Threading_Tasks_ReusableValueTask___reflection_params_3[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "version", CX_NULL };
+        cxcore_System_Threading_Tasks_ReusableValueTask___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "source", CX_NULL };
+        cxcore_System_Threading_Tasks_ReusableValueTask___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "version", CX_NULL };
         cxcore_System_Threading_Tasks_ReusableValueTask___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetSource", cxcore_System_Threading_Tasks_ReusableValueTask___reflection_params_3, 2 };
         cxcore_System_Threading_Tasks_ReusableValueTask___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ReusableValueTask", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_ReusableValueTask___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCompleted", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskCompletionSource, _task), CX_NULL, "_task", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskCompletionSource*)0)->_task) };
+        cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskCompletionSource, _task), CX_NULL, "_task", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskCompletionSource*)0)->_task), CX_REFLECTION_NO_GENERIC_PARAMETER };
         cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "GetTask", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "result", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "result", CX_NULL };
         cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetResult", cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_params_1, 1 };
-        cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "exception", CX_NULL };
         cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetException", cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_params_2, 1 };
         cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetCanceled", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TaskCompletionSource", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_TaskCompletionSource___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "Task", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "RequireAsyncUseAllowed", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "action", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "action", CX_NULL };
         cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "WithDurable", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_1, 1 };
         cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "RequireCancellationRegistrationAllowed", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "CaptureCancellationCallbackArena", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_4[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Collections_Array___typeinfo, "callbacks", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_4[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_4[2] = (struct cx_reflection_parameter){ 0, CX_NULL, "callback", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_4[3] = (struct cx_reflection_parameter){ 0, CX_NULL, "logicalArena", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StoreCancellationCallback", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_4, 4 };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_5[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "callback", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_5[1] = (struct cx_reflection_parameter){ 0, CX_NULL, "logicalArena", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Collections_Array___typeinfo, "callbacks", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_4[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_4[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "hasCallback", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_4[3] = (struct cx_reflection_parameter){ 0u, CX_NULL, "callback", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_4[4] = (struct cx_reflection_parameter){ 0u, CX_NULL, "logicalArena", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StoreCancellationCallback", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_4, 5 };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_5[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "callback", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_5[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "logicalArena", CX_NULL };
         cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvokeCancellationCallback", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_5, 2 };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_6[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "logicalArena", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_6[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "logicalArena", CX_NULL };
         cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ReleaseCancellationCallbackArena", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_6, 1 };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_7[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Object___typeinfo, "task", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_7[1] = (struct cx_reflection_parameter){ 0, CX_NULL, "continuation", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_7[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Object___typeinfo, "task", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_7[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "continuation", CX_NULL };
         cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OnCompleted", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_7, 2 };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_8[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Object___typeinfo, "task", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_8[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Object___typeinfo, "task", CX_NULL };
         cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ThrowIfAlreadyCompleted", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_8, 1 };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_9[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Object___typeinfo, "task", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_9[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Object___typeinfo, "task", CX_NULL };
         cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ScheduleContinuations", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_9, 1 };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_10[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Object___typeinfo, "task", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_10[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Object___typeinfo, "task", CX_NULL };
         cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[10] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "MarkFaultObserved", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_10, 1 };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_11[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Object___typeinfo, "task", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_11[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetFault", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_11, 2 };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_12[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Object___typeinfo, "task", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[12] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetCanceled", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_12, 1 };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_13[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Object___typeinfo, "source", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_13[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Object___typeinfo, "destination", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[13] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ForwardVoid", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_13, 2 };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_14[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Object___typeinfo, "source", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_14[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "version", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[14] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "ReusableSourceIsCompleted", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_14, 2 };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_15[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Object___typeinfo, "source", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_15[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "version", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_15[2] = (struct cx_reflection_parameter){ 0, CX_NULL, "continuation", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[15] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "RegisterReusableSourceContinuation", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_15, 3 };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_16[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Object___typeinfo, "source", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_16[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "version", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[16] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ScheduleReusableSourceContinuation", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_16, 2 };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_17[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Object___typeinfo, "source", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[17] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Object___typeinfo, "GetReusableSourceNativeWaitState", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_17, 1 };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_18[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Object___typeinfo, "source", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_18[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Object___typeinfo, "item", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[18] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetReusableSourceNativeWaitState", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_18, 2 };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_19[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Object___typeinfo, "source", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[19] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Object___typeinfo, "GetVoidTask", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_19, 1 };
-        cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "continuation", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_11[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Object___typeinfo, "task", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Exception___typeinfo, "GetFaultException", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_11, 1 };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_12[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Object___typeinfo, "task", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_12[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[12] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetFault", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_12, 2 };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_13[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Object___typeinfo, "task", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[13] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetCanceled", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_13, 1 };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_14[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Object___typeinfo, "task", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[14] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ClearResult", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_14, 1 };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_15[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Object___typeinfo, "source", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_15[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Object___typeinfo, "destination", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[15] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ForwardVoid", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_15, 2 };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_16[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Object___typeinfo, "source", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_16[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "version", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[16] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "ReusableSourceIsCompleted", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_16, 2 };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_17[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Object___typeinfo, "source", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_17[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "version", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_17[2] = (struct cx_reflection_parameter){ 0u, CX_NULL, "continuation", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[17] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "RegisterReusableSourceContinuation", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_17, 3 };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_18[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Object___typeinfo, "source", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_18[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "version", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[18] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ScheduleReusableSourceContinuation", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_18, 2 };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_19[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Object___typeinfo, "source", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[19] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Object___typeinfo, "GetReusableSourceNativeWaitState", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_19, 1 };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_20[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Object___typeinfo, "source", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_20[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Object___typeinfo, "item", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[20] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetReusableSourceNativeWaitState", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_20, 2 };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_21[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Object___typeinfo, "source", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskRuntime___reflection_functions[21] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Object___typeinfo, "GetVoidTask", cxcore_System_Threading_Tasks_TaskRuntime___reflection_params_21, 1 };
+        cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "continuation", CX_NULL };
         cxcore_System_Threading_Tasks_TaskScheduler___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Post", cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_0, 1 };
-        cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "milliseconds", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_1[1] = (struct cx_reflection_parameter){ 0, CX_NULL, "continuation", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "milliseconds", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_1[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "continuation", CX_NULL };
         cxcore_System_Threading_Tasks_TaskScheduler___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "PostAfter", cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_1, 2 };
-        cxcore_System_Threading_Tasks_TaskScheduler___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "RunOne", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_TaskScheduler___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_UInt___typeinfo, "Run", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_TaskScheduler___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Shutdown", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_5[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Object___typeinfo, "task", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskScheduler___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "RunUntil", cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_5, 1 };
-        cxcore_System_Threading_Tasks_ValueTask___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _task), CX_NULL, "_task", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_task) };
-        cxcore_System_Threading_Tasks_ValueTask___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _source), CX_NULL, "_source", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_source) };
-        cxcore_System_Threading_Tasks_ValueTask___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _version), &cxcore_System_UInt___typeinfo, "_version", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_version) };
-        cxcore_System_Threading_Tasks_ValueTask___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _hasSource), &cxcore_System_Bool___typeinfo, "_hasSource", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_hasSource) };
-        cxcore_System_Threading_Tasks_ValueTask___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _consumed), &cxcore_System_Bool___typeinfo, "_consumed", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_consumed) };
-        cxcore_System_Threading_Tasks_ValueTask___reflection_fields[5] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _result), CX_NULL, "_result", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_result) };
+        cxcore_System_Threading_Tasks_TaskScheduler___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "CanRunContinuationsOnCurrentThread", CX_NULL, 0 };
+        cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "continuation", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskScheduler___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "PostFromThread", cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_3, 1 };
+        cxcore_System_Threading_Tasks_TaskScheduler___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "RunOne", CX_NULL, 0 };
+        cxcore_System_Threading_Tasks_TaskScheduler___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_UInt___typeinfo, "Run", CX_NULL, 0 };
+        cxcore_System_Threading_Tasks_TaskScheduler___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Shutdown", CX_NULL, 0 };
+        cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_7[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Object___typeinfo, "task", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskScheduler___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "RunUntil", cxcore_System_Threading_Tasks_TaskScheduler___reflection_params_7, 1 };
+        cxcore_System_Threading_Tasks_ValueTask___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _task), CX_NULL, "_task", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_task), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ValueTask___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _source), CX_NULL, "_source", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_source), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ValueTask___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _version), &cxcore_System_UInt___typeinfo, "_version", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_version), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ValueTask___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _hasSource), &cxcore_System_Bool___typeinfo, "_hasSource", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_hasSource), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ValueTask___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _consumed), &cxcore_System_Bool___typeinfo, "_consumed", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_consumed), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ValueTask___reflection_fields[5] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _hasResult), &cxcore_System_Bool___typeinfo, "_hasResult", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_hasResult), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ValueTask___reflection_fields[6] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTask, _result), CX_NULL, "_result", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTask*)0)->_result), CX_REFLECTION_NO_GENERIC_PARAMETER };
         cxcore_System_Threading_Tasks_ValueTask___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "GetResult", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_ValueTask___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "AsTask", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_ValueTask___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "continuation", CX_NULL };
+        cxcore_System_Threading_Tasks_ValueTask___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "continuation", CX_NULL };
         cxcore_System_Threading_Tasks_ValueTask___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OnCompleted", cxcore_System_Threading_Tasks_ValueTask___reflection_params_2, 1 };
-        cxcore_System_Threading_Tasks_ValueTask___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "task", CX_NULL };
+        cxcore_System_Threading_Tasks_ValueTask___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "task", CX_NULL };
         cxcore_System_Threading_Tasks_ValueTask___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetTask", cxcore_System_Threading_Tasks_ValueTask___reflection_params_3, 1 };
-        cxcore_System_Threading_Tasks_ValueTask___reflection_params_4[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "source", CX_NULL };
-        cxcore_System_Threading_Tasks_ValueTask___reflection_params_4[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "version", CX_NULL };
+        cxcore_System_Threading_Tasks_ValueTask___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "source", CX_NULL };
+        cxcore_System_Threading_Tasks_ValueTask___reflection_params_4[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "version", CX_NULL };
         cxcore_System_Threading_Tasks_ValueTask___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetSource", cxcore_System_Threading_Tasks_ValueTask___reflection_params_4, 2 };
-        cxcore_System_Threading_Tasks_ValueTask___reflection_params_5[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "result", CX_NULL };
+        cxcore_System_Threading_Tasks_ValueTask___reflection_params_5[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "result", CX_NULL };
         cxcore_System_Threading_Tasks_ValueTask___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ValueTask", cxcore_System_Threading_Tasks_ValueTask___reflection_params_5, 1 };
         cxcore_System_Threading_Tasks_ValueTask___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ValueTask", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_ValueTask___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCompleted", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTaskHandle, _task), &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "_task", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTaskHandle*)0)->_task) };
-        cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTaskHandle, _hasTask), &cxcore_System_Bool___typeinfo, "_hasTask", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTaskHandle*)0)->_hasTask) };
-        cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTaskHandle, _consumed), &cxcore_System_Bool___typeinfo, "_consumed", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTaskHandle*)0)->_consumed) };
+        cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTaskHandle, _task), CX_NULL, "_task", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTaskHandle*)0)->_task), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTaskHandle, _hasTask), &cxcore_System_Bool___typeinfo, "_hasTask", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTaskHandle*)0)->_hasTask), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ValueTaskHandle, _consumed), &cxcore_System_Bool___typeinfo, "_consumed", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ValueTaskHandle*)0)->_consumed), CX_REFLECTION_NO_GENERIC_PARAMETER };
         cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "GetResult", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "AsTask", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "continuation", CX_NULL };
+        cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "continuation", CX_NULL };
         cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OnCompleted", cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_params_2, 1 };
         cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ValueTaskHandle", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_params_4[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "task", CX_NULL };
+        cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "task", CX_NULL };
         cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ValueTaskHandle", cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_params_4, 1 };
         cxcore_System_Threading_Tasks_ValueTaskHandle___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCompleted", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_VoidTask___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_VoidTask, _value), CX_NULL, "_value", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_VoidTask*)0)->_value) };
-        cxcore_System_Threading_Tasks_VoidTask___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_VoidTask, _isCompleted), &cxcore_System_Bool___typeinfo, "_isCompleted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_VoidTask*)0)->_isCompleted) };
-        cxcore_System_Threading_Tasks_VoidTask___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_VoidTask, _isFaulted), &cxcore_System_Bool___typeinfo, "_isFaulted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_VoidTask*)0)->_isFaulted) };
-        cxcore_System_Threading_Tasks_VoidTask___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_VoidTask, _exception), &cxcore_System_Exception___typeinfo, "_exception", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_VoidTask*)0)->_exception) };
-        cxcore_System_Threading_Tasks_VoidTask___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "isFaulted", CX_NULL };
-        cxcore_System_Threading_Tasks_VoidTask___reflection_params_0[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
+        cxcore_System_Threading_Tasks_VoidTask___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_VoidTask, _value), CX_NULL, "_value", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_VoidTask*)0)->_value), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_VoidTask___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_VoidTask, _isCompleted), &cxcore_System_Bool___typeinfo, "_isCompleted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_VoidTask*)0)->_isCompleted), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_VoidTask___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_VoidTask, _isFaulted), &cxcore_System_Bool___typeinfo, "_isFaulted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_VoidTask*)0)->_isFaulted), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_VoidTask___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_VoidTask, _exception), CX_NULL, "_exception", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_VoidTask*)0)->_exception), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_VoidTask___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "isFaulted", CX_NULL };
+        cxcore_System_Threading_Tasks_VoidTask___reflection_params_0[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
         cxcore_System_Threading_Tasks_VoidTask___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ThrowIfFaulted", cxcore_System_Threading_Tasks_VoidTask___reflection_params_0, 2 };
         cxcore_System_Threading_Tasks_VoidTask___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "GetResult", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_VoidTask___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
+        cxcore_System_Threading_Tasks_VoidTask___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
         cxcore_System_Threading_Tasks_VoidTask___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_VoidTask___typeinfo, "Faulted", cxcore_System_Threading_Tasks_VoidTask___reflection_params_2, 1 };
         cxcore_System_Threading_Tasks_VoidTask___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "VoidTask", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_VoidTask___reflection_params_4[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "isFaulted", CX_NULL };
-        cxcore_System_Threading_Tasks_VoidTask___reflection_params_4[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
+        cxcore_System_Threading_Tasks_VoidTask___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "isFaulted", CX_NULL };
+        cxcore_System_Threading_Tasks_VoidTask___reflection_params_4[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
         cxcore_System_Threading_Tasks_VoidTask___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "VoidTask", cxcore_System_Threading_Tasks_VoidTask___reflection_params_4, 2 };
         cxcore_System_Threading_Tasks_VoidTask___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCompleted", CX_NULL, 0 };
-        cxcore_System_Threading_Thread___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Thread, _state), CX_NULL, "_state", (cx_uint)sizeof(((struct cxcore_System_Threading_Thread*)0)->_state) };
+        cxcore_System_Threading_Thread___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Thread, _state), CX_NULL, "_state", (cx_uint)sizeof(((struct cxcore_System_Threading_Thread*)0)->_state), CX_REFLECTION_NO_GENERIC_PARAMETER };
         cxcore_System_Threading_Thread___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Thread", CX_NULL, 0 };
-        cxcore_System_Threading_Thread___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "action", CX_NULL };
+        cxcore_System_Threading_Thread___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "action", CX_NULL };
         cxcore_System_Threading_Thread___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Thread___typeinfo, "Start", cxcore_System_Threading_Thread___reflection_params_1, 1 };
         cxcore_System_Threading_Thread___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Join", CX_NULL, 0 };
-        cxcore_System_Threading_Thread___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Int___typeinfo, "milliseconds", CX_NULL };
+        cxcore_System_Threading_Thread___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Int___typeinfo, "milliseconds", CX_NULL };
         cxcore_System_Threading_Thread___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Sleep", cxcore_System_Threading_Thread___reflection_params_3, 1 };
         cxcore_System_Threading_Thread___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Yield", CX_NULL, 0 };
         cxcore_System_Threading_Thread___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsAlive", CX_NULL, 0 };
         cxcore_System_Threading_Thread___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_ULong___typeinfo, "Id", CX_NULL, 0 };
         cxcore_System_Threading_Thread___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_ULong___typeinfo, "CurrentId", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_Threading_Tasks_CancellationTokenSource___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
-        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _isCancellationRequested), &cxcore_System_Bool___typeinfo, "_isCancellationRequested", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_isCancellationRequested) };
-        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _callbacks), &cxcore_System_Collections_Array___typeinfo, "_callbacks", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_callbacks) };
-        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _callbackIds), &cxcore_System_Collections_Array___typeinfo, "_callbackIds", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_callbackIds) };
-        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _callbackArenas), &cxcore_System_Collections_Array___typeinfo, "_callbackArenas", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_callbackArenas) };
-        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _callbackCount), &cxcore_System_UInt___typeinfo, "_callbackCount", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_callbackCount) };
-        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_fields[5] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _nextCallbackId), &cxcore_System_UInt___typeinfo, "_nextCallbackId", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_nextCallbackId) };
-        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "callback", CX_NULL };
-        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_CancellationTokenRegistration___typeinfo, "Register", cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_params_0, 1 };
-        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "registrationId", CX_NULL };
-        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Unregister", cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_params_1, 1 };
-        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Cancel", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "CancellationTokenSource", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCancellationRequested", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "Token", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
-        cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_FUNCTION_VALUE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState, _continuation), CX_NULL, "_continuation", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState*)0)->_continuation) };
-        cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState, _schedulerItem), &cxcore_System_Object___typeinfo, "_schedulerItem", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState*)0)->_schedulerItem) };
-        cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState, _logicalArena), CX_NULL, "_logicalArena", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState*)0)->_logicalArena) };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_Threading_Tasks_CancellationTokenSource___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
+        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _isCancellationRequested), &cxcore_System_Bool___typeinfo, "_isCancellationRequested", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_isCancellationRequested), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _callbacks), &cxcore_System_Collections_Array___typeinfo, "_callbacks", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_callbacks), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _callbackIds), &cxcore_System_Collections_Array___typeinfo, "_callbackIds", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_callbackIds), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _callbackArenas), &cxcore_System_Collections_Array___typeinfo, "_callbackArenas", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_callbackArenas), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _callbackCount), &cxcore_System_UInt___typeinfo, "_callbackCount", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_callbackCount), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_fields[5] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_CancellationTokenSource, _nextCallbackId), &cxcore_System_UInt___typeinfo, "_nextCallbackId", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)0)->_nextCallbackId), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NoopCancellationCallback", CX_NULL, 0 };
+        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "callback", CX_NULL };
+        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_CancellationTokenRegistration___typeinfo, "Register", cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_params_1, 1 };
+        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "registrationId", CX_NULL };
+        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Unregister", cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_params_2, 1 };
+        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Cancel", CX_NULL, 0 };
+        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "CancellationTokenSource", CX_NULL, 0 };
+        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCancellationRequested", CX_NULL, 0 };
+        cxcore_System_Threading_Tasks_CancellationTokenSource___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "Token", CX_NULL, 0 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
+        cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_FUNCTION_VALUE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState, _continuation), CX_NULL, "_continuation", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState*)0)->_continuation), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState, _schedulerItem), &cxcore_System_Object___typeinfo, "_schedulerItem", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState*)0)->_schedulerItem), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState, _logicalArena), CX_NULL, "_logicalArena", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState*)0)->_logicalArena), CX_REFLECTION_NO_GENERIC_PARAMETER };
         cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Clear", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ReusableValueTaskContinuationState", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_Threading_Tasks_ReusableValueTaskSource___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _version), &cxcore_System_UInt___typeinfo, "_version", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_version) };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isCompleted), &cxcore_System_Bool___typeinfo, "_isCompleted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isCompleted) };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isConsumed), &cxcore_System_Bool___typeinfo, "_isConsumed", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isConsumed) };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isRetired), &cxcore_System_Bool___typeinfo, "_isRetired", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isRetired) };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _pendingCallbacks), &cxcore_System_UInt___typeinfo, "_pendingCallbacks", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_pendingCallbacks) };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[5] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _continuationRegistered), &cxcore_System_Bool___typeinfo, "_continuationRegistered", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_continuationRegistered) };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[6] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _continuationState), &cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState___typeinfo, "_continuationState", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_continuationState) };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[7] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _nativeWaitState), &cxcore_System_Object___typeinfo, "_nativeWaitState", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_nativeWaitState) };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[8] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _result), CX_NULL, "_result", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_result) };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[9] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _exception), &cxcore_System_Exception___typeinfo, "_exception", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_exception) };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[10] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isFaulted), &cxcore_System_Bool___typeinfo, "_isFaulted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isFaulted) };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[11] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isCanceled), &cxcore_System_Bool___typeinfo, "_isCanceled", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isCanceled) };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "version", CX_NULL };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_Threading_Tasks_ReusableValueTaskSource___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _version), &cxcore_System_UInt___typeinfo, "_version", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_version), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isCompleted), &cxcore_System_Bool___typeinfo, "_isCompleted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isCompleted), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isConsumed), &cxcore_System_Bool___typeinfo, "_isConsumed", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isConsumed), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isRetired), &cxcore_System_Bool___typeinfo, "_isRetired", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isRetired), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _pendingCallbacks), &cxcore_System_UInt___typeinfo, "_pendingCallbacks", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_pendingCallbacks), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[5] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _continuationRegistered), &cxcore_System_Bool___typeinfo, "_continuationRegistered", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_continuationRegistered), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[6] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _continuationState), CX_NULL, "_continuationState", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_continuationState), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[7] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _nativeWaitState), CX_NULL, "_nativeWaitState", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_nativeWaitState), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[8] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _hasResult), &cxcore_System_Bool___typeinfo, "_hasResult", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_hasResult), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[9] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _result), CX_NULL, "_result", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_result), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[10] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _exception), CX_NULL, "_exception", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_exception), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[11] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isFaulted), &cxcore_System_Bool___typeinfo, "_isFaulted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isFaulted), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_fields[12] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource, _isCanceled), &cxcore_System_Bool___typeinfo, "_isCanceled", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)0)->_isCanceled), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "version", CX_NULL };
         cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ThrowIfStale", cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_0, 1 };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "version", CX_NULL };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "version", CX_NULL };
         cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "GetResult", cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_1, 1 };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "result", CX_NULL };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "result", CX_NULL };
         cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetResult", cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_2, 1 };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "version", CX_NULL };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_3[1] = (struct cx_reflection_parameter){ 0, CX_NULL, "result", CX_NULL };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "version", CX_NULL };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "result", CX_NULL };
         cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetResult", cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_3, 2 };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_4[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "exception", CX_NULL };
         cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetException", cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_4, 1 };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_5[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "version", CX_NULL };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_5[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_5[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "version", CX_NULL };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_5[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "exception", CX_NULL };
         cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetException", cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_5, 2 };
         cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetCanceled", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_7[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "version", CX_NULL };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_7[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "version", CX_NULL };
         cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetCanceled", cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_7, 1 };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_8[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "version", CX_NULL };
-        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_8[1] = (struct cx_reflection_parameter){ 0, CX_NULL, "continuation", CX_NULL };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_8[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "version", CX_NULL };
+        cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_8[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "continuation", CX_NULL };
         cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OnCompleted", cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_params_8, 2 };
         cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Reset", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_functions[10] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_UInt___typeinfo, "GetVersion", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ReusableValueTaskSource", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_ReusableValueTaskSource___reflection_functions[12] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCompleted", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_Threading_Tasks_Task___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
-        cxcore_System_Threading_Tasks_Task___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _isCompleted), &cxcore_System_Bool___typeinfo, "_isCompleted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_isCompleted) };
-        cxcore_System_Threading_Tasks_Task___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _isFaulted), &cxcore_System_Bool___typeinfo, "_isFaulted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_isFaulted) };
-        cxcore_System_Threading_Tasks_Task___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _isCanceled), &cxcore_System_Bool___typeinfo, "_isCanceled", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_isCanceled) };
-        cxcore_System_Threading_Tasks_Task___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _exception), &cxcore_System_Exception___typeinfo, "_exception", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_exception) };
-        cxcore_System_Threading_Tasks_Task___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _continuations), CX_NULL, "_continuations", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_continuations) };
-        cxcore_System_Threading_Tasks_Task___reflection_fields[5] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _result), CX_NULL, "_result", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_result) };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_Threading_Tasks_Task___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
+        cxcore_System_Threading_Tasks_Task___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _isCompleted), &cxcore_System_Bool___typeinfo, "_isCompleted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_isCompleted), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_Task___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _isFaulted), &cxcore_System_Bool___typeinfo, "_isFaulted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_isFaulted), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_Task___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _isCanceled), &cxcore_System_Bool___typeinfo, "_isCanceled", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_isCanceled), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_Task___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _exceptionOrContinuations), CX_NULL, "_exceptionOrContinuations", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_exceptionOrContinuations), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_Task___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _hasResult), &cxcore_System_Bool___typeinfo, "_hasResult", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_hasResult), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_Task___reflection_fields[5] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_Task, _result), CX_NULL, "_result", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_Task*)0)->_result), CX_REFLECTION_NO_GENERIC_PARAMETER };
         cxcore_System_Threading_Tasks_Task___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, CX_NULL, "GetResult", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_Task___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "result", CX_NULL };
+        cxcore_System_Threading_Tasks_Task___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "result", CX_NULL };
         cxcore_System_Threading_Tasks_Task___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Task", cxcore_System_Threading_Tasks_Task___reflection_params_1, 1 };
         cxcore_System_Threading_Tasks_Task___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Task", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_Task___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "result", CX_NULL };
+        cxcore_System_Threading_Tasks_Task___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "result", CX_NULL };
         cxcore_System_Threading_Tasks_Task___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetResult", cxcore_System_Threading_Tasks_Task___reflection_params_3, 1 };
-        cxcore_System_Threading_Tasks_Task___reflection_params_4[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "result", CX_NULL };
+        cxcore_System_Threading_Tasks_Task___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "result", CX_NULL };
         cxcore_System_Threading_Tasks_Task___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StoreResultValue", cxcore_System_Threading_Tasks_Task___reflection_params_4, 1 };
         cxcore_System_Threading_Tasks_Task___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "CompleteStoredResult", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_Task___reflection_params_6[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
+        cxcore_System_Threading_Tasks_Task___reflection_params_6[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "exception", CX_NULL };
         cxcore_System_Threading_Tasks_Task___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetFault", cxcore_System_Threading_Tasks_Task___reflection_params_6, 1 };
         cxcore_System_Threading_Tasks_Task___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetCanceled", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_Task___reflection_params_8[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "continuation", CX_NULL };
+        cxcore_System_Threading_Tasks_Task___reflection_params_8[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "continuation", CX_NULL };
         cxcore_System_Threading_Tasks_Task___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OnCompleted", cxcore_System_Threading_Tasks_Task___reflection_params_8, 1 };
         cxcore_System_Threading_Tasks_Task___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCompleted", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_Task___reflection_functions[10] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCanceled", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
-        cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid, _task), &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "_task", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid*)0)->_task) };
+        cxcore_System_Threading_Tasks_Task___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsFaulted", CX_NULL, 0 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
+        cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid, _task), &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "_task", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid*)0)->_task), CX_REFLECTION_NO_GENERIC_PARAMETER };
         cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetResult", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
         cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetException", cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___reflection_params_1, 1 };
         cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetCanceled", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TaskCompletionSourceVoid", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "Task", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_Threading_Tasks_TaskHandle___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandle, _state), &cxcore_System_Threading_Tasks_TaskState___typeinfo, "_state", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandle*)0)->_state) };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_Threading_Tasks_TaskHandle___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandle, _state), &cxcore_System_Threading_Tasks_TaskState___typeinfo, "_state", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandle*)0)->_state), CX_REFLECTION_NO_GENERIC_PARAMETER };
         cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "GetResult", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
         cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "Faulted", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_1, 1 };
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "milliseconds", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "milliseconds", CX_NULL };
         cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "Delay", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_2, 1 };
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "milliseconds", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_3[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "milliseconds", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL };
         cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "Delay", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_3, 2 };
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_4[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "first", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_4[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "second", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "first", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_4[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "second", CX_NULL };
         cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "WhenAll", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_4, 2 };
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_5[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Collections_Array___typeinfo, "children", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_5[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Collections_Array___typeinfo, "children", CX_NULL };
         cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "WhenAll", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_5, 1 };
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetResult", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_7[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetFault", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_7, 1 };
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetCanceled", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_9[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "continuation", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OnCompleted", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_9, 1 };
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[10] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TaskHandle", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_11[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "completed", CX_NULL };
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TaskHandle", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_11, 1 };
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[12] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCompleted", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[13] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCanceled", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_Threading_Tasks_TaskHandleWhenAllState___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
-        cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _children), &cxcore_System_Collections_Array___typeinfo, "_children", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_children) };
-        cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _completion), &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "_completion", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_completion) };
-        cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _remaining), &cxcore_System_UInt___typeinfo, "_remaining", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_remaining) };
-        cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _firstException), &cxcore_System_Exception___typeinfo, "_firstException", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_firstException) };
-        cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _wasCanceled), &cxcore_System_Bool___typeinfo, "_wasCanceled", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_wasCanceled) };
-        cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Collections_Array___typeinfo, "children", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_6[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Collections_Array___typeinfo, "children", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "WhenAll", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_6, 1 };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetResult", CX_NULL, 0 };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_8[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetFault", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_8, 1 };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetCanceled", CX_NULL, 0 };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_10[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "continuation", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[10] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OnCompleted", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_10, 1 };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TaskHandle", CX_NULL, 0 };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_params_12[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "completed", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[12] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_INTERNAL | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TaskHandle", cxcore_System_Threading_Tasks_TaskHandle___reflection_params_12, 1 };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[13] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCompleted", CX_NULL, 0 };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[14] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCanceled", CX_NULL, 0 };
+        cxcore_System_Threading_Tasks_TaskHandle___reflection_functions[15] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsFaulted", CX_NULL, 0 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_Threading_Tasks_TaskHandleWhenAllState___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
+        cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _children), &cxcore_System_Collections_Array___typeinfo, "_children", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_children), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _completion), &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "_completion", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_completion), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _remaining), &cxcore_System_UInt___typeinfo, "_remaining", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_remaining), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _firstException), CX_NULL, "_firstException", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_firstException), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState, _wasCanceled), &cxcore_System_Bool___typeinfo, "_wasCanceled", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)0)->_wasCanceled), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Collections_Array___typeinfo, "children", CX_NULL };
         cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TaskHandleWhenAllState", cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_params_0, 1 };
         cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Start", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
         cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "RegisterChild", cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_params_2, 1 };
-        cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
         cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Complete", cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_params_3, 1 };
         cxcore_System_Threading_Tasks_TaskHandleWhenAllState___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "Task", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_Threading_Tasks_TaskState___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
-        cxcore_System_Threading_Tasks_TaskState___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _value), &cxcore_System_Object___typeinfo, "_value", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_value) };
-        cxcore_System_Threading_Tasks_TaskState___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _isCompleted), &cxcore_System_Bool___typeinfo, "_isCompleted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_isCompleted) };
-        cxcore_System_Threading_Tasks_TaskState___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _isFaulted), &cxcore_System_Bool___typeinfo, "_isFaulted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_isFaulted) };
-        cxcore_System_Threading_Tasks_TaskState___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _isCanceled), &cxcore_System_Bool___typeinfo, "_isCanceled", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_isCanceled) };
-        cxcore_System_Threading_Tasks_TaskState___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _exception), &cxcore_System_Exception___typeinfo, "_exception", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_exception) };
-        cxcore_System_Threading_Tasks_TaskState___reflection_fields[5] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _continuations), CX_NULL, "_continuations", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_continuations) };
-        cxcore_System_Threading_Tasks_TaskState___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Threading_Tasks_TaskState___typeinfo, "state", CX_NULL };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_Threading_Tasks_TaskState___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
+        cxcore_System_Threading_Tasks_TaskState___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _value), CX_NULL, "_value", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_value), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_TaskState___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _isCompleted), &cxcore_System_Bool___typeinfo, "_isCompleted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_isCompleted), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_TaskState___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _isFaulted), &cxcore_System_Bool___typeinfo, "_isFaulted", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_isFaulted), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_TaskState___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _isCanceled), &cxcore_System_Bool___typeinfo, "_isCanceled", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_isCanceled), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_TaskState___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _exception), CX_NULL, "_exception", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_exception), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_TaskState___reflection_fields[5] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_TaskState, _continuations), CX_NULL, "_continuations", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_TaskState*)0)->_continuations), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Threading_Tasks_TaskState___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Threading_Tasks_TaskState___typeinfo, "state", CX_NULL };
         cxcore_System_Threading_Tasks_TaskState___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "RegisterUnobservedFault", cxcore_System_Threading_Tasks_TaskState___reflection_params_0, 1 };
         cxcore_System_Threading_Tasks_TaskState___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "MarkFaultObserved", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_TaskState___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "isCompleted", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskState___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "isCompleted", CX_NULL };
         cxcore_System_Threading_Tasks_TaskState___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ThrowIfNotCompleted", cxcore_System_Threading_Tasks_TaskState___reflection_params_2, 1 };
-        cxcore_System_Threading_Tasks_TaskState___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "isCompleted", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskState___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "isCompleted", CX_NULL };
         cxcore_System_Threading_Tasks_TaskState___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ThrowIfAlreadyCompleted", cxcore_System_Threading_Tasks_TaskState___reflection_params_3, 1 };
-        cxcore_System_Threading_Tasks_TaskState___reflection_params_4[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "continuation", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskState___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "continuation", CX_NULL };
         cxcore_System_Threading_Tasks_TaskState___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OnCompleted", cxcore_System_Threading_Tasks_TaskState___reflection_params_4, 1 };
         cxcore_System_Threading_Tasks_TaskState___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ScheduleContinuations", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_TaskState___reflection_params_6[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Object___typeinfo, "value", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskState___reflection_params_6[0] = (struct cx_reflection_parameter){ CX_REFLECTION_PARAMETER_NULLABLE_REFERENCE, &cxcore_System_Object___typeinfo, "value", CX_NULL };
         cxcore_System_Threading_Tasks_TaskState___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetResult", cxcore_System_Threading_Tasks_TaskState___reflection_params_6, 1 };
-        cxcore_System_Threading_Tasks_TaskState___reflection_params_7[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
+        cxcore_System_Threading_Tasks_TaskState___reflection_params_7[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Exception___typeinfo, "exception", CX_NULL };
         cxcore_System_Threading_Tasks_TaskState___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetFault", cxcore_System_Threading_Tasks_TaskState___reflection_params_7, 1 };
         cxcore_System_Threading_Tasks_TaskState___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetCanceled", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_TaskState___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TaskState", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_TaskState___reflection_functions[10] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCompleted", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_TaskState___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Object___typeinfo, "Value", CX_NULL, 0 };
+        cxcore_System_Threading_Tasks_TaskState___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "Value", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_TaskState___reflection_functions[12] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsFaulted", CX_NULL, 0 };
         cxcore_System_Threading_Tasks_TaskState___reflection_functions[13] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCanceled", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_TaskState___reflection_functions[14] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Exception___typeinfo, "Exception", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_Threading_Tasks_OperationCanceledException___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Exception___typeinfo);
-        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_OperationCanceledException, _cancellationToken), &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "_cancellationToken", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_OperationCanceledException*)0)->_cancellationToken) };
+        cxcore_System_Threading_Tasks_TaskState___reflection_functions[14] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "Exception", CX_NULL, 0 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_Threading_Tasks_OperationCanceledException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Exception___typeinfo }));
+        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Threading_Tasks_OperationCanceledException, _cancellationToken), &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "_cancellationToken", (cx_uint)sizeof(((struct cxcore_System_Threading_Tasks_OperationCanceledException*)0)->_cancellationToken), CX_REFLECTION_NO_GENERIC_PARAMETER };
         cxcore_System_Threading_Tasks_OperationCanceledException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OperationCanceledException", CX_NULL, 0 };
-        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL };
+        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL };
         cxcore_System_Threading_Tasks_OperationCanceledException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OperationCanceledException", cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_1, 1 };
-        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "message", CX_NULL };
+        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
         cxcore_System_Threading_Tasks_OperationCanceledException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OperationCanceledException", cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_2, 1 };
-        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "message", CX_NULL };
-        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_3[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Exception___typeinfo, "innerException", CX_NULL };
+        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
         cxcore_System_Threading_Tasks_OperationCanceledException___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OperationCanceledException", cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_3, 2 };
-        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_4[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "message", CX_NULL };
-        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_4[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL };
+        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_4[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL };
         cxcore_System_Threading_Tasks_OperationCanceledException___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OperationCanceledException", cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_4, 2 };
-        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_5[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "message", CX_NULL };
-        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_5[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Exception___typeinfo, "innerException", CX_NULL };
-        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_5[2] = (struct cx_reflection_parameter){ 0, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL };
+        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_5[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_5[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_5[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL };
         cxcore_System_Threading_Tasks_OperationCanceledException___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OperationCanceledException", cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_5, 3 };
-        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_6[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "isCanceled", CX_NULL };
-        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_6[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL };
+        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_6[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "isCanceled", CX_NULL };
+        cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_6[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "cancellationToken", CX_NULL };
         cxcore_System_Threading_Tasks_OperationCanceledException___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ThrowIfCanceled", cxcore_System_Threading_Tasks_OperationCanceledException___reflection_params_6, 2 };
         cxcore_System_Threading_Tasks_OperationCanceledException___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_CancellationToken___typeinfo, "CancellationToken", CX_NULL, 0 };
         #endif
@@ -3241,7 +3490,7 @@ void CX_API __cx_module_init_CXCORE(void)
 // Functions
 //
 
-struct __cx_lambda_312D753189_159_37_environment {
+struct __cx_lambda_02DCFB89B2_40_37_environment {
     struct cxcore_System_Object __base;
     void *capture_0;
     void *capture_1;
@@ -3251,10 +3500,10 @@ struct __cx_lambda_312D753189_159_37_environment {
     void *capture_5;
     void *capture_6;
 };
-static void *__cx_create___cx_lambda_312D753189_159_37_environment(const void *__cx_capture_0, const void *__cx_capture_1, const void *__cx_capture_2, const void *__cx_capture_3, const void *__cx_capture_4, const void *__cx_capture_5, const void *__cx_capture_6) CX_MAYBE_UNUSED;
-static void *__cx_create___cx_lambda_312D753189_159_37_environment(const void *__cx_capture_0, const void *__cx_capture_1, const void *__cx_capture_2, const void *__cx_capture_3, const void *__cx_capture_4, const void *__cx_capture_5, const void *__cx_capture_6)
+static void *__cx_create___cx_lambda_02DCFB89B2_40_37_environment(const void *__cx_capture_0, const void *__cx_capture_1, const void *__cx_capture_2, const void *__cx_capture_3, const void *__cx_capture_4, const void *__cx_capture_5, const void *__cx_capture_6) CX_MAYBE_UNUSED;
+static void *__cx_create___cx_lambda_02DCFB89B2_40_37_environment(const void *__cx_capture_0, const void *__cx_capture_1, const void *__cx_capture_2, const void *__cx_capture_3, const void *__cx_capture_4, const void *__cx_capture_5, const void *__cx_capture_6)
 {
-    struct __cx_lambda_312D753189_159_37_environment *__cx_result = (struct __cx_lambda_312D753189_159_37_environment*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct __cx_lambda_312D753189_159_37_environment));
+    struct __cx_lambda_02DCFB89B2_40_37_environment *__cx_result = (struct __cx_lambda_02DCFB89B2_40_37_environment*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct __cx_lambda_02DCFB89B2_40_37_environment));
     __cx_result->__base.__vtable = cxcore_System_Object___vtable;
     cx_gc_store_reference((cx_ptr*)&__cx_result->capture_0, (cx_ptr)__cx_capture_0);
     cx_gc_store_reference((cx_ptr*)&__cx_result->capture_1, (cx_ptr)__cx_capture_1);
@@ -3266,129 +3515,303 @@ static void *__cx_create___cx_lambda_312D753189_159_37_environment(const void *_
     return __cx_result;
 }
 
-struct __cx_lambda_312D753189_276_47_environment {
+struct __cx_lambda_CDAA04BCE7_28_47_environment {
     struct cxcore_System_Object __base;
     void *capture_0;
 };
-static void *__cx_create___cx_lambda_312D753189_276_47_environment(const void *__cx_capture_0) CX_MAYBE_UNUSED;
-static void *__cx_create___cx_lambda_312D753189_276_47_environment(const void *__cx_capture_0)
+static void *__cx_create___cx_lambda_CDAA04BCE7_28_47_environment(const void *__cx_capture_0) CX_MAYBE_UNUSED;
+static void *__cx_create___cx_lambda_CDAA04BCE7_28_47_environment(const void *__cx_capture_0)
 {
-    struct __cx_lambda_312D753189_276_47_environment *__cx_result = (struct __cx_lambda_312D753189_276_47_environment*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct __cx_lambda_312D753189_276_47_environment));
+    struct __cx_lambda_CDAA04BCE7_28_47_environment *__cx_result = (struct __cx_lambda_CDAA04BCE7_28_47_environment*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct __cx_lambda_CDAA04BCE7_28_47_environment));
     __cx_result->__base.__vtable = cxcore_System_Object___vtable;
     cx_gc_store_reference((cx_ptr*)&__cx_result->capture_0, (cx_ptr)__cx_capture_0);
     return __cx_result;
 }
 
-struct __cx_lambda_312D753189_291_63_environment {
+struct __cx_lambda_CDAA04BCE7_43_63_environment {
     struct cxcore_System_Object __base;
     void *capture_0;
 };
-static void *__cx_create___cx_lambda_312D753189_291_63_environment(const void *__cx_capture_0) CX_MAYBE_UNUSED;
-static void *__cx_create___cx_lambda_312D753189_291_63_environment(const void *__cx_capture_0)
+static void *__cx_create___cx_lambda_CDAA04BCE7_43_63_environment(const void *__cx_capture_0) CX_MAYBE_UNUSED;
+static void *__cx_create___cx_lambda_CDAA04BCE7_43_63_environment(const void *__cx_capture_0)
 {
-    struct __cx_lambda_312D753189_291_63_environment *__cx_result = (struct __cx_lambda_312D753189_291_63_environment*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct __cx_lambda_312D753189_291_63_environment));
+    struct __cx_lambda_CDAA04BCE7_43_63_environment *__cx_result = (struct __cx_lambda_CDAA04BCE7_43_63_environment*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct __cx_lambda_CDAA04BCE7_43_63_environment));
     __cx_result->__base.__vtable = cxcore_System_Object___vtable;
     cx_gc_store_reference((cx_ptr*)&__cx_result->capture_0, (cx_ptr)__cx_capture_0);
     return __cx_result;
 }
 
-struct __cx_lambda_312D753189_296_47_environment {
+struct __cx_lambda_CDAA04BCE7_48_47_environment {
     struct cxcore_System_Object __base;
     void *capture_0;
     void *capture_1;
 };
-static void *__cx_create___cx_lambda_312D753189_296_47_environment(const void *__cx_capture_0, const void *__cx_capture_1) CX_MAYBE_UNUSED;
-static void *__cx_create___cx_lambda_312D753189_296_47_environment(const void *__cx_capture_0, const void *__cx_capture_1)
+static void *__cx_create___cx_lambda_CDAA04BCE7_48_47_environment(const void *__cx_capture_0, const void *__cx_capture_1) CX_MAYBE_UNUSED;
+static void *__cx_create___cx_lambda_CDAA04BCE7_48_47_environment(const void *__cx_capture_0, const void *__cx_capture_1)
 {
-    struct __cx_lambda_312D753189_296_47_environment *__cx_result = (struct __cx_lambda_312D753189_296_47_environment*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct __cx_lambda_312D753189_296_47_environment));
+    struct __cx_lambda_CDAA04BCE7_48_47_environment *__cx_result = (struct __cx_lambda_CDAA04BCE7_48_47_environment*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct __cx_lambda_CDAA04BCE7_48_47_environment));
     __cx_result->__base.__vtable = cxcore_System_Object___vtable;
     cx_gc_store_reference((cx_ptr*)&__cx_result->capture_0, (cx_ptr)__cx_capture_0);
     cx_gc_store_reference((cx_ptr*)&__cx_result->capture_1, (cx_ptr)__cx_capture_1);
     return __cx_result;
 }
 
-struct __cx_lambda_312D753189_381_27_environment {
+struct __cx_lambda_CDAA04BCE7_77_66_environment {
+    struct cxcore_System_Object __base;
+    void *capture_0;
+};
+static void *__cx_create___cx_lambda_CDAA04BCE7_77_66_environment(const void *__cx_capture_0) CX_MAYBE_UNUSED;
+static void *__cx_create___cx_lambda_CDAA04BCE7_77_66_environment(const void *__cx_capture_0)
+{
+    struct __cx_lambda_CDAA04BCE7_77_66_environment *__cx_result = (struct __cx_lambda_CDAA04BCE7_77_66_environment*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct __cx_lambda_CDAA04BCE7_77_66_environment));
+    __cx_result->__base.__vtable = cxcore_System_Object___vtable;
+    cx_gc_store_reference((cx_ptr*)&__cx_result->capture_0, (cx_ptr)__cx_capture_0);
+    return __cx_result;
+}
+
+struct __cx_lambda_FDB99FF539_43_27_environment {
     struct cxcore_System_Object __base;
     void *capture_0;
     void *capture_1;
 };
-static void *__cx_create___cx_lambda_312D753189_381_27_environment(const void *__cx_capture_0, const void *__cx_capture_1) CX_MAYBE_UNUSED;
-static void *__cx_create___cx_lambda_312D753189_381_27_environment(const void *__cx_capture_0, const void *__cx_capture_1)
+static void *__cx_create___cx_lambda_FDB99FF539_43_27_environment(const void *__cx_capture_0, const void *__cx_capture_1) CX_MAYBE_UNUSED;
+static void *__cx_create___cx_lambda_FDB99FF539_43_27_environment(const void *__cx_capture_0, const void *__cx_capture_1)
 {
-    struct __cx_lambda_312D753189_381_27_environment *__cx_result = (struct __cx_lambda_312D753189_381_27_environment*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct __cx_lambda_312D753189_381_27_environment));
+    struct __cx_lambda_FDB99FF539_43_27_environment *__cx_result = (struct __cx_lambda_FDB99FF539_43_27_environment*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct __cx_lambda_FDB99FF539_43_27_environment));
     __cx_result->__base.__vtable = cxcore_System_Object___vtable;
     cx_gc_store_reference((cx_ptr*)&__cx_result->capture_0, (cx_ptr)__cx_capture_0);
     cx_gc_store_reference((cx_ptr*)&__cx_result->capture_1, (cx_ptr)__cx_capture_1);
     return __cx_result;
 }
 
-static void cxcore___cx_lambda_312D753189_159_37(void *__cx_environment);
-static void cxcore___cx_lambda_312D753189_276_47(void *__cx_environment);
-static void cxcore___cx_lambda_312D753189_291_63(void *__cx_environment);
-static void cxcore___cx_lambda_312D753189_296_47(void *__cx_environment);
-static void cxcore___cx_lambda_312D753189_381_27(void *__cx_environment);
-static struct cx_reflection_function __cx_function_reflection_08F3B902C1EFC85B;
-static struct cx_runtime_once __cx_function_reflection_08F3B902C1EFC85B_lock;
-static const struct cx_reflection_function *__cx_function_reflection_08F3B902C1EFC85B_get(void) {
-    if (cx_runtime_once_begin(&__cx_function_reflection_08F3B902C1EFC85B_lock)) {
-        __cx_function_reflection_08F3B902C1EFC85B = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "__cx_lambda_312D753189_599_37", CX_NULL, 0 };
-        cx_runtime_once_complete(&__cx_function_reflection_08F3B902C1EFC85B_lock);
+static cxcore_System_Threading_Tasks_CancellationCallback cxcore___cx_lambda_02DCFB89B2_35_73(void *__cx_environment, cx_uint index);
+static cx_uint cxcore___cx_lambda_02DCFB89B2_36_43(void *__cx_environment, cx_uint index);
+static cx_ptr cxcore___cx_lambda_02DCFB89B2_37_44(void *__cx_environment, cx_uint index);
+static void cxcore___cx_lambda_02DCFB89B2_40_37(void *__cx_environment);
+static cxcore_System_Threading_Tasks_CancellationCallback cxcore___cx_lambda_02DCFB89B2_41_75(void *__cx_environment, cx_uint index);
+static cx_uint cxcore___cx_lambda_02DCFB89B2_42_61(void *__cx_environment, cx_uint index);
+static cx_ptr cxcore___cx_lambda_02DCFB89B2_43_63(void *__cx_environment, cx_uint index);
+static cxcore_System_Threading_Tasks_CancellationCallback cxcore___cx_lambda_02DCFB89B2_136_51(void *__cx_environment, cx_uint index);
+static cx_uint cxcore___cx_lambda_02DCFB89B2_137_37(void *__cx_environment, cx_uint index);
+static cx_ptr cxcore___cx_lambda_02DCFB89B2_138_39(void *__cx_environment, cx_uint index);
+static void cxcore___cx_lambda_CDAA04BCE7_28_47(void *__cx_environment);
+static void cxcore___cx_lambda_CDAA04BCE7_43_63(void *__cx_environment);
+static void cxcore___cx_lambda_CDAA04BCE7_48_47(void *__cx_environment);
+static struct cxcore_System_Threading_Tasks_TaskHandle* cxcore___cx_lambda_CDAA04BCE7_61_52(void *__cx_environment, cx_uint index);
+static struct cxcore_System_Threading_Tasks_TaskHandle* cxcore___cx_lambda_CDAA04BCE7_77_66(void *__cx_environment, cx_uint index);
+static struct cxcore_System_Threading_Tasks_TaskHandle* cxcore___cx_lambda_FDB99FF539_17_53(void *__cx_environment, cx_uint index);
+static void cxcore___cx_lambda_FDB99FF539_43_27(void *__cx_environment);
+static struct cx_reflection_function __cx_function_reflection_D756CD465F44D781;
+static struct cx_runtime_once __cx_function_reflection_D756CD465F44D781_lock;
+static const struct cx_reflection_function *__cx_function_reflection_D756CD465F44D781_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_D756CD465F44D781_lock)) {
+        __cx_function_reflection_D756CD465F44D781 = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NoopCancellationCallback", CX_NULL, 0 };
+        cx_runtime_once_complete(&__cx_function_reflection_D756CD465F44D781_lock);
     }
-    return &__cx_function_reflection_08F3B902C1EFC85B;
+    return &__cx_function_reflection_D756CD465F44D781;
 }
-static struct cx_reflection_function __cx_function_reflection_D0F87775EC49F5C0;
-static struct cx_runtime_once __cx_function_reflection_D0F87775EC49F5C0_lock;
-static const struct cx_reflection_function *__cx_function_reflection_D0F87775EC49F5C0_get(void) {
-    if (cx_runtime_once_begin(&__cx_function_reflection_D0F87775EC49F5C0_lock)) {
-        __cx_function_reflection_D0F87775EC49F5C0 = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "__cx_lambda_312D753189_544_41", CX_NULL, 0 };
-        cx_runtime_once_complete(&__cx_function_reflection_D0F87775EC49F5C0_lock);
+
+static struct cx_reflection_function __cx_function_reflection_3603D2ECBF5F13A9;
+static struct cx_runtime_once __cx_function_reflection_3603D2ECBF5F13A9_lock;
+static const struct cx_reflection_function *__cx_function_reflection_3603D2ECBF5F13A9_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_3603D2ECBF5F13A9_lock)) {
+        __cx_function_reflection_3603D2ECBF5F13A9 = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_GENERIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "__cx_lambda_11A57D2372_29_37", CX_NULL, 0 };
+        cx_runtime_once_complete(&__cx_function_reflection_3603D2ECBF5F13A9_lock);
     }
-    return &__cx_function_reflection_D0F87775EC49F5C0;
+    return &__cx_function_reflection_3603D2ECBF5F13A9;
 }
-static struct cx_reflection_function __cx_function_reflection_F604F4B2E03D1D5C;
-static struct cx_runtime_once __cx_function_reflection_F604F4B2E03D1D5C_lock;
-static const struct cx_reflection_function *__cx_function_reflection_F604F4B2E03D1D5C_get(void) {
-    if (cx_runtime_once_begin(&__cx_function_reflection_F604F4B2E03D1D5C_lock)) {
-        __cx_function_reflection_F604F4B2E03D1D5C = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "__cx_lambda_312D753189_159_37", CX_NULL, 0 };
-        cx_runtime_once_complete(&__cx_function_reflection_F604F4B2E03D1D5C_lock);
+static struct cx_reflection_function __cx_function_reflection_85F16767406D9B02;
+static struct cx_runtime_once __cx_function_reflection_85F16767406D9B02_lock;
+static const struct cx_reflection_function *__cx_function_reflection_85F16767406D9B02_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_85F16767406D9B02_lock)) {
+        __cx_function_reflection_85F16767406D9B02 = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_GENERIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "__cx_lambda_4136746015_39_41", CX_NULL, 0 };
+        cx_runtime_once_complete(&__cx_function_reflection_85F16767406D9B02_lock);
     }
-    return &__cx_function_reflection_F604F4B2E03D1D5C;
+    return &__cx_function_reflection_85F16767406D9B02;
 }
-static struct cx_reflection_function __cx_function_reflection_3FCEBE54FD46C8F3;
-static struct cx_runtime_once __cx_function_reflection_3FCEBE54FD46C8F3_lock;
-static const struct cx_reflection_function *__cx_function_reflection_3FCEBE54FD46C8F3_get(void) {
-    if (cx_runtime_once_begin(&__cx_function_reflection_3FCEBE54FD46C8F3_lock)) {
-        __cx_function_reflection_3FCEBE54FD46C8F3 = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "__cx_lambda_312D753189_276_47", CX_NULL, 0 };
-        cx_runtime_once_complete(&__cx_function_reflection_3FCEBE54FD46C8F3_lock);
+static struct cx_reflection_parameter __cx_function_reflection_773FD8E03E0C590D_params[1];
+static struct cx_reflection_function __cx_function_reflection_773FD8E03E0C590D;
+static struct cx_runtime_once __cx_function_reflection_773FD8E03E0C590D_lock;
+static const struct cx_reflection_function *__cx_function_reflection_773FD8E03E0C590D_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_773FD8E03E0C590D_lock)) {
+        __cx_function_reflection_773FD8E03E0C590D_params[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        __cx_function_reflection_773FD8E03E0C590D = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, CX_NULL, "__cx_lambda_02DCFB89B2_35_73", __cx_function_reflection_773FD8E03E0C590D_params, 1 };
+        cx_runtime_once_complete(&__cx_function_reflection_773FD8E03E0C590D_lock);
     }
-    return &__cx_function_reflection_3FCEBE54FD46C8F3;
+    return &__cx_function_reflection_773FD8E03E0C590D;
 }
-static struct cx_reflection_function __cx_function_reflection_8D1B624B121863AA;
-static struct cx_runtime_once __cx_function_reflection_8D1B624B121863AA_lock;
-static const struct cx_reflection_function *__cx_function_reflection_8D1B624B121863AA_get(void) {
-    if (cx_runtime_once_begin(&__cx_function_reflection_8D1B624B121863AA_lock)) {
-        __cx_function_reflection_8D1B624B121863AA = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "__cx_lambda_312D753189_291_63", CX_NULL, 0 };
-        cx_runtime_once_complete(&__cx_function_reflection_8D1B624B121863AA_lock);
+static struct cx_reflection_parameter __cx_function_reflection_29785DB35C807E52_params[1];
+static struct cx_reflection_function __cx_function_reflection_29785DB35C807E52;
+static struct cx_runtime_once __cx_function_reflection_29785DB35C807E52_lock;
+static const struct cx_reflection_function *__cx_function_reflection_29785DB35C807E52_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_29785DB35C807E52_lock)) {
+        __cx_function_reflection_29785DB35C807E52_params[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        __cx_function_reflection_29785DB35C807E52 = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_UInt___typeinfo, "__cx_lambda_02DCFB89B2_36_43", __cx_function_reflection_29785DB35C807E52_params, 1 };
+        cx_runtime_once_complete(&__cx_function_reflection_29785DB35C807E52_lock);
     }
-    return &__cx_function_reflection_8D1B624B121863AA;
+    return &__cx_function_reflection_29785DB35C807E52;
 }
-static struct cx_reflection_function __cx_function_reflection_D8214D6499FFDEFA;
-static struct cx_runtime_once __cx_function_reflection_D8214D6499FFDEFA_lock;
-static const struct cx_reflection_function *__cx_function_reflection_D8214D6499FFDEFA_get(void) {
-    if (cx_runtime_once_begin(&__cx_function_reflection_D8214D6499FFDEFA_lock)) {
-        __cx_function_reflection_D8214D6499FFDEFA = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "__cx_lambda_312D753189_296_47", CX_NULL, 0 };
-        cx_runtime_once_complete(&__cx_function_reflection_D8214D6499FFDEFA_lock);
+static struct cx_reflection_parameter __cx_function_reflection_FCF723329DF13017_params[1];
+static struct cx_reflection_function __cx_function_reflection_FCF723329DF13017;
+static struct cx_runtime_once __cx_function_reflection_FCF723329DF13017_lock;
+static const struct cx_reflection_function *__cx_function_reflection_FCF723329DF13017_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_FCF723329DF13017_lock)) {
+        __cx_function_reflection_FCF723329DF13017_params[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        __cx_function_reflection_FCF723329DF13017 = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, CX_NULL, "__cx_lambda_02DCFB89B2_37_44", __cx_function_reflection_FCF723329DF13017_params, 1 };
+        cx_runtime_once_complete(&__cx_function_reflection_FCF723329DF13017_lock);
     }
-    return &__cx_function_reflection_D8214D6499FFDEFA;
+    return &__cx_function_reflection_FCF723329DF13017;
 }
-static struct cx_reflection_function __cx_function_reflection_86D5CA07111EF202;
-static struct cx_runtime_once __cx_function_reflection_86D5CA07111EF202_lock;
-static const struct cx_reflection_function *__cx_function_reflection_86D5CA07111EF202_get(void) {
-    if (cx_runtime_once_begin(&__cx_function_reflection_86D5CA07111EF202_lock)) {
-        __cx_function_reflection_86D5CA07111EF202 = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "__cx_lambda_312D753189_381_27", CX_NULL, 0 };
-        cx_runtime_once_complete(&__cx_function_reflection_86D5CA07111EF202_lock);
+static struct cx_reflection_function __cx_function_reflection_8275ADA34309DAA5;
+static struct cx_runtime_once __cx_function_reflection_8275ADA34309DAA5_lock;
+static const struct cx_reflection_function *__cx_function_reflection_8275ADA34309DAA5_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_8275ADA34309DAA5_lock)) {
+        __cx_function_reflection_8275ADA34309DAA5 = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "__cx_lambda_02DCFB89B2_40_37", CX_NULL, 0 };
+        cx_runtime_once_complete(&__cx_function_reflection_8275ADA34309DAA5_lock);
     }
-    return &__cx_function_reflection_86D5CA07111EF202;
+    return &__cx_function_reflection_8275ADA34309DAA5;
+}
+static struct cx_reflection_parameter __cx_function_reflection_D58808D95B1738FB_params[1];
+static struct cx_reflection_function __cx_function_reflection_D58808D95B1738FB;
+static struct cx_runtime_once __cx_function_reflection_D58808D95B1738FB_lock;
+static const struct cx_reflection_function *__cx_function_reflection_D58808D95B1738FB_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_D58808D95B1738FB_lock)) {
+        __cx_function_reflection_D58808D95B1738FB_params[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        __cx_function_reflection_D58808D95B1738FB = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, CX_NULL, "__cx_lambda_02DCFB89B2_136_51", __cx_function_reflection_D58808D95B1738FB_params, 1 };
+        cx_runtime_once_complete(&__cx_function_reflection_D58808D95B1738FB_lock);
+    }
+    return &__cx_function_reflection_D58808D95B1738FB;
+}
+static struct cx_reflection_parameter __cx_function_reflection_4595E7B75ED2B495_params[1];
+static struct cx_reflection_function __cx_function_reflection_4595E7B75ED2B495;
+static struct cx_runtime_once __cx_function_reflection_4595E7B75ED2B495_lock;
+static const struct cx_reflection_function *__cx_function_reflection_4595E7B75ED2B495_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_4595E7B75ED2B495_lock)) {
+        __cx_function_reflection_4595E7B75ED2B495_params[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        __cx_function_reflection_4595E7B75ED2B495 = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_UInt___typeinfo, "__cx_lambda_02DCFB89B2_137_37", __cx_function_reflection_4595E7B75ED2B495_params, 1 };
+        cx_runtime_once_complete(&__cx_function_reflection_4595E7B75ED2B495_lock);
+    }
+    return &__cx_function_reflection_4595E7B75ED2B495;
+}
+static struct cx_reflection_parameter __cx_function_reflection_7015B5EB8F237D50_params[1];
+static struct cx_reflection_function __cx_function_reflection_7015B5EB8F237D50;
+static struct cx_runtime_once __cx_function_reflection_7015B5EB8F237D50_lock;
+static const struct cx_reflection_function *__cx_function_reflection_7015B5EB8F237D50_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_7015B5EB8F237D50_lock)) {
+        __cx_function_reflection_7015B5EB8F237D50_params[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        __cx_function_reflection_7015B5EB8F237D50 = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, CX_NULL, "__cx_lambda_02DCFB89B2_138_39", __cx_function_reflection_7015B5EB8F237D50_params, 1 };
+        cx_runtime_once_complete(&__cx_function_reflection_7015B5EB8F237D50_lock);
+    }
+    return &__cx_function_reflection_7015B5EB8F237D50;
+}
+static struct cx_reflection_function __cx_function_reflection_0FDCFBFABC7C30A9;
+static struct cx_runtime_once __cx_function_reflection_0FDCFBFABC7C30A9_lock;
+static const struct cx_reflection_function *__cx_function_reflection_0FDCFBFABC7C30A9_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_0FDCFBFABC7C30A9_lock)) {
+        __cx_function_reflection_0FDCFBFABC7C30A9 = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "__cx_lambda_CDAA04BCE7_28_47", CX_NULL, 0 };
+        cx_runtime_once_complete(&__cx_function_reflection_0FDCFBFABC7C30A9_lock);
+    }
+    return &__cx_function_reflection_0FDCFBFABC7C30A9;
+}
+static struct cx_reflection_function __cx_function_reflection_732D0A0E00F3379A;
+static struct cx_runtime_once __cx_function_reflection_732D0A0E00F3379A_lock;
+static const struct cx_reflection_function *__cx_function_reflection_732D0A0E00F3379A_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_732D0A0E00F3379A_lock)) {
+        __cx_function_reflection_732D0A0E00F3379A = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "__cx_lambda_CDAA04BCE7_43_63", CX_NULL, 0 };
+        cx_runtime_once_complete(&__cx_function_reflection_732D0A0E00F3379A_lock);
+    }
+    return &__cx_function_reflection_732D0A0E00F3379A;
+}
+static struct cx_reflection_function __cx_function_reflection_DF7797A95E072259;
+static struct cx_runtime_once __cx_function_reflection_DF7797A95E072259_lock;
+static const struct cx_reflection_function *__cx_function_reflection_DF7797A95E072259_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_DF7797A95E072259_lock)) {
+        __cx_function_reflection_DF7797A95E072259 = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "__cx_lambda_CDAA04BCE7_48_47", CX_NULL, 0 };
+        cx_runtime_once_complete(&__cx_function_reflection_DF7797A95E072259_lock);
+    }
+    return &__cx_function_reflection_DF7797A95E072259;
+}
+static struct cx_reflection_parameter __cx_function_reflection_EC7E55FE0CAE26AB_params[1];
+static struct cx_reflection_function __cx_function_reflection_EC7E55FE0CAE26AB;
+static struct cx_runtime_once __cx_function_reflection_EC7E55FE0CAE26AB_lock;
+static const struct cx_reflection_function *__cx_function_reflection_EC7E55FE0CAE26AB_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_EC7E55FE0CAE26AB_lock)) {
+        __cx_function_reflection_EC7E55FE0CAE26AB_params[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        __cx_function_reflection_EC7E55FE0CAE26AB = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "__cx_lambda_CDAA04BCE7_61_52", __cx_function_reflection_EC7E55FE0CAE26AB_params, 1 };
+        cx_runtime_once_complete(&__cx_function_reflection_EC7E55FE0CAE26AB_lock);
+    }
+    return &__cx_function_reflection_EC7E55FE0CAE26AB;
+}
+static struct cx_reflection_parameter __cx_function_reflection_92F8636C5BCC056E_params[1];
+static struct cx_reflection_function __cx_function_reflection_92F8636C5BCC056E;
+static struct cx_runtime_once __cx_function_reflection_92F8636C5BCC056E_lock;
+static const struct cx_reflection_function *__cx_function_reflection_92F8636C5BCC056E_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_92F8636C5BCC056E_lock)) {
+        __cx_function_reflection_92F8636C5BCC056E_params[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        __cx_function_reflection_92F8636C5BCC056E = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "__cx_lambda_CDAA04BCE7_77_66", __cx_function_reflection_92F8636C5BCC056E_params, 1 };
+        cx_runtime_once_complete(&__cx_function_reflection_92F8636C5BCC056E_lock);
+    }
+    return &__cx_function_reflection_92F8636C5BCC056E;
+}
+static struct cx_reflection_parameter __cx_function_reflection_A31B80BB8EB4D126_params[1];
+static struct cx_reflection_function __cx_function_reflection_A31B80BB8EB4D126;
+static struct cx_runtime_once __cx_function_reflection_A31B80BB8EB4D126_lock;
+static const struct cx_reflection_function *__cx_function_reflection_A31B80BB8EB4D126_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_A31B80BB8EB4D126_lock)) {
+        __cx_function_reflection_A31B80BB8EB4D126_params[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        __cx_function_reflection_A31B80BB8EB4D126 = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Threading_Tasks_TaskHandle___typeinfo, "__cx_lambda_FDB99FF539_17_53", __cx_function_reflection_A31B80BB8EB4D126_params, 1 };
+        cx_runtime_once_complete(&__cx_function_reflection_A31B80BB8EB4D126_lock);
+    }
+    return &__cx_function_reflection_A31B80BB8EB4D126;
+}
+static struct cx_reflection_function __cx_function_reflection_11193F3A046A9D5A;
+static struct cx_runtime_once __cx_function_reflection_11193F3A046A9D5A_lock;
+static const struct cx_reflection_function *__cx_function_reflection_11193F3A046A9D5A_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_11193F3A046A9D5A_lock)) {
+        __cx_function_reflection_11193F3A046A9D5A = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "__cx_lambda_FDB99FF539_43_27", CX_NULL, 0 };
+        cx_runtime_once_complete(&__cx_function_reflection_11193F3A046A9D5A_lock);
+    }
+    return &__cx_function_reflection_11193F3A046A9D5A;
+}
+static struct cx_reflection_parameter __cx_function_reflection_195910B680561D86_params[1];
+static struct cx_reflection_function __cx_function_reflection_195910B680561D86;
+static struct cx_runtime_once __cx_function_reflection_195910B680561D86_lock;
+static const struct cx_reflection_function *__cx_function_reflection_195910B680561D86_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_195910B680561D86_lock)) {
+        __cx_function_reflection_195910B680561D86_params[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        __cx_function_reflection_195910B680561D86 = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, CX_NULL, "__cx_lambda_02DCFB89B2_41_75", __cx_function_reflection_195910B680561D86_params, 1 };
+        cx_runtime_once_complete(&__cx_function_reflection_195910B680561D86_lock);
+    }
+    return &__cx_function_reflection_195910B680561D86;
+}
+static struct cx_reflection_parameter __cx_function_reflection_BC1F6D79F7449F38_params[1];
+static struct cx_reflection_function __cx_function_reflection_BC1F6D79F7449F38;
+static struct cx_runtime_once __cx_function_reflection_BC1F6D79F7449F38_lock;
+static const struct cx_reflection_function *__cx_function_reflection_BC1F6D79F7449F38_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_BC1F6D79F7449F38_lock)) {
+        __cx_function_reflection_BC1F6D79F7449F38_params[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        __cx_function_reflection_BC1F6D79F7449F38 = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_UInt___typeinfo, "__cx_lambda_02DCFB89B2_42_61", __cx_function_reflection_BC1F6D79F7449F38_params, 1 };
+        cx_runtime_once_complete(&__cx_function_reflection_BC1F6D79F7449F38_lock);
+    }
+    return &__cx_function_reflection_BC1F6D79F7449F38;
+}
+static struct cx_reflection_parameter __cx_function_reflection_E408A8A4EB9FA213_params[1];
+static struct cx_reflection_function __cx_function_reflection_E408A8A4EB9FA213;
+static struct cx_runtime_once __cx_function_reflection_E408A8A4EB9FA213_lock;
+static const struct cx_reflection_function *__cx_function_reflection_E408A8A4EB9FA213_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_E408A8A4EB9FA213_lock)) {
+        __cx_function_reflection_E408A8A4EB9FA213_params[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        __cx_function_reflection_E408A8A4EB9FA213 = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, CX_NULL, "__cx_lambda_02DCFB89B2_43_63", __cx_function_reflection_E408A8A4EB9FA213_params, 1 };
+        cx_runtime_once_complete(&__cx_function_reflection_E408A8A4EB9FA213_lock);
+    }
+    return &__cx_function_reflection_E408A8A4EB9FA213;
+}
+
+static void __cx_function_adapter_D756CD465F44D781(
+    void *__cx_environment
+) {
+    (void)__cx_environment;
+    cxcore_System_Threading_Tasks_CancellationTokenSource_NoopCancellationCallback();
 }
 
 #ifndef CX_FUNCTION_HELPERS_CX_FN_136FFEE706DF35B2
@@ -3403,6 +3826,10 @@ static inline CX_FN_136FFEE706DF35B2 __cx_delegate_store_CX_FN_136FFEE706DF35B2(
 }
 static inline cx_bool __cx_delegate_is_null_CX_FN_136FFEE706DF35B2(CX_FN_136FFEE706DF35B2 value) {
     return value.__function == NULL && value.__invocation_list == NULL ? CX_TRUE : CX_FALSE;
+}
+static inline CX_FN_136FFEE706DF35B2 __cx_delegate_require_nonnull_CX_FN_136FFEE706DF35B2(CX_FN_136FFEE706DF35B2 value) {
+    if (__cx_delegate_is_null_CX_FN_136FFEE706DF35B2(value)) (void)cx_interop_require_nonnull_result(CX_NULL);
+    return value;
 }
 static inline cx_uint __cx_delegate_count_CX_FN_136FFEE706DF35B2(CX_FN_136FFEE706DF35B2 value) {
     cx_uint count = 0;
@@ -3535,96 +3962,901 @@ static inline cx_ptr __cx_delegate_dynamic_invoke_CX_FN_136FFEE706DF35B2(CX_FN_1
 }
 #endif /* CX_FUNCTION_HELPERS_CX_FN_136FFEE706DF35B2 */
 
-
-
-#line 159 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-static void cxcore___cx_lambda_312D753189_159_37(void *__cx_environment) {
-    __cx_register_static_roots_CXCORE();
-    __cx_module_init_CXCORE();
-    cx_int __cx_transfer = 0;
-    (void)&__cx_transfer;
-    #line 160 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_0))), (cx_ptr)(cx_array_with_type(cx_array_new((cx_uint)(((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_1))->_callbackCount + 1u)), (cx_uint)sizeof(cxcore_System_Threading_Tasks_CancellationCallback)), "cx_generic_79019360533cdbee41395db26a0a9e6479924b7eb2b0d90451ddfe21b175c74e"))));
-    #line 161 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_2))), (cx_ptr)(cx_array_with_type(cx_array_new((cx_uint)(((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_1))->_callbackCount + 1u)), (cx_uint)sizeof(cx_uint)), "cx_generic_d41e0cce6e36f4ef45edb011c9c977063d015f98401029cb83b9b170d8a5d3ab"))));
-    #line 162 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_3))), (cx_ptr)(cx_array_with_type(cx_array_new((cx_uint)(((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_1))->_callbackCount + 1u)), (cx_uint)sizeof(cx_ptr)), "cx_generic_75df35d3457f6a80c2eb3c633abe31755e4365e423bcc12a00638931191b1315"))));
-    #line 163 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    for (cx_uint index = 0u; (index < (((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_1))->_callbackCount); index += 1u)
+#ifndef CX_FUNCTION_HELPERS_CX_FN_06E791FCC8D39321
+#define CX_FUNCTION_HELPERS_CX_FN_06E791FCC8D39321
+#ifndef CX_FUNCTION_NODE_CX_FN_06E791FCC8D39321
+#define CX_FUNCTION_NODE_CX_FN_06E791FCC8D39321
+struct CX_FN_06E791FCC8D39321_invocation { CX_FN_06E791FCC8D39321 value; struct CX_FN_06E791FCC8D39321_invocation *next; };
+#endif
+static inline CX_FN_06E791FCC8D39321 __cx_delegate_store_CX_FN_06E791FCC8D39321(CX_FN_06E791FCC8D39321 *destination, CX_FN_06E791FCC8D39321 value) {
+    destination->__function = value.__function;
+    cx_gc_store_reference((cx_ptr*)&destination->__environment, (cx_ptr)value.__environment);
+    cx_gc_store_reference((cx_ptr*)&destination->__target, value.__target);
+    destination->__method = value.__method;
+    cx_gc_store_reference((cx_ptr*)&destination->__invocation_list, (cx_ptr)value.__invocation_list);
+    return value;
+}
+static inline cx_bool __cx_delegate_is_null_CX_FN_06E791FCC8D39321(CX_FN_06E791FCC8D39321 value) {
+    return value.__function == NULL && value.__invocation_list == NULL ? CX_TRUE : CX_FALSE;
+}
+static inline CX_FN_06E791FCC8D39321 __cx_delegate_require_nonnull_CX_FN_06E791FCC8D39321(CX_FN_06E791FCC8D39321 value) {
+    if (__cx_delegate_is_null_CX_FN_06E791FCC8D39321(value)) (void)cx_interop_require_nonnull_result(CX_NULL);
+    return value;
+}
+static inline cx_uint __cx_delegate_count_CX_FN_06E791FCC8D39321(CX_FN_06E791FCC8D39321 value) {
+    cx_uint count = 0;
+    if (value.__invocation_list != NULL) for (struct CX_FN_06E791FCC8D39321_invocation *item = value.__invocation_list; item != NULL; item = item->next) ++count;
+    else if (value.__function != NULL) count = 1;
+    return count;
+}
+static inline CX_FN_06E791FCC8D39321 __cx_delegate_item_CX_FN_06E791FCC8D39321(CX_FN_06E791FCC8D39321 value, cx_uint index) {
+    if (value.__invocation_list != NULL) { for (struct CX_FN_06E791FCC8D39321_invocation *item = value.__invocation_list; item != NULL; item = item->next) { if (index == 0) return item->value; --index; } }
+    else if (index == 0 && value.__function != NULL) return value;
+    return (CX_FN_06E791FCC8D39321){ 0 };
+}
+static inline cx_ptr __cx_delegate_get_target_CX_FN_06E791FCC8D39321(CX_FN_06E791FCC8D39321 value) {
+    if (value.__invocation_list != NULL) { struct CX_FN_06E791FCC8D39321_invocation *item = value.__invocation_list; while (item->next != NULL) item = item->next; return item->value.__target; }
+    return value.__target;
+}
+static inline struct cxcore_System_Reflection_FunctionInfo __cx_delegate_get_method_CX_FN_06E791FCC8D39321(CX_FN_06E791FCC8D39321 value) {
+    if (value.__invocation_list != NULL) { struct CX_FN_06E791FCC8D39321_invocation *item = value.__invocation_list; while (item->next != NULL) item = item->next; return cx_reflection_get_function_info(item->value.__method); }
+    return cx_reflection_get_function_info(value.__method);
+}
+static inline struct cxcore_System_Collections_Array* __cx_delegate_get_invocation_list_CX_FN_06E791FCC8D39321(CX_FN_06E791FCC8D39321 value) {
+    cx_uint count = __cx_delegate_count_CX_FN_06E791FCC8D39321(value);
+    const void *__cx_owner = value.__invocation_list != NULL ? (const void*)value.__invocation_list : (value.__environment != NULL ? (const void*)value.__environment : (const void*)value.__target);
+    struct cxcore_System_Collections_Array *result = (__cx_owner == NULL ? cx_array_with_type(cx_array_new((cx_uint)(count), (cx_uint)sizeof(CX_FN_06E791FCC8D39321)), "cx_generic_7df3849f68a821ac592f16b4a784cb59de25fbcb7705b0e0a7f96195994c90ef") : cx_array_with_type(cx_array_new_for_owner((cx_ptr)(__cx_owner), (cx_uint)(count), (cx_uint)sizeof(CX_FN_06E791FCC8D39321)), "cx_generic_7df3849f68a821ac592f16b4a784cb59de25fbcb7705b0e0a7f96195994c90ef"));
+    for (cx_uint index = 0; index < count; ++index)
     {
-        cx_gc_safepoint();
-        #line 163 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        CX_FN_06E791FCC8D39321 __cx_item = __cx_delegate_item_CX_FN_06E791FCC8D39321(value, index);
+        CX_FN_06E791FCC8D39321 *__cx_slot = (CX_FN_06E791FCC8D39321*)cx_array_at(result, index, (cx_uint)sizeof(CX_FN_06E791FCC8D39321));
+        __cx_slot->__function = __cx_item.__function;
+        cx_gc_store_reference((cx_ptr*)&__cx_slot->__environment, (cx_ptr)__cx_item.__environment);
+        cx_gc_store_reference((cx_ptr*)&__cx_slot->__target, __cx_item.__target);
+        __cx_slot->__method = __cx_item.__method;
+        cx_gc_store_reference((cx_ptr*)&__cx_slot->__invocation_list, (cx_ptr)__cx_item.__invocation_list);
+    }
+    return result;
+}
+static inline void __cx_delegate_append_CX_FN_06E791FCC8D39321(CX_FN_06E791FCC8D39321 value, struct CX_FN_06E791FCC8D39321_invocation **head, struct CX_FN_06E791FCC8D39321_invocation **tail) {
+    struct CX_FN_06E791FCC8D39321_invocation *source = value.__invocation_list;
+    cx_uint count = source == NULL ? (value.__function == NULL ? 0 : 1) : __cx_delegate_count_CX_FN_06E791FCC8D39321(value);
+    for (cx_uint index = 0; index < count; ++index)
+    {
+        CX_FN_06E791FCC8D39321 entry = source == NULL ? value : source->value;
+        if (source != NULL) source = source->next;
+        entry.__invocation_list = NULL;
+        struct CX_FN_06E791FCC8D39321_invocation *copy = (struct CX_FN_06E791FCC8D39321_invocation*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct CX_FN_06E791FCC8D39321_invocation));
+        copy->value.__function = entry.__function;
+        cx_gc_store_reference((cx_ptr*)&copy->value.__environment, (cx_ptr)entry.__environment);
+        cx_gc_store_reference((cx_ptr*)&copy->value.__target, entry.__target);
+        copy->value.__method = entry.__method;
+        cx_gc_store_reference((cx_ptr*)&copy->value.__invocation_list, (cx_ptr)entry.__invocation_list);
+        cx_gc_store_reference((cx_ptr*)&copy->next, CX_NULL);
+        if (*tail == NULL) *head = copy; else cx_gc_store_reference((cx_ptr*)&(*tail)->next, (cx_ptr)copy);
+        *tail = copy;
+    }
+}
+static inline void __cx_delegate_append_value_CX_FN_06E791FCC8D39321(CX_FN_06E791FCC8D39321 value, struct CX_FN_06E791FCC8D39321_invocation **head, struct CX_FN_06E791FCC8D39321_invocation **tail) {
+    value.__invocation_list = NULL;
+    if (value.__function == NULL) return;
+    struct CX_FN_06E791FCC8D39321_invocation *copy = (struct CX_FN_06E791FCC8D39321_invocation*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct CX_FN_06E791FCC8D39321_invocation));
+    copy->value.__function = value.__function;
+    cx_gc_store_reference((cx_ptr*)&copy->value.__environment, (cx_ptr)value.__environment);
+    cx_gc_store_reference((cx_ptr*)&copy->value.__target, value.__target);
+    copy->value.__method = value.__method;
+    cx_gc_store_reference((cx_ptr*)&copy->value.__invocation_list, (cx_ptr)value.__invocation_list);
+    cx_gc_store_reference((cx_ptr*)&copy->next, CX_NULL);
+    if (*tail == NULL) *head = copy; else cx_gc_store_reference((cx_ptr*)&(*tail)->next, (cx_ptr)copy);
+    *tail = copy;
+}
+static inline CX_FN_06E791FCC8D39321 __cx_delegate_combine_CX_FN_06E791FCC8D39321(CX_FN_06E791FCC8D39321 left, CX_FN_06E791FCC8D39321 right) {
+    struct CX_FN_06E791FCC8D39321_invocation *head = NULL, *tail = NULL;
+    __cx_delegate_append_CX_FN_06E791FCC8D39321(left, &head, &tail);
+    __cx_delegate_append_CX_FN_06E791FCC8D39321(right, &head, &tail);
+    if (head == NULL) return (CX_FN_06E791FCC8D39321){ 0 };
+    if (head == tail) return head->value;
+    CX_FN_06E791FCC8D39321 result = { 0 };
+    cx_gc_store_reference((cx_ptr*)&result.__invocation_list, (cx_ptr)head);
+    return result;
+}
+static inline CX_FN_06E791FCC8D39321 __cx_delegate_remove_CX_FN_06E791FCC8D39321(CX_FN_06E791FCC8D39321 source, CX_FN_06E791FCC8D39321 value) {
+    cx_uint sourceCount = __cx_delegate_count_CX_FN_06E791FCC8D39321(source), valueCount = __cx_delegate_count_CX_FN_06E791FCC8D39321(value);
+    if (valueCount == 0 || valueCount > sourceCount) return source;
+    cx_uint removeAt = sourceCount;
+    for (cx_uint start = 0; start <= sourceCount - valueCount; ++start)
+    {
+        cx_bool matches = CX_TRUE;
+        for (cx_uint offset = 0; offset < valueCount; ++offset)
         {
-            #line 164 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-            cxcore_System_Threading_Tasks_TaskRuntime_StoreCancellationCallback((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_0)), index, (*(cxcore_System_Threading_Tasks_CancellationCallback*)cx_array_at_checked((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_1))->_callbacks, (cx_uint)(index), (cx_uint)sizeof(cxcore_System_Threading_Tasks_CancellationCallback), __FILE__, __LINE__)), (*(cx_ptr*)cx_array_at_checked((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_1))->_callbackArenas, (cx_uint)(index), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__)));
-            #line 166 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-            (*(cx_uint*)cx_array_at_checked((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_2)), (cx_uint)(index), (cx_uint)sizeof(cx_uint), __FILE__, __LINE__)) = (*(cx_uint*)cx_array_at_checked((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_1))->_callbackIds, (cx_uint)(index), (cx_uint)sizeof(cx_uint), __FILE__, __LINE__));
-            #line 167 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-            ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&((*(cx_ptr*)cx_array_at_checked((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_3)), (cx_uint)(index), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__))), (cx_ptr)((*(cx_ptr*)cx_array_at_checked((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_1))->_callbackArenas, (cx_uint)(index), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__)))));
+            CX_FN_06E791FCC8D39321 sourceItem = __cx_delegate_item_CX_FN_06E791FCC8D39321(source, start + offset);
+            CX_FN_06E791FCC8D39321 valueItem = __cx_delegate_item_CX_FN_06E791FCC8D39321(value, offset);
+            if (sourceItem.__function != valueItem.__function || sourceItem.__environment != valueItem.__environment) matches = CX_FALSE;
+        }
+        if (matches) removeAt = start;
+    }
+    if (removeAt == sourceCount) return source;
+    struct CX_FN_06E791FCC8D39321_invocation *head = NULL, *tail = NULL;
+    for (cx_uint index = 0; index < sourceCount; ++index)
+    {
+        if (index >= removeAt && index < removeAt + valueCount) continue;
+        __cx_delegate_append_value_CX_FN_06E791FCC8D39321(__cx_delegate_item_CX_FN_06E791FCC8D39321(source, index), &head, &tail);
+    }
+    if (head == NULL) return (CX_FN_06E791FCC8D39321){ 0 };
+    if (head == tail) return head->value;
+    CX_FN_06E791FCC8D39321 result = { 0 };
+    cx_gc_store_reference((cx_ptr*)&result.__invocation_list, (cx_ptr)head);
+    return result;
+}
+static inline cx_bool __cx_delegate_equal_CX_FN_06E791FCC8D39321(CX_FN_06E791FCC8D39321 left, CX_FN_06E791FCC8D39321 right) {
+    cx_uint count = __cx_delegate_count_CX_FN_06E791FCC8D39321(left);
+    if (count != __cx_delegate_count_CX_FN_06E791FCC8D39321(right)) return CX_FALSE;
+    for (cx_uint index = 0; index < count; ++index)
+    {
+        CX_FN_06E791FCC8D39321 leftItem = __cx_delegate_item_CX_FN_06E791FCC8D39321(left, index);
+        CX_FN_06E791FCC8D39321 rightItem = __cx_delegate_item_CX_FN_06E791FCC8D39321(right, index);
+        if (leftItem.__function != rightItem.__function || leftItem.__environment != rightItem.__environment) return CX_FALSE;
+    }
+    return CX_TRUE;
+}
+static inline cxcore_System_Threading_Tasks_CancellationCallback __cx_delegate_invoke_CX_FN_06E791FCC8D39321(
+    CX_FN_06E791FCC8D39321 value,
+cx_uint __cx_arg_0
+) {
+    if (__cx_delegate_is_null_CX_FN_06E791FCC8D39321(value)) abort();
+    cxcore_System_Threading_Tasks_CancellationCallback result = { 0 };
+    if (value.__invocation_list != NULL)
+    {
+        for (struct CX_FN_06E791FCC8D39321_invocation *item = value.__invocation_list; item != NULL; item = item->next)
+        {
+            __cx_delegate_store_CX_FN_136FFEE706DF35B2(&(result), item->value.__function(item->value.__environment, __cx_arg_0));
         }
     }
-    #line 169 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    cxcore_System_Threading_Tasks_TaskRuntime_StoreCancellationCallback((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_0)), (((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_1))->_callbackCount, (*((CX_FN_136FFEE706DF35B2*)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_4)), (*((cx_ptr*)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_5)));
-    #line 171 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    (*(cx_uint*)cx_array_at_checked((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_2)), (cx_uint)((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_1))->_callbackCount), (cx_uint)sizeof(cx_uint), __FILE__, __LINE__)) = (*((cx_uint*)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_6));
-    #line 172 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&((*(cx_ptr*)cx_array_at_checked((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_3)), (cx_uint)((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_1))->_callbackCount), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__))), (cx_ptr)((*((cx_ptr*)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_5)))));
-    #line 173 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_1))->_callbacks), (cx_ptr)((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_0)))));
-    #line 174 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_1))->_callbackIds), (cx_ptr)((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_2)))));
-    #line 175 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_1))->_callbackArenas), (cx_ptr)((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_312D753189_159_37_environment*)__cx_environment)->capture_3)))));
-}
-
-#line 276 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-static void cxcore___cx_lambda_312D753189_276_47(void *__cx_environment) {
-    __cx_register_static_roots_CXCORE();
-    __cx_module_init_CXCORE();
-    cx_int __cx_transfer = 0;
-    (void)&__cx_transfer;
-    cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_SetResult((*((struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid**)((struct __cx_lambda_312D753189_276_47_environment*)__cx_environment)->capture_0)));
-}
-
-#line 291 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-static void cxcore___cx_lambda_312D753189_291_63(void *__cx_environment) {
-    __cx_register_static_roots_CXCORE();
-    __cx_module_init_CXCORE();
-    cx_int __cx_transfer = 0;
-    (void)&__cx_transfer;
-    #line 292 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    if ((!cxcore_System_Threading_Tasks_TaskHandle_IsCompleted___const_get(cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_Task___const_get((*((struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid**)((struct __cx_lambda_312D753189_291_63_environment*)__cx_environment)->capture_0))))))
-    #line 292 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    else
     {
-        #line 293 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-        cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_SetCanceled((*((struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid**)((struct __cx_lambda_312D753189_291_63_environment*)__cx_environment)->capture_0)));
+        __cx_delegate_store_CX_FN_136FFEE706DF35B2(&(result), value.__function(value.__environment, __cx_arg_0));
+    }
+    return result;
+}
+#endif /* CX_FUNCTION_HELPERS_CX_FN_06E791FCC8D39321 */
+
+#ifndef CX_FUNCTION_HELPERS_CX_FN_16A524A33D079FA6
+#define CX_FUNCTION_HELPERS_CX_FN_16A524A33D079FA6
+#ifndef CX_FUNCTION_NODE_CX_FN_16A524A33D079FA6
+#define CX_FUNCTION_NODE_CX_FN_16A524A33D079FA6
+struct CX_FN_16A524A33D079FA6_invocation { CX_FN_16A524A33D079FA6 value; struct CX_FN_16A524A33D079FA6_invocation *next; };
+#endif
+static inline CX_FN_16A524A33D079FA6 __cx_delegate_store_CX_FN_16A524A33D079FA6(CX_FN_16A524A33D079FA6 *destination, CX_FN_16A524A33D079FA6 value) {
+    destination->__function = value.__function;
+    cx_gc_store_reference((cx_ptr*)&destination->__environment, (cx_ptr)value.__environment);
+    cx_gc_store_reference((cx_ptr*)&destination->__target, value.__target);
+    destination->__method = value.__method;
+    cx_gc_store_reference((cx_ptr*)&destination->__invocation_list, (cx_ptr)value.__invocation_list);
+    return value;
+}
+static inline cx_bool __cx_delegate_is_null_CX_FN_16A524A33D079FA6(CX_FN_16A524A33D079FA6 value) {
+    return value.__function == NULL && value.__invocation_list == NULL ? CX_TRUE : CX_FALSE;
+}
+static inline CX_FN_16A524A33D079FA6 __cx_delegate_require_nonnull_CX_FN_16A524A33D079FA6(CX_FN_16A524A33D079FA6 value) {
+    if (__cx_delegate_is_null_CX_FN_16A524A33D079FA6(value)) (void)cx_interop_require_nonnull_result(CX_NULL);
+    return value;
+}
+static inline cx_uint __cx_delegate_count_CX_FN_16A524A33D079FA6(CX_FN_16A524A33D079FA6 value) {
+    cx_uint count = 0;
+    if (value.__invocation_list != NULL) for (struct CX_FN_16A524A33D079FA6_invocation *item = value.__invocation_list; item != NULL; item = item->next) ++count;
+    else if (value.__function != NULL) count = 1;
+    return count;
+}
+static inline CX_FN_16A524A33D079FA6 __cx_delegate_item_CX_FN_16A524A33D079FA6(CX_FN_16A524A33D079FA6 value, cx_uint index) {
+    if (value.__invocation_list != NULL) { for (struct CX_FN_16A524A33D079FA6_invocation *item = value.__invocation_list; item != NULL; item = item->next) { if (index == 0) return item->value; --index; } }
+    else if (index == 0 && value.__function != NULL) return value;
+    return (CX_FN_16A524A33D079FA6){ 0 };
+}
+static inline cx_ptr __cx_delegate_get_target_CX_FN_16A524A33D079FA6(CX_FN_16A524A33D079FA6 value) {
+    if (value.__invocation_list != NULL) { struct CX_FN_16A524A33D079FA6_invocation *item = value.__invocation_list; while (item->next != NULL) item = item->next; return item->value.__target; }
+    return value.__target;
+}
+static inline struct cxcore_System_Reflection_FunctionInfo __cx_delegate_get_method_CX_FN_16A524A33D079FA6(CX_FN_16A524A33D079FA6 value) {
+    if (value.__invocation_list != NULL) { struct CX_FN_16A524A33D079FA6_invocation *item = value.__invocation_list; while (item->next != NULL) item = item->next; return cx_reflection_get_function_info(item->value.__method); }
+    return cx_reflection_get_function_info(value.__method);
+}
+static inline struct cxcore_System_Collections_Array* __cx_delegate_get_invocation_list_CX_FN_16A524A33D079FA6(CX_FN_16A524A33D079FA6 value) {
+    cx_uint count = __cx_delegate_count_CX_FN_16A524A33D079FA6(value);
+    const void *__cx_owner = value.__invocation_list != NULL ? (const void*)value.__invocation_list : (value.__environment != NULL ? (const void*)value.__environment : (const void*)value.__target);
+    struct cxcore_System_Collections_Array *result = (__cx_owner == NULL ? cx_array_with_type(cx_array_new((cx_uint)(count), (cx_uint)sizeof(CX_FN_16A524A33D079FA6)), "cx_generic_3c6b6e154d25a9c6422d88316d78f95743afe43445c25f16cf61df7fd915fdb4") : cx_array_with_type(cx_array_new_for_owner((cx_ptr)(__cx_owner), (cx_uint)(count), (cx_uint)sizeof(CX_FN_16A524A33D079FA6)), "cx_generic_3c6b6e154d25a9c6422d88316d78f95743afe43445c25f16cf61df7fd915fdb4"));
+    for (cx_uint index = 0; index < count; ++index)
+    {
+        CX_FN_16A524A33D079FA6 __cx_item = __cx_delegate_item_CX_FN_16A524A33D079FA6(value, index);
+        CX_FN_16A524A33D079FA6 *__cx_slot = (CX_FN_16A524A33D079FA6*)cx_array_at(result, index, (cx_uint)sizeof(CX_FN_16A524A33D079FA6));
+        __cx_slot->__function = __cx_item.__function;
+        cx_gc_store_reference((cx_ptr*)&__cx_slot->__environment, (cx_ptr)__cx_item.__environment);
+        cx_gc_store_reference((cx_ptr*)&__cx_slot->__target, __cx_item.__target);
+        __cx_slot->__method = __cx_item.__method;
+        cx_gc_store_reference((cx_ptr*)&__cx_slot->__invocation_list, (cx_ptr)__cx_item.__invocation_list);
+    }
+    return result;
+}
+static inline void __cx_delegate_append_CX_FN_16A524A33D079FA6(CX_FN_16A524A33D079FA6 value, struct CX_FN_16A524A33D079FA6_invocation **head, struct CX_FN_16A524A33D079FA6_invocation **tail) {
+    struct CX_FN_16A524A33D079FA6_invocation *source = value.__invocation_list;
+    cx_uint count = source == NULL ? (value.__function == NULL ? 0 : 1) : __cx_delegate_count_CX_FN_16A524A33D079FA6(value);
+    for (cx_uint index = 0; index < count; ++index)
+    {
+        CX_FN_16A524A33D079FA6 entry = source == NULL ? value : source->value;
+        if (source != NULL) source = source->next;
+        entry.__invocation_list = NULL;
+        struct CX_FN_16A524A33D079FA6_invocation *copy = (struct CX_FN_16A524A33D079FA6_invocation*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct CX_FN_16A524A33D079FA6_invocation));
+        copy->value.__function = entry.__function;
+        cx_gc_store_reference((cx_ptr*)&copy->value.__environment, (cx_ptr)entry.__environment);
+        cx_gc_store_reference((cx_ptr*)&copy->value.__target, entry.__target);
+        copy->value.__method = entry.__method;
+        cx_gc_store_reference((cx_ptr*)&copy->value.__invocation_list, (cx_ptr)entry.__invocation_list);
+        cx_gc_store_reference((cx_ptr*)&copy->next, CX_NULL);
+        if (*tail == NULL) *head = copy; else cx_gc_store_reference((cx_ptr*)&(*tail)->next, (cx_ptr)copy);
+        *tail = copy;
+    }
+}
+static inline void __cx_delegate_append_value_CX_FN_16A524A33D079FA6(CX_FN_16A524A33D079FA6 value, struct CX_FN_16A524A33D079FA6_invocation **head, struct CX_FN_16A524A33D079FA6_invocation **tail) {
+    value.__invocation_list = NULL;
+    if (value.__function == NULL) return;
+    struct CX_FN_16A524A33D079FA6_invocation *copy = (struct CX_FN_16A524A33D079FA6_invocation*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct CX_FN_16A524A33D079FA6_invocation));
+    copy->value.__function = value.__function;
+    cx_gc_store_reference((cx_ptr*)&copy->value.__environment, (cx_ptr)value.__environment);
+    cx_gc_store_reference((cx_ptr*)&copy->value.__target, value.__target);
+    copy->value.__method = value.__method;
+    cx_gc_store_reference((cx_ptr*)&copy->value.__invocation_list, (cx_ptr)value.__invocation_list);
+    cx_gc_store_reference((cx_ptr*)&copy->next, CX_NULL);
+    if (*tail == NULL) *head = copy; else cx_gc_store_reference((cx_ptr*)&(*tail)->next, (cx_ptr)copy);
+    *tail = copy;
+}
+static inline CX_FN_16A524A33D079FA6 __cx_delegate_combine_CX_FN_16A524A33D079FA6(CX_FN_16A524A33D079FA6 left, CX_FN_16A524A33D079FA6 right) {
+    struct CX_FN_16A524A33D079FA6_invocation *head = NULL, *tail = NULL;
+    __cx_delegate_append_CX_FN_16A524A33D079FA6(left, &head, &tail);
+    __cx_delegate_append_CX_FN_16A524A33D079FA6(right, &head, &tail);
+    if (head == NULL) return (CX_FN_16A524A33D079FA6){ 0 };
+    if (head == tail) return head->value;
+    CX_FN_16A524A33D079FA6 result = { 0 };
+    cx_gc_store_reference((cx_ptr*)&result.__invocation_list, (cx_ptr)head);
+    return result;
+}
+static inline CX_FN_16A524A33D079FA6 __cx_delegate_remove_CX_FN_16A524A33D079FA6(CX_FN_16A524A33D079FA6 source, CX_FN_16A524A33D079FA6 value) {
+    cx_uint sourceCount = __cx_delegate_count_CX_FN_16A524A33D079FA6(source), valueCount = __cx_delegate_count_CX_FN_16A524A33D079FA6(value);
+    if (valueCount == 0 || valueCount > sourceCount) return source;
+    cx_uint removeAt = sourceCount;
+    for (cx_uint start = 0; start <= sourceCount - valueCount; ++start)
+    {
+        cx_bool matches = CX_TRUE;
+        for (cx_uint offset = 0; offset < valueCount; ++offset)
+        {
+            CX_FN_16A524A33D079FA6 sourceItem = __cx_delegate_item_CX_FN_16A524A33D079FA6(source, start + offset);
+            CX_FN_16A524A33D079FA6 valueItem = __cx_delegate_item_CX_FN_16A524A33D079FA6(value, offset);
+            if (sourceItem.__function != valueItem.__function || sourceItem.__environment != valueItem.__environment) matches = CX_FALSE;
+        }
+        if (matches) removeAt = start;
+    }
+    if (removeAt == sourceCount) return source;
+    struct CX_FN_16A524A33D079FA6_invocation *head = NULL, *tail = NULL;
+    for (cx_uint index = 0; index < sourceCount; ++index)
+    {
+        if (index >= removeAt && index < removeAt + valueCount) continue;
+        __cx_delegate_append_value_CX_FN_16A524A33D079FA6(__cx_delegate_item_CX_FN_16A524A33D079FA6(source, index), &head, &tail);
+    }
+    if (head == NULL) return (CX_FN_16A524A33D079FA6){ 0 };
+    if (head == tail) return head->value;
+    CX_FN_16A524A33D079FA6 result = { 0 };
+    cx_gc_store_reference((cx_ptr*)&result.__invocation_list, (cx_ptr)head);
+    return result;
+}
+static inline cx_bool __cx_delegate_equal_CX_FN_16A524A33D079FA6(CX_FN_16A524A33D079FA6 left, CX_FN_16A524A33D079FA6 right) {
+    cx_uint count = __cx_delegate_count_CX_FN_16A524A33D079FA6(left);
+    if (count != __cx_delegate_count_CX_FN_16A524A33D079FA6(right)) return CX_FALSE;
+    for (cx_uint index = 0; index < count; ++index)
+    {
+        CX_FN_16A524A33D079FA6 leftItem = __cx_delegate_item_CX_FN_16A524A33D079FA6(left, index);
+        CX_FN_16A524A33D079FA6 rightItem = __cx_delegate_item_CX_FN_16A524A33D079FA6(right, index);
+        if (leftItem.__function != rightItem.__function || leftItem.__environment != rightItem.__environment) return CX_FALSE;
+    }
+    return CX_TRUE;
+}
+static inline cx_uint __cx_delegate_invoke_CX_FN_16A524A33D079FA6(
+    CX_FN_16A524A33D079FA6 value,
+cx_uint __cx_arg_0
+) {
+    if (__cx_delegate_is_null_CX_FN_16A524A33D079FA6(value)) abort();
+    cx_uint result = { 0 };
+    if (value.__invocation_list != NULL) for (struct CX_FN_16A524A33D079FA6_invocation *item = value.__invocation_list; item != NULL; item = item->next) result = item->value.__function(item->value.__environment, __cx_arg_0);
+    else result = value.__function(value.__environment, __cx_arg_0);
+    return result;
+}
+static inline cx_ptr __cx_delegate_dynamic_invoke_CX_FN_16A524A33D079FA6(CX_FN_16A524A33D079FA6 value, struct cxcore_System_Collections_Array* arguments) {
+    if (__cx_delegate_is_null_CX_FN_16A524A33D079FA6(value)) return CX_NULL;
+    if ((arguments == CX_NULL ? 0u : cxcore_System_Collections_Array_Length___const_get(arguments)) != 1u) return CX_NULL;
+    cx_ptr __cx_boxed_argument_0 = *(cx_ptr*)cx_array_at(arguments, 0u, (cx_uint)sizeof(cx_ptr));
+    if (__cx_boxed_argument_0 == CX_NULL || cx_boxed_value_type(__cx_boxed_argument_0) == CX_NULL || !cx_type_is(cx_boxed_value_type(__cx_boxed_argument_0), &cxcore_System_UInt___typeinfo)) return CX_NULL;
+    cx_uint __cx_argument_0 = *((const cx_uint*)cx_unbox_value(__cx_boxed_argument_0, &cxcore_System_UInt___typeinfo));
+    cx_uint result = __cx_delegate_invoke_CX_FN_16A524A33D079FA6(value, __cx_argument_0);
+    return cx_box_value(&result, (cx_uint)sizeof(result), &cxcore_System_UInt___typeinfo);
+}
+#endif /* CX_FUNCTION_HELPERS_CX_FN_16A524A33D079FA6 */
+
+#ifndef CX_FUNCTION_HELPERS_CX_FN_179BE1751F4F3CB3
+#define CX_FUNCTION_HELPERS_CX_FN_179BE1751F4F3CB3
+#ifndef CX_FUNCTION_NODE_CX_FN_179BE1751F4F3CB3
+#define CX_FUNCTION_NODE_CX_FN_179BE1751F4F3CB3
+struct CX_FN_179BE1751F4F3CB3_invocation { CX_FN_179BE1751F4F3CB3 value; struct CX_FN_179BE1751F4F3CB3_invocation *next; };
+#endif
+static inline CX_FN_179BE1751F4F3CB3 __cx_delegate_store_CX_FN_179BE1751F4F3CB3(CX_FN_179BE1751F4F3CB3 *destination, CX_FN_179BE1751F4F3CB3 value) {
+    destination->__function = value.__function;
+    cx_gc_store_reference((cx_ptr*)&destination->__environment, (cx_ptr)value.__environment);
+    cx_gc_store_reference((cx_ptr*)&destination->__target, value.__target);
+    destination->__method = value.__method;
+    cx_gc_store_reference((cx_ptr*)&destination->__invocation_list, (cx_ptr)value.__invocation_list);
+    return value;
+}
+static inline cx_bool __cx_delegate_is_null_CX_FN_179BE1751F4F3CB3(CX_FN_179BE1751F4F3CB3 value) {
+    return value.__function == NULL && value.__invocation_list == NULL ? CX_TRUE : CX_FALSE;
+}
+static inline CX_FN_179BE1751F4F3CB3 __cx_delegate_require_nonnull_CX_FN_179BE1751F4F3CB3(CX_FN_179BE1751F4F3CB3 value) {
+    if (__cx_delegate_is_null_CX_FN_179BE1751F4F3CB3(value)) (void)cx_interop_require_nonnull_result(CX_NULL);
+    return value;
+}
+static inline cx_uint __cx_delegate_count_CX_FN_179BE1751F4F3CB3(CX_FN_179BE1751F4F3CB3 value) {
+    cx_uint count = 0;
+    if (value.__invocation_list != NULL) for (struct CX_FN_179BE1751F4F3CB3_invocation *item = value.__invocation_list; item != NULL; item = item->next) ++count;
+    else if (value.__function != NULL) count = 1;
+    return count;
+}
+static inline CX_FN_179BE1751F4F3CB3 __cx_delegate_item_CX_FN_179BE1751F4F3CB3(CX_FN_179BE1751F4F3CB3 value, cx_uint index) {
+    if (value.__invocation_list != NULL) { for (struct CX_FN_179BE1751F4F3CB3_invocation *item = value.__invocation_list; item != NULL; item = item->next) { if (index == 0) return item->value; --index; } }
+    else if (index == 0 && value.__function != NULL) return value;
+    return (CX_FN_179BE1751F4F3CB3){ 0 };
+}
+static inline cx_ptr __cx_delegate_get_target_CX_FN_179BE1751F4F3CB3(CX_FN_179BE1751F4F3CB3 value) {
+    if (value.__invocation_list != NULL) { struct CX_FN_179BE1751F4F3CB3_invocation *item = value.__invocation_list; while (item->next != NULL) item = item->next; return item->value.__target; }
+    return value.__target;
+}
+static inline struct cxcore_System_Reflection_FunctionInfo __cx_delegate_get_method_CX_FN_179BE1751F4F3CB3(CX_FN_179BE1751F4F3CB3 value) {
+    if (value.__invocation_list != NULL) { struct CX_FN_179BE1751F4F3CB3_invocation *item = value.__invocation_list; while (item->next != NULL) item = item->next; return cx_reflection_get_function_info(item->value.__method); }
+    return cx_reflection_get_function_info(value.__method);
+}
+static inline struct cxcore_System_Collections_Array* __cx_delegate_get_invocation_list_CX_FN_179BE1751F4F3CB3(CX_FN_179BE1751F4F3CB3 value) {
+    cx_uint count = __cx_delegate_count_CX_FN_179BE1751F4F3CB3(value);
+    const void *__cx_owner = value.__invocation_list != NULL ? (const void*)value.__invocation_list : (value.__environment != NULL ? (const void*)value.__environment : (const void*)value.__target);
+    struct cxcore_System_Collections_Array *result = (__cx_owner == NULL ? cx_array_with_type(cx_array_new((cx_uint)(count), (cx_uint)sizeof(CX_FN_179BE1751F4F3CB3)), "cx_generic_11646839180848b5d2372d11905f48fc0d6981fbe67167969ef16458844b4ba6") : cx_array_with_type(cx_array_new_for_owner((cx_ptr)(__cx_owner), (cx_uint)(count), (cx_uint)sizeof(CX_FN_179BE1751F4F3CB3)), "cx_generic_11646839180848b5d2372d11905f48fc0d6981fbe67167969ef16458844b4ba6"));
+    for (cx_uint index = 0; index < count; ++index)
+    {
+        CX_FN_179BE1751F4F3CB3 __cx_item = __cx_delegate_item_CX_FN_179BE1751F4F3CB3(value, index);
+        CX_FN_179BE1751F4F3CB3 *__cx_slot = (CX_FN_179BE1751F4F3CB3*)cx_array_at(result, index, (cx_uint)sizeof(CX_FN_179BE1751F4F3CB3));
+        __cx_slot->__function = __cx_item.__function;
+        cx_gc_store_reference((cx_ptr*)&__cx_slot->__environment, (cx_ptr)__cx_item.__environment);
+        cx_gc_store_reference((cx_ptr*)&__cx_slot->__target, __cx_item.__target);
+        __cx_slot->__method = __cx_item.__method;
+        cx_gc_store_reference((cx_ptr*)&__cx_slot->__invocation_list, (cx_ptr)__cx_item.__invocation_list);
+    }
+    return result;
+}
+static inline void __cx_delegate_append_CX_FN_179BE1751F4F3CB3(CX_FN_179BE1751F4F3CB3 value, struct CX_FN_179BE1751F4F3CB3_invocation **head, struct CX_FN_179BE1751F4F3CB3_invocation **tail) {
+    struct CX_FN_179BE1751F4F3CB3_invocation *source = value.__invocation_list;
+    cx_uint count = source == NULL ? (value.__function == NULL ? 0 : 1) : __cx_delegate_count_CX_FN_179BE1751F4F3CB3(value);
+    for (cx_uint index = 0; index < count; ++index)
+    {
+        CX_FN_179BE1751F4F3CB3 entry = source == NULL ? value : source->value;
+        if (source != NULL) source = source->next;
+        entry.__invocation_list = NULL;
+        struct CX_FN_179BE1751F4F3CB3_invocation *copy = (struct CX_FN_179BE1751F4F3CB3_invocation*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct CX_FN_179BE1751F4F3CB3_invocation));
+        copy->value.__function = entry.__function;
+        cx_gc_store_reference((cx_ptr*)&copy->value.__environment, (cx_ptr)entry.__environment);
+        cx_gc_store_reference((cx_ptr*)&copy->value.__target, entry.__target);
+        copy->value.__method = entry.__method;
+        cx_gc_store_reference((cx_ptr*)&copy->value.__invocation_list, (cx_ptr)entry.__invocation_list);
+        cx_gc_store_reference((cx_ptr*)&copy->next, CX_NULL);
+        if (*tail == NULL) *head = copy; else cx_gc_store_reference((cx_ptr*)&(*tail)->next, (cx_ptr)copy);
+        *tail = copy;
+    }
+}
+static inline void __cx_delegate_append_value_CX_FN_179BE1751F4F3CB3(CX_FN_179BE1751F4F3CB3 value, struct CX_FN_179BE1751F4F3CB3_invocation **head, struct CX_FN_179BE1751F4F3CB3_invocation **tail) {
+    value.__invocation_list = NULL;
+    if (value.__function == NULL) return;
+    struct CX_FN_179BE1751F4F3CB3_invocation *copy = (struct CX_FN_179BE1751F4F3CB3_invocation*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct CX_FN_179BE1751F4F3CB3_invocation));
+    copy->value.__function = value.__function;
+    cx_gc_store_reference((cx_ptr*)&copy->value.__environment, (cx_ptr)value.__environment);
+    cx_gc_store_reference((cx_ptr*)&copy->value.__target, value.__target);
+    copy->value.__method = value.__method;
+    cx_gc_store_reference((cx_ptr*)&copy->value.__invocation_list, (cx_ptr)value.__invocation_list);
+    cx_gc_store_reference((cx_ptr*)&copy->next, CX_NULL);
+    if (*tail == NULL) *head = copy; else cx_gc_store_reference((cx_ptr*)&(*tail)->next, (cx_ptr)copy);
+    *tail = copy;
+}
+static inline CX_FN_179BE1751F4F3CB3 __cx_delegate_combine_CX_FN_179BE1751F4F3CB3(CX_FN_179BE1751F4F3CB3 left, CX_FN_179BE1751F4F3CB3 right) {
+    struct CX_FN_179BE1751F4F3CB3_invocation *head = NULL, *tail = NULL;
+    __cx_delegate_append_CX_FN_179BE1751F4F3CB3(left, &head, &tail);
+    __cx_delegate_append_CX_FN_179BE1751F4F3CB3(right, &head, &tail);
+    if (head == NULL) return (CX_FN_179BE1751F4F3CB3){ 0 };
+    if (head == tail) return head->value;
+    CX_FN_179BE1751F4F3CB3 result = { 0 };
+    cx_gc_store_reference((cx_ptr*)&result.__invocation_list, (cx_ptr)head);
+    return result;
+}
+static inline CX_FN_179BE1751F4F3CB3 __cx_delegate_remove_CX_FN_179BE1751F4F3CB3(CX_FN_179BE1751F4F3CB3 source, CX_FN_179BE1751F4F3CB3 value) {
+    cx_uint sourceCount = __cx_delegate_count_CX_FN_179BE1751F4F3CB3(source), valueCount = __cx_delegate_count_CX_FN_179BE1751F4F3CB3(value);
+    if (valueCount == 0 || valueCount > sourceCount) return source;
+    cx_uint removeAt = sourceCount;
+    for (cx_uint start = 0; start <= sourceCount - valueCount; ++start)
+    {
+        cx_bool matches = CX_TRUE;
+        for (cx_uint offset = 0; offset < valueCount; ++offset)
+        {
+            CX_FN_179BE1751F4F3CB3 sourceItem = __cx_delegate_item_CX_FN_179BE1751F4F3CB3(source, start + offset);
+            CX_FN_179BE1751F4F3CB3 valueItem = __cx_delegate_item_CX_FN_179BE1751F4F3CB3(value, offset);
+            if (sourceItem.__function != valueItem.__function || sourceItem.__environment != valueItem.__environment) matches = CX_FALSE;
+        }
+        if (matches) removeAt = start;
+    }
+    if (removeAt == sourceCount) return source;
+    struct CX_FN_179BE1751F4F3CB3_invocation *head = NULL, *tail = NULL;
+    for (cx_uint index = 0; index < sourceCount; ++index)
+    {
+        if (index >= removeAt && index < removeAt + valueCount) continue;
+        __cx_delegate_append_value_CX_FN_179BE1751F4F3CB3(__cx_delegate_item_CX_FN_179BE1751F4F3CB3(source, index), &head, &tail);
+    }
+    if (head == NULL) return (CX_FN_179BE1751F4F3CB3){ 0 };
+    if (head == tail) return head->value;
+    CX_FN_179BE1751F4F3CB3 result = { 0 };
+    cx_gc_store_reference((cx_ptr*)&result.__invocation_list, (cx_ptr)head);
+    return result;
+}
+static inline cx_bool __cx_delegate_equal_CX_FN_179BE1751F4F3CB3(CX_FN_179BE1751F4F3CB3 left, CX_FN_179BE1751F4F3CB3 right) {
+    cx_uint count = __cx_delegate_count_CX_FN_179BE1751F4F3CB3(left);
+    if (count != __cx_delegate_count_CX_FN_179BE1751F4F3CB3(right)) return CX_FALSE;
+    for (cx_uint index = 0; index < count; ++index)
+    {
+        CX_FN_179BE1751F4F3CB3 leftItem = __cx_delegate_item_CX_FN_179BE1751F4F3CB3(left, index);
+        CX_FN_179BE1751F4F3CB3 rightItem = __cx_delegate_item_CX_FN_179BE1751F4F3CB3(right, index);
+        if (leftItem.__function != rightItem.__function || leftItem.__environment != rightItem.__environment) return CX_FALSE;
+    }
+    return CX_TRUE;
+}
+static inline cx_ptr __cx_delegate_invoke_CX_FN_179BE1751F4F3CB3(
+    CX_FN_179BE1751F4F3CB3 value,
+cx_uint __cx_arg_0
+) {
+    if (__cx_delegate_is_null_CX_FN_179BE1751F4F3CB3(value)) abort();
+    cx_ptr result = { 0 };
+    if (value.__invocation_list != NULL)
+    {
+        for (struct CX_FN_179BE1751F4F3CB3_invocation *item = value.__invocation_list; item != NULL; item = item->next)
+        {
+            ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&(result), (cx_ptr)(item->value.__function(item->value.__environment, __cx_arg_0))));
+        }
+    }
+    else
+    {
+        ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&(result), (cx_ptr)(value.__function(value.__environment, __cx_arg_0))));
+    }
+    return result;
+}
+#endif /* CX_FUNCTION_HELPERS_CX_FN_179BE1751F4F3CB3 */
+
+#ifndef CX_FUNCTION_HELPERS_CX_FN_625ECEEF1946654C
+#define CX_FUNCTION_HELPERS_CX_FN_625ECEEF1946654C
+#ifndef CX_FUNCTION_NODE_CX_FN_625ECEEF1946654C
+#define CX_FUNCTION_NODE_CX_FN_625ECEEF1946654C
+struct CX_FN_625ECEEF1946654C_invocation { CX_FN_625ECEEF1946654C value; struct CX_FN_625ECEEF1946654C_invocation *next; };
+#endif
+static inline CX_FN_625ECEEF1946654C __cx_delegate_store_CX_FN_625ECEEF1946654C(CX_FN_625ECEEF1946654C *destination, CX_FN_625ECEEF1946654C value) {
+    destination->__function = value.__function;
+    cx_gc_store_reference((cx_ptr*)&destination->__environment, (cx_ptr)value.__environment);
+    cx_gc_store_reference((cx_ptr*)&destination->__target, value.__target);
+    destination->__method = value.__method;
+    cx_gc_store_reference((cx_ptr*)&destination->__invocation_list, (cx_ptr)value.__invocation_list);
+    return value;
+}
+static inline cx_bool __cx_delegate_is_null_CX_FN_625ECEEF1946654C(CX_FN_625ECEEF1946654C value) {
+    return value.__function == NULL && value.__invocation_list == NULL ? CX_TRUE : CX_FALSE;
+}
+static inline CX_FN_625ECEEF1946654C __cx_delegate_require_nonnull_CX_FN_625ECEEF1946654C(CX_FN_625ECEEF1946654C value) {
+    if (__cx_delegate_is_null_CX_FN_625ECEEF1946654C(value)) (void)cx_interop_require_nonnull_result(CX_NULL);
+    return value;
+}
+static inline cx_uint __cx_delegate_count_CX_FN_625ECEEF1946654C(CX_FN_625ECEEF1946654C value) {
+    cx_uint count = 0;
+    if (value.__invocation_list != NULL) for (struct CX_FN_625ECEEF1946654C_invocation *item = value.__invocation_list; item != NULL; item = item->next) ++count;
+    else if (value.__function != NULL) count = 1;
+    return count;
+}
+static inline CX_FN_625ECEEF1946654C __cx_delegate_item_CX_FN_625ECEEF1946654C(CX_FN_625ECEEF1946654C value, cx_uint index) {
+    if (value.__invocation_list != NULL) { for (struct CX_FN_625ECEEF1946654C_invocation *item = value.__invocation_list; item != NULL; item = item->next) { if (index == 0) return item->value; --index; } }
+    else if (index == 0 && value.__function != NULL) return value;
+    return (CX_FN_625ECEEF1946654C){ 0 };
+}
+static inline cx_ptr __cx_delegate_get_target_CX_FN_625ECEEF1946654C(CX_FN_625ECEEF1946654C value) {
+    if (value.__invocation_list != NULL) { struct CX_FN_625ECEEF1946654C_invocation *item = value.__invocation_list; while (item->next != NULL) item = item->next; return item->value.__target; }
+    return value.__target;
+}
+static inline struct cxcore_System_Reflection_FunctionInfo __cx_delegate_get_method_CX_FN_625ECEEF1946654C(CX_FN_625ECEEF1946654C value) {
+    if (value.__invocation_list != NULL) { struct CX_FN_625ECEEF1946654C_invocation *item = value.__invocation_list; while (item->next != NULL) item = item->next; return cx_reflection_get_function_info(item->value.__method); }
+    return cx_reflection_get_function_info(value.__method);
+}
+static inline struct cxcore_System_Collections_Array* __cx_delegate_get_invocation_list_CX_FN_625ECEEF1946654C(CX_FN_625ECEEF1946654C value) {
+    cx_uint count = __cx_delegate_count_CX_FN_625ECEEF1946654C(value);
+    const void *__cx_owner = value.__invocation_list != NULL ? (const void*)value.__invocation_list : (value.__environment != NULL ? (const void*)value.__environment : (const void*)value.__target);
+    struct cxcore_System_Collections_Array *result = (__cx_owner == NULL ? cx_array_with_type(cx_array_new((cx_uint)(count), (cx_uint)sizeof(CX_FN_625ECEEF1946654C)), "cx_generic_2ffb62ffa205ce7c87a3116c3fc51e8c45dadfff43f2d066af2adb0e65ad782c") : cx_array_with_type(cx_array_new_for_owner((cx_ptr)(__cx_owner), (cx_uint)(count), (cx_uint)sizeof(CX_FN_625ECEEF1946654C)), "cx_generic_2ffb62ffa205ce7c87a3116c3fc51e8c45dadfff43f2d066af2adb0e65ad782c"));
+    for (cx_uint index = 0; index < count; ++index)
+    {
+        CX_FN_625ECEEF1946654C __cx_item = __cx_delegate_item_CX_FN_625ECEEF1946654C(value, index);
+        CX_FN_625ECEEF1946654C *__cx_slot = (CX_FN_625ECEEF1946654C*)cx_array_at(result, index, (cx_uint)sizeof(CX_FN_625ECEEF1946654C));
+        __cx_slot->__function = __cx_item.__function;
+        cx_gc_store_reference((cx_ptr*)&__cx_slot->__environment, (cx_ptr)__cx_item.__environment);
+        cx_gc_store_reference((cx_ptr*)&__cx_slot->__target, __cx_item.__target);
+        __cx_slot->__method = __cx_item.__method;
+        cx_gc_store_reference((cx_ptr*)&__cx_slot->__invocation_list, (cx_ptr)__cx_item.__invocation_list);
+    }
+    return result;
+}
+static inline void __cx_delegate_append_CX_FN_625ECEEF1946654C(CX_FN_625ECEEF1946654C value, struct CX_FN_625ECEEF1946654C_invocation **head, struct CX_FN_625ECEEF1946654C_invocation **tail) {
+    struct CX_FN_625ECEEF1946654C_invocation *source = value.__invocation_list;
+    cx_uint count = source == NULL ? (value.__function == NULL ? 0 : 1) : __cx_delegate_count_CX_FN_625ECEEF1946654C(value);
+    for (cx_uint index = 0; index < count; ++index)
+    {
+        CX_FN_625ECEEF1946654C entry = source == NULL ? value : source->value;
+        if (source != NULL) source = source->next;
+        entry.__invocation_list = NULL;
+        struct CX_FN_625ECEEF1946654C_invocation *copy = (struct CX_FN_625ECEEF1946654C_invocation*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct CX_FN_625ECEEF1946654C_invocation));
+        copy->value.__function = entry.__function;
+        cx_gc_store_reference((cx_ptr*)&copy->value.__environment, (cx_ptr)entry.__environment);
+        cx_gc_store_reference((cx_ptr*)&copy->value.__target, entry.__target);
+        copy->value.__method = entry.__method;
+        cx_gc_store_reference((cx_ptr*)&copy->value.__invocation_list, (cx_ptr)entry.__invocation_list);
+        cx_gc_store_reference((cx_ptr*)&copy->next, CX_NULL);
+        if (*tail == NULL) *head = copy; else cx_gc_store_reference((cx_ptr*)&(*tail)->next, (cx_ptr)copy);
+        *tail = copy;
+    }
+}
+static inline void __cx_delegate_append_value_CX_FN_625ECEEF1946654C(CX_FN_625ECEEF1946654C value, struct CX_FN_625ECEEF1946654C_invocation **head, struct CX_FN_625ECEEF1946654C_invocation **tail) {
+    value.__invocation_list = NULL;
+    if (value.__function == NULL) return;
+    struct CX_FN_625ECEEF1946654C_invocation *copy = (struct CX_FN_625ECEEF1946654C_invocation*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct CX_FN_625ECEEF1946654C_invocation));
+    copy->value.__function = value.__function;
+    cx_gc_store_reference((cx_ptr*)&copy->value.__environment, (cx_ptr)value.__environment);
+    cx_gc_store_reference((cx_ptr*)&copy->value.__target, value.__target);
+    copy->value.__method = value.__method;
+    cx_gc_store_reference((cx_ptr*)&copy->value.__invocation_list, (cx_ptr)value.__invocation_list);
+    cx_gc_store_reference((cx_ptr*)&copy->next, CX_NULL);
+    if (*tail == NULL) *head = copy; else cx_gc_store_reference((cx_ptr*)&(*tail)->next, (cx_ptr)copy);
+    *tail = copy;
+}
+static inline CX_FN_625ECEEF1946654C __cx_delegate_combine_CX_FN_625ECEEF1946654C(CX_FN_625ECEEF1946654C left, CX_FN_625ECEEF1946654C right) {
+    struct CX_FN_625ECEEF1946654C_invocation *head = NULL, *tail = NULL;
+    __cx_delegate_append_CX_FN_625ECEEF1946654C(left, &head, &tail);
+    __cx_delegate_append_CX_FN_625ECEEF1946654C(right, &head, &tail);
+    if (head == NULL) return (CX_FN_625ECEEF1946654C){ 0 };
+    if (head == tail) return head->value;
+    CX_FN_625ECEEF1946654C result = { 0 };
+    cx_gc_store_reference((cx_ptr*)&result.__invocation_list, (cx_ptr)head);
+    return result;
+}
+static inline CX_FN_625ECEEF1946654C __cx_delegate_remove_CX_FN_625ECEEF1946654C(CX_FN_625ECEEF1946654C source, CX_FN_625ECEEF1946654C value) {
+    cx_uint sourceCount = __cx_delegate_count_CX_FN_625ECEEF1946654C(source), valueCount = __cx_delegate_count_CX_FN_625ECEEF1946654C(value);
+    if (valueCount == 0 || valueCount > sourceCount) return source;
+    cx_uint removeAt = sourceCount;
+    for (cx_uint start = 0; start <= sourceCount - valueCount; ++start)
+    {
+        cx_bool matches = CX_TRUE;
+        for (cx_uint offset = 0; offset < valueCount; ++offset)
+        {
+            CX_FN_625ECEEF1946654C sourceItem = __cx_delegate_item_CX_FN_625ECEEF1946654C(source, start + offset);
+            CX_FN_625ECEEF1946654C valueItem = __cx_delegate_item_CX_FN_625ECEEF1946654C(value, offset);
+            if (sourceItem.__function != valueItem.__function || sourceItem.__environment != valueItem.__environment) matches = CX_FALSE;
+        }
+        if (matches) removeAt = start;
+    }
+    if (removeAt == sourceCount) return source;
+    struct CX_FN_625ECEEF1946654C_invocation *head = NULL, *tail = NULL;
+    for (cx_uint index = 0; index < sourceCount; ++index)
+    {
+        if (index >= removeAt && index < removeAt + valueCount) continue;
+        __cx_delegate_append_value_CX_FN_625ECEEF1946654C(__cx_delegate_item_CX_FN_625ECEEF1946654C(source, index), &head, &tail);
+    }
+    if (head == NULL) return (CX_FN_625ECEEF1946654C){ 0 };
+    if (head == tail) return head->value;
+    CX_FN_625ECEEF1946654C result = { 0 };
+    cx_gc_store_reference((cx_ptr*)&result.__invocation_list, (cx_ptr)head);
+    return result;
+}
+static inline cx_bool __cx_delegate_equal_CX_FN_625ECEEF1946654C(CX_FN_625ECEEF1946654C left, CX_FN_625ECEEF1946654C right) {
+    cx_uint count = __cx_delegate_count_CX_FN_625ECEEF1946654C(left);
+    if (count != __cx_delegate_count_CX_FN_625ECEEF1946654C(right)) return CX_FALSE;
+    for (cx_uint index = 0; index < count; ++index)
+    {
+        CX_FN_625ECEEF1946654C leftItem = __cx_delegate_item_CX_FN_625ECEEF1946654C(left, index);
+        CX_FN_625ECEEF1946654C rightItem = __cx_delegate_item_CX_FN_625ECEEF1946654C(right, index);
+        if (leftItem.__function != rightItem.__function || leftItem.__environment != rightItem.__environment) return CX_FALSE;
+    }
+    return CX_TRUE;
+}
+static inline struct cxcore_System_Threading_Tasks_TaskHandle* __cx_delegate_invoke_CX_FN_625ECEEF1946654C(
+    CX_FN_625ECEEF1946654C value,
+cx_uint __cx_arg_0
+) {
+    if (__cx_delegate_is_null_CX_FN_625ECEEF1946654C(value)) abort();
+    struct cxcore_System_Threading_Tasks_TaskHandle* result = { 0 };
+    if (value.__invocation_list != NULL)
+    {
+        for (struct CX_FN_625ECEEF1946654C_invocation *item = value.__invocation_list; item != NULL; item = item->next)
+        {
+            ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&(result), (cx_ptr)(item->value.__function(item->value.__environment, __cx_arg_0))));
+        }
+    }
+    else
+    {
+        ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&(result), (cx_ptr)(value.__function(value.__environment, __cx_arg_0))));
+    }
+    return result;
+}
+static inline cx_ptr __cx_delegate_dynamic_invoke_CX_FN_625ECEEF1946654C(CX_FN_625ECEEF1946654C value, struct cxcore_System_Collections_Array* arguments) {
+    if (__cx_delegate_is_null_CX_FN_625ECEEF1946654C(value)) return CX_NULL;
+    if ((arguments == CX_NULL ? 0u : cxcore_System_Collections_Array_Length___const_get(arguments)) != 1u) return CX_NULL;
+    cx_ptr __cx_boxed_argument_0 = *(cx_ptr*)cx_array_at(arguments, 0u, (cx_uint)sizeof(cx_ptr));
+    if (__cx_boxed_argument_0 == CX_NULL || cx_boxed_value_type(__cx_boxed_argument_0) == CX_NULL || !cx_type_is(cx_boxed_value_type(__cx_boxed_argument_0), &cxcore_System_UInt___typeinfo)) return CX_NULL;
+    cx_uint __cx_argument_0 = *((const cx_uint*)cx_unbox_value(__cx_boxed_argument_0, &cxcore_System_UInt___typeinfo));
+    return (cx_ptr)__cx_delegate_invoke_CX_FN_625ECEEF1946654C(value, __cx_argument_0);
+}
+#endif /* CX_FUNCTION_HELPERS_CX_FN_625ECEEF1946654C */
+
+
+
+#line 35 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+static cxcore_System_Threading_Tasks_CancellationCallback cxcore___cx_lambda_02DCFB89B2_35_73(void *__cx_environment, cx_uint index) {
+    __cx_register_static_roots_CXCORE();
+    __cx_module_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_Threading_Tasks_CancellationCallback __cx_return_value;
+    (void)&__cx_return_value;
+    (void)__cx_environment;
+    return ((CX_FN_136FFEE706DF35B2){ .__function = &__cx_function_adapter_D756CD465F44D781, .__environment = NULL, .__target = CX_NULL, .__method = __cx_function_reflection_D756CD465F44D781_get() });
+}
+
+#line 36 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+static cx_uint cxcore___cx_lambda_02DCFB89B2_36_43(void *__cx_environment, cx_uint index) {
+    __cx_register_static_roots_CXCORE();
+    __cx_module_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_uint __cx_return_value;
+    (void)&__cx_return_value;
+    (void)__cx_environment;
+    return ((cx_uint){ 0 });
+}
+
+#line 37 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+static cx_ptr cxcore___cx_lambda_02DCFB89B2_37_44(void *__cx_environment, cx_uint index) {
+    __cx_register_static_roots_CXCORE();
+    __cx_module_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_ptr __cx_return_value;
+    (void)&__cx_return_value;
+    (void)__cx_environment;
+    return ((cx_ptr){ 0 });
+}
+
+#line 40 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+static void cxcore___cx_lambda_02DCFB89B2_40_37(void *__cx_environment) {
+    __cx_register_static_roots_CXCORE();
+    __cx_module_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 41 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+    cx_uint __cx_array_length_14;
+    CX_FN_06E791FCC8D39321 __cx_array_initializer_15;
+    void *__cx_lambda_environment_13;
+    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_0))), (cx_ptr)(((__cx_array_length_14 = (cx_uint)(((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_1))->_callbackCount + 1u))), (__cx_array_initializer_15 = (__cx_lambda_environment_13 = NULL, ((CX_FN_06E791FCC8D39321){ .__function = &cxcore___cx_lambda_02DCFB89B2_41_75, .__environment = __cx_lambda_environment_13, .__target = CX_NULL, .__method = __cx_function_reflection_195910B680561D86_get() }))), __cx_array_create_16(__cx_array_length_14, __cx_array_initializer_15)))));
+    #line 42 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+    cx_uint __cx_array_length_18;
+    CX_FN_16A524A33D079FA6 __cx_array_initializer_19;
+    void *__cx_lambda_environment_17;
+    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_2))), (cx_ptr)(((__cx_array_length_18 = (cx_uint)(((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_1))->_callbackCount + 1u))), (__cx_array_initializer_19 = (__cx_lambda_environment_17 = NULL, ((CX_FN_16A524A33D079FA6){ .__function = &cxcore___cx_lambda_02DCFB89B2_42_61, .__environment = __cx_lambda_environment_17, .__target = CX_NULL, .__method = __cx_function_reflection_BC1F6D79F7449F38_get() }))), __cx_array_create_20(__cx_array_length_18, __cx_array_initializer_19)))));
+    #line 43 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+    cx_uint __cx_array_length_22;
+    CX_FN_179BE1751F4F3CB3 __cx_array_initializer_23;
+    void *__cx_lambda_environment_21;
+    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_3))), (cx_ptr)(((__cx_array_length_22 = (cx_uint)(((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_1))->_callbackCount + 1u))), (__cx_array_initializer_23 = (__cx_lambda_environment_21 = NULL, ((CX_FN_179BE1751F4F3CB3){ .__function = &cxcore___cx_lambda_02DCFB89B2_43_63, .__environment = __cx_lambda_environment_21, .__target = CX_NULL, .__method = __cx_function_reflection_E408A8A4EB9FA213_get() }))), __cx_array_create_24(__cx_array_length_22, __cx_array_initializer_23)))));
+    #line 44 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+    for (cx_uint index = 0u; (index < (((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_1))->_callbackCount); index += 1u)
+    {
+        cx_gc_safepoint();
+        #line 44 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+        {
+            #line 45 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+            cxcore_System_Threading_Tasks_TaskRuntime_StoreCancellationCallback((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_0)), index, CX_TRUE, (*(cxcore_System_Threading_Tasks_CancellationCallback*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_1))->_callbacks)), (cx_uint)(index), (cx_uint)sizeof(cxcore_System_Threading_Tasks_CancellationCallback), __FILE__, __LINE__)), (*(cx_ptr*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_1))->_callbackArenas)), (cx_uint)(index), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__)));
+            #line 47 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+            (*(cx_uint*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_2)))), (cx_uint)(index), (cx_uint)sizeof(cx_uint), __FILE__, __LINE__)) = (*(cx_uint*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_1))->_callbackIds)), (cx_uint)(index), (cx_uint)sizeof(cx_uint), __FILE__, __LINE__));
+            #line 48 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+            ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&((*(cx_ptr*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_3)))), (cx_uint)(index), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__))), (cx_ptr)((*(cx_ptr*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_1))->_callbackArenas)), (cx_uint)(index), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__)))));
+        }
+    }
+    #line 50 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+    cxcore_System_Threading_Tasks_TaskRuntime_StoreCancellationCallback((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_0)), (((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_1))->_callbackCount, CX_TRUE, (*((CX_FN_136FFEE706DF35B2*)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_4)), (*((cx_ptr*)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_5)));
+    #line 52 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+    (*(cx_uint*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_2)))), (cx_uint)((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_1))->_callbackCount), (cx_uint)sizeof(cx_uint), __FILE__, __LINE__)) = (*((cx_uint*)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_6));
+    #line 53 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+    ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&((*(cx_ptr*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_3)))), (cx_uint)((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_1))->_callbackCount), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__))), (cx_ptr)((*((cx_ptr*)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_5)))));
+    #line 54 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_1))->_callbacks), (cx_ptr)((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_0)))));
+    #line 55 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_1))->_callbackIds), (cx_ptr)((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_2)))));
+    #line 56 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&((((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_1))->_callbackArenas), (cx_ptr)((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_02DCFB89B2_40_37_environment*)__cx_environment)->capture_3)))));
+}
+
+#line 41 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+static cxcore_System_Threading_Tasks_CancellationCallback cxcore___cx_lambda_02DCFB89B2_41_75(void *__cx_environment, cx_uint index) {
+    __cx_register_static_roots_CXCORE();
+    __cx_module_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_Threading_Tasks_CancellationCallback __cx_return_value;
+    (void)&__cx_return_value;
+    (void)__cx_environment;
+    return ((CX_FN_136FFEE706DF35B2){ .__function = &__cx_function_adapter_D756CD465F44D781, .__environment = NULL, .__target = CX_NULL, .__method = __cx_function_reflection_D756CD465F44D781_get() });
+}
+
+#line 42 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+static cx_uint cxcore___cx_lambda_02DCFB89B2_42_61(void *__cx_environment, cx_uint index) {
+    __cx_register_static_roots_CXCORE();
+    __cx_module_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_uint __cx_return_value;
+    (void)&__cx_return_value;
+    (void)__cx_environment;
+    return ((cx_uint){ 0 });
+}
+
+#line 43 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+static cx_ptr cxcore___cx_lambda_02DCFB89B2_43_63(void *__cx_environment, cx_uint index) {
+    __cx_register_static_roots_CXCORE();
+    __cx_module_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_ptr __cx_return_value;
+    (void)&__cx_return_value;
+    (void)__cx_environment;
+    return ((cx_ptr){ 0 });
+}
+
+#line 136 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+static cxcore_System_Threading_Tasks_CancellationCallback cxcore___cx_lambda_02DCFB89B2_136_51(void *__cx_environment, cx_uint index) {
+    __cx_register_static_roots_CXCORE();
+    __cx_module_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_Threading_Tasks_CancellationCallback __cx_return_value;
+    (void)&__cx_return_value;
+    (void)__cx_environment;
+    return ((CX_FN_136FFEE706DF35B2){ .__function = &__cx_function_adapter_D756CD465F44D781, .__environment = NULL, .__target = CX_NULL, .__method = __cx_function_reflection_D756CD465F44D781_get() });
+}
+
+#line 137 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+static cx_uint cxcore___cx_lambda_02DCFB89B2_137_37(void *__cx_environment, cx_uint index) {
+    __cx_register_static_roots_CXCORE();
+    __cx_module_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_uint __cx_return_value;
+    (void)&__cx_return_value;
+    (void)__cx_environment;
+    return ((cx_uint){ 0 });
+}
+
+#line 138 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+static cx_ptr cxcore___cx_lambda_02DCFB89B2_138_39(void *__cx_environment, cx_uint index) {
+    __cx_register_static_roots_CXCORE();
+    __cx_module_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_ptr __cx_return_value;
+    (void)&__cx_return_value;
+    (void)__cx_environment;
+    return ((cx_ptr){ 0 });
+}
+
+#line 28 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+static void cxcore___cx_lambda_CDAA04BCE7_28_47(void *__cx_environment) {
+    __cx_register_static_roots_CXCORE();
+    __cx_module_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_SetResult((*((struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid**)((struct __cx_lambda_CDAA04BCE7_28_47_environment*)__cx_environment)->capture_0)));
+}
+
+#line 43 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+static void cxcore___cx_lambda_CDAA04BCE7_43_63(void *__cx_environment) {
+    __cx_register_static_roots_CXCORE();
+    __cx_module_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 44 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    if ((!cxcore_System_Threading_Tasks_TaskHandle_IsCompleted___const_get(cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_Task___const_get((*((struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid**)((struct __cx_lambda_CDAA04BCE7_43_63_environment*)__cx_environment)->capture_0))))))
+    #line 44 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    {
+        #line 45 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+        cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_SetCanceled((*((struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid**)((struct __cx_lambda_CDAA04BCE7_43_63_environment*)__cx_environment)->capture_0)));
     }
 }
 
-#line 296 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-static void cxcore___cx_lambda_312D753189_296_47(void *__cx_environment) {
+#line 48 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+static void cxcore___cx_lambda_CDAA04BCE7_48_47(void *__cx_environment) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 297 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    if ((!cxcore_System_Threading_Tasks_TaskHandle_IsCompleted___const_get(cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_Task___const_get((*((struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid**)((struct __cx_lambda_312D753189_296_47_environment*)__cx_environment)->capture_0))))))
-    #line 297 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 49 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    if ((!cxcore_System_Threading_Tasks_TaskHandle_IsCompleted___const_get(cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_Task___const_get((*((struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid**)((struct __cx_lambda_CDAA04BCE7_48_47_environment*)__cx_environment)->capture_0))))))
+    #line 49 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     {
-        #line 298 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-        cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_SetResult((*((struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid**)((struct __cx_lambda_312D753189_296_47_environment*)__cx_environment)->capture_0)));
+        #line 50 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+        cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_SetResult((*((struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid**)((struct __cx_lambda_CDAA04BCE7_48_47_environment*)__cx_environment)->capture_0)));
     }
-    #line 300 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    cxcore_System_Threading_Tasks_CancellationTokenRegistration_Dispose(&((*((struct cxcore_System_Threading_Tasks_CancellationTokenRegistration*)((struct __cx_lambda_312D753189_296_47_environment*)__cx_environment)->capture_1))));
+    #line 52 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    cxcore_System_Threading_Tasks_CancellationTokenRegistration_Dispose(&((*((struct cxcore_System_Threading_Tasks_CancellationTokenRegistration*)((struct __cx_lambda_CDAA04BCE7_48_47_environment*)__cx_environment)->capture_1))));
 }
 
-#line 381 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-static void cxcore___cx_lambda_312D753189_381_27(void *__cx_environment) {
+#line 61 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+static struct cxcore_System_Threading_Tasks_TaskHandle* cxcore___cx_lambda_CDAA04BCE7_61_52(void *__cx_environment, cx_uint index) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    cxcore_System_Threading_Tasks_TaskHandleWhenAllState_Complete(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)((struct __cx_lambda_312D753189_381_27_environment*)__cx_environment)->capture_1), (*((cx_uint*)((struct __cx_lambda_312D753189_381_27_environment*)__cx_environment)->capture_0)));
+    struct cxcore_System_Threading_Tasks_TaskHandle* __cx_return_value;
+    (void)&__cx_return_value;
+    (void)__cx_environment;
+    struct cxcore_System_Threading_Tasks_TaskHandle* __cx_new_1;
+    return (cxcore_System_Threading_Tasks_TaskHandle___constructor(__cx_new_1 = (struct cxcore_System_Threading_Tasks_TaskHandle*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle))), __cx_new_1);
+}
+
+#line 77 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+static struct cxcore_System_Threading_Tasks_TaskHandle* cxcore___cx_lambda_CDAA04BCE7_77_66(void *__cx_environment, cx_uint index) {
+    __cx_register_static_roots_CXCORE();
+    __cx_module_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Threading_Tasks_TaskHandle* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 78 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    struct cxcore_System_Nullable child;
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(child), (const void*)&((struct cxcore_System_Nullable[]){ (*(struct cxcore_System_Nullable*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)((*((struct cxcore_System_Collections_Array**)((struct __cx_lambda_CDAA04BCE7_77_66_environment*)__cx_environment)->capture_0)))), (cx_uint)(index), (cx_uint)sizeof(struct cxcore_System_Nullable), __FILE__, __LINE__)) })[0])));
+    #line 79 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    if ((!cx_nullable_has_value_checked_inline(&((struct cxcore_System_Nullable[]){ child })[0])))
+    {
+        #line 79 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+        struct cxcore_System_ArgumentNullException* __cx_new_0;
+        CX_THROW((cxcore_System_ArgumentNullException___constructor__2(__cx_new_0 = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_23DDB743A4BB5546)) }), __cx_new_0));
+    }
+    #line 80 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    return ((struct cxcore_System_Threading_Tasks_TaskHandle*)((((struct cxcore_System_Nullable[]){ child })[0]._obj)));
+}
+
+#line 17 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
+static struct cxcore_System_Threading_Tasks_TaskHandle* cxcore___cx_lambda_FDB99FF539_17_53(void *__cx_environment, cx_uint index) {
+    __cx_register_static_roots_CXCORE();
+    __cx_module_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Threading_Tasks_TaskHandle* __cx_return_value;
+    (void)&__cx_return_value;
+    (void)__cx_environment;
+    struct cxcore_System_Threading_Tasks_TaskHandle* __cx_new_2;
+    return (cxcore_System_Threading_Tasks_TaskHandle___constructor(__cx_new_2 = (struct cxcore_System_Threading_Tasks_TaskHandle*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle))), __cx_new_2);
+}
+
+#line 43 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
+static void cxcore___cx_lambda_FDB99FF539_43_27(void *__cx_environment) {
+    __cx_register_static_roots_CXCORE();
+    __cx_module_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_Threading_Tasks_TaskHandleWhenAllState_Complete(((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)((struct __cx_lambda_FDB99FF539_43_27_environment*)__cx_environment)->capture_1), (*((cx_uint*)((struct __cx_lambda_FDB99FF539_43_27_environment*)__cx_environment)->capture_0)));
 }
 
 struct cxcore_System_Threading_Tasks_CancellationToken cxcore_System_Threading_Tasks_CancellationToken_None___const_get() {
@@ -3633,9 +4865,9 @@ struct cxcore_System_Threading_Tasks_CancellationToken cxcore_System_Threading_T
     (void)&__cx_transfer;
     struct cxcore_System_Threading_Tasks_CancellationToken __cx_return_value;
     (void)&__cx_return_value;
-    #line 80 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 8 "cxcore/src/System/Threading/Tasks/CancellationToken.cx"
     struct cxcore_System_Threading_Tasks_CancellationToken __cx_new_0;
-    return (memset(&__cx_new_0, 0, sizeof(__cx_new_0)), cxcore_System_Threading_Tasks_CancellationToken___constructor(&__cx_new_0, CX_NULL), __cx_new_0);
+    return (memset(&__cx_new_0, 0, sizeof(__cx_new_0)), cxcore_System_Threading_Tasks_CancellationToken___constructor(&__cx_new_0, ((struct cxcore_System_Nullable){ 0 })), __cx_new_0);
 }
 
 cx_bool cxcore_System_Threading_Tasks_CancellationToken_IsCancellationRequested___const_get(const struct cxcore_System_Threading_Tasks_CancellationToken* __this) {
@@ -3644,47 +4876,48 @@ cx_bool cxcore_System_Threading_Tasks_CancellationToken_IsCancellationRequested_
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
     (void)&__cx_return_value;
-    return ((__this->_source != CX_NULL) && cxcore_System_Threading_Tasks_CancellationTokenSource_IsCancellationRequested___const_get(__this->_source));
+    return (cx_nullable_has_value_checked_inline(&((struct cxcore_System_Nullable[]){ __this->_source })[0]) && cxcore_System_Threading_Tasks_CancellationTokenSource_IsCancellationRequested___const_get(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((((struct cxcore_System_Nullable[]){ __this->_source })[0]._obj)))));
 }
 
-#line 87 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 15 "cxcore/src/System/Threading/Tasks/CancellationToken.cx"
 void cxcore_System_Threading_Tasks_CancellationToken_ThrowIfCancellationRequested(struct cxcore_System_Threading_Tasks_CancellationToken* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 88 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 16 "cxcore/src/System/Threading/Tasks/CancellationToken.cx"
     struct cxcore_System_Threading_Tasks_CancellationToken __cx_new_0;
     cxcore_System_Threading_Tasks_OperationCanceledException_ThrowIfCanceled(cxcore_System_Threading_Tasks_CancellationToken_IsCancellationRequested___const_get(__this), (memset(&__cx_new_0, 0, sizeof(__cx_new_0)), cxcore_System_Threading_Tasks_CancellationToken___constructor(&__cx_new_0, __this->_source), __cx_new_0));
 }
 
-#line 92 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 20 "cxcore/src/System/Threading/Tasks/CancellationToken.cx"
 struct cxcore_System_Threading_Tasks_CancellationTokenRegistration cxcore_System_Threading_Tasks_CancellationToken_Register(struct cxcore_System_Threading_Tasks_CancellationToken* __this, CX_FN_136FFEE706DF35B2 callback) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(callback.__function != NULL || callback.__invocation_list != NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_Threading_Tasks_CancellationTokenRegistration __cx_return_value;
     (void)&__cx_return_value;
-    #line 93 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    if ((__this->_source != CX_NULL))
-    #line 93 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 21 "cxcore/src/System/Threading/Tasks/CancellationToken.cx"
+    if (cx_nullable_has_value_checked_inline(&((struct cxcore_System_Nullable[]){ __this->_source })[0]))
+    #line 21 "cxcore/src/System/Threading/Tasks/CancellationToken.cx"
     {
-        #line 94 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-        return cxcore_System_Threading_Tasks_CancellationTokenSource_Register(__this->_source, callback);
+        #line 22 "cxcore/src/System/Threading/Tasks/CancellationToken.cx"
+        return cxcore_System_Threading_Tasks_CancellationTokenSource_Register(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((((struct cxcore_System_Nullable[]){ __this->_source })[0]._obj))), callback);
     }
-    #line 96 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 24 "cxcore/src/System/Threading/Tasks/CancellationToken.cx"
     return cxcore_System_Threading_Tasks_CancellationTokenRegistration_None___const_get();
 }
 
-#line 99 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-void cxcore_System_Threading_Tasks_CancellationToken___constructor(struct cxcore_System_Threading_Tasks_CancellationToken* __this, struct cxcore_System_Threading_Tasks_CancellationTokenSource* source) {
+#line 27 "cxcore/src/System/Threading/Tasks/CancellationToken.cx"
+void cxcore_System_Threading_Tasks_CancellationToken___constructor(struct cxcore_System_Threading_Tasks_CancellationToken* __this, struct cxcore_System_Nullable source) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 100 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)cx_gc_store_reference((cx_ptr*)&(__this->_source), (cx_ptr)(source)));
+    #line 28 "cxcore/src/System/Threading/Tasks/CancellationToken.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_source), (const void*)&((struct cxcore_System_Nullable[]){ source })[0])));
 }
 
 struct cxcore_System_Threading_Tasks_CancellationTokenRegistration cxcore_System_Threading_Tasks_CancellationTokenRegistration_None___const_get() {
@@ -3694,37 +4927,37 @@ struct cxcore_System_Threading_Tasks_CancellationTokenRegistration cxcore_System
     struct cxcore_System_Threading_Tasks_CancellationTokenRegistration __cx_return_value;
     (void)&__cx_return_value;
     struct cxcore_System_Threading_Tasks_CancellationTokenRegistration __cx_new_0;
-    return (memset(&__cx_new_0, 0, sizeof(__cx_new_0)), cxcore_System_Threading_Tasks_CancellationTokenRegistration___constructor(&__cx_new_0, CX_NULL, 0u), __cx_new_0);
+    return (memset(&__cx_new_0, 0, sizeof(__cx_new_0)), cxcore_System_Threading_Tasks_CancellationTokenRegistration___constructor(&__cx_new_0, ((struct cxcore_System_Nullable){ 0 }), 0u), __cx_new_0);
 }
 
-#line 112 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 12 "cxcore/src/System/Threading/Tasks/CancellationTokenRegistration.cx"
 void cxcore_System_Threading_Tasks_CancellationTokenRegistration_Dispose(struct cxcore_System_Threading_Tasks_CancellationTokenRegistration* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 113 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    if ((__this->_source != CX_NULL))
-    #line 113 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 13 "cxcore/src/System/Threading/Tasks/CancellationTokenRegistration.cx"
+    if (cx_nullable_has_value_checked_inline(&((struct cxcore_System_Nullable[]){ __this->_source })[0]))
+    #line 13 "cxcore/src/System/Threading/Tasks/CancellationTokenRegistration.cx"
     {
-        #line 114 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-        cxcore_System_Threading_Tasks_CancellationTokenSource_Unregister(__this->_source, __this->_registrationId);
-        #line 115 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-        ((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)cx_gc_store_reference((cx_ptr*)&(__this->_source), (cx_ptr)(CX_NULL)));
-        #line 116 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 14 "cxcore/src/System/Threading/Tasks/CancellationTokenRegistration.cx"
+        cxcore_System_Threading_Tasks_CancellationTokenSource_Unregister(((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)((((struct cxcore_System_Nullable[]){ __this->_source })[0]._obj))), __this->_registrationId);
+        #line 15 "cxcore/src/System/Threading/Tasks/CancellationTokenRegistration.cx"
+        (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_source), (const void*)&((struct cxcore_System_Nullable[]){ ((struct cxcore_System_Nullable){ 0 }) })[0])));
+        #line 16 "cxcore/src/System/Threading/Tasks/CancellationTokenRegistration.cx"
         __this->_registrationId = 0u;
     }
 }
 
-#line 120 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-void cxcore_System_Threading_Tasks_CancellationTokenRegistration___constructor(struct cxcore_System_Threading_Tasks_CancellationTokenRegistration* __this, struct cxcore_System_Threading_Tasks_CancellationTokenSource* source, cx_uint registrationId) {
+#line 20 "cxcore/src/System/Threading/Tasks/CancellationTokenRegistration.cx"
+void cxcore_System_Threading_Tasks_CancellationTokenRegistration___constructor(struct cxcore_System_Threading_Tasks_CancellationTokenRegistration* __this, struct cxcore_System_Nullable source, cx_uint registrationId) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 121 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)cx_gc_store_reference((cx_ptr*)&(__this->_source), (cx_ptr)(source)));
-    #line 122 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 21 "cxcore/src/System/Threading/Tasks/CancellationTokenRegistration.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_source), (const void*)&((struct cxcore_System_Nullable[]){ source })[0])));
+    #line 22 "cxcore/src/System/Threading/Tasks/CancellationTokenRegistration.cx"
     __this->_registrationId = registrationId;
 }
 
@@ -3734,37 +4967,37 @@ cx_bool cxcore_System_Threading_Tasks_ReusableValueTask_IsCompleted___const_get(
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
     (void)&__cx_return_value;
-    return cxcore_System_Threading_Tasks_TaskRuntime_ReusableSourceIsCompleted(((struct cxcore_System_Object*)(__this->_source)), __this->_version);
+    return (cx_nullable_has_value_checked_inline(&((struct cxcore_System_Nullable[]){ __this->_source })[0]) && cxcore_System_Threading_Tasks_TaskRuntime_ReusableSourceIsCompleted(((struct cxcore_System_Object*)(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)((((struct cxcore_System_Nullable[]){ __this->_source })[0]._obj))))), __this->_version));
 }
 
-#line 619 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 53 "cxcore/src/System/Threading/Tasks/ReusableValueTask.cx"
 void cxcore_System_Threading_Tasks_ReusableValueTask___constructor(struct cxcore_System_Threading_Tasks_ReusableValueTask* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 620 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)cx_gc_store_reference((cx_ptr*)&(__this->_source), (cx_ptr)(CX_NULL)));
-    #line 621 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 54 "cxcore/src/System/Threading/Tasks/ReusableValueTask.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_source), (const void*)&((struct cxcore_System_Nullable[]){ ((struct cxcore_System_Nullable){ 0 }) })[0])));
+    #line 55 "cxcore/src/System/Threading/Tasks/ReusableValueTask.cx"
     __this->_version = 0u;
 }
 
-struct cxcore_System_Threading_Tasks_Task* cxcore_System_Threading_Tasks_TaskCompletionSource_Task___const_get(const struct cxcore_System_Threading_Tasks_TaskCompletionSource* __this) {
+void* cxcore_System_Threading_Tasks_TaskCompletionSource_Task___const_get(const struct cxcore_System_Threading_Tasks_TaskCompletionSource* __this) {
     __cx_module_init_CXCORE();
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    struct cxcore_System_Threading_Tasks_Task* __cx_return_value;
+    void* __cx_return_value;
     (void)&__cx_return_value;
-    return __this->_task;
+    return (struct cxcore_System_Threading_Tasks_Task*)(__this->_task);
 }
 
-#line 803 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 11 "cxcore/src/System/Threading/Tasks/TaskCompletionSource.cx"
 void cxcore_System_Threading_Tasks_TaskCompletionSource___constructor(struct cxcore_System_Threading_Tasks_TaskCompletionSource* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 803 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 11 "cxcore/src/System/Threading/Tasks/TaskCompletionSource.cx"
     struct cxcore_System_Threading_Tasks_Task* __cx_new_0;
     ((struct cxcore_System_Threading_Tasks_Task*)cx_gc_store_reference((cx_ptr*)&(__this->_task), (cx_ptr)(((struct cxcore_System_Threading_Tasks_Task*)((cxcore_System_Threading_Tasks_Task___constructor__2(__cx_new_0 = (struct cxcore_System_Threading_Tasks_Task*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_Task))), __cx_new_0))))));
 }
@@ -3775,10 +5008,10 @@ cx_bool cxcore_System_Threading_Tasks_ValueTask_IsCompleted___const_get(const st
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
     (void)&__cx_return_value;
-    return (__this->_hasSource ? cxcore_System_Threading_Tasks_TaskRuntime_ReusableSourceIsCompleted(((struct cxcore_System_Object*)(__this->_source)), __this->_version) : ((__this->_task == CX_NULL) || cxcore_System_Threading_Tasks_Task_IsCompleted___const_get(((struct cxcore_System_Threading_Tasks_Task*)(__this->_task)))));
+    return (__this->_hasSource ? cxcore_System_Threading_Tasks_TaskRuntime_ReusableSourceIsCompleted(((struct cxcore_System_Object*)(((struct cxcore_System_Threading_Tasks_ReusableValueTaskSource*)(cxcore_System_Nullable_GetValueChecked(&((struct cxcore_System_Nullable[]){ __this->_source })[0], __FILE__, __LINE__))))), __this->_version) : (cx_nullable_has_value_checked_inline(&((struct cxcore_System_Nullable[]){ __this->_task })[0]) ? cxcore_System_Threading_Tasks_Task_IsCompleted___const_get(((struct cxcore_System_Threading_Tasks_Task*)(((struct cxcore_System_Threading_Tasks_Task*)((((struct cxcore_System_Nullable[]){ __this->_task })[0]._obj)))))) : __this->_hasResult));
 }
 
-#line 582 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 87 "cxcore/src/System/Threading/Tasks/ValueTask.cx"
 void cxcore_System_Threading_Tasks_ValueTask___constructor__2(struct cxcore_System_Threading_Tasks_ValueTask* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
@@ -3792,29 +5025,29 @@ cx_bool cxcore_System_Threading_Tasks_ValueTaskHandle_IsCompleted___const_get(co
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
     (void)&__cx_return_value;
-    return ((!__this->_hasTask) || cxcore_System_Threading_Tasks_TaskHandle_IsCompleted___const_get(__this->_task));
+    return ((!__this->_hasTask) || cxcore_System_Threading_Tasks_TaskHandle_IsCompleted___const_get(((struct cxcore_System_Threading_Tasks_TaskHandle*)(cxcore_System_Nullable_GetValueChecked(&((struct cxcore_System_Nullable[]){ __this->_task })[0], __FILE__, __LINE__)))));
 }
 
-#line 760 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 13 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
 void cxcore_System_Threading_Tasks_ValueTaskHandle_GetResult(struct cxcore_System_Threading_Tasks_ValueTaskHandle* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 761 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 14 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
     cxcore_System_Threading_Tasks_TaskState_ThrowIfAlreadyCompleted(__this->_consumed);
-    #line 762 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 15 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
     __this->_consumed = CX_TRUE;
-    #line 763 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 16 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
     if (__this->_hasTask)
-    #line 763 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 16 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
     {
-        #line 764 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-        cxcore_System_Threading_Tasks_TaskHandle_GetResult(__this->_task);
+        #line 17 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
+        cxcore_System_Threading_Tasks_TaskHandle_GetResult(((struct cxcore_System_Threading_Tasks_TaskHandle*)(cxcore_System_Nullable_GetValueChecked(&((struct cxcore_System_Nullable[]){ __this->_task })[0], __FILE__, __LINE__))));
     }
 }
 
-#line 768 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 21 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
 struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_Threading_Tasks_ValueTaskHandle_AsTask(struct cxcore_System_Threading_Tasks_ValueTaskHandle* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
@@ -3822,62 +5055,64 @@ struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_Threading_Tasks_V
     (void)&__cx_transfer;
     struct cxcore_System_Threading_Tasks_TaskHandle* __cx_return_value;
     (void)&__cx_return_value;
-    #line 769 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 22 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
     cxcore_System_Threading_Tasks_TaskState_ThrowIfAlreadyCompleted(__this->_consumed);
-    #line 770 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 23 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
     __this->_consumed = CX_TRUE;
-    #line 771 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 24 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
     if (__this->_hasTask)
-    #line 771 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 24 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
     {
-        #line 772 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-        return __this->_task;
+        #line 25 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
+        return ((struct cxcore_System_Threading_Tasks_TaskHandle*)(cxcore_System_Nullable_GetValueChecked(&((struct cxcore_System_Nullable[]){ __this->_task })[0], __FILE__, __LINE__)));
     }
-    #line 774 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 27 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
     struct cxcore_System_Threading_Tasks_TaskHandle* __cx_new_0;
     return (cxcore_System_Threading_Tasks_TaskHandle___constructor(__cx_new_0 = (struct cxcore_System_Threading_Tasks_TaskHandle*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle))), __cx_new_0);
 }
 
-#line 777 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 30 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
 void cxcore_System_Threading_Tasks_ValueTaskHandle_OnCompleted(struct cxcore_System_Threading_Tasks_ValueTaskHandle* __this, CX_FN_136FFEE706DF35B2 continuation) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(continuation.__function != NULL || continuation.__invocation_list != NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 778 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 31 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
     if (__this->_hasTask)
-    #line 778 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 31 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
     {
-        #line 778 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-        cxcore_System_Threading_Tasks_TaskHandle_OnCompleted(__this->_task, continuation);
+        #line 31 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
+        cxcore_System_Threading_Tasks_TaskHandle_OnCompleted(((struct cxcore_System_Threading_Tasks_TaskHandle*)(cxcore_System_Nullable_GetValueChecked(&((struct cxcore_System_Nullable[]){ __this->_task })[0], __FILE__, __LINE__))), continuation);
     }
 }
 
-#line 781 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 34 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
 void cxcore_System_Threading_Tasks_ValueTaskHandle___constructor(struct cxcore_System_Threading_Tasks_ValueTaskHandle* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 782 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&(__this->_task), (cx_ptr)(CX_NULL)));
-    #line 783 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 35 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_task), (const void*)&((struct cxcore_System_Nullable[]){ ((struct cxcore_System_Nullable){ 0 }) })[0])));
+    #line 36 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
     __this->_hasTask = CX_FALSE;
-    #line 784 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 37 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
     __this->_consumed = CX_FALSE;
 }
 
-#line 787 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 40 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
 void cxcore_System_Threading_Tasks_ValueTaskHandle___constructor__2(struct cxcore_System_Threading_Tasks_ValueTaskHandle* __this, struct cxcore_System_Threading_Tasks_TaskHandle* task) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(task != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 788 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&(__this->_task), (cx_ptr)(task)));
-    #line 789 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 41 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_task), (const void*)&((struct cxcore_System_Nullable[]){ cx_nullable_wrap_payload((cx_ptr)(task)) })[0])));
+    #line 42 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
     __this->_hasTask = CX_TRUE;
-    #line 790 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 43 "cxcore/src/System/Threading/Tasks/ValueTaskHandle.cx"
     __this->_consumed = CX_FALSE;
 }
 
@@ -3890,70 +5125,88 @@ cx_bool cxcore_System_Threading_Tasks_VoidTask_IsCompleted___const_get(const str
     return __this->_isCompleted;
 }
 
-#line 16 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 13 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
 void cxcore_System_Threading_Tasks_VoidTask_GetResult(const struct cxcore_System_Threading_Tasks_VoidTask* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 16 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    cxcore_System_Threading_Tasks_VoidTask_ThrowIfFaulted(__this->_isFaulted, __this->_exception);
+    #line 14 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
+    cxcore_System_Threading_Tasks_TaskState_ThrowIfNotCompleted(__this->_isCompleted);
+    #line 15 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
+    if (__this->_isFaulted)
+    #line 15 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
+    {
+        #line 15 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
+        cxcore_System_Threading_Tasks_VoidTask_ThrowIfFaulted(CX_TRUE, ((struct cxcore_System_Exception*)(cxcore_System_Nullable_GetValueChecked(&((struct cxcore_System_Nullable[]){ __this->_exception })[0], __FILE__, __LINE__))));
+    }
 }
 
-#line 18 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 18 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
 struct cxcore_System_Threading_Tasks_VoidTask cxcore_System_Threading_Tasks_VoidTask_Faulted(struct cxcore_System_Exception* exception) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(exception != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_Threading_Tasks_VoidTask __cx_return_value;
     (void)&__cx_return_value;
-    #line 19 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 19 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
     struct cxcore_System_Threading_Tasks_VoidTask __cx_new_0;
     struct cxcore_System_Threading_Tasks_VoidTask task;
     (*(struct cxcore_System_Threading_Tasks_VoidTask*)cx_gc_copy_value((cx_ptr)&(task), (cx_ptr)&((struct cxcore_System_Threading_Tasks_VoidTask[]){ (memset(&__cx_new_0, 0, sizeof(__cx_new_0)), cxcore_System_Threading_Tasks_VoidTask___constructor(&__cx_new_0), __cx_new_0) })[0], &cxcore_System_Threading_Tasks_VoidTask___typeinfo));
-    #line 20 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 20 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
     (task)._isFaulted = CX_TRUE;
-    #line 21 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Exception*)cx_gc_store_reference((cx_ptr*)&((task)._exception), (cx_ptr)(exception)));
-    #line 22 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 21 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&((task)._exception), (const void*)&((struct cxcore_System_Nullable[]){ cx_nullable_wrap_payload((cx_ptr)(exception)) })[0])));
+    #line 22 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
     return task;
 }
 
-#line 25 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 25 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
 void cxcore_System_Threading_Tasks_VoidTask___constructor(struct cxcore_System_Threading_Tasks_VoidTask* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 26 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 26 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
     ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&(__this->_value), (cx_ptr)(CX_NULL)));
-    #line 27 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 27 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
     __this->_isCompleted = CX_TRUE;
-    #line 28 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 28 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
     __this->_isFaulted = CX_FALSE;
-    #line 29 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Exception*)cx_gc_store_reference((cx_ptr*)&(__this->_exception), (cx_ptr)(CX_NULL)));
+    #line 29 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_exception), (const void*)&((struct cxcore_System_Nullable[]){ ((struct cxcore_System_Nullable){ 0 }) })[0])));
 }
 
-#line 32 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 32 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
 void cxcore_System_Threading_Tasks_VoidTask___constructor__2(struct cxcore_System_Threading_Tasks_VoidTask* __this, cx_bool isFaulted, struct cxcore_System_Exception* exception) {
+    __cx_register_static_roots_CXCORE();
+    __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(exception != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 33 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
+    ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&(__this->_value), (cx_ptr)(CX_NULL)));
+    #line 34 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
+    __this->_isCompleted = CX_TRUE;
+    #line 35 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
+    __this->_isFaulted = isFaulted;
+    #line 36 "cxcore/src/System/Threading/Tasks/VoidTask.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_exception), (const void*)&((struct cxcore_System_Nullable[]){ cx_nullable_wrap_payload((cx_ptr)(exception)) })[0])));
+}
+
+#line 12 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+void cxcore_System_Threading_Tasks_CancellationTokenSource_NoopCancellationCallback() {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 33 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&(__this->_value), (cx_ptr)(CX_NULL)));
-    #line 34 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    __this->_isCompleted = CX_TRUE;
-    #line 35 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    __this->_isFaulted = isFaulted;
-    #line 36 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Exception*)cx_gc_store_reference((cx_ptr*)&(__this->_exception), (cx_ptr)(exception)));
 }
 
 cx_bool cxcore_System_Threading_Tasks_CancellationTokenSource_IsCancellationRequested___const_get(const struct cxcore_System_Threading_Tasks_CancellationTokenSource* __this) {
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
@@ -3963,64 +5216,77 @@ cx_bool cxcore_System_Threading_Tasks_CancellationTokenSource_IsCancellationRequ
 
 struct cxcore_System_Threading_Tasks_CancellationToken cxcore_System_Threading_Tasks_CancellationTokenSource_Token___const_get(const struct cxcore_System_Threading_Tasks_CancellationTokenSource* __this) {
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_Threading_Tasks_CancellationToken __cx_return_value;
     (void)&__cx_return_value;
     struct cxcore_System_Threading_Tasks_CancellationToken __cx_new_0;
-    return (memset(&__cx_new_0, 0, sizeof(__cx_new_0)), cxcore_System_Threading_Tasks_CancellationToken___constructor(&__cx_new_0, (struct cxcore_System_Threading_Tasks_CancellationTokenSource*)(__this)), __cx_new_0);
+    return (memset(&__cx_new_0, 0, sizeof(__cx_new_0)), cxcore_System_Threading_Tasks_CancellationToken___constructor(&__cx_new_0, cx_nullable_wrap_payload((cx_ptr)((struct cxcore_System_Threading_Tasks_CancellationTokenSource*)(__this)))), __cx_new_0);
 }
 
-#line 140 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 21 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
 struct cxcore_System_Threading_Tasks_CancellationTokenRegistration cxcore_System_Threading_Tasks_CancellationTokenSource_Register(struct cxcore_System_Threading_Tasks_CancellationTokenSource* __this, CX_FN_136FFEE706DF35B2 callback) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(callback.__function != NULL || callback.__invocation_list != NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_Threading_Tasks_CancellationTokenRegistration __cx_return_value;
     (void)&__cx_return_value;
     CX_FN_136FFEE706DF35B2 *__cx_generated_cell_1 = (CX_FN_136FFEE706DF35B2*)cxcore_System_Memory_Alloc((cx_uint)sizeof(CX_FN_136FFEE706DF35B2));
     __cx_delegate_store_CX_FN_136FFEE706DF35B2(&(*__cx_generated_cell_1), callback);
-    #line 141 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 22 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     if (__this->_isCancellationRequested)
-    #line 141 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 22 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     {
-        #line 142 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-        CX_FN_136FFEE706DF35B2 __cx_function_value_142_13;
-        (__cx_function_value_142_13 = (*__cx_generated_cell_1), __cx_delegate_invoke_CX_FN_136FFEE706DF35B2(__cx_function_value_142_13));
-        #line 143 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 23 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+        CX_FN_136FFEE706DF35B2 __cx_function_value_23_13;
+        (__cx_function_value_23_13 = (*__cx_generated_cell_1), __cx_delegate_invoke_CX_FN_136FFEE706DF35B2(__cx_function_value_23_13));
+        #line 24 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
         return cxcore_System_Threading_Tasks_CancellationTokenRegistration_None___const_get();
     }
-    #line 146 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 27 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     cxcore_System_Threading_Tasks_TaskRuntime_RequireCancellationRegistrationAllowed();
-    #line 147 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 28 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     cx_ptr *__cx_generated_cell_2 = (cx_ptr*)cxcore_System_Memory_Alloc((cx_uint)sizeof(cx_ptr));
     ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&(*__cx_generated_cell_2), (cx_ptr)(cxcore_System_Threading_Tasks_TaskRuntime_CaptureCancellationCallbackArena())));
-    #line 149 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 30 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     cx_uint *__cx_generated_cell_3 = (cx_uint*)cxcore_System_Memory_Alloc((cx_uint)sizeof(cx_uint));
     *__cx_generated_cell_3 = __this->_nextCallbackId;
-    #line 150 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 31 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     __this->_nextCallbackId += 1u;
-    #line 151 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 32 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     if ((__this->_nextCallbackId == 0u))
-    #line 151 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 32 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     {
-        #line 152 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 33 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
         __this->_nextCallbackId = 1u;
     }
-    #line 154 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    struct cxcore_System_Collections_Array* *__cx_generated_cell_4 = (struct cxcore_System_Collections_Array**)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Collections_Array*));
-    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(*__cx_generated_cell_4), (cx_ptr)(CX_NULL)));
-    #line 155 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 35 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+    cx_uint __cx_array_length_2;
+    CX_FN_06E791FCC8D39321 __cx_array_initializer_3;
+    void *__cx_lambda_environment_1;
     struct cxcore_System_Collections_Array* *__cx_generated_cell_5 = (struct cxcore_System_Collections_Array**)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Collections_Array*));
-    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(*__cx_generated_cell_5), (cx_ptr)(CX_NULL)));
-    #line 156 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    struct cxcore_System_Collections_Array* *__cx_generated_cell_6 = (struct cxcore_System_Collections_Array**)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Collections_Array*));
-    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(*__cx_generated_cell_6), (cx_ptr)(CX_NULL)));
-    #line 157 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(*__cx_generated_cell_5), (cx_ptr)(((__cx_array_length_2 = (cx_uint)(0u)), (__cx_array_initializer_3 = (__cx_lambda_environment_1 = NULL, ((CX_FN_06E791FCC8D39321){ .__function = &cxcore___cx_lambda_02DCFB89B2_35_73, .__environment = __cx_lambda_environment_1, .__target = CX_NULL, .__method = __cx_function_reflection_773FD8E03E0C590D_get() }))), __cx_array_create_4(__cx_array_length_2, __cx_array_initializer_3)))));
+    #line 36 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+    cx_uint __cx_array_length_6;
+    CX_FN_16A524A33D079FA6 __cx_array_initializer_7;
+    void *__cx_lambda_environment_5;
+    struct cxcore_System_Collections_Array* *__cx_generated_cell_7 = (struct cxcore_System_Collections_Array**)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Collections_Array*));
+    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(*__cx_generated_cell_7), (cx_ptr)(((__cx_array_length_6 = (cx_uint)(0u)), (__cx_array_initializer_7 = (__cx_lambda_environment_5 = NULL, ((CX_FN_16A524A33D079FA6){ .__function = &cxcore___cx_lambda_02DCFB89B2_36_43, .__environment = __cx_lambda_environment_5, .__target = CX_NULL, .__method = __cx_function_reflection_29785DB35C807E52_get() }))), __cx_array_create_8(__cx_array_length_6, __cx_array_initializer_7)))));
+    #line 37 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+    cx_uint __cx_array_length_10;
+    CX_FN_179BE1751F4F3CB3 __cx_array_initializer_11;
+    void *__cx_lambda_environment_9;
+    struct cxcore_System_Collections_Array* *__cx_generated_cell_9 = (struct cxcore_System_Collections_Array**)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Collections_Array*));
+    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(*__cx_generated_cell_9), (cx_ptr)(((__cx_array_length_10 = (cx_uint)(0u)), (__cx_array_initializer_11 = (__cx_lambda_environment_9 = NULL, ((CX_FN_179BE1751F4F3CB3){ .__function = &cxcore___cx_lambda_02DCFB89B2_37_44, .__environment = __cx_lambda_environment_9, .__target = CX_NULL, .__method = __cx_function_reflection_FCF723329DF13017_get() }))), __cx_array_create_12(__cx_array_length_10, __cx_array_initializer_11)))));
+    #line 38 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     cx_bool registered = CX_FALSE;
-    #line 158 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 39 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     {
+        struct cx_exception __cx_finally_exception_2 = {0};
         struct cx_exception_frame __cx_finally_frame_2;
         cx_exception_push(&__cx_finally_frame_2);
         if (setjmp(__cx_finally_frame_2.environment) == 0)
@@ -4029,12 +5295,12 @@ struct cxcore_System_Threading_Tasks_CancellationTokenRegistration cxcore_System
             cx_exception_push(&__cx_exception_frame_3);
             if (setjmp(__cx_exception_frame_3.environment) == 0)
             {
-                #line 158 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+                #line 39 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
                 {
-                    #line 159 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-                    void *__cx_lambda_environment_1;
-                    cxcore_System_Threading_Tasks_TaskRuntime_WithDurable((__cx_lambda_environment_1 = __cx_create___cx_lambda_312D753189_159_37_environment((const void*)(__cx_generated_cell_4), (const void*)(__this), (const void*)(__cx_generated_cell_5), (const void*)(__cx_generated_cell_6), (const void*)(__cx_generated_cell_1), (const void*)(__cx_generated_cell_2), (const void*)(__cx_generated_cell_3)), ((CX_FN_136FFEE706DF35B2){ .__function = &cxcore___cx_lambda_312D753189_159_37, .__environment = __cx_lambda_environment_1, .__target = (cx_ptr)__cx_lambda_environment_1, .__method = __cx_function_reflection_F604F4B2E03D1D5C_get() })));
-                    #line 177 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+                    #line 40 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+                    void *__cx_lambda_environment_25;
+                    cxcore_System_Threading_Tasks_TaskRuntime_WithDurable((__cx_lambda_environment_25 = __cx_create___cx_lambda_02DCFB89B2_40_37_environment((const void*)(__cx_generated_cell_5), (const void*)(__this), (const void*)(__cx_generated_cell_7), (const void*)(__cx_generated_cell_9), (const void*)(__cx_generated_cell_1), (const void*)(__cx_generated_cell_2), (const void*)(__cx_generated_cell_3)), ((CX_FN_136FFEE706DF35B2){ .__function = &cxcore___cx_lambda_02DCFB89B2_40_37, .__environment = __cx_lambda_environment_25, .__target = (cx_ptr)__cx_lambda_environment_25, .__method = __cx_function_reflection_8275ADA34309DAA5_get() })));
+                    #line 58 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
                     registered = CX_TRUE;
                 }
                 cx_exception_pop(&__cx_exception_frame_3);
@@ -4053,118 +5319,137 @@ struct cxcore_System_Threading_Tasks_CancellationTokenRegistration cxcore_System
         {
             cx_exception_pop(&__cx_finally_frame_2);
         }
-        #line 178 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        cx_exception_suspend(&__cx_finally_exception_2);
+        #line 59 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
         {
-            #line 179 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+            #line 60 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
             if (((!registered) && ((*__cx_generated_cell_2) != CX_NULL)))
-            #line 179 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+            #line 60 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
             {
-                #line 180 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+                #line 61 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
                 cxcore_System_Threading_Tasks_TaskRuntime_ReleaseCancellationCallbackArena((*__cx_generated_cell_2));
             }
         }
+        cx_exception_restore_if_clear(&__cx_finally_exception_2);
         if (cx_exception_pending())
         {
             CX_RETHROW();
         }
     }
-    #line 183 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 64 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     __this->_callbackCount += 1u;
-    #line 184 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 65 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     struct cxcore_System_Threading_Tasks_CancellationTokenRegistration __cx_new_0;
-    return (memset(&__cx_new_0, 0, sizeof(__cx_new_0)), cxcore_System_Threading_Tasks_CancellationTokenRegistration___constructor(&__cx_new_0, __this, (*__cx_generated_cell_3)), __cx_new_0);
+    return (memset(&__cx_new_0, 0, sizeof(__cx_new_0)), cxcore_System_Threading_Tasks_CancellationTokenRegistration___constructor(&__cx_new_0, cx_nullable_wrap_payload((cx_ptr)(__this)), (*__cx_generated_cell_3)), __cx_new_0);
 }
 
-#line 187 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 68 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
 void cxcore_System_Threading_Tasks_CancellationTokenSource_Unregister(struct cxcore_System_Threading_Tasks_CancellationTokenSource* __this, cx_uint registrationId) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 188 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 69 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     if ((__this->_isCancellationRequested || (registrationId == 0u)))
-    #line 188 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 69 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     {
-        #line 189 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 70 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
         return;
     }
-    #line 191 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 72 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     for (cx_uint index = 0u; (index < __this->_callbackCount); index += 1u)
     {
         cx_gc_safepoint();
-        #line 191 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 72 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
         {
-            #line 192 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-            if (((*(cx_uint*)cx_array_at_checked(__this->_callbackIds, (cx_uint)(index), (cx_uint)sizeof(cx_uint), __FILE__, __LINE__)) != registrationId))
-            #line 192 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+            #line 73 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+            if (((*(cx_uint*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(__this->_callbackIds)), (cx_uint)(index), (cx_uint)sizeof(cx_uint), __FILE__, __LINE__)) != registrationId))
+            #line 73 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
             {
-                #line 193 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+                #line 74 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
                 continue;
             }
-            #line 195 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+            #line 76 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
             cx_ptr callbackArena;
-            ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&(callbackArena), (cx_ptr)((*(cx_ptr*)cx_array_at_checked(__this->_callbackArenas, (cx_uint)(index), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__)))));
-            #line 196 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-            cxcore_System_Threading_Tasks_TaskRuntime_StoreCancellationCallback(__this->_callbacks, index, (cxcore_System_Threading_Tasks_CancellationCallback){ 0 }, callbackArena);
-            #line 198 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-            (*(cx_uint*)cx_array_at_checked(__this->_callbackIds, (cx_uint)(index), (cx_uint)sizeof(cx_uint), __FILE__, __LINE__)) = 0u;
-            #line 199 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-            ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&((*(cx_ptr*)cx_array_at_checked(__this->_callbackArenas, (cx_uint)(index), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__))), (cx_ptr)(CX_NULL)));
-            #line 200 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+            ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&(callbackArena), (cx_ptr)((*(cx_ptr*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(__this->_callbackArenas)), (cx_uint)(index), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__)))));
+            #line 77 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+            cxcore_System_Threading_Tasks_TaskRuntime_StoreCancellationCallback(__this->_callbacks, index, CX_FALSE, (*(cxcore_System_Threading_Tasks_CancellationCallback*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(__this->_callbacks)), (cx_uint)(index), (cx_uint)sizeof(cxcore_System_Threading_Tasks_CancellationCallback), __FILE__, __LINE__)), callbackArena);
+            #line 79 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
             if ((callbackArena != CX_NULL))
-            #line 200 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+            #line 79 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
             {
-                #line 201 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+                #line 80 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
                 cxcore_System_Threading_Tasks_TaskRuntime_ReleaseCancellationCallbackArena(callbackArena);
             }
-            #line 203 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+            #line 82 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+            for (cx_uint next = (index + 1u); (next < __this->_callbackCount); next += 1u)
+            {
+                cx_gc_safepoint();
+                #line 82 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+                {
+                    #line 83 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+                    cxcore_System_Threading_Tasks_TaskRuntime_StoreCancellationCallback(__this->_callbacks, (next - 1u), CX_TRUE, (*(cxcore_System_Threading_Tasks_CancellationCallback*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(__this->_callbacks)), (cx_uint)(next), (cx_uint)sizeof(cxcore_System_Threading_Tasks_CancellationCallback), __FILE__, __LINE__)), (*(cx_ptr*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(__this->_callbackArenas)), (cx_uint)(next), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__)));
+                    #line 86 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+                    (*(cx_uint*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(__this->_callbackIds)), (cx_uint)((next - 1u)), (cx_uint)sizeof(cx_uint), __FILE__, __LINE__)) = (*(cx_uint*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(__this->_callbackIds)), (cx_uint)(next), (cx_uint)sizeof(cx_uint), __FILE__, __LINE__));
+                    #line 87 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+                    ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&((*(cx_ptr*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(__this->_callbackArenas)), (cx_uint)((next - 1u)), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__))), (cx_ptr)((*(cx_ptr*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(__this->_callbackArenas)), (cx_uint)(next), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__)))));
+                }
+            }
+            #line 89 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+            cx_uint last = (__this->_callbackCount - 1u);
+            #line 90 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+            cxcore_System_Threading_Tasks_TaskRuntime_StoreCancellationCallback(__this->_callbacks, last, CX_FALSE, (*(cxcore_System_Threading_Tasks_CancellationCallback*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(__this->_callbacks)), (cx_uint)(last), (cx_uint)sizeof(cxcore_System_Threading_Tasks_CancellationCallback), __FILE__, __LINE__)), (*(cx_ptr*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(__this->_callbackArenas)), (cx_uint)(last), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__)));
+            #line 92 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+            (*(cx_uint*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(__this->_callbackIds)), (cx_uint)(last), (cx_uint)sizeof(cx_uint), __FILE__, __LINE__)) = 0u;
+            #line 93 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+            ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&((*(cx_ptr*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(__this->_callbackArenas)), (cx_uint)(last), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__))), (cx_ptr)(CX_NULL)));
+            #line 94 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+            __this->_callbackCount -= 1u;
+            #line 95 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
             return;
         }
     }
 }
 
-#line 207 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 99 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
 void cxcore_System_Threading_Tasks_CancellationTokenSource_Cancel(struct cxcore_System_Threading_Tasks_CancellationTokenSource* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 208 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 100 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     if (__this->_isCancellationRequested)
-    #line 208 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 100 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     {
-        #line 209 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 101 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
         return;
     }
-    #line 211 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 103 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     __this->_isCancellationRequested = CX_TRUE;
-    #line 212 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 104 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     struct cxcore_System_Collections_Array* callbacks;
     ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(callbacks), (cx_ptr)(__this->_callbacks)));
-    #line 213 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 105 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     struct cxcore_System_Collections_Array* callbackArenas;
     ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(callbackArenas), (cx_ptr)(__this->_callbackArenas)));
-    #line 214 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 106 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     cx_uint callbackCount = __this->_callbackCount;
-    #line 215 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(__this->_callbacks), (cx_ptr)(CX_NULL)));
-    #line 216 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(__this->_callbackIds), (cx_ptr)(CX_NULL)));
-    #line 217 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(__this->_callbackArenas), (cx_ptr)(CX_NULL)));
-    #line 218 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 107 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     __this->_callbackCount = 0u;
-    #line 219 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    struct cxcore_System_Exception* firstException;
-    ((struct cxcore_System_Exception*)cx_gc_store_reference((cx_ptr*)&(firstException), (cx_ptr)(CX_NULL)));
-    #line 220 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 108 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+    struct cxcore_System_Nullable firstException;
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(firstException), (const void*)&((struct cxcore_System_Nullable[]){ ((struct cxcore_System_Nullable){ 0 }) })[0])));
+    #line 109 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     for (cx_uint index = 0u; (index < callbackCount); index += 1u)
     {
         cx_gc_safepoint();
-        #line 220 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 109 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
         {
-            #line 221 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+            #line 110 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
             {
+                struct cx_exception __cx_finally_exception_3 = {0};
                 struct cx_exception_frame __cx_finally_frame_3;
                 cx_exception_push(&__cx_finally_frame_3);
                 if (setjmp(__cx_finally_frame_3.environment) == 0)
@@ -4173,14 +5458,14 @@ void cxcore_System_Threading_Tasks_CancellationTokenSource_Cancel(struct cxcore_
                     cx_exception_push(&__cx_exception_frame_4);
                     if (setjmp(__cx_exception_frame_4.environment) == 0)
                     {
-                        #line 221 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+                        #line 110 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
                         {
-                            #line 222 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-                            if ((!__cx_delegate_is_null_CX_FN_136FFEE706DF35B2((*(cxcore_System_Threading_Tasks_CancellationCallback*)cx_array_at_checked(callbacks, (cx_uint)(index), (cx_uint)sizeof(cxcore_System_Threading_Tasks_CancellationCallback), __FILE__, __LINE__)))))
-                            #line 222 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+                            #line 111 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+                            if ((!__cx_delegate_is_null_CX_FN_136FFEE706DF35B2((*(cxcore_System_Threading_Tasks_CancellationCallback*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(callbacks)), (cx_uint)(index), (cx_uint)sizeof(cxcore_System_Threading_Tasks_CancellationCallback), __FILE__, __LINE__)))))
+                            #line 111 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
                             {
-                                #line 223 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-                                cxcore_System_Threading_Tasks_TaskRuntime_InvokeCancellationCallback((*(cxcore_System_Threading_Tasks_CancellationCallback*)cx_array_at_checked(callbacks, (cx_uint)(index), (cx_uint)sizeof(cxcore_System_Threading_Tasks_CancellationCallback), __FILE__, __LINE__)), (*(cx_ptr*)cx_array_at_checked(callbackArenas, (cx_uint)(index), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__)));
+                                #line 112 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+                                cxcore_System_Threading_Tasks_TaskRuntime_InvokeCancellationCallback((*(cxcore_System_Threading_Tasks_CancellationCallback*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(callbacks)), (cx_uint)(index), (cx_uint)sizeof(cxcore_System_Threading_Tasks_CancellationCallback), __FILE__, __LINE__)), (*(cx_ptr*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(callbackArenas)), (cx_uint)(index), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__)));
                             }
                         }
                         cx_exception_pop(&__cx_exception_frame_4);
@@ -4191,14 +5476,16 @@ void cxcore_System_Threading_Tasks_CancellationTokenSource_Cancel(struct cxcore_
                         if (cx_exception_pending() && cxcore_System_Exception_Matches(cx_exception_current(), cxcore_System_Exception___typeinfo))
                         {
                             struct cxcore_System_Exception* exception = (struct cxcore_System_Exception*)cx_exception_current();
-                            #line 226 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+                            struct cx_exception __cx_catch_exception_5 = {0};
+                            cx_exception_suspend(&__cx_catch_exception_5);
+                            #line 115 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
                             {
-                                #line 227 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-                                if ((firstException == CX_NULL))
-                                #line 227 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+                                #line 116 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+                                if ((!cx_nullable_has_value_checked_inline(&((struct cxcore_System_Nullable[]){ firstException })[0])))
+                                #line 116 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
                                 {
-                                    #line 228 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-                                    ((struct cxcore_System_Exception*)cx_gc_store_reference((cx_ptr*)&(firstException), (cx_ptr)(exception)));
+                                    #line 117 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+                                    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(firstException), (const void*)&((struct cxcore_System_Nullable[]){ cx_nullable_wrap_payload((cx_ptr)(exception)) })[0])));
                                 }
                             }
                             cx_exception_clear();
@@ -4214,23 +5501,25 @@ void cxcore_System_Threading_Tasks_CancellationTokenSource_Cancel(struct cxcore_
                 {
                     cx_exception_pop(&__cx_finally_frame_3);
                 }
-                #line 230 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+                cx_exception_suspend(&__cx_finally_exception_3);
+                #line 119 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
                 {
-                    #line 231 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+                    #line 120 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
                     cx_ptr callbackArena;
-                    ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&(callbackArena), (cx_ptr)((*(cx_ptr*)cx_array_at_checked(callbackArenas, (cx_uint)(index), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__)))));
-                    #line 232 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-                    cxcore_System_Threading_Tasks_TaskRuntime_StoreCancellationCallback(callbacks, index, (cxcore_System_Threading_Tasks_CancellationCallback){ 0 }, callbackArena);
-                    #line 234 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-                    ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&((*(cx_ptr*)cx_array_at_checked(callbackArenas, (cx_uint)(index), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__))), (cx_ptr)(CX_NULL)));
-                    #line 235 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+                    ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&(callbackArena), (cx_ptr)((*(cx_ptr*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(callbackArenas)), (cx_uint)(index), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__)))));
+                    #line 121 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+                    cxcore_System_Threading_Tasks_TaskRuntime_StoreCancellationCallback(callbacks, index, CX_FALSE, (*(cxcore_System_Threading_Tasks_CancellationCallback*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(callbacks)), (cx_uint)(index), (cx_uint)sizeof(cxcore_System_Threading_Tasks_CancellationCallback), __FILE__, __LINE__)), callbackArena);
+                    #line 123 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+                    ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&((*(cx_ptr*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(callbackArenas)), (cx_uint)(index), (cx_uint)sizeof(cx_ptr), __FILE__, __LINE__))), (cx_ptr)(CX_NULL)));
+                    #line 124 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
                     if ((callbackArena != CX_NULL))
-                    #line 235 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+                    #line 124 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
                     {
-                        #line 236 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+                        #line 125 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
                         cxcore_System_Threading_Tasks_TaskRuntime_ReleaseCancellationCallbackArena(callbackArena);
                     }
                 }
+                cx_exception_restore_if_clear(&__cx_finally_exception_3);
                 if (cx_exception_pending())
                 {
                     CX_RETHROW();
@@ -4238,39 +5527,50 @@ void cxcore_System_Threading_Tasks_CancellationTokenSource_Cancel(struct cxcore_
             }
         }
     }
-    #line 240 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    if ((firstException != CX_NULL))
-    #line 240 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 129 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+    if (cx_nullable_has_value_checked_inline(&((struct cxcore_System_Nullable[]){ firstException })[0]))
+    #line 129 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     {
-        #line 241 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-        CX_THROW(firstException);
+        #line 130 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+        CX_THROW(((struct cxcore_System_Exception*)((((struct cxcore_System_Nullable[]){ firstException })[0]._obj))));
     }
 }
 
-#line 245 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 134 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
 void cxcore_System_Threading_Tasks_CancellationTokenSource___constructor(struct cxcore_System_Threading_Tasks_CancellationTokenSource* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_Object___constructor(&__this->__base);
     CX_INIT_VTABLE(__this, cxcore_System_Threading_Tasks_CancellationTokenSource);
-    #line 246 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 135 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     __this->_isCancellationRequested = CX_FALSE;
-    #line 247 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(__this->_callbacks), (cx_ptr)(cx_array_with_type(cx_array_new((cx_uint)(0u), (cx_uint)sizeof(cxcore_System_Threading_Tasks_CancellationCallback)), "cx_generic_79019360533cdbee41395db26a0a9e6479924b7eb2b0d90451ddfe21b175c74e"))));
-    #line 248 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(__this->_callbackIds), (cx_ptr)(cx_array_with_type(cx_array_new((cx_uint)(0u), (cx_uint)sizeof(cx_uint)), "cx_generic_d41e0cce6e36f4ef45edb011c9c977063d015f98401029cb83b9b170d8a5d3ab"))));
-    #line 249 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(__this->_callbackArenas), (cx_ptr)(cx_array_with_type(cx_array_new((cx_uint)(0u), (cx_uint)sizeof(cx_ptr)), "cx_generic_75df35d3457f6a80c2eb3c633abe31755e4365e423bcc12a00638931191b1315"))));
-    #line 250 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 136 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+    cx_uint __cx_array_length_27;
+    CX_FN_06E791FCC8D39321 __cx_array_initializer_28;
+    void *__cx_lambda_environment_26;
+    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(__this->_callbacks), (cx_ptr)(((__cx_array_length_27 = (cx_uint)(0u)), (__cx_array_initializer_28 = (__cx_lambda_environment_26 = NULL, ((CX_FN_06E791FCC8D39321){ .__function = &cxcore___cx_lambda_02DCFB89B2_136_51, .__environment = __cx_lambda_environment_26, .__target = CX_NULL, .__method = __cx_function_reflection_D58808D95B1738FB_get() }))), __cx_array_create_29(__cx_array_length_27, __cx_array_initializer_28)))));
+    #line 137 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+    cx_uint __cx_array_length_31;
+    CX_FN_16A524A33D079FA6 __cx_array_initializer_32;
+    void *__cx_lambda_environment_30;
+    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(__this->_callbackIds), (cx_ptr)(((__cx_array_length_31 = (cx_uint)(0u)), (__cx_array_initializer_32 = (__cx_lambda_environment_30 = NULL, ((CX_FN_16A524A33D079FA6){ .__function = &cxcore___cx_lambda_02DCFB89B2_137_37, .__environment = __cx_lambda_environment_30, .__target = CX_NULL, .__method = __cx_function_reflection_4595E7B75ED2B495_get() }))), __cx_array_create_33(__cx_array_length_31, __cx_array_initializer_32)))));
+    #line 138 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
+    cx_uint __cx_array_length_35;
+    CX_FN_179BE1751F4F3CB3 __cx_array_initializer_36;
+    void *__cx_lambda_environment_34;
+    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(__this->_callbackArenas), (cx_ptr)(((__cx_array_length_35 = (cx_uint)(0u)), (__cx_array_initializer_36 = (__cx_lambda_environment_34 = NULL, ((CX_FN_179BE1751F4F3CB3){ .__function = &cxcore___cx_lambda_02DCFB89B2_138_39, .__environment = __cx_lambda_environment_34, .__target = CX_NULL, .__method = __cx_function_reflection_7015B5EB8F237D50_get() }))), __cx_array_create_37(__cx_array_length_35, __cx_array_initializer_36)))));
+    #line 139 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     __this->_callbackCount = 0u;
-    #line 251 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 140 "cxcore/src/System/Threading/Tasks/CancellationTokenSource.cx"
     __this->_nextCallbackId = 1u;
 }
 
 cx_bool cxcore_System_Threading_Tasks_ReusableValueTaskSource_IsCompleted___const_get(const struct cxcore_System_Threading_Tasks_ReusableValueTaskSource* __this) {
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
@@ -4278,10 +5578,11 @@ cx_bool cxcore_System_Threading_Tasks_ReusableValueTaskSource_IsCompleted___cons
     return __this->_isCompleted;
 }
 
-#line 748 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 124 "cxcore/src/System/Threading/Tasks/ReusableValueTaskSource.cx"
 void cxcore_System_Threading_Tasks_ReusableValueTaskSource___constructor(struct cxcore_System_Threading_Tasks_ReusableValueTaskSource* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_Object___constructor(&__this->__base);
@@ -4290,6 +5591,7 @@ void cxcore_System_Threading_Tasks_ReusableValueTaskSource___constructor(struct 
 
 cx_bool cxcore_System_Threading_Tasks_Task_IsCompleted___const_get(const struct cxcore_System_Threading_Tasks_Task* __this) {
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
@@ -4299,6 +5601,7 @@ cx_bool cxcore_System_Threading_Tasks_Task_IsCompleted___const_get(const struct 
 
 cx_bool cxcore_System_Threading_Tasks_Task_IsCanceled___const_get(const struct cxcore_System_Threading_Tasks_Task* __this) {
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
@@ -4306,24 +5609,38 @@ cx_bool cxcore_System_Threading_Tasks_Task_IsCanceled___const_get(const struct c
     return __this->_isCanceled;
 }
 
-#line 482 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+cx_bool cxcore_System_Threading_Tasks_Task_IsFaulted___const_get(const struct cxcore_System_Threading_Tasks_Task* __this) {
+    __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_bool __cx_return_value;
+    (void)&__cx_return_value;
+    return __this->_isFaulted;
+}
+
+#line 36 "cxcore/src/System/Threading/Tasks/Task.cx"
 void cxcore_System_Threading_Tasks_Task___constructor(struct cxcore_System_Threading_Tasks_Task* __this, void* result) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_Object___constructor(&__this->__base);
     CX_INIT_VTABLE(__this, cxcore_System_Threading_Tasks_Task);
-    #line 483 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 37 "cxcore/src/System/Threading/Tasks/Task.cx"
     cx_gc_store_reference((cx_ptr*)&(__this->_result), (cx_ptr)(result));
-    #line 484 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 38 "cxcore/src/System/Threading/Tasks/Task.cx"
+    __this->_hasResult = CX_TRUE;
+    #line 39 "cxcore/src/System/Threading/Tasks/Task.cx"
     __this->_isCompleted = CX_TRUE;
 }
 
-#line 487 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 42 "cxcore/src/System/Threading/Tasks/Task.cx"
 void cxcore_System_Threading_Tasks_Task___constructor__2(struct cxcore_System_Threading_Tasks_Task* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_Object___constructor(&__this->__base);
@@ -4332,6 +5649,7 @@ void cxcore_System_Threading_Tasks_Task___constructor__2(struct cxcore_System_Th
 
 struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_Task___const_get(const struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid* __this) {
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_Threading_Tasks_TaskHandle* __cx_return_value;
@@ -4339,51 +5657,57 @@ struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_Threading_Tasks_T
     return __this->_task;
 }
 
-#line 811 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 9 "cxcore/src/System/Threading/Tasks/TaskCompletionSourceVoid.cx"
 void cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_SetResult(struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 811 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 9 "cxcore/src/System/Threading/Tasks/TaskCompletionSourceVoid.cx"
     cxcore_System_Threading_Tasks_TaskHandle_SetResult(__this->_task);
 }
 
-#line 812 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 10 "cxcore/src/System/Threading/Tasks/TaskCompletionSourceVoid.cx"
 void cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_SetException(struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid* __this, struct cxcore_System_Exception* exception) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(exception != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 812 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 10 "cxcore/src/System/Threading/Tasks/TaskCompletionSourceVoid.cx"
     cxcore_System_Threading_Tasks_TaskHandle_SetFault(__this->_task, exception);
 }
 
-#line 813 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 11 "cxcore/src/System/Threading/Tasks/TaskCompletionSourceVoid.cx"
 void cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_SetCanceled(struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 813 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 11 "cxcore/src/System/Threading/Tasks/TaskCompletionSourceVoid.cx"
     cxcore_System_Threading_Tasks_TaskHandle_SetCanceled(__this->_task);
 }
 
-#line 815 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 13 "cxcore/src/System/Threading/Tasks/TaskCompletionSourceVoid.cx"
 void cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___constructor(struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_Object___constructor(&__this->__base);
     CX_INIT_VTABLE(__this, cxcore_System_Threading_Tasks_TaskCompletionSourceVoid);
-    #line 815 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 13 "cxcore/src/System/Threading/Tasks/TaskCompletionSourceVoid.cx"
     struct cxcore_System_Threading_Tasks_TaskHandle* __cx_new_0;
     ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&(__this->_task), (cx_ptr)((cxcore_System_Threading_Tasks_TaskHandle___constructor__2(__cx_new_0 = (struct cxcore_System_Threading_Tasks_TaskHandle*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle)), CX_FALSE), __cx_new_0))));
 }
 
 cx_bool cxcore_System_Threading_Tasks_TaskHandle_IsCompleted___const_get(const struct cxcore_System_Threading_Tasks_TaskHandle* __this) {
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
@@ -4393,6 +5717,7 @@ cx_bool cxcore_System_Threading_Tasks_TaskHandle_IsCompleted___const_get(const s
 
 cx_bool cxcore_System_Threading_Tasks_TaskHandle_IsCanceled___const_get(const struct cxcore_System_Threading_Tasks_TaskHandle* __this) {
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
@@ -4400,41 +5725,58 @@ cx_bool cxcore_System_Threading_Tasks_TaskHandle_IsCanceled___const_get(const st
     return cxcore_System_Threading_Tasks_TaskState_IsCanceled___const_get(__this->_state);
 }
 
-#line 260 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+cx_bool cxcore_System_Threading_Tasks_TaskHandle_IsFaulted___const_get(const struct cxcore_System_Threading_Tasks_TaskHandle* __this) {
+    __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_bool __cx_return_value;
+    (void)&__cx_return_value;
+    return cxcore_System_Threading_Tasks_TaskState_IsFaulted___const_get(__this->_state);
+}
+
+#line 10 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
 void cxcore_System_Threading_Tasks_TaskHandle_GetResult(const struct cxcore_System_Threading_Tasks_TaskHandle* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 261 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 11 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     cxcore_System_Threading_Tasks_TaskState_ThrowIfNotCompleted(cxcore_System_Threading_Tasks_TaskState_IsCompleted___const_get(__this->_state));
-    #line 262 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 12 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     cxcore_System_Threading_Tasks_TaskState_MarkFaultObserved(__this->_state);
-    #line 263 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 13 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     cxcore_System_Threading_Tasks_OperationCanceledException_ThrowIfCanceled(cxcore_System_Threading_Tasks_TaskState_IsCanceled___const_get(__this->_state), cxcore_System_Threading_Tasks_CancellationToken_None___const_get());
-    #line 265 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    cxcore_System_Threading_Tasks_VoidTask_ThrowIfFaulted(cxcore_System_Threading_Tasks_TaskState_IsFaulted___const_get(__this->_state), cxcore_System_Threading_Tasks_TaskState_Exception___const_get(__this->_state));
+    #line 15 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    if (cxcore_System_Threading_Tasks_TaskState_IsFaulted___const_get(__this->_state))
+    #line 15 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    {
+        #line 16 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+        cxcore_System_Threading_Tasks_VoidTask_ThrowIfFaulted(CX_TRUE, ((struct cxcore_System_Exception*)(cxcore_System_Nullable_GetValueChecked(&((struct cxcore_System_Nullable[]){ cxcore_System_Threading_Tasks_TaskState_Exception___const_get(__this->_state) })[0], __FILE__, __LINE__))));
+    }
 }
 
-#line 268 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 20 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
 struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_Threading_Tasks_TaskHandle_Faulted(struct cxcore_System_Exception* exception) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(exception != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_Threading_Tasks_TaskHandle* __cx_return_value;
     (void)&__cx_return_value;
-    #line 269 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 21 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     struct cxcore_System_Threading_Tasks_TaskHandle* __cx_new_0;
     struct cxcore_System_Threading_Tasks_TaskHandle* task;
     ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&(task), (cx_ptr)((cxcore_System_Threading_Tasks_TaskHandle___constructor__2(__cx_new_0 = (struct cxcore_System_Threading_Tasks_TaskHandle*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle)), CX_FALSE), __cx_new_0))));
-    #line 270 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 22 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     cxcore_System_Threading_Tasks_TaskHandle_SetFault(task, exception);
-    #line 271 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 23 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     return task;
 }
 
-#line 274 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 26 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
 struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_Threading_Tasks_TaskHandle_Delay(cx_uint milliseconds) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
@@ -4442,18 +5784,18 @@ struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_Threading_Tasks_T
     (void)&__cx_transfer;
     struct cxcore_System_Threading_Tasks_TaskHandle* __cx_return_value;
     (void)&__cx_return_value;
-    #line 275 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 27 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid* __cx_new_0;
     struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid* *__cx_generated_cell_2 = (struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid**)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid*));
     ((struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid*)cx_gc_store_reference((cx_ptr*)&(*__cx_generated_cell_2), (cx_ptr)((cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___constructor(__cx_new_0 = (struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid))), __cx_new_0))));
-    #line 276 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    void *__cx_lambda_environment_2;
-    cxcore_System_Threading_Tasks_TaskScheduler_PostAfter(milliseconds, (__cx_lambda_environment_2 = __cx_create___cx_lambda_312D753189_276_47_environment((const void*)(__cx_generated_cell_2)), ((CX_FN_136FFEE706DF35B2){ .__function = &cxcore___cx_lambda_312D753189_276_47, .__environment = __cx_lambda_environment_2, .__target = (cx_ptr)__cx_lambda_environment_2, .__method = __cx_function_reflection_3FCEBE54FD46C8F3_get() })));
-    #line 277 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 28 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    void *__cx_lambda_environment_40;
+    cxcore_System_Threading_Tasks_TaskScheduler_PostAfter(milliseconds, (__cx_lambda_environment_40 = __cx_create___cx_lambda_CDAA04BCE7_28_47_environment((const void*)(__cx_generated_cell_2)), ((CX_FN_136FFEE706DF35B2){ .__function = &cxcore___cx_lambda_CDAA04BCE7_28_47, .__environment = __cx_lambda_environment_40, .__target = (cx_ptr)__cx_lambda_environment_40, .__method = __cx_function_reflection_0FDCFBFABC7C30A9_get() })));
+    #line 29 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     return cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_Task___const_get((*__cx_generated_cell_2));
 }
 
-#line 280 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 32 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
 struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_Threading_Tasks_TaskHandle_Delay__2(cx_uint milliseconds, struct cxcore_System_Threading_Tasks_CancellationToken cancellationToken) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
@@ -4461,135 +5803,169 @@ struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_Threading_Tasks_T
     (void)&__cx_transfer;
     struct cxcore_System_Threading_Tasks_TaskHandle* __cx_return_value;
     (void)&__cx_return_value;
-    #line 283 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 35 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid* __cx_new_0;
     struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid* *__cx_generated_cell_3 = (struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid**)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid*));
     ((struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid*)cx_gc_store_reference((cx_ptr*)&(*__cx_generated_cell_3), (cx_ptr)((cxcore_System_Threading_Tasks_TaskCompletionSourceVoid___constructor(__cx_new_0 = (struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskCompletionSourceVoid))), __cx_new_0))));
-    #line 284 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 36 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     if (cxcore_System_Threading_Tasks_CancellationToken_IsCancellationRequested___const_get(&(cancellationToken)))
-    #line 284 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 36 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     {
-        #line 285 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 37 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
         cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_SetCanceled((*__cx_generated_cell_3));
-        #line 286 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 38 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
         return cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_Task___const_get((*__cx_generated_cell_3));
     }
-    #line 289 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 41 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     struct cxcore_System_Threading_Tasks_CancellationTokenRegistration *__cx_generated_cell_4 = (struct cxcore_System_Threading_Tasks_CancellationTokenRegistration*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_CancellationTokenRegistration));
     (*(struct cxcore_System_Threading_Tasks_CancellationTokenRegistration*)cx_gc_copy_value((cx_ptr)&(*__cx_generated_cell_4), (cx_ptr)&((struct cxcore_System_Threading_Tasks_CancellationTokenRegistration[]){ cxcore_System_Threading_Tasks_CancellationTokenRegistration_None___const_get() })[0], &cxcore_System_Threading_Tasks_CancellationTokenRegistration___typeinfo));
-    #line 291 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    void *__cx_lambda_environment_3;
-    (*(struct cxcore_System_Threading_Tasks_CancellationTokenRegistration*)cx_gc_copy_value((cx_ptr)&((*__cx_generated_cell_4)), (cx_ptr)&((struct cxcore_System_Threading_Tasks_CancellationTokenRegistration[]){ cxcore_System_Threading_Tasks_CancellationToken_Register(&(cancellationToken), (__cx_lambda_environment_3 = __cx_create___cx_lambda_312D753189_291_63_environment((const void*)(__cx_generated_cell_3)), ((CX_FN_136FFEE706DF35B2){ .__function = &cxcore___cx_lambda_312D753189_291_63, .__environment = __cx_lambda_environment_3, .__target = (cx_ptr)__cx_lambda_environment_3, .__method = __cx_function_reflection_8D1B624B121863AA_get() }))) })[0], &cxcore_System_Threading_Tasks_CancellationTokenRegistration___typeinfo));
-    #line 296 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    void *__cx_lambda_environment_4;
-    cxcore_System_Threading_Tasks_TaskScheduler_PostAfter(milliseconds, (__cx_lambda_environment_4 = __cx_create___cx_lambda_312D753189_296_47_environment((const void*)(__cx_generated_cell_3), (const void*)(__cx_generated_cell_4)), ((CX_FN_136FFEE706DF35B2){ .__function = &cxcore___cx_lambda_312D753189_296_47, .__environment = __cx_lambda_environment_4, .__target = (cx_ptr)__cx_lambda_environment_4, .__method = __cx_function_reflection_D8214D6499FFDEFA_get() })));
-    #line 302 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 43 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    void *__cx_lambda_environment_41;
+    (*(struct cxcore_System_Threading_Tasks_CancellationTokenRegistration*)cx_gc_copy_value((cx_ptr)&((*__cx_generated_cell_4)), (cx_ptr)&((struct cxcore_System_Threading_Tasks_CancellationTokenRegistration[]){ cxcore_System_Threading_Tasks_CancellationToken_Register(&(cancellationToken), (__cx_lambda_environment_41 = __cx_create___cx_lambda_CDAA04BCE7_43_63_environment((const void*)(__cx_generated_cell_3)), ((CX_FN_136FFEE706DF35B2){ .__function = &cxcore___cx_lambda_CDAA04BCE7_43_63, .__environment = __cx_lambda_environment_41, .__target = (cx_ptr)__cx_lambda_environment_41, .__method = __cx_function_reflection_732D0A0E00F3379A_get() }))) })[0], &cxcore_System_Threading_Tasks_CancellationTokenRegistration___typeinfo));
+    #line 48 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    void *__cx_lambda_environment_42;
+    cxcore_System_Threading_Tasks_TaskScheduler_PostAfter(milliseconds, (__cx_lambda_environment_42 = __cx_create___cx_lambda_CDAA04BCE7_48_47_environment((const void*)(__cx_generated_cell_3), (const void*)(__cx_generated_cell_4)), ((CX_FN_136FFEE706DF35B2){ .__function = &cxcore___cx_lambda_CDAA04BCE7_48_47, .__environment = __cx_lambda_environment_42, .__target = (cx_ptr)__cx_lambda_environment_42, .__method = __cx_function_reflection_DF7797A95E072259_get() })));
+    #line 54 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     return cxcore_System_Threading_Tasks_TaskCompletionSourceVoid_Task___const_get((*__cx_generated_cell_3));
 }
 
-#line 308 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 60 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
 struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_Threading_Tasks_TaskHandle_WhenAll(struct cxcore_System_Threading_Tasks_TaskHandle* first, struct cxcore_System_Threading_Tasks_TaskHandle* second) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(first != CX_NULL);
+    cx_interop_require_nonnull_argument(second != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_Threading_Tasks_TaskHandle* __cx_return_value;
     (void)&__cx_return_value;
-    #line 309 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 61 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    cx_uint __cx_array_length_44;
+    CX_FN_625ECEEF1946654C __cx_array_initializer_45;
+    void *__cx_lambda_environment_43;
     struct cxcore_System_Collections_Array* children;
-    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(children), (cx_ptr)(cx_array_with_type(cx_array_new((cx_uint)(2u), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*)), "cx_generic_a4ee102a8b4fc412f30bd855347cab3d0d639754d052b9c5a004cf4f3c875b76"))));
-    #line 310 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&((*(struct cxcore_System_Threading_Tasks_TaskHandle**)cx_array_at_checked(children, (cx_uint)(0u), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*), __FILE__, __LINE__))), (cx_ptr)(first)));
-    #line 311 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&((*(struct cxcore_System_Threading_Tasks_TaskHandle**)cx_array_at_checked(children, (cx_uint)(1u), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*), __FILE__, __LINE__))), (cx_ptr)(second)));
-    #line 312 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(children), (cx_ptr)(((__cx_array_length_44 = (cx_uint)(2u)), (__cx_array_initializer_45 = (__cx_lambda_environment_43 = NULL, ((CX_FN_625ECEEF1946654C){ .__function = &cxcore___cx_lambda_CDAA04BCE7_61_52, .__environment = __cx_lambda_environment_43, .__target = CX_NULL, .__method = __cx_function_reflection_EC7E55FE0CAE26AB_get() }))), __cx_array_create_46(__cx_array_length_44, __cx_array_initializer_45)))));
+    #line 62 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&((*(struct cxcore_System_Threading_Tasks_TaskHandle**)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(children)), (cx_uint)(0u), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*), __FILE__, __LINE__))), (cx_ptr)(first)));
+    #line 63 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&((*(struct cxcore_System_Threading_Tasks_TaskHandle**)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(children)), (cx_uint)(1u), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*), __FILE__, __LINE__))), (cx_ptr)(second)));
+    #line 64 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     return cxcore_System_Threading_Tasks_TaskHandle_WhenAll__2(children);
 }
 
-#line 318 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 70 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
 struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_Threading_Tasks_TaskHandle_WhenAll__2(struct cxcore_System_Collections_Array* children) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(children != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_Threading_Tasks_TaskHandle* __cx_return_value;
     (void)&__cx_return_value;
-    #line 319 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 71 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState* __cx_new_0;
     struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState* state;
     ((struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)cx_gc_store_reference((cx_ptr*)&(state), (cx_ptr)((cxcore_System_Threading_Tasks_TaskHandleWhenAllState___constructor(__cx_new_0 = (struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState)), children), __cx_new_0))));
-    #line 320 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 72 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     cxcore_System_Threading_Tasks_TaskHandleWhenAllState_Start(state);
-    #line 321 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 73 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     return cxcore_System_Threading_Tasks_TaskHandleWhenAllState_Task___const_get(state);
 }
 
-#line 324 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 76 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_Threading_Tasks_TaskHandle_WhenAll__3(struct cxcore_System_Collections_Array* children) {
+    __cx_register_static_roots_CXCORE();
+    __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(children != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Threading_Tasks_TaskHandle* __cx_return_value;
+    (void)&__cx_return_value;
+    struct cxcore_System_Collections_Array* *__cx_generated_cell_1 = (struct cxcore_System_Collections_Array**)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Collections_Array*));
+    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(*__cx_generated_cell_1), (cx_ptr)(children)));
+    #line 77 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    cx_uint __cx_array_length_48;
+    CX_FN_625ECEEF1946654C __cx_array_initializer_49;
+    void *__cx_lambda_environment_47;
+    struct cxcore_System_Collections_Array* validated;
+    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(validated), (cx_ptr)(((__cx_array_length_48 = (cx_uint)(cxcore_System_Collections_Array_Length___const_get((*__cx_generated_cell_1)))), (__cx_array_initializer_49 = (__cx_lambda_environment_47 = __cx_create___cx_lambda_CDAA04BCE7_77_66_environment((const void*)(__cx_generated_cell_1)), ((CX_FN_625ECEEF1946654C){ .__function = &cxcore___cx_lambda_CDAA04BCE7_77_66, .__environment = __cx_lambda_environment_47, .__target = (cx_ptr)__cx_lambda_environment_47, .__method = __cx_function_reflection_92F8636C5BCC056E_get() }))), __cx_array_create_50(__cx_array_length_48, __cx_array_initializer_49)))));
+    #line 82 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    return cxcore_System_Threading_Tasks_TaskHandle_WhenAll__2(validated);
+}
+
+#line 85 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
 void cxcore_System_Threading_Tasks_TaskHandle_SetResult(struct cxcore_System_Threading_Tasks_TaskHandle* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 324 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    cxcore_System_Threading_Tasks_TaskState_SetResult(__this->_state, CX_NULL);
+    #line 85 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    cxcore_System_Threading_Tasks_TaskState_SetResult(__this->_state, ((struct cxcore_System_Nullable){ 0 }));
 }
 
-#line 325 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 86 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
 void cxcore_System_Threading_Tasks_TaskHandle_SetFault(struct cxcore_System_Threading_Tasks_TaskHandle* __this, struct cxcore_System_Exception* exception) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(exception != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 325 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 86 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     cxcore_System_Threading_Tasks_TaskState_SetFault(__this->_state, exception);
 }
 
-#line 326 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 87 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
 void cxcore_System_Threading_Tasks_TaskHandle_SetCanceled(struct cxcore_System_Threading_Tasks_TaskHandle* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 326 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 87 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     cxcore_System_Threading_Tasks_TaskState_SetCanceled(__this->_state);
 }
 
-#line 329 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 90 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
 void cxcore_System_Threading_Tasks_TaskHandle___constructor(struct cxcore_System_Threading_Tasks_TaskHandle* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_Object___constructor(&__this->__base);
     CX_INIT_VTABLE(__this, cxcore_System_Threading_Tasks_TaskHandle);
-    #line 330 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 91 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     struct cxcore_System_Threading_Tasks_TaskState* __cx_new_0;
     ((struct cxcore_System_Threading_Tasks_TaskState*)cx_gc_store_reference((cx_ptr*)&(__this->_state), (cx_ptr)((cxcore_System_Threading_Tasks_TaskState___constructor(__cx_new_0 = (struct cxcore_System_Threading_Tasks_TaskState*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskState))), __cx_new_0))));
-    #line 331 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    cxcore_System_Threading_Tasks_TaskState_SetResult(__this->_state, CX_NULL);
+    #line 92 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+    cxcore_System_Threading_Tasks_TaskState_SetResult(__this->_state, ((struct cxcore_System_Nullable){ 0 }));
 }
 
-#line 334 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 95 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
 void cxcore_System_Threading_Tasks_TaskHandle___constructor__2(struct cxcore_System_Threading_Tasks_TaskHandle* __this, cx_bool completed) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_Object___constructor(&__this->__base);
     CX_INIT_VTABLE(__this, cxcore_System_Threading_Tasks_TaskHandle);
-    #line 335 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 96 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     struct cxcore_System_Threading_Tasks_TaskState* __cx_new_0;
     ((struct cxcore_System_Threading_Tasks_TaskState*)cx_gc_store_reference((cx_ptr*)&(__this->_state), (cx_ptr)((cxcore_System_Threading_Tasks_TaskState___constructor(__cx_new_0 = (struct cxcore_System_Threading_Tasks_TaskState*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskState))), __cx_new_0))));
-    #line 336 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 97 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
     if (completed)
     {
-        #line 336 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-        cxcore_System_Threading_Tasks_TaskState_SetResult(__this->_state, CX_NULL);
+        #line 97 "cxcore/src/System/Threading/Tasks/TaskHandle.cx"
+        cxcore_System_Threading_Tasks_TaskState_SetResult(__this->_state, ((struct cxcore_System_Nullable){ 0 }));
     }
 }
 
 struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_Threading_Tasks_TaskHandleWhenAllState_Task___const_get(const struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState* __this) {
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_Threading_Tasks_TaskHandle* __cx_return_value;
@@ -4597,126 +5973,134 @@ struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_Threading_Tasks_T
     return __this->_completion;
 }
 
-#line 351 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 13 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
 void cxcore_System_Threading_Tasks_TaskHandleWhenAllState___constructor(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState* __this, struct cxcore_System_Collections_Array* children) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(children != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_Object___constructor(&__this->__base);
     CX_INIT_VTABLE(__this, cxcore_System_Threading_Tasks_TaskHandleWhenAllState);
-    #line 352 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 14 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
     if ((children == CX_NULL))
-    #line 352 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 14 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
     {
-        #line 353 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 15 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
         struct cxcore_System_ArgumentNullException* __cx_new_0;
-        CX_THROW((cxcore_System_ArgumentNullException___constructor__2(__cx_new_0 = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException)), (const struct cxcore_System_String*)(&cxcore___string_23DDB743A4BB5546)), __cx_new_0));
+        CX_THROW((cxcore_System_ArgumentNullException___constructor__2(__cx_new_0 = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_23DDB743A4BB5546)) }), __cx_new_0));
     }
-    #line 355 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(__this->_children), (cx_ptr)(cx_array_with_type(cx_array_new((cx_uint)(cxcore_System_Collections_Array_Length___const_get(children)), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*)), "cx_generic_a4ee102a8b4fc412f30bd855347cab3d0d639754d052b9c5a004cf4f3c875b76"))));
-    #line 356 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 17 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
+    cx_uint __cx_array_length_52;
+    CX_FN_625ECEEF1946654C __cx_array_initializer_53;
+    void *__cx_lambda_environment_51;
+    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(__this->_children), (cx_ptr)(((__cx_array_length_52 = (cx_uint)(cxcore_System_Collections_Array_Length___const_get(children))), (__cx_array_initializer_53 = (__cx_lambda_environment_51 = NULL, ((CX_FN_625ECEEF1946654C){ .__function = &cxcore___cx_lambda_FDB99FF539_17_53, .__environment = __cx_lambda_environment_51, .__target = CX_NULL, .__method = __cx_function_reflection_A31B80BB8EB4D126_get() }))), __cx_array_create_54(__cx_array_length_52, __cx_array_initializer_53)))));
+    #line 18 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
     for (cx_uint index = 0u; (index < cxcore_System_Collections_Array_Length___const_get(children)); index += 1u)
     {
         cx_gc_safepoint();
-        #line 356 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 18 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
         {
-            #line 357 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-            if (((*(struct cxcore_System_Threading_Tasks_TaskHandle**)cx_array_at_checked(children, (cx_uint)(index), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*), __FILE__, __LINE__)) == CX_NULL))
-            #line 357 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+            #line 19 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
+            if (((*(struct cxcore_System_Threading_Tasks_TaskHandle**)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(children)), (cx_uint)(index), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*), __FILE__, __LINE__)) == CX_NULL))
+            #line 19 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
             {
-                #line 358 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-                struct cxcore_System_ArgumentNullException* __cx_new_1;
-                CX_THROW((cxcore_System_ArgumentNullException___constructor__2(__cx_new_1 = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException)), (const struct cxcore_System_String*)(&cxcore___string_23DDB743A4BB5546)), __cx_new_1));
+                #line 20 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
+                struct cxcore_System_ArgumentNullException* __cx_new_2;
+                CX_THROW((cxcore_System_ArgumentNullException___constructor__2(__cx_new_2 = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_23DDB743A4BB5546)) }), __cx_new_2));
             }
-            #line 360 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-            ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&((*(struct cxcore_System_Threading_Tasks_TaskHandle**)cx_array_at_checked(__this->_children, (cx_uint)(index), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*), __FILE__, __LINE__))), (cx_ptr)((*(struct cxcore_System_Threading_Tasks_TaskHandle**)cx_array_at_checked(children, (cx_uint)(index), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*), __FILE__, __LINE__)))));
+            #line 22 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
+            ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&((*(struct cxcore_System_Threading_Tasks_TaskHandle**)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(__this->_children)), (cx_uint)(index), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*), __FILE__, __LINE__))), (cx_ptr)((*(struct cxcore_System_Threading_Tasks_TaskHandle**)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(children)), (cx_uint)(index), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*), __FILE__, __LINE__)))));
         }
     }
-    #line 362 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    struct cxcore_System_Threading_Tasks_TaskHandle* __cx_new_2;
-    ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&(__this->_completion), (cx_ptr)((cxcore_System_Threading_Tasks_TaskHandle___constructor__2(__cx_new_2 = (struct cxcore_System_Threading_Tasks_TaskHandle*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle)), CX_FALSE), __cx_new_2))));
-    #line 363 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 24 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
+    struct cxcore_System_Threading_Tasks_TaskHandle* __cx_new_3;
+    ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&(__this->_completion), (cx_ptr)((cxcore_System_Threading_Tasks_TaskHandle___constructor__2(__cx_new_3 = (struct cxcore_System_Threading_Tasks_TaskHandle*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle)), CX_FALSE), __cx_new_3))));
+    #line 25 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
     __this->_remaining = cxcore_System_Collections_Array_Length___const_get(children);
-    #line 364 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Exception*)cx_gc_store_reference((cx_ptr*)&(__this->_firstException), (cx_ptr)(CX_NULL)));
-    #line 365 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 26 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_firstException), (const void*)&((struct cxcore_System_Nullable[]){ ((struct cxcore_System_Nullable){ 0 }) })[0])));
+    #line 27 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
     __this->_wasCanceled = CX_FALSE;
 }
 
-#line 368 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 30 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
 void cxcore_System_Threading_Tasks_TaskHandleWhenAllState_Start(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 369 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 31 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
     if ((__this->_remaining == 0u))
-    #line 369 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 31 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
     {
-        #line 370 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 32 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
         cxcore_System_Threading_Tasks_TaskHandle_SetResult(__this->_completion);
-        #line 371 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 33 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
         return;
     }
-    #line 373 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 35 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
     cx_uint count = __this->_remaining;
-    #line 374 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 36 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
     for (cx_uint index = 0u; (index < count); index += 1u)
     {
         cx_gc_safepoint();
-        #line 374 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 36 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
         {
-            #line 375 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+            #line 37 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
             cxcore_System_Threading_Tasks_TaskHandleWhenAllState_RegisterChild(__this, index);
         }
     }
 }
 
-#line 379 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 41 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
 void cxcore_System_Threading_Tasks_TaskHandleWhenAllState_RegisterChild(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState* __this, cx_uint index) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_uint *__cx_generated_cell_1 = (cx_uint*)cxcore_System_Memory_Alloc((cx_uint)sizeof(cx_uint));
     *__cx_generated_cell_1 = index;
-    #line 380 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 42 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
     struct cxcore_System_Threading_Tasks_TaskHandle* child;
-    ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&(child), (cx_ptr)((*(struct cxcore_System_Threading_Tasks_TaskHandle**)cx_array_at_checked(__this->_children, (cx_uint)((*__cx_generated_cell_1)), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*), __FILE__, __LINE__)))));
-    #line 381 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    void *__cx_lambda_environment_5;
-    cxcore_System_Threading_Tasks_TaskHandle_OnCompleted(child, (__cx_lambda_environment_5 = __cx_create___cx_lambda_312D753189_381_27_environment((const void*)(__cx_generated_cell_1), (const void*)(__this)), ((CX_FN_136FFEE706DF35B2){ .__function = &cxcore___cx_lambda_312D753189_381_27, .__environment = __cx_lambda_environment_5, .__target = (cx_ptr)__cx_lambda_environment_5, .__method = __cx_function_reflection_86D5CA07111EF202_get() })));
+    ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&(child), (cx_ptr)((*(struct cxcore_System_Threading_Tasks_TaskHandle**)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(__this->_children)), (cx_uint)((*__cx_generated_cell_1)), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*), __FILE__, __LINE__)))));
+    #line 43 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
+    void *__cx_lambda_environment_55;
+    cxcore_System_Threading_Tasks_TaskHandle_OnCompleted(child, (__cx_lambda_environment_55 = __cx_create___cx_lambda_FDB99FF539_43_27_environment((const void*)(__cx_generated_cell_1), (const void*)(__this)), ((CX_FN_136FFEE706DF35B2){ .__function = &cxcore___cx_lambda_FDB99FF539_43_27, .__environment = __cx_lambda_environment_55, .__target = (cx_ptr)__cx_lambda_environment_55, .__method = __cx_function_reflection_11193F3A046A9D5A_get() })));
 }
 
-#line 384 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 46 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
 void cxcore_System_Threading_Tasks_TaskHandleWhenAllState_Complete(struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState* __this, cx_uint index) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 385 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 47 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
     struct cxcore_System_Threading_Tasks_TaskHandle* child;
-    ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&(child), (cx_ptr)((*(struct cxcore_System_Threading_Tasks_TaskHandle**)cx_array_at_checked(__this->_children, (cx_uint)(index), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*), __FILE__, __LINE__)))));
-    #line 386 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    ((struct cxcore_System_Threading_Tasks_TaskHandle*)cx_gc_store_reference((cx_ptr*)&(child), (cx_ptr)((*(struct cxcore_System_Threading_Tasks_TaskHandle**)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(__this->_children)), (cx_uint)(index), (cx_uint)sizeof(struct cxcore_System_Threading_Tasks_TaskHandle*), __FILE__, __LINE__)))));
+    #line 48 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
     if (cxcore_System_Threading_Tasks_TaskHandle_IsCanceled___const_get(child))
-    #line 386 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 48 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
     {
-        #line 387 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 49 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
         __this->_wasCanceled = CX_TRUE;
     }
     else
-    #line 388 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 50 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
     {
-        #line 389 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 51 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
         {
             struct cx_exception_frame __cx_exception_frame_1;
             cx_exception_push(&__cx_exception_frame_1);
             if (setjmp(__cx_exception_frame_1.environment) == 0)
             {
-                #line 389 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+                #line 51 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
                 {
-                    #line 390 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+                    #line 52 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
                     cxcore_System_Threading_Tasks_TaskHandle_GetResult(child);
                 }
                 cx_exception_pop(&__cx_exception_frame_1);
@@ -4727,14 +6111,16 @@ void cxcore_System_Threading_Tasks_TaskHandleWhenAllState_Complete(struct cxcore
                 if (cx_exception_pending() && cxcore_System_Exception_Matches(cx_exception_current(), cxcore_System_Exception___typeinfo))
                 {
                     struct cxcore_System_Exception* exception = (struct cxcore_System_Exception*)cx_exception_current();
-                    #line 391 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+                    struct cx_exception __cx_catch_exception_2 = {0};
+                    cx_exception_suspend(&__cx_catch_exception_2);
+                    #line 53 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
                     {
-                        #line 392 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-                        if ((__this->_firstException == CX_NULL))
-                        #line 392 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+                        #line 54 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
+                        if ((!cx_nullable_has_value_checked_inline(&((struct cxcore_System_Nullable[]){ __this->_firstException })[0])))
+                        #line 54 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
                         {
-                            #line 393 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-                            ((struct cxcore_System_Exception*)cx_gc_store_reference((cx_ptr*)&(__this->_firstException), (cx_ptr)(exception)));
+                            #line 55 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
+                            (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_firstException), (const void*)&((struct cxcore_System_Nullable[]){ cx_nullable_wrap_payload((cx_ptr)(exception)) })[0])));
                         }
                     }
                     cx_exception_clear();
@@ -4746,35 +6132,35 @@ void cxcore_System_Threading_Tasks_TaskHandleWhenAllState_Complete(struct cxcore
             }
         }
     }
-    #line 398 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 60 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
     __this->_remaining -= 1u;
-    #line 399 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 61 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
     if ((__this->_remaining != 0u))
-    #line 399 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 61 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
     {
-        #line 400 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 62 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
         return;
     }
-    #line 402 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    if ((__this->_firstException != CX_NULL))
-    #line 402 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 64 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
+    if (cx_nullable_has_value_checked_inline(&((struct cxcore_System_Nullable[]){ __this->_firstException })[0]))
+    #line 64 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
     {
-        #line 403 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-        cxcore_System_Threading_Tasks_TaskHandle_SetFault(__this->_completion, __this->_firstException);
+        #line 65 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
+        cxcore_System_Threading_Tasks_TaskHandle_SetFault(__this->_completion, ((struct cxcore_System_Exception*)((((struct cxcore_System_Nullable[]){ __this->_firstException })[0]._obj))));
     }
     else
     {
-        #line 404 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 66 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
         if (__this->_wasCanceled)
-        #line 404 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 66 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
         {
-            #line 405 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+            #line 67 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
             cxcore_System_Threading_Tasks_TaskHandle_SetCanceled(__this->_completion);
         }
         else
-        #line 406 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 68 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
         {
-            #line 407 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+            #line 69 "cxcore/src/System/Threading/Tasks/TaskHandleWhenAllState.cx"
             cxcore_System_Threading_Tasks_TaskHandle_SetResult(__this->_completion);
         }
     }
@@ -4782,6 +6168,7 @@ void cxcore_System_Threading_Tasks_TaskHandleWhenAllState_Complete(struct cxcore
 
 cx_bool cxcore_System_Threading_Tasks_TaskState_IsCompleted___const_get(const struct cxcore_System_Threading_Tasks_TaskState* __this) {
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
@@ -4789,17 +6176,19 @@ cx_bool cxcore_System_Threading_Tasks_TaskState_IsCompleted___const_get(const st
     return __this->_isCompleted;
 }
 
-struct cxcore_System_Object* cxcore_System_Threading_Tasks_TaskState_Value___const_get(const struct cxcore_System_Threading_Tasks_TaskState* __this) {
+struct cxcore_System_Nullable cxcore_System_Threading_Tasks_TaskState_Value___const_get(const struct cxcore_System_Threading_Tasks_TaskState* __this) {
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    struct cxcore_System_Object* __cx_return_value;
+    struct cxcore_System_Nullable __cx_return_value;
     (void)&__cx_return_value;
     return __this->_value;
 }
 
 cx_bool cxcore_System_Threading_Tasks_TaskState_IsFaulted___const_get(const struct cxcore_System_Threading_Tasks_TaskState* __this) {
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
@@ -4809,6 +6198,7 @@ cx_bool cxcore_System_Threading_Tasks_TaskState_IsFaulted___const_get(const stru
 
 cx_bool cxcore_System_Threading_Tasks_TaskState_IsCanceled___const_get(const struct cxcore_System_Threading_Tasks_TaskState* __this) {
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
@@ -4816,75 +6206,80 @@ cx_bool cxcore_System_Threading_Tasks_TaskState_IsCanceled___const_get(const str
     return __this->_isCanceled;
 }
 
-struct cxcore_System_Exception* cxcore_System_Threading_Tasks_TaskState_Exception___const_get(const struct cxcore_System_Threading_Tasks_TaskState* __this) {
+struct cxcore_System_Nullable cxcore_System_Threading_Tasks_TaskState_Exception___const_get(const struct cxcore_System_Threading_Tasks_TaskState* __this) {
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    struct cxcore_System_Exception* __cx_return_value;
+    struct cxcore_System_Nullable __cx_return_value;
     (void)&__cx_return_value;
     return __this->_exception;
 }
 
-#line 435 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-void cxcore_System_Threading_Tasks_TaskState_SetResult(struct cxcore_System_Threading_Tasks_TaskState* __this, struct cxcore_System_Object* value) {
+#line 27 "cxcore/src/System/Threading/Tasks/TaskState.cx"
+void cxcore_System_Threading_Tasks_TaskState_SetResult(struct cxcore_System_Threading_Tasks_TaskState* __this, struct cxcore_System_Nullable value) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 436 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 28 "cxcore/src/System/Threading/Tasks/TaskState.cx"
     cxcore_System_Threading_Tasks_TaskState_ThrowIfAlreadyCompleted(__this->_isCompleted);
-    #line 437 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Object*)cx_gc_store_reference((cx_ptr*)&(__this->_value), (cx_ptr)(value)));
-    #line 438 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 29 "cxcore/src/System/Threading/Tasks/TaskState.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_value), (const void*)&((struct cxcore_System_Nullable[]){ value })[0])));
+    #line 30 "cxcore/src/System/Threading/Tasks/TaskState.cx"
     __this->_isFaulted = CX_FALSE;
-    #line 439 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 31 "cxcore/src/System/Threading/Tasks/TaskState.cx"
     __this->_isCompleted = CX_TRUE;
-    #line 440 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 32 "cxcore/src/System/Threading/Tasks/TaskState.cx"
     cxcore_System_Threading_Tasks_TaskState_ScheduleContinuations(__this);
 }
 
-#line 445 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 37 "cxcore/src/System/Threading/Tasks/TaskState.cx"
 void cxcore_System_Threading_Tasks_TaskState_SetCanceled(struct cxcore_System_Threading_Tasks_TaskState* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 446 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 38 "cxcore/src/System/Threading/Tasks/TaskState.cx"
     cxcore_System_Threading_Tasks_TaskState_ThrowIfAlreadyCompleted(__this->_isCompleted);
-    #line 447 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 39 "cxcore/src/System/Threading/Tasks/TaskState.cx"
     __this->_isFaulted = CX_FALSE;
-    #line 448 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 40 "cxcore/src/System/Threading/Tasks/TaskState.cx"
     __this->_isCanceled = CX_TRUE;
-    #line 449 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 41 "cxcore/src/System/Threading/Tasks/TaskState.cx"
     __this->_isCompleted = CX_TRUE;
-    #line 450 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 42 "cxcore/src/System/Threading/Tasks/TaskState.cx"
     cxcore_System_Threading_Tasks_TaskState_ScheduleContinuations(__this);
 }
 
-#line 453 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 45 "cxcore/src/System/Threading/Tasks/TaskState.cx"
 void cxcore_System_Threading_Tasks_TaskState___constructor(struct cxcore_System_Threading_Tasks_TaskState* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_Object___constructor(&__this->__base);
     CX_INIT_VTABLE(__this, cxcore_System_Threading_Tasks_TaskState);
-    #line 454 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Object*)cx_gc_store_reference((cx_ptr*)&(__this->_value), (cx_ptr)(CX_NULL)));
-    #line 455 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 46 "cxcore/src/System/Threading/Tasks/TaskState.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_value), (const void*)&((struct cxcore_System_Nullable[]){ ((struct cxcore_System_Nullable){ 0 }) })[0])));
+    #line 47 "cxcore/src/System/Threading/Tasks/TaskState.cx"
     __this->_isCompleted = CX_FALSE;
-    #line 456 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 48 "cxcore/src/System/Threading/Tasks/TaskState.cx"
     __this->_isFaulted = CX_FALSE;
-    #line 457 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 49 "cxcore/src/System/Threading/Tasks/TaskState.cx"
     __this->_isCanceled = CX_FALSE;
-    #line 458 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-    ((struct cxcore_System_Exception*)cx_gc_store_reference((cx_ptr*)&(__this->_exception), (cx_ptr)(CX_NULL)));
-    #line 459 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 50 "cxcore/src/System/Threading/Tasks/TaskState.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_exception), (const void*)&((struct cxcore_System_Nullable[]){ ((struct cxcore_System_Nullable){ 0 }) })[0])));
+    #line 51 "cxcore/src/System/Threading/Tasks/TaskState.cx"
     ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&(__this->_continuations), (cx_ptr)(CX_NULL)));
 }
 
 struct cxcore_System_Threading_Tasks_CancellationToken cxcore_System_Threading_Tasks_OperationCanceledException_CancellationToken___const_get(const struct cxcore_System_Threading_Tasks_OperationCanceledException* __this) {
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_Threading_Tasks_CancellationToken __cx_return_value;
@@ -4892,77 +6287,84 @@ struct cxcore_System_Threading_Tasks_CancellationToken cxcore_System_Threading_T
     return __this->_cancellationToken;
 }
 
-#line 47 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 11 "cxcore/src/System/Threading/Tasks/OperationCanceledException.cx"
 void cxcore_System_Threading_Tasks_OperationCanceledException___constructor(struct cxcore_System_Threading_Tasks_OperationCanceledException* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    cxcore_System_Threading_Tasks_OperationCanceledException___constructor__6(__this, CX_NULL, CX_NULL, cxcore_System_Threading_Tasks_CancellationToken_None___const_get());
+    cxcore_System_Threading_Tasks_OperationCanceledException___constructor__6(__this, ((struct cxcore_System_Nullable){ 0 }), ((struct cxcore_System_Nullable){ 0 }), cxcore_System_Threading_Tasks_CancellationToken_None___const_get());
 }
 
-#line 49 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 13 "cxcore/src/System/Threading/Tasks/OperationCanceledException.cx"
 void cxcore_System_Threading_Tasks_OperationCanceledException___constructor__2(struct cxcore_System_Threading_Tasks_OperationCanceledException* __this, struct cxcore_System_Threading_Tasks_CancellationToken cancellationToken) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_Exception___constructor__3(&__this->__base);
     CX_INIT_VTABLE(__this, cxcore_System_Threading_Tasks_OperationCanceledException);
-    #line 50 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 14 "cxcore/src/System/Threading/Tasks/OperationCanceledException.cx"
     (*(struct cxcore_System_Threading_Tasks_CancellationToken*)cx_gc_copy_value((cx_ptr)&(__this->_cancellationToken), (cx_ptr)&((struct cxcore_System_Threading_Tasks_CancellationToken[]){ cancellationToken })[0], &cxcore_System_Threading_Tasks_CancellationToken___typeinfo));
 }
 
-#line 53 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-void cxcore_System_Threading_Tasks_OperationCanceledException___constructor__3(struct cxcore_System_Threading_Tasks_OperationCanceledException* __this, const struct cxcore_System_String* message) {
+#line 17 "cxcore/src/System/Threading/Tasks/OperationCanceledException.cx"
+void cxcore_System_Threading_Tasks_OperationCanceledException___constructor__3(struct cxcore_System_Threading_Tasks_OperationCanceledException* __this, const struct cxcore_System_Nullable message) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    cxcore_System_Threading_Tasks_OperationCanceledException___constructor__6(__this, message, CX_NULL, cxcore_System_Threading_Tasks_CancellationToken_None___const_get());
+    cxcore_System_Threading_Tasks_OperationCanceledException___constructor__6(__this, message, ((struct cxcore_System_Nullable){ 0 }), cxcore_System_Threading_Tasks_CancellationToken_None___const_get());
 }
 
-#line 55 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-void cxcore_System_Threading_Tasks_OperationCanceledException___constructor__4(struct cxcore_System_Threading_Tasks_OperationCanceledException* __this, const struct cxcore_System_String* message, const struct cxcore_System_Exception* innerException) {
+#line 19 "cxcore/src/System/Threading/Tasks/OperationCanceledException.cx"
+void cxcore_System_Threading_Tasks_OperationCanceledException___constructor__4(struct cxcore_System_Threading_Tasks_OperationCanceledException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_Threading_Tasks_OperationCanceledException___constructor__6(__this, message, innerException, cxcore_System_Threading_Tasks_CancellationToken_None___const_get());
 }
 
-#line 58 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-void cxcore_System_Threading_Tasks_OperationCanceledException___constructor__5(struct cxcore_System_Threading_Tasks_OperationCanceledException* __this, const struct cxcore_System_String* message, struct cxcore_System_Threading_Tasks_CancellationToken cancellationToken) {
+#line 22 "cxcore/src/System/Threading/Tasks/OperationCanceledException.cx"
+void cxcore_System_Threading_Tasks_OperationCanceledException___constructor__5(struct cxcore_System_Threading_Tasks_OperationCanceledException* __this, const struct cxcore_System_Nullable message, struct cxcore_System_Threading_Tasks_CancellationToken cancellationToken) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    cxcore_System_Threading_Tasks_OperationCanceledException___constructor__6(__this, message, CX_NULL, cancellationToken);
+    cxcore_System_Threading_Tasks_OperationCanceledException___constructor__6(__this, message, ((struct cxcore_System_Nullable){ 0 }), cancellationToken);
 }
 
-#line 61 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
-void cxcore_System_Threading_Tasks_OperationCanceledException___constructor__6(struct cxcore_System_Threading_Tasks_OperationCanceledException* __this, const struct cxcore_System_String* message, const struct cxcore_System_Exception* innerException, struct cxcore_System_Threading_Tasks_CancellationToken cancellationToken) {
+#line 25 "cxcore/src/System/Threading/Tasks/OperationCanceledException.cx"
+void cxcore_System_Threading_Tasks_OperationCanceledException___constructor__6(struct cxcore_System_Threading_Tasks_OperationCanceledException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException, struct cxcore_System_Threading_Tasks_CancellationToken cancellationToken) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    cxcore_System_Exception___constructor__2(&__this->__base, (struct cxcore_System_String*)(((message) != CX_NULL ? (message) : (const struct cxcore_System_String*)(&cxcore___string_7192FE2222EE9854))), (struct cxcore_System_Exception*)(innerException));
+    struct cxcore_System_Nullable __cx_coalesce_left_38;
+    cxcore_System_Exception___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_38 = message), (__cx_coalesce_left_38._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_38._obj : &cxcore___string_7192FE2222EE9854)))), innerException);
     CX_INIT_VTABLE(__this, cxcore_System_Threading_Tasks_OperationCanceledException);
-    #line 64 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 28 "cxcore/src/System/Threading/Tasks/OperationCanceledException.cx"
     (*(struct cxcore_System_Threading_Tasks_CancellationToken*)cx_gc_copy_value((cx_ptr)&(__this->_cancellationToken), (cx_ptr)&((struct cxcore_System_Threading_Tasks_CancellationToken[]){ cancellationToken })[0], &cxcore_System_Threading_Tasks_CancellationToken___typeinfo));
 }
 
-#line 67 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+#line 31 "cxcore/src/System/Threading/Tasks/OperationCanceledException.cx"
 void cxcore_System_Threading_Tasks_OperationCanceledException_ThrowIfCanceled(cx_bool isCanceled, struct cxcore_System_Threading_Tasks_CancellationToken cancellationToken) {
     __cx_register_static_roots_CXCORE();
     __cx_module_init_CXCORE();
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 70 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 34 "cxcore/src/System/Threading/Tasks/OperationCanceledException.cx"
     if (isCanceled)
-    #line 70 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+    #line 34 "cxcore/src/System/Threading/Tasks/OperationCanceledException.cx"
     {
-        #line 71 "C:\\workspace\\cx-pl\\.build\\threading-metadata-d0e9f1c7f0da490ea61a97531fa14aad\\sources\\Task.cx"
+        #line 35 "cxcore/src/System/Threading/Tasks/OperationCanceledException.cx"
         struct cxcore_System_Threading_Tasks_OperationCanceledException* __cx_new_0;
         CX_THROW((cxcore_System_Threading_Tasks_OperationCanceledException___constructor__2(__cx_new_0 = (struct cxcore_System_Threading_Tasks_OperationCanceledException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Threading_Tasks_OperationCanceledException)), cancellationToken), __cx_new_0));
     }

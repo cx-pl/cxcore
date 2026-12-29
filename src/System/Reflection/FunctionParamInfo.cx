@@ -1,8 +1,13 @@
 namespace System.Reflection;
 
+/// summary: "Describes one parameter in a reflected function signature."
 public struct FunctionParamInfo {
+    /// summary: "Gets flags describing the parameter."
     public const uint Flags;
+    /// summary: "Gets the reflected parameter type."
     public const TypeInfo Type;
+    /// summary: "Gets the parameter name."
     public const string Name;
+    /// summary: "Gets metadata for the default value, when one is present."
     public const ptr DefaultValue;
 }

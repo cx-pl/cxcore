@@ -1,31 +1,76 @@
 import System.Interop;
+import System.Collections;
 
 namespace System;
 
-public final class String : Object {
+/**
+ * summary: Represents immutable UTF-8 text.
+ * remarks: Length and indexing operate on Unicode scalar values rather than UTF-8 bytes.
+ */
+public final class String : Object, IEnumerable<char> {
     private uint _length;
     private ptr _data;
 
+    /// summary: Gets the shared empty string.
     public static const String Empty { extern const get; }
+    /// summary: Gets the number of Unicode scalar positions in the string.
     public uint Length { extern const get; }
+    /// summary: Gets the Unicode scalar value at an index.
+    /// params: { index: Zero-based scalar index. }
+    /// remarks: Returns a negative value when the index is outside the string or the selected UTF-8 bytes are invalid.
     public char Item {
         extern const get(uint index);
     }
 
+    /// summary: Returns this string as a string value.
     public override extern string ToString() const;
+    /// summary: Converts this string's UTF-8 contents to a wide string.
+    /// returns: A wide string containing the same Unicode scalar values.
+    /// remarks: Throws EncodingException when the stored UTF-8 bytes are invalid.
     @NoEscape public extern WideString ToWideString() const;
-    public override extern bool Equals(object other) const;
+    /// summary: Tests content equality with another object.
+    /// params: { other: Object to compare with this string. }
+    /// returns: True when other is a string with equal contents; otherwise false.
+    public override extern bool Equals(object? other) const;
+    /// summary: Gets a hash code derived from the string contents.
     public override extern int GetHashCode() const;
+    /// summary: Tests whether two strings have equal contents.
+    /// params: { other: String to compare with this value. }
+    /// returns: True when the string contents are equal.
     public extern bool operator ==(string other) const;
+    /// summary: Tests whether two strings have different contents.
+    /// params: { other: String to compare with this value. }
+    /// returns: True when the string contents differ.
     public extern bool operator !=(string other) const;
+    /// summary: Tests whether this string sorts before another by ordinal content comparison.
+    /// params: { other: String to compare with this value. }
+    /// returns: True when this string sorts before other.
     public extern bool operator <(string other) const;
+    /// summary: Tests whether this string sorts before or equal to another by ordinal content comparison.
+    /// params: { other: String to compare with this value. }
+    /// returns: True when this string sorts before or equal to other.
     public extern bool operator <=(string other) const;
+    /// summary: Tests whether this string sorts after another by ordinal content comparison.
+    /// params: { other: String to compare with this value. }
+    /// returns: True when this string sorts after other.
     public extern bool operator >(string other) const;
+    /// summary: Tests whether this string sorts after or equal to another by ordinal content comparison.
+    /// params: { other: String to compare with this value. }
+    /// returns: True when this string sorts after or equal to other.
     public extern bool operator >=(string other) const;
 
     // public static extern string Format(const string format, params const object[] args);
     private extern constructor();
     private extern constructor(uint length, ptr data);
+    /// summary: Creates a string by repeating one Unicode scalar value.
+    /// params:
+    ///   length: Number of repetitions.
+    ///   ch: Unicode scalar value to repeat.
     public extern constructor(uint length, char ch);
-    // TODO: public extern IEnumerator<char> GetEnumerator() const;
+
+    /// summary: Creates an enumerator over the string's Unicode scalar values.
+    /// returns: An enumerator that visits the string's scalar values in index order.
+    public IEnumerator<char> GetEnumerator() const {
+        return new StringEnumerator(this.ToString());
+    }
 }

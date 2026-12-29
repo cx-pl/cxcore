@@ -1,6 +1,10 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "A deferred projection over an indexed page of an array."
+/// typeparams:
+///   T: The array element type.
+///   TResult: The projected result type.
 public final class ArrayPageMapEnumerable<T, TResult> : IEnumerable<TResult> {
     internal ArrayPageEnumerable<T> _source;
     internal delegate(T) => TResult _selector;
@@ -12,6 +16,7 @@ public final class ArrayPageMapEnumerable<T, TResult> : IEnumerable<TResult> {
         _selector = selector;
     }
 
+    /// summary: "Creates an enumerator over the projected page values."
     public IEnumerator<TResult> GetEnumerator() const {
         return new IndexedPageMapEnumerator<T, TResult>(
             _source._source, _selector,

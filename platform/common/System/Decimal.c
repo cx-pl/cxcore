@@ -48,20 +48,24 @@ static CX_NORETURN void fail(cx_decimal_failure failure,
     switch (failure) {
     case CX_DECIMAL_FAILURE_OVERFLOW:
         cxcore_System_OverflowException___constructor__2(
-            (struct cxcore_System_OverflowException *)error, message);
+            (struct cxcore_System_OverflowException *)error,
+            cx_nullable_wrap_payload((cx_ptr)message));
         break;
     case CX_DECIMAL_FAILURE_DIVIDE_BY_ZERO:
         cxcore_System_DivideByZeroException___constructor__2(
-            (struct cxcore_System_DivideByZeroException *)error, message);
+            (struct cxcore_System_DivideByZeroException *)error,
+            cx_nullable_wrap_payload((cx_ptr)message));
         break;
     case CX_DECIMAL_FAILURE_FORMAT:
         cxcore_System_FormatException___constructor__2(
-            (struct cxcore_System_FormatException *)error, message);
+            (struct cxcore_System_FormatException *)error,
+            cx_nullable_wrap_payload((cx_ptr)message));
         break;
     default:
         cxcore_System_ArgumentOutOfRangeException___constructor__3(
             (struct cxcore_System_ArgumentOutOfRangeException *)error,
-            message, &cx_decimal_significant_digits);
+            cx_nullable_wrap_payload((cx_ptr)message),
+            cx_nullable_wrap_payload((cx_ptr)&cx_decimal_significant_digits));
         break;
     }
     cx_exception_throw(error, __FILE__, __LINE__);

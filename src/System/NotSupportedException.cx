@@ -1,8 +1,16 @@
 namespace System;
+/** summary: Reports that the requested operation is not supported. */
 public class NotSupportedException : Exception {
+    /// summary: Creates a not-supported exception with the default message.
     public constructor() : this(null) { }
-    public constructor(const string message)
-        : base(message ?? "The requested operation is not supported.") { }
-    public constructor(const string message, const Exception innerException)
-        : base(message ?? "The requested operation is not supported.", innerException) { }
+    /// summary: Creates a not-supported exception with a message.
+    /// params: { message: Description of the unsupported operation; null selects the default message. }
+    public constructor(const string? message)
+        : base(System.Exception.NormalizeMessage(message, "The requested operation is not supported.")) { }
+    /// summary: Creates a not-supported exception with an inner cause.
+    /// params:
+    ///   message: Description of the unsupported operation; null selects the default message.
+    ///   innerException: Exception that caused this error, when available.
+    public constructor(const string? message, const Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "The requested operation is not supported."), innerException) { }
 }

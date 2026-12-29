@@ -1,33 +1,61 @@
 import System;
 
 namespace System.Threading.Tasks;
+/// summary: "Represents a single-consumption asynchronous operation with a result."
+/// typeparams: { T: "The result type produced by the operation." }
+/// remarks: |
+///   A value task can wrap an inline result, a Task<T>, or one generation of a
+///   reusable source. Consume each value task only once.
 public struct ValueTask<T> {
-    private Task<T> _task;
-    private ReusableValueTaskSource<T> _source;
+    private Task<T>? _task;
+    private ReusableValueTaskSource<T>? _source;
     private uint _version;
     private bool _hasSource;
     private bool _consumed;
+    // The result is stored inline so completed ValueTasks do not allocate a
+    // nullable payload object. _hasResult distinguishes a default/incomplete
+    // value from a completed result whose T is itself nullable.
+    private bool _hasResult;
     private T _result;
 
+    /// summary: "Gets whether the represented operation has completed."
     public bool IsCompleted { const get => _hasSource
-        ? TaskRuntime.ReusableSourceIsCompleted(_source, _version)
-        : _task == null || _task.IsCompleted; }
+        ? TaskRuntime.ReusableSourceIsCompleted(_source.Value, _version)
+        : _task.HasValue ? _task.Value.IsCompleted : _hasResult; }
 
+    /// summary: "Consumes and returns the result of the completed operation."
+    /// returns: "The result produced by the operation."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The operation is incomplete or this value task was already consumed.
+    ///   - type: System.Threading.Tasks.OperationCanceledException
+    ///     when: The operation was canceled.
+    ///   - type: System.Exception
+    ///     when: The operation faulted.
     public T GetResult() {
         TaskState.ThrowIfAlreadyCompleted(_consumed);
         _consumed = true;
-        if (_hasSource) { return _source.GetResult(_version); }
-        if (_task != null) { return _task.GetResult(); }
+        if (_hasSource) { return _source.Value.GetResult(_version); }
+        if (_task.HasValue) { return _task.Value.GetResult(); }
+        if (!_hasResult) throw new System.InvalidOperationException();
         return _result;
     }
 
+    /// summary: "Consumes this value task and returns a Task<T> representing its operation."
+    /// returns: "A task that provides the same result, fault, or cancellation."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: This value task was already consumed or contains no result.
     public Task<T> AsTask() {
         TaskState.ThrowIfAlreadyCompleted(_consumed);
         _consumed = true;
         if (_hasSource) {
-            var completion = new TaskCompletionSource<T>();
-            var source = _source;
+            var source = _source.Value;
             var version = _version;
+            if (source.IsCompleted) {
+                return new Task<T>(source.GetResult(version));
+            }
+            var completion = new TaskCompletionSource<T>();
             source.OnCompleted(version, () => {
                 try {
                     completion.SetResult(source.GetResult(version));
@@ -39,32 +67,53 @@ public struct ValueTask<T> {
             });
             return completion.GetTask();
         }
-        if (_task != null) { return _task; }
-        return new Task<T>(_result);
+        if (_task.HasValue) { return _task.Value; }
+        if (!_hasResult) throw new System.InvalidOperationException();
+        Task<T> task = new Task<T>();
+        task.StoreResultValue(_result);
+        task.CompleteStoredResult();
+        return task;
     }
 
+    /// summary: "Registers a callback with the underlying operation when it has a task or source."
+    /// params: { continuation: "The callback invoked by the underlying task or source." }
     public void OnCompleted(delegate() => void continuation) {
-        if (_hasSource) { _source.OnCompleted(_version, continuation); }
-        else if (_task != null) { _task.OnCompleted(continuation); }
+        if (_hasSource) { _source.Value.OnCompleted(_version, continuation); }
+        else if (_task.HasValue) { _task.Value.OnCompleted(continuation); }
     }
 
+    /// summary: "Sets the wrapped task and resets this value task for consumption."
+    /// params: { task: "The task represented by this value task." }
     public void SetTask(Task<T> task) {
         _task = task;
         _source = null;
+        _hasResult = false;
+        _result = default;
         _version = 0u;
         _hasSource = false;
         _consumed = false;
     }
+    /// summary: "Sets a reusable source generation and resets this value task for consumption."
+    /// params:
+    ///   source: "The reusable source that provides the operation."
+    ///   version: "The source generation represented by this value task."
     public void SetSource(ReusableValueTaskSource<T> source, uint version) {
         _task = null;
         _source = source;
+        _hasResult = false;
+        _result = default;
         _version = version;
         _hasSource = true;
         _consumed = false;
     }
+    /// summary: "Creates a value task that contains an inline result."
+    /// params: { result: "The result returned when the value task is consumed." }
     public constructor(T result) {
         _result = result;
+        _hasResult = true;
         _consumed = false;
     }
+    // Zeroed state has no active task, source, or inline result.
+    /// summary: "Creates a default, incomplete value task."
     public constructor() { }
 }

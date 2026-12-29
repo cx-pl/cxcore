@@ -1,6 +1,8 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "A deferred indexed list sequence that starts after a skipped prefix."
+/// typeparams: { T: "The list element type." }
 public final class ListSkipEnumerable<T> : IEnumerable<T> {
     private List<T> _source;
     private uint _count;
@@ -10,6 +12,7 @@ public final class ListSkipEnumerable<T> : IEnumerable<T> {
         _count = count;
     }
 
+    /// summary: "Creates an enumerator over list elements after the skipped prefix."
     public IEnumerator<T> GetEnumerator() const {
         return new ArrayRangeEnumerator<T>(
             _source.GetQueryStorage(),
@@ -17,7 +20,9 @@ public final class ListSkipEnumerable<T> : IEnumerable<T> {
             _source.Count);
     }
 
-    /// <summary>Applies a bounded prefix to this indexed skip without interface enumeration.</summary>
+    /// summary: "Applies a bounded prefix to this indexed skip without interface enumeration."
+    /// params: { count: "The maximum number of elements to include after the skipped prefix." }
+    /// returns: "A deferred list page with the skip and take bounds applied."
     public ListPageEnumerable<T> Take(uint count) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");

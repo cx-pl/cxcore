@@ -1,8 +1,16 @@
 namespace System.IO;
 
+/// summary: "Provides a base class for writing characters and lines to a destination."
+/// remarks: |
+///   Derived writers implement character output and disposal. WriteLine appends
+///   the configured NewLine string after writing its content.
 public abstract class TextWriter : System.IDisposable {
     private string _newLine;
 
+    /// summary: "Gets or sets the string written at the end of a line."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: A null value is assigned.
     public string NewLine {
         const get { return _newLine; }
         set {
@@ -13,24 +21,44 @@ public abstract class TextWriter : System.IDisposable {
         }
     }
 
+    /// summary: "Creates a writer using the environment's default newline string."
     public constructor() {
         _newLine = System.Environment.NewLine;
     }
 
+    /// summary: "Writes one character to the destination."
+    /// params: { value: "The character to write." }
     public abstract void Write(char value);
+    /// summary: "Releases resources owned by the writer."
     public abstract void Dispose();
 
+    /// summary: "Flushes buffered output when supported by the derived writer."
     public virtual void Flush() { }
 
+    /// summary: "Writes every character in a string."
+    /// params: { value: "The string to write." }
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The string is null.
     public virtual void Write(string value) {
         if (value == null) {
-            return;
+            throw new System.ArgumentNullException("value");
         }
         for (uint index = 0u; index < value.Length; index += 1u) {
             Write(value.Item[index]);
         }
     }
 
+    /// summary: "Writes a range of characters from an array."
+    /// params:
+    ///   buffer: "The array containing the characters."
+    ///   index: "The zero-based index of the first character to write."
+    ///   count: "The number of characters to write."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The buffer is null.
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The requested range is outside the array.
     public virtual void Write(char[] buffer, uint index, uint count) {
         if (buffer == null) {
             throw new System.ArgumentNullException("buffer");
@@ -48,20 +76,37 @@ public abstract class TextWriter : System.IDisposable {
         }
     }
 
+    /// summary: "Writes the configured newline string."
     public virtual void WriteLine() {
         Write(NewLine);
     }
 
+    /// summary: "Writes a string followed by the configured newline string."
+    /// params: { value: "The string to write before the newline." }
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The string is null.
     public virtual void WriteLine(string value) {
         Write(value);
         WriteLine();
     }
 
+    /// summary: "Writes a character range followed by the configured newline string."
+    /// params:
+    ///   buffer: "The array containing the characters."
+    ///   index: "The zero-based index of the first character to write."
+    ///   count: "The number of characters to write."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The buffer is null.
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The requested range is outside the array.
     public virtual void WriteLine(char[] buffer, uint index, uint count) {
         Write(buffer, index, count);
         WriteLine();
     }
 
+    /// summary: "Closes the writer by calling Dispose."
     public virtual void Close() {
         Dispose();
     }

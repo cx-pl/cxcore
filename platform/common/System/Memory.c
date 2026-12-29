@@ -8,6 +8,7 @@
 #include "../../platform.h"
 #include "../../../src/cxcore.h"
 #include "../../../include/cxruntime.h"
+
 #include "../cxarena.h"
 #include "../cxgc.h"
 #include "../../../src/cxthreading.h"
@@ -201,7 +202,8 @@ static void cx_memory_raise_invalid_operation(
     cx_ptr exception = cx_exception_allocate_durable(
         cxcore_System_InvalidOperationException___typeinfo.Size);
     cxcore_System_InvalidOperationException___constructor__2(
-        (struct cxcore_System_InvalidOperationException *)exception, message);
+        (struct cxcore_System_InvalidOperationException *)exception,
+        cx_nullable_wrap_payload((cx_ptr)message));
     cx_exception_throw(exception, __FILE__, __LINE__);
 }
 
@@ -212,7 +214,8 @@ static void cx_memory_raise_argument_null(
         cxcore_System_ArgumentNullException___typeinfo.Size);
     cxcore_System_ArgumentNullException___constructor__3(
         (struct cxcore_System_ArgumentNullException *)exception,
-        message, paramName);
+        cx_nullable_wrap_payload((cx_ptr)message),
+        cx_nullable_wrap_payload((cx_ptr)paramName));
     cx_exception_throw(exception, __FILE__, __LINE__);
 }
 
@@ -223,7 +226,8 @@ static void cx_memory_raise_argument_out_of_range(
         cxcore_System_ArgumentOutOfRangeException___typeinfo.Size);
     cxcore_System_ArgumentOutOfRangeException___constructor__3(
         (struct cxcore_System_ArgumentOutOfRangeException *)exception,
-        message, paramName);
+        cx_nullable_wrap_payload((cx_ptr)message),
+        cx_nullable_wrap_payload((cx_ptr)paramName));
     cx_exception_throw(exception, __FILE__, __LINE__);
 }
 
@@ -233,7 +237,8 @@ static void cx_memory_raise_object_disposed(
         cxcore_System_ObjectDisposedException___typeinfo.Size);
     cxcore_System_ObjectDisposedException___constructor__3(
         (struct cxcore_System_ObjectDisposedException *)exception,
-        message, &cx_memory_param_instance);
+        cx_nullable_wrap_payload((cx_ptr)message),
+        cx_nullable_wrap_payload((cx_ptr)&cx_memory_param_instance));
     cx_exception_throw(exception, __FILE__, __LINE__);
 }
 
@@ -242,7 +247,8 @@ static void cx_memory_raise_null_reference(
     cx_ptr exception = cx_exception_allocate_durable(
         cxcore_System_NullReferenceException___typeinfo.Size);
     cxcore_System_NullReferenceException___constructor__2(
-        (struct cxcore_System_NullReferenceException *)exception, message);
+        (struct cxcore_System_NullReferenceException *)exception,
+        cx_nullable_wrap_payload((cx_ptr)message));
     cx_exception_throw(exception, __FILE__, __LINE__);
 }
 
@@ -1765,6 +1771,10 @@ struct cx_iface_ref cx_gc_store_interface_reference(
     if (destination == NULL) {
         cx_memory_fail("CX interface store requires a destination");
     }
+    if ((value.instance == CX_NULL) != (value.vtable == CX_NULL) ||
+        (value.instance == CX_NULL && value.owner != CX_NULL)) {
+        cx_memory_fail("CX interface store requires a complete reference pair");
+    }
     cx_gc_check_thread();
     cx_gc_lock_heap();
     instance_is_stack = cx_gc_is_current_stack_slot(
@@ -2461,6 +2471,118 @@ cx_ptr cxcore_System_Memory_AddObjectRoot(cx_ptr value) {
     root->handle = cx_gc_add_root(&root->value, (cx_uint)sizeof(root->value));
     (void)cx_gc_store_reference(&root->value, value);
     return root;
+}
+
+static void cx_memory_clear_value(
+    void *destination,
+    const struct cxcore_System_Reflection_TypeInfo *typeInfo) {
+    void *zeroValue;
+    if (destination == CX_NULL || typeInfo == CX_NULL || typeInfo->Size == 0u) {
+        abort();
+    }
+    if ((typeInfo->Flags & CX_REFLECTION_FLAG_TYPE_CLASS) != 0u) {
+        (void)cx_gc_store_reference((cx_ptr *)destination, CX_NULL);
+        return;
+    }
+    if ((typeInfo->Flags & CX_REFLECTION_FLAG_TYPE_INTERFACE) != 0u) {
+        (void)cx_gc_store_interface_reference(
+            (struct cx_iface_ref *)destination, (struct cx_iface_ref){0});
+        return;
+    }
+    if ((typeInfo->Flags & (CX_REFLECTION_FLAG_TYPE_STRUCT |
+                            CX_REFLECTION_FLAG_TYPE_DELEGATE)) == 0u) {
+        memset(destination, 0, typeInfo->Size);
+        return;
+    }
+    zeroValue = calloc(1u, typeInfo->Size);
+    if (zeroValue == CX_NULL) abort();
+    (void)cx_gc_copy_value(destination, zeroValue, typeInfo);
+    free(zeroValue);
+}
+
+static size_t cx_memory_value_storage_size(
+    const struct cxcore_System_Reflection_TypeInfo *typeInfo) {
+    if ((typeInfo->Flags & CX_REFLECTION_FLAG_TYPE_CLASS) != 0u) {
+        return sizeof(cx_ptr);
+    }
+    if ((typeInfo->Flags & CX_REFLECTION_FLAG_TYPE_INTERFACE) != 0u) {
+        return sizeof(struct cx_iface_ref);
+    }
+    return typeInfo->Size;
+}
+
+static const struct cx_reflection_field *cx_memory_find_field(
+    struct cxcore_System_Object *target,
+    struct cxcore_System_String *fieldName,
+    const struct cxcore_System_Reflection_TypeInfo **targetType) {
+    const struct cx_reflection_field *fields;
+    cx_uint fieldCount = 0u;
+    cx_uint index;
+    if (target == CX_NULL || fieldName == CX_NULL || fieldName->_data == CX_NULL) {
+        abort();
+    }
+    *targetType = &CX_GET_TYPEINFO(target);
+    fields = cx_reflection_fields(*targetType, &fieldCount);
+    if (fieldCount != 0u && fields == CX_NULL) abort();
+    for (index = 0u; index < fieldCount; ++index) {
+        const struct cx_reflection_field *field = &fields[index];
+        size_t nameLength;
+        if ((field->flags & CX_REFLECTION_FLAG_STATIC) != 0u ||
+            field->name == CX_NULL) {
+            continue;
+        }
+        nameLength = strlen(field->name);
+        if (nameLength == fieldName->_length &&
+            memcmp(field->name, fieldName->_data, nameLength) == 0) {
+            return field;
+        }
+    }
+    abort();
+}
+
+void cxcore_System_Memory_ClearField(
+    struct cxcore_System_Object *target,
+    struct cxcore_System_String *fieldName) {
+    const struct cxcore_System_Reflection_TypeInfo *targetType;
+    const struct cx_reflection_field *field =
+        cx_memory_find_field(target, fieldName, &targetType);
+    cx_action *destination;
+    if ((field->flags & CX_REFLECTION_FLAG_FIELD_FUNCTION_VALUE) == 0u ||
+        field->offset == CX_REFLECTION_NO_OFFSET ||
+        field->offset > targetType->Size ||
+        field->size != sizeof(cx_action) ||
+        sizeof(cx_action) > targetType->Size - field->offset) {
+        abort();
+    }
+    destination = (cx_action *)((unsigned char *)target + field->offset);
+    destination->__function = CX_NULL;
+    (void)cx_gc_store_reference(&destination->__environment, CX_NULL);
+    (void)cx_gc_store_reference(&destination->__target, CX_NULL);
+    destination->__method = 0u;
+    (void)cx_gc_store_reference(
+        (cx_ptr *)&destination->__invocation_list, CX_NULL);
+}
+
+void cxcore_System_Memory_ClearField__2(
+    struct cxcore_System_Object *target,
+    struct cxcore_System_String *fieldName,
+    struct cxcore_System_Reflection_TypeInfo fieldType) {
+    const struct cxcore_System_Reflection_TypeInfo *targetType;
+    const struct cx_reflection_field *field =
+        cx_memory_find_field(target, fieldName, &targetType);
+    struct cxcore_System_Reflection_TypeInfo storageType = fieldType;
+    void *destination;
+    if (field->offset == CX_REFLECTION_NO_OFFSET ||
+        field->offset > targetType->Size ||
+        field->size > targetType->Size - field->offset) {
+        abort();
+    }
+    if ((field->flags & CX_REFLECTION_FLAG_FIELD_NULLABLE) != 0u) {
+        storageType = cx_typeof_nullable(fieldType);
+    }
+    if (cx_memory_value_storage_size(&storageType) != field->size) abort();
+    destination = (unsigned char *)target + field->offset;
+    cx_memory_clear_value(destination, &storageType);
 }
 
 void cxcore_System_Memory_RemoveObjectRoot(cx_ptr handle) {

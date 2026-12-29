@@ -30,6 +30,12 @@ static int cx_memory_string_equals(
         memcmp(value->_data, expected, length) == 0;
 }
 
+static const struct cxcore_System_String *cx_memory_nullable_string(
+    struct cxcore_System_Nullable value) {
+    return (const struct cxcore_System_String *)
+        cxcore_System_Nullable_GetValueChecked(&value, __FILE__, __LINE__);
+}
+
 extern cx_ptr cxcore_test_System_Memory_AddObjectRoot(cx_ptr value);
 extern void cxcore_test_System_Memory_RemoveObjectRoot(cx_ptr handle);
 
@@ -41,6 +47,46 @@ struct cx_test_object_root {
 struct typed_copy_test_value {
     cx_ptr reference;
     cx_uint scalar;
+};
+
+struct multi_generic_nullable_test_value {
+    struct cxcore_System_Nullable optional;
+};
+
+struct nullable_nested_generic_owner {
+    struct cxcore_System_Object base;
+};
+
+struct nullable_nested_generic_object {
+    struct cxcore_System_Object base;
+    cx_uint marker;
+};
+
+static const struct cxcore_System_Reflection_TypeInfo
+    nullable_nested_generic_arguments[] = {
+        {
+            .Hash = 0xC0DEC0D7u,
+            .Flags = CX_REFLECTION_FLAG_TYPE_CLASS,
+            .Size = (cx_uint)sizeof(cx_ptr),
+        },
+    };
+static const struct cxcore_System_Collections_Array
+    nullable_nested_generic_argument_array = {
+        ._length = 1u,
+        ._data = (cx_ptr)nullable_nested_generic_arguments,
+    };
+static const struct cx_runtime_type_info nullable_nested_generic_runtime_type = {0};
+static const struct cxcore_System_Reflection_TypeInfo
+    nullable_nested_generic_owner_type = {
+        .Hash = 0xC0DEC0D8u,
+        .Flags = CX_REFLECTION_FLAG_TYPE_CLASS,
+        .Size = (cx_uint)sizeof(struct nullable_nested_generic_owner),
+        .GenericParams = &nullable_nested_generic_argument_array,
+        .GenericArity = 1u,
+        .RuntimeTypeInfo = (cx_ptr)&nullable_nested_generic_runtime_type,
+    };
+static union cx_vtable_entry nullable_nested_generic_owner_vtable[] = {
+    {.data = (cx_ptr)&nullable_nested_generic_owner_type},
 };
 
 typedef cx_int (*native_function_value_test_pointer)(cx_int);
@@ -129,10 +175,12 @@ static const struct cxcore_System_Reflection_TypeInfo typed_copy_scalar_type = {
 static const struct cx_reflection_field typed_copy_fields[] = {
     {0u, (cx_uint)offsetof(struct typed_copy_test_value, reference),
      (cx_ptr)&typed_copy_reference_type, "reference",
-     (cx_uint)sizeof(((struct typed_copy_test_value *)0)->reference)},
+     (cx_uint)sizeof(((struct typed_copy_test_value *)0)->reference),
+     CX_REFLECTION_NO_GENERIC_PARAMETER},
     {0u, (cx_uint)offsetof(struct typed_copy_test_value, scalar),
      (cx_ptr)&typed_copy_scalar_type, "scalar",
-     (cx_uint)sizeof(((struct typed_copy_test_value *)0)->scalar)},
+     (cx_uint)sizeof(((struct typed_copy_test_value *)0)->scalar),
+     CX_REFLECTION_NO_GENERIC_PARAMETER},
 };
 static const struct cxcore_System_Reflection_TypeInfo
     native_function_value_test_type = {
@@ -143,11 +191,13 @@ static const struct cx_reflection_field native_function_value_test_fields[] = {
     {CX_REFLECTION_FLAG_FIELD_RAW_BYTES,
      (cx_uint)offsetof(struct native_function_value_test, function),
      (cx_ptr)&native_function_value_test_type, "function",
-     (cx_uint)sizeof(((struct native_function_value_test *)0)->function)},
+     (cx_uint)sizeof(((struct native_function_value_test *)0)->function),
+     CX_REFLECTION_NO_GENERIC_PARAMETER},
     {0u,
      (cx_uint)offsetof(struct native_function_value_test, reference),
      (cx_ptr)&typed_copy_reference_type, "reference",
-     (cx_uint)sizeof(((struct native_function_value_test *)0)->reference)},
+     (cx_uint)sizeof(((struct native_function_value_test *)0)->reference),
+     CX_REFLECTION_NO_GENERIC_PARAMETER},
 };
 static const struct cx_runtime_type_info native_function_value_test_runtime_type = {
     .fields = native_function_value_test_fields,
@@ -181,11 +231,13 @@ static const struct cx_reflection_field reflected_native_embedded_fields[] = {
     {(cx_uint)CX_REFLECTION_FLAG_FIELD_NATIVE_LAYOUT,
      (cx_uint)offsetof(struct reflected_native_embedded_value, native),
      (cx_ptr)&reflected_native_layout, "native",
-     (cx_uint)sizeof(((struct reflected_native_embedded_value *)0)->native)},
+     (cx_uint)sizeof(((struct reflected_native_embedded_value *)0)->native),
+     CX_REFLECTION_NO_GENERIC_PARAMETER},
     {0u,
      (cx_uint)offsetof(struct reflected_native_embedded_value, scalar),
      (cx_ptr)&typed_copy_scalar_type, "scalar",
-     (cx_uint)sizeof(((struct reflected_native_embedded_value *)0)->scalar)},
+     (cx_uint)sizeof(((struct reflected_native_embedded_value *)0)->scalar),
+     CX_REFLECTION_NO_GENERIC_PARAMETER},
 };
 static const struct cx_runtime_type_info reflected_native_embedded_runtime_type = {
     .fields = reflected_native_embedded_fields,
@@ -197,15 +249,31 @@ static const struct cxcore_System_Reflection_TypeInfo reflected_native_embedded_
     .Size = (cx_uint)sizeof(struct reflected_native_embedded_value),
     .RuntimeTypeInfo = (cx_ptr)&reflected_native_embedded_runtime_type,
 };
+static const struct cx_reflection_field malformed_managed_field[] = {
+    {0u, 0u, CX_NULL, "missingType", (cx_uint)sizeof(cx_uint),
+     CX_REFLECTION_NO_GENERIC_PARAMETER},
+};
+static const struct cx_runtime_type_info malformed_managed_field_runtime_type = {
+    .fields = malformed_managed_field,
+    .fieldCount = 1u,
+};
+static const struct cxcore_System_Reflection_TypeInfo malformed_managed_field_type = {
+    .Hash = 0xC0DEC0D6u,
+    .Flags = CX_REFLECTION_FLAG_TYPE_STRUCT,
+    .Size = (cx_uint)sizeof(cx_uint),
+    .RuntimeTypeInfo = (cx_ptr)&malformed_managed_field_runtime_type,
+};
 static const struct cx_reflection_field native_unknown_embedded_fields[] = {
     {(cx_uint)CX_REFLECTION_FLAG_FIELD_NATIVE_LAYOUT,
      (cx_uint)offsetof(struct native_unknown_embedded_value, native),
      (cx_ptr)&incomplete_native_layout, "native",
-     (cx_uint)sizeof(((struct native_unknown_embedded_value *)0)->native)},
+     (cx_uint)sizeof(((struct native_unknown_embedded_value *)0)->native),
+     CX_REFLECTION_NO_GENERIC_PARAMETER},
     {0u,
      (cx_uint)offsetof(struct native_unknown_embedded_value, scalar),
      (cx_ptr)&typed_copy_scalar_type, "scalar",
-     (cx_uint)sizeof(((struct native_unknown_embedded_value *)0)->scalar)},
+     (cx_uint)sizeof(((struct native_unknown_embedded_value *)0)->scalar),
+     CX_REFLECTION_NO_GENERIC_PARAMETER},
 };
 static const struct cx_runtime_type_info native_unknown_embedded_runtime_type = {
     .fields = native_unknown_embedded_fields,
@@ -223,6 +291,38 @@ static const struct cxcore_System_Reflection_TypeInfo typed_copy_value_type = {
     .Size = (cx_uint)sizeof(struct typed_copy_test_value),
     .RuntimeTypeInfo = (cx_ptr)&typed_copy_runtime_type,
 };
+static const struct cxcore_System_Reflection_TypeInfo
+    multi_generic_nullable_arguments[] = {
+        {.Hash = 0xC0DEC0D4u, .Flags = CX_REFLECTION_FLAG_TYPE_CLASS,
+         .Size = (cx_uint)sizeof(cx_ptr)},
+        {.Hash = 0xC0DEC0D5u, .Flags = CX_REFLECTION_FLAG_TYPE_ENUM,
+         .Size = (cx_uint)sizeof(cx_uint)},
+    };
+static const struct cxcore_System_Collections_Array
+    multi_generic_nullable_argument_array = {
+        ._length = 2u,
+        ._data = (cx_ptr)multi_generic_nullable_arguments,
+    };
+static const struct cx_reflection_field multi_generic_nullable_fields[] = {
+    {CX_REFLECTION_FLAG_FIELD_NULLABLE,
+     (cx_uint)offsetof(struct multi_generic_nullable_test_value, optional),
+     CX_NULL, "optional",
+     (cx_uint)sizeof(((struct multi_generic_nullable_test_value *)0)->optional),
+     1u},
+};
+static const struct cx_runtime_type_info multi_generic_nullable_runtime_type = {
+    .fields = multi_generic_nullable_fields,
+    .fieldCount = 1u,
+};
+static const struct cxcore_System_Reflection_TypeInfo
+    multi_generic_nullable_value_type = {
+        .Hash = 0xC0DEC0D6u,
+        .Flags = CX_REFLECTION_FLAG_TYPE_STRUCT,
+        .Size = (cx_uint)sizeof(struct multi_generic_nullable_test_value),
+        .GenericParams = &multi_generic_nullable_argument_array,
+        .GenericArity = 2u,
+        .RuntimeTypeInfo = (cx_ptr)&multi_generic_nullable_runtime_type,
+    };
 
 CX_API void cx_memory_test_fail_next_allocation(void);
 CX_API void cx_memory_test_fail_next_record_allocation(void);
@@ -336,6 +436,7 @@ static int test_memory_budget(void) {
 static cx_ptr static_root;
 static cx_ptr aggregate_root;
 static cx_ptr string_root;
+static struct cxcore_System_Nullable nullable_nested_generic_root;
 static cx_uint native_pointer_store_value;
 #define CX_TEST_STATIC_ROOT_INDEX_COUNT 64u
 static cx_ptr static_root_index_values[CX_TEST_STATIC_ROOT_INDEX_COUNT];
@@ -349,8 +450,138 @@ static const struct cx_gc_root_region static_roots[] = {
     {&static_root, (cx_uint)sizeof(static_root)},
     {&aggregate_root, (cx_uint)sizeof(aggregate_root)},
     {&string_root, (cx_uint)sizeof(string_root)},
+    {&nullable_nested_generic_root,
+     (cx_uint)sizeof(nullable_nested_generic_root)},
     {&arena_published_root, (cx_uint)sizeof(arena_published_root)},
 };
+
+static CX_TEST_NOINLINE cx_bool create_nullable_nested_generic_root(
+    cx_bool innerHasValue) {
+    struct nullable_nested_generic_owner *owner =
+        (struct nullable_nested_generic_owner *)cxcore_System_Memory_Alloc(
+            (cx_uint)sizeof(*owner));
+    struct nullable_nested_generic_object *value =
+        (struct nullable_nested_generic_object *)cxcore_System_Memory_Alloc(
+            (cx_uint)sizeof(*value));
+    struct cxcore_System_Nullable inner = {0};
+    if (owner == CX_NULL || value == CX_NULL) return CX_FALSE;
+    owner->base.__vtable = nullable_nested_generic_owner_vtable;
+    value->base.__vtable = cxcore_System_Object___vtable;
+    value->marker = 0xC0DEC0D9u;
+    if (innerHasValue != CX_FALSE) {
+        inner._obj = (cx_ptr)value;
+        inner._hasValue = CX_TRUE;
+    }
+    nullable_nested_generic_root =
+        cx_nullable_create_generic_nested_value(
+            (cx_ptr)owner, 0u, 1u, (cx_ptr)&inner);
+    return nullable_nested_generic_root._hasValue == CX_TRUE &&
+        nullable_nested_generic_root._obj != CX_NULL
+        ? CX_TRUE : CX_FALSE;
+}
+
+static int test_nullable_nested_generic_payload(void) {
+    struct cxcore_System_Reflection_TypeInfo innerType;
+    struct cxcore_System_Reflection_TypeInfo outerType;
+    struct cxcore_System_Nullable copied = {0};
+    struct cxcore_System_Nullable *inner;
+    struct nullable_nested_generic_object *value;
+    cx_ptr originalReference;
+
+    if (create_nullable_nested_generic_root(CX_TRUE) == CX_FALSE) return 120;
+    cx_gc_collect();
+    inner = (struct cxcore_System_Nullable *)nullable_nested_generic_root._obj;
+    if (inner == CX_NULL || inner->_hasValue != CX_TRUE ||
+        inner->_obj == CX_NULL) {
+        fputs("nested generic nullable lost its present inner payload\n", stderr);
+        return 121;
+    }
+    originalReference = inner->_obj;
+    innerType = cx_typeof_nullable(cxcore_System_Object___typeinfo);
+    outerType = cx_typeof_nullable(innerType);
+    cx_gc_copy_value(&copied, &nullable_nested_generic_root, &outerType);
+    if (copied._hasValue != CX_TRUE || copied._obj == CX_NULL ||
+        copied._obj == nullable_nested_generic_root._obj) {
+        fputs("nested generic nullable copy did not own its wrapper payload\n", stderr);
+        return 122;
+    }
+    inner = (struct cxcore_System_Nullable *)copied._obj;
+    if (inner->_hasValue != CX_TRUE || inner->_obj != originalReference) {
+        fputs("nested generic nullable copy changed reference identity\n", stderr);
+        return 123;
+    }
+    originalReference = CX_NULL;
+    inner = CX_NULL;
+    value = CX_NULL;
+    nullable_nested_generic_root = copied;
+    cx_gc_collect();
+    inner = (struct cxcore_System_Nullable *)nullable_nested_generic_root._obj;
+    value = inner == CX_NULL
+        ? CX_NULL
+        : (struct nullable_nested_generic_object *)inner->_obj;
+    if (inner == CX_NULL || inner->_hasValue != CX_TRUE ||
+        value == CX_NULL || value->marker != 0xC0DEC0D9u) {
+        fputs("nested generic nullable did not retain its reference through GC\n", stderr);
+        return 124;
+    }
+
+    if (create_nullable_nested_generic_root(CX_FALSE) == CX_FALSE) return 125;
+    inner = (struct cxcore_System_Nullable *)nullable_nested_generic_root._obj;
+    if (nullable_nested_generic_root._hasValue != CX_TRUE || inner == CX_NULL ||
+        inner->_hasValue != CX_FALSE || inner->_obj != CX_NULL) {
+        fputs("nested generic nullable flattened an absent inner wrapper\n", stderr);
+        return 126;
+    }
+    nullable_nested_generic_root = (struct cxcore_System_Nullable){0};
+    cx_gc_collect();
+    return 0;
+}
+
+static int test_nullable_self_aliasing(void) {
+    cx_int payload = 0x35a7;
+    struct cxcore_System_Nullable value = {0};
+    struct cxcore_System_Nullable absent = {0};
+    struct cxcore_System_Reflection_TypeInfo nullableType =
+        cx_typeof_nullable(cxcore_System_Int___typeinfo);
+    cx_ptr originalPayload;
+
+    value._obj = cxcore_System_Nullable_CreateTypedValueStorage(
+        &payload, (cx_uint)sizeof(payload),
+        (cx_ptr)&cxcore_System_Int___typeinfo);
+    value._hasValue = CX_TRUE;
+    if (value._obj == CX_NULL) return 127;
+    originalPayload = value._obj;
+    (void)cx_nullable_assign((cx_ptr)&value, &value);
+    if (value._hasValue != CX_TRUE || value._obj != originalPayload ||
+        *(cx_int *)value._obj != payload) {
+        fputs("nullable self-assignment lost its present payload\n", stderr);
+        return 128;
+    }
+    (void)cx_gc_copy_value(&value, &value, &nullableType);
+    if (value._hasValue != CX_TRUE || value._obj == CX_NULL ||
+        value._obj == originalPayload || *(cx_int *)value._obj != payload) {
+        fputs("nullable self-copy did not preserve its present payload\n", stderr);
+        return 129;
+    }
+    cx_gc_collect();
+    if (value._hasValue != CX_TRUE || value._obj == CX_NULL ||
+        *(cx_int *)value._obj != payload) {
+        fputs("nullable self-copy lost its payload through collection\n", stderr);
+        return 130;
+    }
+
+    (void)cx_nullable_assign((cx_ptr)&absent, &absent);
+    if (absent._hasValue != CX_FALSE || absent._obj != CX_NULL) {
+        fputs("nullable absent self-assignment changed its tag\n", stderr);
+        return 131;
+    }
+    (void)cx_gc_copy_value(&absent, &absent, &nullableType);
+    if (absent._hasValue != CX_FALSE || absent._obj != CX_NULL) {
+        fputs("nullable absent self-copy changed its tag\n", stderr);
+        return 132;
+    }
+    return 0;
+}
 
 static void test_noop_action(void *environment) { (void)environment; }
 
@@ -387,6 +618,10 @@ static cx_ptr create_arena_annotation_value(void) {
     return cxcore_System_Memory_Alloc((cx_uint)sizeof(cx_uint));
 }
 
+static cx_ptr create_arena_null_annotation_value(void) {
+    return CX_NULL;
+}
+
 static struct cxcore_System_String *create_arena_test_string(const char *text) {
     size_t length = strlen(text);
     struct cxcore_System_String *result =
@@ -407,6 +642,7 @@ static void create_module_info_in_arena(void *environment) {
     };
     const struct cx_annotation_argument arguments[] = {
         {"argument", "42", create_arena_annotation_value},
+        {"nullable", "null", create_arena_null_annotation_value},
     };
     const struct cx_annotation_info annotations[] = {
         {
@@ -463,14 +699,15 @@ static void create_module_info_in_arena(void *environment) {
         annotation.SourceFile == NULL || annotation.ArgumentNames == NULL ||
         annotation.ArgumentExpressions == NULL ||
         annotation.ArgumentValues == NULL ||
-        annotation.ArgumentNames->_length != 1u ||
-        annotation.ArgumentExpressions->_length != 1u ||
-        annotation.ArgumentValues->_length != 1u) return;
+        annotation.ArgumentNames->_length != 2u ||
+        annotation.ArgumentExpressions->_length != 2u ||
+        annotation.ArgumentValues->_length != 2u) return;
     argument_name = (struct cxcore_System_String *)
         ((cx_ptr *)annotation.ArgumentNames->_data)[0];
     argument_expression = (struct cxcore_System_String *)
         ((cx_ptr *)annotation.ArgumentExpressions->_data)[0];
     argument_value = ((cx_ptr *)annotation.ArgumentValues->_data)[0];
+    if (((cx_ptr *)annotation.ArgumentValues->_data)[1] != CX_NULL) return;
     context->module_info_survived_collection =
         annotation.Target->_length == 8u &&
         memcmp(annotation.Target->_data, "Function", 8u) == 0 &&
@@ -496,6 +733,11 @@ static void create_function_info_in_arena(void *environment) {
             cxcore_System_Memory_Alloc((cx_uint)sizeof(*arenaType));
     struct cx_reflection_parameter parameter = {0};
     struct cx_reflection_function function = {0};
+    struct cx_reflection_function zeroParameterFunction = {
+        CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT,
+        (cx_ptr)&cxcore_System_Void___typeinfo, "zero-parameter-function",
+        CX_NULL, 0u,
+    };
     struct cx_runtime_type_info functionRuntime = {0};
     struct cx_runtime_type_info enumerableRuntime = {0};
     struct cx_runtime_type_info enumeratorRuntime = {0};
@@ -509,13 +751,17 @@ static void create_function_info_in_arena(void *environment) {
     struct cxcore_System_Reflection_TypeInfo boxedType;
     struct cxcore_System_Object *boxedObject;
     struct cxcore_System_Reflection_FunctionParamInfo *parameterInfo;
+    struct cxcore_System_Reflection_FunctionInfo zeroParameterInfo =
+        cx_reflection_get_function_info(&zeroParameterFunction);
     cx_ptr defaultValue;
     cx_int boxedScalar = 17;
 
     cx_reflection_copy_type_info(arenaType, &cxcore_System_Int___typeinfo);
     cx_gc_store_reference((cx_ptr *)&arenaType->Name,
                           (cx_ptr)create_arena_test_string("scoped-type"));
-    parameter.flags = 7u;
+    /* Keep this opaque-bit preservation check clear of the defined nullable
+       and generic-index parameter flags. */
+    parameter.flags = 0x80u;
     parameter.typeInfo = (cx_ptr)arenaType;
     parameter.name = "arena-parameter";
     parameter.defaultValue =
@@ -528,7 +774,6 @@ static void create_function_info_in_arena(void *environment) {
     function.parameterCount = 1u;
     struct cxcore_System_Reflection_FunctionInfo info =
         cx_reflection_get_function_info(&function);
-
     functionRuntime.functions = &function;
     functionRuntime.functionCount = 1u;
     owner.RuntimeTypeInfo = (cx_ptr)&functionRuntime;
@@ -558,6 +803,9 @@ static void create_function_info_in_arena(void *environment) {
 
     cx_gc_collect();
     if (info.Name == NULL || info.Params == NULL ||
+        zeroParameterInfo.Params == NULL ||
+        zeroParameterInfo.Params->_length != 0u ||
+        zeroParameterInfo.Params->_data != NULL ||
         info.Params->_length != 1u || info.Params->_data == NULL) return;
     parameterInfo = (struct cxcore_System_Reflection_FunctionParamInfo *)
         info.Params->_data;
@@ -566,7 +814,7 @@ static void create_function_info_in_arena(void *environment) {
         info.Flags == 3u && info.Offset == 11u && info.Name->_length == 14u &&
         memcmp(info.Name->_data, "arena-function", 14u) == 0 &&
         info.ReturnType.Hash == cxcore_System_Int___typeinfo.Hash &&
-        parameterInfo->Flags == 7u && parameterInfo->Name != NULL &&
+        parameterInfo->Flags == 0x80u && parameterInfo->Name != NULL &&
         parameterInfo->Name->_length == 15u &&
         memcmp(parameterInfo->Name->_data, "arena-parameter", 15u) == 0 &&
         parameterInfo->Type.Hash == cxcore_System_Int___typeinfo.Hash &&
@@ -826,9 +1074,123 @@ static void *attempt_active_arena_teardown_on_worker_entry(void *argument) {
 }
 #endif
 
+struct scoped_nullable_metadata_context {
+    uintptr_t generic_arguments_address;
+    cx_bool generic_arguments_owned_by_arena;
+};
+
+static void create_scoped_nullable_metadata(void *environment) {
+    struct scoped_nullable_metadata_context *context =
+        (struct scoped_nullable_metadata_context *)environment;
+    struct cxcore_System_Reflection_TypeInfo scopedType =
+        cx_typeof_nullable(cxcore_System_Byte___typeinfo);
+    context->generic_arguments_address =
+        (uintptr_t)scopedType.GenericParams;
+    context->generic_arguments_owned_by_arena =
+        scopedType.GenericParams != CX_NULL &&
+        cx_arena_current_owns((const void *)scopedType.GenericParams)
+            ? CX_TRUE : CX_FALSE;
+}
+
+static int test_nullable_metadata_cache_skips_scoped_construction(void) {
+    struct cx_arena *arena = cx_arena_create(1024u, 0u, 0);
+    struct scoped_nullable_metadata_context context = {0};
+    struct cxcore_System_Reflection_TypeInfo durableType;
+    struct cxcore_System_Collections_Array *arguments;
+
+    if (arena == CX_NULL) return 132;
+    cx_arena_run_callback(arena, create_scoped_nullable_metadata, &context);
+    cx_arena_destroy(arena);
+    if (!context.generic_arguments_owned_by_arena) {
+        fputs("scoped nullable metadata was not owned by its arena\n", stderr);
+        return 133;
+    }
+
+    cx_gc_collect();
+    durableType = cx_typeof_nullable(cxcore_System_Byte___typeinfo);
+    if (durableType.GenericParams == CX_NULL ||
+        (uintptr_t)durableType.GenericParams ==
+            context.generic_arguments_address ||
+        !cx_gc_is_durable_reference((cx_ptr)durableType.GenericParams)) {
+        fputs("nullable metadata cache retained a reclaimed arena array\n", stderr);
+        return 134;
+    }
+    arguments = (struct cxcore_System_Collections_Array *)
+        durableType.GenericParams;
+    if (arguments->_length != 1u || arguments->_data == CX_NULL ||
+        ((const struct cxcore_System_Reflection_TypeInfo *)arguments->_data)[0].Hash !=
+            cxcore_System_Byte___typeinfo.Hash) {
+        fputs("durable nullable metadata lost its generic argument\n", stderr);
+        return 135;
+    }
+    return 0;
+}
+
 int main(int argc, char **argv) {
     size_t collections_before;
     size_t collected_before;
+    if (argc == 2 && strcmp(argv[1], "native-library-null-path") == 0) {
+        struct cx_exception_frame frame;
+        cx_exception_push(&frame);
+        if (setjmp(frame.environment) == 0) {
+            (void)cxcore_System_Interop_NativeLibrary_Load(CX_NULL);
+            return 221;
+        }
+        if (!cxcore_System_Exception_Matches(
+                (const struct cxcore_System_Exception *)cx_exception_current(),
+                cxcore_System_ArgumentNullException___typeinfo) ||
+            !cx_memory_string_equals(
+                cx_memory_nullable_string(
+                    cxcore_System_ArgumentException_ParamName___const_get(
+                        (const struct cxcore_System_ArgumentException *)
+                            cx_exception_current())),
+                "path")) return 222;
+        cx_exception_pop(&frame);
+        cx_exception_clear();
+        return 0;
+    }
+    if (argc == 2 && strcmp(argv[1], "native-library-resolve-null-name") == 0) {
+        struct cx_exception_frame frame;
+        void *symbol = NULL;
+        cx_exception_push(&frame);
+        if (setjmp(frame.environment) == 0) {
+            cx_interop_library_resolve(CX_NULL, CX_NULL, &symbol, sizeof(symbol));
+            return 225;
+        }
+        if (!cxcore_System_Exception_Matches(
+                (const struct cxcore_System_Exception *)cx_exception_current(),
+                cxcore_System_ArgumentNullException___typeinfo) ||
+            !cx_memory_string_equals(
+                cx_memory_nullable_string(
+                    cxcore_System_ArgumentException_ParamName___const_get(
+                        (const struct cxcore_System_ArgumentException *)
+                            cx_exception_current())),
+                "name")) return 226;
+        cx_exception_pop(&frame);
+        cx_exception_clear();
+        return 0;
+    }
+    if (argc == 2 && strcmp(argv[1], "native-library-invalid-name") == 0) {
+        static const cx_byte embedded_zero[] = {'c', 'x', 0, 'l', 'i', 'b'};
+        struct cxcore_System_String invalid_name = {0};
+        volatile cx_int mode;
+        for (mode = 0; mode < 2; ++mode) {
+            struct cx_exception_frame frame;
+            invalid_name._length = mode == 0 ? 0u : (cx_uint)sizeof(embedded_zero);
+            invalid_name._data = mode == 0 ? CX_NULL : (cx_ptr)embedded_zero;
+            cx_exception_push(&frame);
+            if (setjmp(frame.environment) == 0) {
+                (void)cxcore_System_Interop_NativeLibrary_Load(&invalid_name);
+                return 223;
+            }
+            if (!cxcore_System_Exception_Matches(
+                    (const struct cxcore_System_Exception *)cx_exception_current(),
+                    cxcore_System_ArgumentException___typeinfo)) return 224;
+            cx_exception_pop(&frame);
+            cx_exception_clear();
+        }
+        return 0;
+    }
     if (argc == 2 && strcmp(argv[1], "arena-null-action-typed") == 0) {
         struct cx_exception_frame frame;
         cx_action empty_action = {0};
@@ -841,8 +1203,9 @@ int main(int argc, char **argv) {
                 (const struct cxcore_System_Exception *)cx_exception_current(),
                 cxcore_System_ArgumentNullException___typeinfo) ||
             !cx_memory_string_equals(
-                cxcore_System_ArgumentException_ParamName___const_get(
-                    (const struct cxcore_System_ArgumentException *)cx_exception_current()),
+                cx_memory_nullable_string(
+                    cxcore_System_ArgumentException_ParamName___const_get(
+                        (const struct cxcore_System_ArgumentException *)cx_exception_current())),
                 "action")) return 102;
         cx_exception_pop(&frame);
         cx_exception_clear();
@@ -861,8 +1224,9 @@ int main(int argc, char **argv) {
                 (const struct cxcore_System_Exception *)cx_exception_current(),
                 cxcore_System_ArgumentOutOfRangeException___typeinfo) ||
             !cx_memory_string_equals(
-                cxcore_System_ArgumentException_ParamName___const_get(
-                    (const struct cxcore_System_ArgumentException *)cx_exception_current()),
+                cx_memory_nullable_string(
+                    cxcore_System_ArgumentException_ParamName___const_get(
+                        (const struct cxcore_System_ArgumentException *)cx_exception_current())),
                 "capacity")) return 104;
         cx_exception_pop(&frame);
         cx_exception_clear();
@@ -884,8 +1248,9 @@ int main(int argc, char **argv) {
                 (const struct cxcore_System_Exception *)cx_exception_current(),
                 cxcore_System_ObjectDisposedException___typeinfo) ||
             !cx_memory_string_equals(
-                cxcore_System_ObjectDisposedException_ObjectName___const_get(
-                    (const struct cxcore_System_ObjectDisposedException *)cx_exception_current()),
+                cx_memory_nullable_string(
+                    cxcore_System_ObjectDisposedException_ObjectName___const_get(
+                        (const struct cxcore_System_ObjectDisposedException *)cx_exception_current())),
                 "MemoryArena")) return 106;
         cx_exception_pop(&frame);
         cx_exception_clear();
@@ -1725,20 +2090,18 @@ int main(int argc, char **argv) {
         (void)cx_gc_store_reference((cx_ptr *)node, value);
         return 0;
     }
-    if (argc == 2 && strcmp(argv[1], "arena-boxed-type-info-store-escape") == 0) {
+    if (argc == 2 && strcmp(argv[1],
+            "arena-boxed-type-info-copy-scoped-arguments") == 0) {
         struct cx_arena *arena = cx_arena_create(1024u, 0u, 0);
         struct cx_arena_scope scope;
         struct cx_arena_durable_scope durable_scope;
-        struct cxcore_System_Reflection_TypeInfo *scoped_type;
-        const cx_int value = 42;
+        struct cxcore_System_Reflection_TypeInfo scoped_type;
+        struct cxcore_System_Nullable value = {0};
         cx_arena_enter(arena, &scope);
-        scoped_type = (struct cxcore_System_Reflection_TypeInfo *)
-            cx_arena_allocate_current(
-                (cx_uint)sizeof(*scoped_type), (cx_uint)sizeof(cx_ptr));
-        cx_reflection_copy_type_info(
-            scoped_type, &cxcore_System_Int___typeinfo);
+        scoped_type = cx_typeof_nullable(cxcore_System_Int___typeinfo);
         cx_arena_enter_durable(&durable_scope);
-        (void)cx_box_value(&value, (cx_uint)sizeof(value), scoped_type);
+        (void)cx_box_value(
+            &value, (cx_uint)sizeof(value), &scoped_type);
         cx_arena_leave_durable(&durable_scope);
         return 142;
     }
@@ -2168,7 +2531,7 @@ int main(int argc, char **argv) {
         void *scoped_value;
         cx_arena_enter(arena, &scope);
         scoped_value = cx_arena_allocate_current(8, 8);
-        value.vtable = NULL;
+        value.vtable = destination;
         value.instance = scoped_value;
         value.owner = scoped_value;
         (void)cx_gc_store_interface_reference(destination, value);
@@ -2189,14 +2552,17 @@ int main(int argc, char **argv) {
         cx_gc_copy_value(destination, &source, &typed_copy_value_type);
         return 30;
     }
-    if (argc == 2 && strcmp(argv[1], "arena-nullable-return-escape") == 0) {
+    if (argc == 2 && strcmp(argv[1], "arena-nullable-store-escape") == 0) {
         struct cx_arena *arena = cx_arena_create(64, 0, 0);
         struct cx_arena_scope scope;
         struct cxcore_System_Nullable source = {0};
-        struct cxcore_System_Nullable result = {0};
+        struct cxcore_System_Nullable *destination =
+            (struct cxcore_System_Nullable *)cxcore_System_Memory_Alloc(
+                (cx_uint)sizeof(*destination));
         cx_arena_enter(arena, &scope);
         source._obj = cx_arena_allocate_current(sizeof(cx_uint), sizeof(cx_ptr));
-        cxcore_System_Nullable_Value___const_get(&source, &result);
+        source._hasValue = CX_TRUE;
+        (void)cx_nullable_assign((cx_ptr)destination, &source);
         return 41;
     }
     if (argc == 2 && strcmp(argv[1], "arena-thread-start") == 0) {
@@ -2823,6 +3189,7 @@ int main(int argc, char **argv) {
                 (cx_uint)sizeof(struct cx_iface_ref));
         cx_uint stack_value = 0x51a7u;
         struct cx_iface_ref value = {0};
+        value.vtable = destination;
         value.instance = &stack_value;
         (void)cx_gc_store_interface_reference(destination, value);
         return 99;
@@ -2832,6 +3199,19 @@ int main(int argc, char **argv) {
     }
 
     cx_gc_register_static_roots(static_roots, (cx_uint)(sizeof(static_roots) / sizeof(static_roots[0])));
+    {
+        int nullableMetadataCacheResult =
+            test_nullable_metadata_cache_skips_scoped_construction();
+        if (nullableMetadataCacheResult != 0) return nullableMetadataCacheResult;
+    }
+    {
+        int nestedNullableResult = test_nullable_nested_generic_payload();
+        if (nestedNullableResult != 0) return nestedNullableResult;
+    }
+    {
+        int nullableSelfAliasResult = test_nullable_self_aliasing();
+        if (nullableSelfAliasResult != 0) return nullableSelfAliasResult;
+    }
     {
         struct typed_copy_test_value source;
         struct typed_copy_test_value *destination;
@@ -2847,11 +3227,122 @@ int main(int argc, char **argv) {
         }
     }
     {
+        struct multi_generic_nullable_test_value source = {0};
+        struct multi_generic_nullable_test_value destination = {0};
+        struct cxcore_System_Collections_Array *reflectedFields;
+        struct cxcore_System_Reflection_FieldInfo *reflectedField;
+        cx_uint payload = 0x27A4u;
+        reflectedFields = cxcore_System_Reflection_TypeInfo_GetFields(
+            &multi_generic_nullable_value_type);
+        if (reflectedFields == CX_NULL || reflectedFields->_length != 1u ||
+            reflectedFields->_data == CX_NULL) {
+            fputs("generic nullable field reflection returned no field\n", stderr);
+            return 33;
+        }
+        reflectedField = (struct cxcore_System_Reflection_FieldInfo *)
+            reflectedFields->_data;
+        cx_gc_collect();
+        if ((reflectedField[0].Flags & CX_REFLECTION_FLAG_FIELD_NULLABLE) == 0u ||
+            reflectedField[0].Offset != offsetof(
+                struct multi_generic_nullable_test_value, optional) ||
+            reflectedField[0].Type._hasValue != CX_TRUE ||
+            reflectedField[0].Type._obj == CX_NULL ||
+            ((const struct cxcore_System_Reflection_TypeInfo *)
+                reflectedField[0].Type._obj)->Hash != 0xC0DEC0D5u ||
+            reflectedField[0].Name == CX_NULL ||
+            reflectedField[0].Name->_length != 8u ||
+            memcmp(reflectedField[0].Name->_data, "optional", 8u) != 0) {
+            fputs("generic nullable field reflection lost its metadata\n", stderr);
+            return 34;
+        }
+        source.optional._obj =
+            cxcore_System_Nullable_CreateTypedValueStorage(
+                &payload, (cx_uint)sizeof(payload),
+                (cx_ptr)&multi_generic_nullable_arguments[1]);
+        source.optional._hasValue = CX_TRUE;
+        cx_gc_copy_value(&destination, &source,
+                         &multi_generic_nullable_value_type);
+        if (!destination.optional._hasValue ||
+            destination.optional._obj == source.optional._obj ||
+            *(cx_uint *)destination.optional._obj != payload) {
+            fputs("multi-parameter generic nullable field copy failed\n", stderr);
+            return 32;
+        }
+    }
+    {
+        struct cxcore_System_Collections_Array *reflectedFields =
+            cxcore_System_Reflection_TypeInfo_GetFields(
+                &reflected_native_embedded_type);
+        struct cxcore_System_Reflection_FieldInfo *reflectedField;
+        struct cx_gc_root_handle *fieldsRoot;
+        const struct cxcore_System_Reflection_TypeInfo *scalarType;
+        if (reflectedFields == CX_NULL || reflectedFields->_length != 2u ||
+            reflectedFields->_data == CX_NULL) {
+            fputs("native-layout field reflection returned no fields\n", stderr);
+            return 44;
+        }
+        reflectedField = (struct cxcore_System_Reflection_FieldInfo *)
+            reflectedFields->_data;
+        fieldsRoot = cx_gc_add_root(&reflectedFields,
+            (cx_uint)sizeof(reflectedFields));
+        if ((reflectedField[0].Flags &
+                CX_REFLECTION_FLAG_FIELD_NATIVE_LAYOUT) == 0u ||
+            reflectedField[0].Type._hasValue != CX_FALSE ||
+            reflectedField[0].Type._obj != CX_NULL ||
+            reflectedField[1].Type._hasValue != CX_TRUE ||
+            reflectedField[1].Type._obj == CX_NULL) {
+            fputs("field TypeInfo optionality does not match its descriptor\n",
+                  stderr);
+            return 45;
+        }
+        scalarType = (const struct cxcore_System_Reflection_TypeInfo *)
+            reflectedField[1].Type._obj;
+        if (scalarType->Hash != typed_copy_scalar_type.Hash) {
+            fputs("managed field TypeInfo payload is incorrect\n", stderr);
+            return 46;
+        }
+        cx_gc_collect();
+        if (reflectedField[0].Type._hasValue != CX_FALSE ||
+            reflectedField[0].Type._obj != CX_NULL ||
+            reflectedField[1].Type._hasValue != CX_TRUE ||
+            reflectedField[1].Type._obj == CX_NULL ||
+            ((const struct cxcore_System_Reflection_TypeInfo *)
+                reflectedField[1].Type._obj)->Hash !=
+                    typed_copy_scalar_type.Hash ||
+            reflectedField[1].Name == CX_NULL) {
+            fputs("field TypeInfo metadata did not survive collection\n",
+                  stderr);
+            return 47;
+        }
+        cx_gc_remove_root(fieldsRoot);
+    }
+    {
+        struct cx_exception_frame frame;
+        cx_exception_push(&frame);
+        if (setjmp(frame.environment) == 0) {
+            (void)cxcore_System_Reflection_TypeInfo_GetFields(
+                &malformed_managed_field_type);
+            cx_exception_pop(&frame);
+            fputs("managed field without TypeInfo did not throw\n", stderr);
+            return 48;
+        }
+        if (!cxcore_System_Exception_Matches(
+                (const struct cxcore_System_Exception *)cx_exception_current(),
+                cxcore_System_InvalidOperationException___typeinfo)) {
+            fputs("managed field without TypeInfo threw the wrong exception\n",
+                  stderr);
+            return 49;
+        }
+        cx_exception_pop(&frame);
+        cx_exception_clear();
+    }
+    {
         struct cxcore_System_Nullable source = {0};
-        struct cxcore_System_Nullable result = {0};
+        cx_ptr result = CX_NULL;
         source._obj = cxcore_System_Memory_Alloc((cx_uint)sizeof(cx_uint));
+        source._hasValue = CX_TRUE;
         cxcore_System_Nullable_Value___const_get(&source, &result);
-        if (result._obj != source._obj) {
+        if (result != source._obj) {
             fputs("nullable value getter changed its reference\n", stderr);
             return 42;
         }

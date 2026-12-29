@@ -2,34 +2,46 @@ import System.Collections;
 import System.Threading.Tasks;
 
 namespace System.Collections.Query;
-/// <summary>A typed, inspectable query expression node.</summary>
-/// <remarks>
-/// Provider lambda block locals use a Let node whose Name is the local name,
-/// Left is its initializer, and Right is the body that can reference it through
-/// a Variable node. Providers that support Let evaluate its initializer once
-/// and bind that value only while evaluating the body.
-/// A Conditional node stores its bool condition in ConstantValue and its true
-/// and false branches in Left and Right, respectively.
-/// </remarks>
+/// summary: "A typed, inspectable query expression node."
+/// typeparams: { T: "The result type represented by this expression node." }
+/// remarks: |
+///   Provider lambda block locals use a Let node whose Name is the local name,
+///   Left is its initializer, and Right is the body that can reference it through
+///   a Variable node. Providers that support Let evaluate its initializer once
+///   and bind that value only while evaluating the body.
+///   A Conditional node stores its bool condition in ConstantValue and its true
+///   and false branches in Left and Right, respectively.
 public final class QueryExpression<T> {
     private string _kind;
-    private string _name;
-    private object _constantValue;
-    private object _left;
-    private object _right;
+    private string? _name;
+    private object? _constantValue;
+    private object? _left;
+    private object? _right;
 
+    /// summary: "Gets the operation kind represented by this node."
     public string Kind { const get { return _kind; } }
-    public string Name { const get { return _name; } }
-    public object ConstantValue { const get { return _constantValue; } }
-    public object Left { const get { return _left; } }
-    public object Right { const get { return _right; } }
+    /// summary: "Gets the optional member or variable name stored by this node."
+    public string? Name { const get { return _name; } }
+    /// summary: "Gets the optional constant value stored by this node."
+    public object? ConstantValue { const get { return _constantValue; } }
+    /// summary: "Gets the left operand, initializer, or condition stored by this node."
+    public object? Left { const get { return _left; } }
+    /// summary: "Gets the right operand or body stored by this node."
+    public object? Right { const get { return _right; } }
 
+    /// summary: "Creates a query expression node with the supplied operation fields."
+    /// params:
+    ///   kind: "The operation kind represented by the node."
+    ///   name: "An optional member or variable name."
+    ///   constantValue: "An optional literal value."
+    ///   left: "The optional left operand, initializer, or condition."
+    ///   right: "The optional right operand or body."
     public constructor(
         string kind,
-        string name,
-        object constantValue,
-        object left,
-        object right) {
+        string? name,
+        object? constantValue,
+        object? left,
+        object? right) {
         _kind = kind;
         _name = name;
         _constantValue = constantValue;
@@ -37,61 +49,101 @@ public final class QueryExpression<T> {
         _right = right;
     }
 
+    /// summary: "Creates an equality comparison with another expression."
+    /// params: { right: "The expression to compare with this expression." }
+    /// returns: "A boolean expression representing equality."
     public QueryExpression<bool> Equal(QueryExpression<T> right) const {
         return new QueryExpression<bool>(
             "Equal", null, null, this, right);
     }
 
+    /// summary: "Creates an inequality comparison with another expression."
+    /// params: { right: "The expression to compare with this expression." }
+    /// returns: "A boolean expression representing inequality."
     public QueryExpression<bool> NotEqual(QueryExpression<T> right) const {
         return new QueryExpression<bool>(
             "NotEqual", null, null, this, right);
     }
 
+    /// summary: "Creates a greater-than comparison with another expression."
+    /// params: { right: "The right-hand expression." }
+    /// returns: "A boolean expression representing the comparison."
     public QueryExpression<bool> GreaterThan(QueryExpression<T> right) const {
         return new QueryExpression<bool>(
             "GreaterThan", null, null, this, right);
     }
 
+    /// summary: "Creates a greater-than-or-equal comparison with another expression."
+    /// params: { right: "The right-hand expression." }
+    /// returns: "A boolean expression representing the comparison."
     public QueryExpression<bool> GreaterThanOrEqual(QueryExpression<T> right) const {
         return new QueryExpression<bool>(
             "GreaterThanOrEqual", null, null, this, right);
     }
 
+    /// summary: "Creates a less-than comparison with another expression."
+    /// params: { right: "The right-hand expression." }
+    /// returns: "A boolean expression representing the comparison."
     public QueryExpression<bool> LessThan(QueryExpression<T> right) const {
         return new QueryExpression<bool>(
             "LessThan", null, null, this, right);
     }
 
+    /// summary: "Creates a less-than-or-equal comparison with another expression."
+    /// params: { right: "The right-hand expression." }
+    /// returns: "A boolean expression representing the comparison."
     public QueryExpression<bool> LessThanOrEqual(QueryExpression<T> right) const {
         return new QueryExpression<bool>(
             "LessThanOrEqual", null, null, this, right);
     }
 
+    /// summary: "Creates an addition expression with another expression."
+    /// params: { right: "The right-hand expression." }
+    /// returns: "An expression representing addition."
     public QueryExpression<T> Add(QueryExpression<T> right) const {
         return new QueryExpression<T>(
             "Add", null, null, this, right);
     }
 
+    /// summary: "Creates a subtraction expression with another expression."
+    /// params: { right: "The right-hand expression." }
+    /// returns: "An expression representing subtraction."
     public QueryExpression<T> Subtract(QueryExpression<T> right) const {
         return new QueryExpression<T>(
             "Subtract", null, null, this, right);
     }
 
+    /// summary: "Creates a multiplication expression with another expression."
+    /// params: { right: "The right-hand expression." }
+    /// returns: "An expression representing multiplication."
     public QueryExpression<T> Multiply(QueryExpression<T> right) const {
         return new QueryExpression<T>(
             "Multiply", null, null, this, right);
     }
 
+    /// summary: "Creates a division expression with another expression."
+    /// params: { right: "The right-hand expression." }
+    /// returns: "An expression representing division."
     public QueryExpression<T> Divide(QueryExpression<T> right) const {
         return new QueryExpression<T>(
             "Divide", null, null, this, right);
     }
 
+    /// summary: "Creates a remainder expression with another expression."
+    /// params: { right: "The right-hand expression." }
+    /// returns: "An expression representing the remainder operation."
     public QueryExpression<T> Modulo(QueryExpression<T> right) const {
         return new QueryExpression<T>(
             "Modulo", null, null, this, right);
     }
 
+    /// summary: "Creates a member-access expression with a specified result type."
+    /// typeparams: { TResult: "The type produced by reading the member." }
+    /// params: { name: "The member name to access." }
+    /// returns: "An expression representing access to the named member."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The member name is null.
     public QueryExpression<TResult> Member<TResult>(string name) const {
         if (name == null) {
             throw new System.ArgumentNullException("name");

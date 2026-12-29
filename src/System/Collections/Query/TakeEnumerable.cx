@@ -1,7 +1,8 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>A deferred prefix over an enumerable source.</summary>
+/// summary: "A deferred prefix over an enumerable source."
+/// typeparams: { T: "The source and result element type." }
 public final class TakeEnumerable<T> : IEnumerable<T> {
     private IEnumerable<T> _source;
     private uint _count;
@@ -11,6 +12,7 @@ public final class TakeEnumerable<T> : IEnumerable<T> {
         _count = count;
     }
 
+    /// summary: "Creates an enumerator limited to the configured prefix length."
     public IEnumerator<T> GetEnumerator() const {
         return new TakeEnumerator<T>(_source, _count);
     }

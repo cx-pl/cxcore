@@ -61,8 +61,27 @@ CX_TYPE_DEF(cxcore_System_IO_StringWriter) {
     struct cxcore_System_StringBuilder* _builder;
     cx_bool _disposed;
 };
-CX_STATIC_TYPE_DEF(cxcore_System_IO_StreamReader);
-CX_STATIC_TYPE_DEF(cxcore_System_IO_StreamWriter);
+CX_TYPE_DEF(cxcore_System_IO_StreamReader) {
+    struct cxcore_System_IO_TextReader __base;
+    struct cxcore_System_IO_Stream* _stream;
+    cx_bool _leaveOpen;
+    struct cxcore_System_Collections_Array* _buffer;
+    cx_uint _bufferOffset;
+    cx_uint _bufferCount;
+    cx_uint _bytePosition;
+    cx_bool _initialized;
+    cx_bool _hasPrefetched;
+    cx_int _prefetched;
+    cx_bool _disposed;
+};
+CX_TYPE_DEF(cxcore_System_IO_StreamWriter) {
+    struct cxcore_System_IO_TextWriter __base;
+    struct cxcore_System_IO_Stream* _stream;
+    cx_bool _leaveOpen;
+    struct cxcore_System_Collections_Array* _buffer;
+    cx_uint _bufferCount;
+    cx_bool _disposed;
+};
 CX_STATIC_TYPE_DEF(cxcore_System_IO_SearchOption);
 CX_TYPE_DEF(cxcore_System_IO_DirectoryEnumerator) {
     struct cxcore_System_Object __base;
@@ -71,13 +90,253 @@ CX_TYPE_DEF(cxcore_System_IO_DirectoryEnumerator) {
     struct cxcore_System_String* _currentName;
     cx_bool _currentIsDirectory;
     cx_bool _currentIsLink;
+    cx_bool _hasCurrent;
     cx_bool _finished;
     cx_bool _disposed;
 };
-CX_STATIC_TYPE_DEF(cxcore_System_IO_DirectoryEntriesEnumerable);
-CX_STATIC_TYPE_DEF(cxcore_System_IO_DirectoryEntriesEnumerator);
-struct cxcore_System_IO_DirectoryEntriesEnumerable;
-struct cxcore_System_IO_DirectoryEntriesEnumerator;
+CX_TYPE_DEF(cxcore_System_IO_DirectoryEntriesEnumerable) {
+    struct cxcore_System_Object __base;
+    struct cxcore_System_String* _path;
+    struct cxcore_System_String* _pattern;
+    cx_int _kind;
+    cx_bool _recursive;
+};
+CX_TYPE_DEF(cxcore_System_IO_DirectoryEntriesEnumerator) {
+    struct cxcore_System_Object __base;
+    cx_ptr _handle;
+    struct cxcore_System_String* _rootPath;
+    struct cxcore_System_String* _pattern;
+    cx_int _kind;
+    cx_bool _recursive;
+    cx_bool _finished;
+    cx_bool _disposed;
+    struct cxcore_System_String* _current;
+};
+CX_STATIC_TYPE_DEF(cxcore_System_Collections_IEnumerable);
+CX_API void __cx_io_init_CXCORE(void);
+CX_API cx_int cxcore_System_IO_TextReader_ReadCore(struct cxcore_System_IO_TextReader* __this);
+struct cxcore_System_IO_MemoryStream;
+void cxcore_System_IO_DirectoryEntriesEnumerable___constructor(struct cxcore_System_IO_DirectoryEntriesEnumerable* __this, struct cxcore_System_String* path, struct cxcore_System_String* pattern, cx_int kind, cx_bool recursive);
+struct cx_iface_ref cxcore_System_IO_DirectoryEntriesEnumerable_GetEnumerator(const struct cxcore_System_IO_DirectoryEntriesEnumerable* __this);
+CX_API cx_bool cxcore_System_IO_DirectoryEntriesEnumerable_HasOnlyFileNameCharacters(struct cxcore_System_String* pattern);
+void cxcore_System_IO_DirectoryEntriesEnumerator___constructor(struct cxcore_System_IO_DirectoryEntriesEnumerator* __this, struct cxcore_System_String* path, struct cxcore_System_String* pattern, cx_int kind, cx_bool recursive);
+struct cxcore_System_String* cxcore_System_IO_DirectoryEntriesEnumerator_Current___const_get(const struct cxcore_System_IO_DirectoryEntriesEnumerator* __this);
+CX_API cx_char cxcore_System_IO_DirectoryEntriesEnumerator_FoldAscii(cx_char value);
+CX_API cx_bool cxcore_System_IO_DirectoryEntriesEnumerator_MatchesPattern(struct cxcore_System_String* value, struct cxcore_System_String* pattern);
+void cxcore_System_IO_DirectoryEntriesEnumerator_Dispose(struct cxcore_System_IO_DirectoryEntriesEnumerator* __this);
+void cxcore_System_IO_DirectoryEnumerator___constructor(struct cxcore_System_IO_DirectoryEnumerator* __this, struct cxcore_System_String* path);
+void cxcore_System_IO_DirectoryEnumerator_Dispose(struct cxcore_System_IO_DirectoryEnumerator* __this);
+CX_API cx_bool cxcore_System_IO_DirectoryEntriesEnumerator_MoveNext(struct cxcore_System_IO_DirectoryEntriesEnumerator* __this);
+CX_API cx_bool cxcore_System_IO_DirectoryEnumerator_MoveNext(struct cxcore_System_IO_DirectoryEnumerator* __this);
+CX_TYPEINFO_DECL(cx_generic_8ac7c9234a8e9c9d3591d4c85ec6a11b2e4f0f157df5ae0ec3c20b4b6bb6f4db);
+CX_TYPEINFO_DECL(cx_generic_017e4134670a96f0274804b3c62efe3c3929c056c030d8f266743bee7953c8ac);
+CX_TYPEINFO_DECL(cx_generic_71c5a846eb1e4d2c81bfd977f8a22f41e1622a837f13f7a6e62a3d829439f7c1);
+CX_TYPEINFO_DECL(cx_generic_af2e7a7a3de3c799fb821c941394c46f023527e607adc0111a0e9e144ff41f53);
+CX_TYPEINFO_DECL(cx_generic_06e6e0bb7613bcd876170571e0f5e16828a75bbdea0dd226861a1eea9a420306);
+CX_TYPEINFO_DECL(cx_generic_fd838ebf9224d173742b32d80778e8c28299c7d854afb807e219f4dd5f4e8993);
+CX_TYPEINFO_DECL(cx_generic_91ec25e9ad0469b8b19637f92b3d479b3e0e814d1183684d15240ecd63a38c5d);
+CX_TYPEINFO_DECL(cx_generic_582166a72f1bb10056d704bc885b34b44eb0feaeac885a6ade41a5470ac03575);
+CX_TYPEINFO_DECL(cx_generic_75f304cc5971cba1128b4e82afe4fd3d6793e3556688f999b41bbd676e302246);
+CX_TYPEINFO_DECL(cx_generic_8bfa783c7f5cf4f2f637666f19fb289a75d14b8b3cda40aa44276b581d44209f);
+CX_TYPEINFO_DECL(cx_generic_aad9688bf2edd7a1a1ada81b178fba4bf426b20eb1ea8f34c4adb08057ab229c);
+CX_TYPEINFO_DECL(cx_generic_9a06d6958da001e4acfb95f64feea46db25177ae6360e2b84366ef3c710a883a);
+CX_TYPEINFO_DECL(cx_generic_39eac683db2f0a2e236febf1235cafbfe7ce64ed5564f9a2a3a1d0a86dd51a0d);
+CX_TYPEINFO_DECL(cx_generic_60c58253808b8657b12d175b649f7307de7ead1fede89dae3ccbf06a1b7ead44);
+CX_TYPEINFO_DECL(cx_generic_41fbbbf062a6b37cac0ba2f1678a93ca2072070c747f9a89ab8a3a82998a63ed);
+CX_TYPEINFO_DECL(cx_generic_e3b8d5fd8f7b5e9c546c836e0aaff4169102025a7134b4b8a93846b94aa55083);
+CX_TYPEINFO_DECL(cx_generic_94d34646a0dc61bdaac46442c07d72830d21ed16e0cec0939226663ebfa39de4);
+CX_TYPEINFO_DECL(cx_generic_2df5ae4cc4a666140003693e297c7b72055b55a08cddf71485f4b17e89148276);
+CX_TYPEINFO_DECL(cx_generic_477a110d18ebfa81e29d90fffa0e73376c981df3676834a70f3fe8c00d5bd6f1);
+CX_TYPEINFO_DECL(cx_generic_c5993eeba1a24d8e5697e13fe3bd2c73d55b499574d8dd083d48ead0d6744870);
+CX_TYPEINFO_DECL(cx_generic_5595e931aeabf7b4ef3b66d13cd61265316e9a6bf443af2a13b243f1bdfbb4e0);
+CX_TYPEINFO_DECL(cx_generic_b34306be3607d3265b56b3fe17a6af1ab7a019bacdab1da75cf1c836300c3e8f);
+CX_TYPEINFO_DECL(cx_generic_f49b243f61f23f3a549d1116db45710a0dada47fcc886642f2638b257491e86f);
+CX_TYPEINFO_DECL(cx_generic_e96e11fd595cbdc7f7a93a038bd1bd2da4831414db5c2e2dc7b74bd1e2bef449);
+CX_TYPEINFO_DECL(cx_generic_b300c4f7606ef9c298238b3ea1e8cf71deb5835601f8f862207f6f69ad6b80e7);
+CX_TYPEINFO_DECL(cx_generic_24ab1c34e1bbdad77a799114c1c14bc3a6fc0e96f2ec5e5cff89ad4847089dab);
+CX_TYPEINFO_DECL(cx_generic_2c8efcca18a9280ee3bad53f9dfe4fede817db51eea6db815a86513caf1c8bb3);
+CX_TYPEINFO_DECL(cx_generic_7bec279327584b6645c60cf0e91eb379928ea7fb28a12e2d768dfb223425af59);
+CX_TYPEINFO_DECL(cx_generic_1d89c32a6bb020b2b1004ab5f22fa4a7815c7e2d071a5f568c2c6b1ba7e8933b);
+CX_TYPEINFO_DECL(cx_generic_39b11d7f57a3ab2fcaa411d38be7fbfc2874f92c34c0b4b2976a4f6641bd8c79);
+CX_TYPEINFO_DECL(cx_generic_795d709b800cf5191ecd7dace6b3ca19c51fb600eef52f6cec0a62e989acc608);
+CX_TYPEINFO_DECL(cx_generic_37b6fc9852521fe92c012819ffee800f2cab3327e0cac44b5d45d9b1313156ed);
+CX_TYPEINFO_DECL(cx_generic_5e6d03892b159e19233077a529a29b1c1165705ff0f13a48048d9f7a61754eb5);
+CX_TYPEINFO_DECL(cx_generic_54f479129434fdae5505c34fc6d7211000268c80a62aadeda9c8435e175ccb2d);
+CX_TYPEINFO_DECL(cx_generic_618c95406547c6777a6c5a1995de8fa8deb803b2ee056691ce1574cf9ee33666);
+CX_TYPEINFO_DECL(cx_generic_3d89b2d7b47caab665af600fd275079c55b7f18406ca6b8d447a72dd4d83916f);
+CX_TYPEINFO_DECL(cx_generic_f63e279ee006706dc3cdefa9489efea119e9b2c728a02f0fe6008f8cd4e7d9dd);
+CX_TYPEINFO_DECL(cx_generic_ede618491806e31d3c2cf53b14aa2dfab7e667bf7bf88370c5aac8f974f1dd16);
+CX_TYPEINFO_DECL(cx_generic_13884890ddb716194c578c6a2677689ce4c56a1409d1eb85a49fe8168b1932fc);
+CX_TYPEINFO_DECL(cx_generic_822ede131a514b62e67296d100a42650efb374262ccb95f2ccf148d26ad315da);
+CX_TYPEINFO_DECL(cx_generic_6ea28388db34cda168f75603bcf86116dadf25f6e49d620a8645dd555fa1c5d0);
+CX_TYPEINFO_DECL(cx_generic_8f49cd9b3d2d8f8bd0805acac4c3905d9bef3ad5d14dece940044c7ba1dc4aa5);
+CX_TYPEINFO_DECL(cx_generic_fc578871774aff0c12b30b6e574f940358bf91d5fd65e66ee37fe64bc35c395f);
+CX_TYPEINFO_DECL(cx_generic_5b56c7fadbf91f16504851e8d84f3491d545099f4e057112bccd997cfd5366d8);
+CX_TYPEINFO_DECL(cx_generic_b4e2d7a8ff233f441687a73a4259224417080fe227035cde22515e6e7d583391);
+CX_TYPEINFO_DECL(cx_generic_8f22e118468d91e778425b0a5162d30860268f1b37a5f66956f8806e031890ad);
+CX_TYPEINFO_DECL(cx_generic_f21a507ec24be41c8fb6543dc3b2f37e2c1d043a80ea1c7a7cef92b3282cad1f);
+CX_TYPEINFO_DECL(cx_generic_6a0fc6352fc9d70c59fc5ccc1f2d128c8982ec6490821673353924d95aafc650);
+CX_TYPEINFO_DECL(cx_generic_f50d418c9fadb7bbb15907dcd8d42ba0a4af9efa994febfd47cf27bf73ba7754);
+CX_TYPEINFO_DECL(cx_generic_e913c75e9a8acdfd16be589f68de1340ab4d8eaa09a238f6720fb871031e4631);
+CX_TYPEINFO_DECL(cx_generic_42ee825edc19a9ac627b6898b9c86f57f40310fb1d937f44f28b6983371934e3);
+CX_TYPEINFO_DECL(cx_generic_8b1cd412c6154fa8ff3954360851da5ea3fb973aff415c7a2e33fcf259c33dc3);
+CX_TYPEINFO_DECL(cx_generic_5f6b93578f8ec7b732becb17319e8d15a1b82b626d39edf2c728b4610f46a15f);
+CX_TYPEINFO_DECL(cx_generic_f782de2a5f117af00b163e829ff9b5585a5da9d266f58ad4cf9b1f6686694659);
+CX_TYPEINFO_DECL(cx_generic_c486f0345a0c17a741ea41d1035f3e34e83135a9d4c5ce2cb668893875ab1959);
+CX_TYPEINFO_DECL(cx_generic_24f62554b505ee7e7edcf42e04e004634dd6c91621eda6faf320b68897e1a9ca);
+CX_TYPEINFO_DECL(cx_generic_e159b667faa3daf305e4cf3d946c0973a4abcf15f01ada431f4b1eb7e5bb61bd);
+CX_TYPEINFO_DECL(cx_generic_8cae04e9448513d98c5218eb9abb5bec8b3241123633b38156b1a9fc7ec75c73);
+CX_TYPEINFO_DECL(cx_generic_650878de9509847a81bbc168f0af257864b71cdd8b3798d7047b97984bf18265);
+CX_TYPEINFO_DECL(cx_generic_503c27260a95432a6cbe61bd74bfb5d787eeb529fbca3ff33a24ddfd0b4c9541);
+CX_TYPEINFO_DECL(cx_generic_718d3fca45b4d1174e139e3984718d1542cb700198b08a10c5c8ac480cb27233);
+CX_TYPEINFO_DECL(cx_generic_166528ecbc955447d1ebb026b4b141f0c2a870c5140a1bf4acd66cfe6d98f788);
+CX_TYPEINFO_DECL(cx_generic_6296eba8d514f616c8c6e3d14b49709216d0465f0a739aeb9c43fd0d30e94c85);
+CX_TYPEINFO_DECL(cx_generic_15d56eb318bedf365ff38235f7fe63fa59c3ca2f77d5898bab0036f0f73372af);
+CX_TYPEINFO_DECL(cx_generic_9c4b0dcf5365274a639812f507806a7475845f1a6e6b8c085532c41d4210ef4b);
+CX_TYPEINFO_DECL(cx_generic_d41e0cce6e36f4ef45edb011c9c977063d015f98401029cb83b9b170d8a5d3ab);
+CX_TYPEINFO_DECL(cx_generic_33ff749753e3b15f1af0252b048a2b792e19628f3691bbe15efb09b56f21d3bd);
+CX_TYPEINFO_DECL(cx_generic_3e529a93beb71511b9a59f289405e6043965231dd0941d4f6edb1338b19e1d41);
+CX_TYPEINFO_DECL(cx_generic_c39faa33980a9ff922022a5998d2863d1b7494b8ab5bf42618fb101620d4e5ae);
+CX_TYPEINFO_DECL(cx_generic_6867ab4af67252ecca784bf47903c783d186d1516f52b0a32413795a9e456a1c);
+CX_TYPEINFO_DECL(cx_generic_b0e31b3bf41ad9ec07e95d8f10b352dc4cef40f2de046447c4f7cd319cfc63a5);
+CX_TYPEINFO_DECL(cx_generic_2a5b81f690320189375d18bfb5df805afe67fc068d0758a4c66894ba83de5293);
+CX_TYPEINFO_DECL(cx_generic_a4ee102a8b4fc412f30bd855347cab3d0d639754d052b9c5a004cf4f3c875b76);
+CX_TYPEINFO_DECL(cx_generic_f9cba7231a1bb1ebf3172d7b585af9f6691ee05eaa470c2b6955882aa68105fc);
+CX_TYPEINFO_DECL(cx_generic_c1f1ffabf541a00d739ebed7e8119958d4fe2d7625dee95402272231ff485b78);
+CX_TYPEINFO_DECL(cx_generic_f7dcc756ccb18a8db437170b6f14e5802568b98e95714b63a7846bcc6fd26445);
+CX_TYPEINFO_DECL(cx_generic_79019360533cdbee41395db26a0a9e6479924b7eb2b0d90451ddfe21b175c74e);
+CX_TYPEINFO_DECL(cx_generic_1f1e23bca02aace2f0db1b9229c6b2af6450eb9e536fa267b40966982e63dc63);
+CX_TYPEINFO_DECL(cx_generic_a0ec5e481f5e7d103c8e2076aa666ca8d2669620be86e435680cf8102cfbf781);
+CX_TYPEINFO_DECL(cx_generic_0afca6c9a557bb5f154551f977b21332efc5053e942495f4f995f6541377d662);
+CX_TYPEINFO_DECL(cx_generic_0a0f32bee4cc7d59abc24a6cad67855b71fb1623f9f0c56b45b1296317785a0b);
+CX_TYPEINFO_DECL(cx_generic_85803424e0ca749d8b63ed8d8dac42c60b44c86b56d2abc55183611576e266f0);
+CX_TYPEINFO_DECL(cx_generic_f5d0f2ad20095657697cb3d98499f091879a63f5b2f4609d00161409ac797ba6);
+CX_TYPEINFO_DECL(cx_generic_64d70ac93c377d659ce190c667bfd4dd80678518845ace2394d7054a28dc6583);
+CX_TYPEINFO_DECL(cx_generic_c3ee63e9692794f6f30a238d7b088211f27579a39840100f3b9eeeeca97b7342);
+CX_TYPEINFO_DECL(cx_generic_5547172415c1d13a601a02ce083582e675d057e547774705bd3769aab584d84c);
+CX_TYPEINFO_DECL(cx_generic_b7eab28f080c799c1a0b0fd4cded5086f20205d851c3979f8a59e3638644f308);
+CX_TYPEINFO_DECL(cx_generic_da8dc51a57f40bf840db285419f707191ac7e96fb939fa682bcb39a0a2207651);
+CX_TYPEINFO_DECL(cx_generic_a23e4dc132b0bd7f3d083cc378ac162191ff36b8bde427e69ab00c3a1124d7b4);
+CX_TYPEINFO_DECL(cx_generic_56f7fda86da5a0a7e2848ee24374823499a9aa16f83df5a181987df548d13b00);
+CX_TYPEINFO_DECL(cx_generic_9f15346e08c39bce6a183f80fb59c5d27363fa70ed7a8d987f3141bc93a4a9d0);
+CX_TYPEINFO_DECL(cx_generic_24cfb8fa5abbd8be2e0959eba7c800cb28175505c706b41d061ebd19d5277596);
+CX_TYPEINFO_DECL(cx_generic_8b3e2364dff356294ab749d67fcc92db28015967a33c64f6d0baf522becde725);
+CX_TYPEINFO_DECL(cx_generic_d34a268b8a20dde489493ffb30f1b775aaf16417db23f2d7dd2bb9adf7fcf3bb);
+CX_TYPEINFO_DECL(cx_generic_c215c9ede01dae8c2d6aed46952285da1abb6b7da33899afac133e7c3f5feae7);
+CX_TYPEINFO_DECL(cx_generic_31acff33243fa5f43ebae270361674a0b41d41f5d85a49f8438c35779abb8ec7);
+CX_TYPEINFO_DECL(cx_generic_579f5d69b6816af2156406df96992a8bf30f737c249425ae1cc421e55889afdc);
+CX_TYPEINFO_DECL(cx_generic_21d3ea6a81c1a8dd096e8ec9a1ae1409ad6c64c1e9186d2735ed6ad81095e357);
+CX_TYPEINFO_DECL(cx_generic_9b953f2e934ea4fd55fb8cedf6b7207a3c4f071cb48b30007a70efee46c0cffb);
+CX_TYPEINFO_DECL(cx_generic_02e90e08818c3a9d20141b6626fa10c34ddfe71a9903736f4e1ebc83baba5f33);
+CX_TYPEINFO_DECL(cx_generic_9db6afd3b00e4372f845783550c4ac8b53d64a8a5470f929698257aafcf59d10);
+CX_TYPEINFO_DECL(cx_generic_63707b04dc8078fe017e8fffd73072fe8de35c7970147780126512dbcb40c91a);
+CX_TYPEINFO_DECL(cx_generic_470c59e6f087cdf41f735382152dedb765af99dc278b8613def98408ff009b90);
+CX_TYPEINFO_DECL(cx_generic_31c3208d97ca29333c18755f9670bc270c07e0512164aa3e7e3ff868aaf61d40);
+CX_TYPEINFO_DECL(cx_generic_99f6a604736c5bda67ee57859a71c93e42f9b0c66b07e63a45722767c7c4caaa);
+CX_TYPEINFO_DECL(cx_generic_f0a84e47ecf56b3aa187082fccfab5236a4f5f8e9699c7e7ad67e380b21f4b1f);
+CX_TYPEINFO_DECL(cx_generic_f266453dcc2935e01925d615345419adea99e3c2cc7821a74649da334c474dd9);
+CX_TYPEINFO_DECL(cx_generic_3108d8f904a7eb8655608d244d08e171af5020dcca74ec0b5399a214fc7acb84);
+CX_TYPEINFO_DECL(cx_generic_9f557fd3e945ab82f05443f01ed6f292f891bd5a2859bd57939481c73afa35b8);
+CX_TYPEINFO_DECL(cx_generic_92abdc880ab4eef7c920c4a243021c0ee0cfef2e8f85f74b83b27b2b798e304a);
+CX_TYPEINFO_DECL(cx_generic_5f334f0215de91bd3dc755b3242492e3898401c556b44ad7e3430b2e3cf67a21);
+CX_TYPEINFO_DECL(cx_generic_32c8a67c4d109305d58039f05dbc3e0a1bb5f4aaf2d476c8438d22a793727d9c);
+CX_TYPEINFO_DECL(cx_generic_ee6075b4cecbfe1602ccc48af1b156d3c8746e4c13bb01c14c6fe6c454f16689);
+CX_TYPEINFO_DECL(cx_generic_897d8aa50467441608807f3b8f93c62c525c9ac2e0b3c66a79d73bb8279adc73);
+CX_TYPEINFO_DECL(cx_generic_1d71c04cc50ec9d1ff7f3683a3b6a5a9c7f9c2b4eb53afb72dc89198dba6d888);
+CX_TYPEINFO_DECL(cx_generic_c7982da7db62b70b1548a490ce0fb6544bdddf02d3e3f7291c9c3061cf828428);
+CX_TYPEINFO_DECL(cx_generic_80747bbe3dd73d71dd026baa4234f9f4f7a378aaa7f12ccb9e2e3d563735ffb5);
+CX_TYPEINFO_DECL(cx_generic_062bb576dc5834a924fc1f87d43ea83157cc8c3fc65a3c3654f4846a251efd68);
+CX_TYPEINFO_DECL(cx_generic_259b1503a4549674d3cd73dd1406207765b7fad3dd9e2ff83896bb57fb3723f9);
+CX_TYPEINFO_DECL(cx_generic_2f24ec24b95eaaae872aa21a344547be8055c627320c7b9f8d45a0d28bdd38a6);
+CX_TYPEINFO_DECL(cx_generic_353f1b2e200e9ef357f6604d2d6ee5428d1c526760fe056c635eb660b04d8e39);
+CX_TYPEINFO_DECL(cx_generic_f930792f361187429f121b8e6595ebeb3cb622aaf59a5be4d784cc6779f10547);
+CX_TYPEINFO_DECL(cx_generic_4bd66994d73c335fdd3368379825aeb5210c7dd29fa17d5f990e556d82b674c8);
+CX_TYPEINFO_DECL(cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b);
+CX_TYPEINFO_DECL(cx_generic_fe70d0bc402250f6008ee70ceeae7e0c0e4822321881f13904e1f78f7128adfa);
+CX_TYPEINFO_DECL(cx_generic_95f7fa3841d205c84afc61b8e09736b4a7418727d24fa33d441e03a287f32f54);
+CX_TYPEINFO_DECL(cx_generic_7c5bfcb29b140d4d552371ac9bc4117561f1873e43d8c28c27047f4b10fb10d2);
+CX_TYPEINFO_DECL(cx_generic_3b23cd3da3e99d56ce7c49aca68a66de1ded11a4e3bc1a5e2795199037550b08);
+CX_TYPEINFO_DECL(cx_generic_190df50d696f65b09a39e3aaeaab55decce67540fb3a27c0a95b71b06b1d3033);
+CX_TYPEINFO_DECL(cx_generic_2385ce1523b5a4ee2da538d9d88932e66ab5ce2f5a92d9f25b98f8290105de7e);
+CX_TYPEINFO_DECL(cx_generic_2cd81f66eff1ae637b3341a9527298e2ecdfc0365025037f65c7719e0e4d3d75);
+CX_TYPEINFO_DECL(cx_generic_3b1595a5619fd1d325622cd947bfd1f1d3e5c4db8c97c17ff5e707cd8d1d3003);
+CX_TYPEINFO_DECL(cx_generic_ce8cba0d93669e2cba0ad95617086eda6c1f98f22af61ff5df48ae9108bf742d);
+CX_TYPEINFO_DECL(cx_generic_dea4632eb4e96ddd18204dbb45f9cff82c0548557d3e6cd5e40aaba08d4a3937);
+CX_TYPEINFO_DECL(cx_generic_e35a020cc9cd051a09be13bc446eb60e1d798cbe1f9376923e8c811afb17140f);
+CX_TYPEINFO_DECL(cx_generic_cefa88093fb6b7384b6fff15c3a37721bc2a9314fe4deb711d3aba7311813b8b);
+CX_TYPEINFO_DECL(cx_generic_38803802dde5628523594351bd03fe24549bd906de4ca596b22e2e586af11173);
+CX_TYPEINFO_DECL(cx_generic_93a13c54a312930f023afebea8780f30afb9a5ddfbce31daa01cf607ecf38cfd);
+CX_TYPEINFO_DECL(cx_generic_91e376e173c98175dd2eaeff3520e1dde6994d527ec614874ae9042327c72b4f);
+CX_TYPEINFO_DECL(cx_generic_a40e994266c9a6e23ff36ffc9deb917c13051511e5f5f03ab018f653786c10b9);
+CX_TYPEINFO_DECL(cx_generic_bd1c00db09c273a6687574ae723797a22808bbfdffd9552ec108026b81d005b0);
+CX_TYPEINFO_DECL(cx_generic_41ada0481557554fc024f7af1de1325958ae07dc50f5d2eb8e54958e185ca9af);
+CX_TYPEINFO_DECL(cx_generic_036e19708555a13ccfb5a6b9e41500d27f15093536bed587805a2363cf603e41);
+CX_TYPEINFO_DECL(cx_generic_37be0121348e3cbd3e5b797256b0737e62621fbd2274cdd753e6f46c2368e43a);
+CX_TYPEINFO_DECL(cx_generic_c5e08b0db7f32d36f12a0361c736f8014e87e1917181b3925e0efbbb3ce1587b);
+CX_TYPEINFO_DECL(cx_generic_e81be0e84b0ad89404ce7212ffde9b5d0bc46984e16010c4b0508bbd66b841cd);
+CX_TYPEINFO_DECL(cx_generic_3541fa931e4815e7dffc5151fb803f086a9beab4a06a518429081fd29b0142bd);
+CX_TYPEINFO_DECL(cx_generic_71c26f952f8a44aab619518b5c90d915a118db40f5f3617055b9a79f714899ed);
+CX_TYPEINFO_DECL(cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0);
+CX_TYPEINFO_DECL(cx_generic_bf352350a31977b687d69de04d993fb29e117ab6b731c2bbaa2d47e48e57a302);
+CX_TYPEINFO_DECL(cx_generic_4691d548b4249794f7490851c2068a8f72c294ba4fd364d079085f4b8460bc93);
+CX_TYPEINFO_DECL(cx_generic_0081f20065c9274321d01f427f548868e45dbda4022b7666267841b2d55031f5);
+CX_TYPEINFO_DECL(cx_generic_4f41f356dd8051cb88804ca83ce1ee272c33db4261f274c539f79848d25b1d0c);
+CX_TYPEINFO_DECL(cx_generic_2625ab2e35fbf055de812f45b6ee408268bd0e8dd49980cb83e554a7f1b3cb49);
+CX_TYPEINFO_DECL(cx_generic_a0fe2b6572a384b57985c5d210b20466b6e8d8eb88f208a89703ac531492f41d);
+CX_TYPEINFO_DECL(cx_generic_64d6e7f02a8f23c35afcb776413732520beedf3ef9d68dad45e4b6e69999a031);
+CX_TYPEINFO_DECL(cx_generic_a488e17ecd771a53300bfda9801683f487bb6cf4f715c6c06b56629eaec009d6);
+CX_TYPEINFO_DECL(cx_generic_1a31822c7ddcf4ac67e44d29c0ccdbe84f0eb64cc6f5a9128c987bb3f8a8ea69);
+CX_TYPEINFO_DECL(cx_generic_cd72165fecc9738dfad6aef8f6b0660227046af2e5fb37069b8fd0fc8a1f2a19);
+CX_TYPEINFO_DECL(cx_generic_e9a04770d2460eff2eeed09dd839a65909aa3e72cc6fa556895dd1fef7311859);
+CX_TYPEINFO_DECL(cx_generic_f4b8ea70f4b41bf7afe1f908b30e9699882d76dfcd6b4bbbd5ade76f6b59d0db);
+CX_TYPEINFO_DECL(cx_generic_92d2887b1332098d6747c91f6b6b9758c1d2cbda145e61f3aa5f37e0bf152e0f);
+CX_TYPEINFO_DECL(cx_generic_97c1063817233b51805d6895aa38827d32d07603e640ff0fad7d7de507849fae);
+CX_TYPEINFO_DECL(cx_generic_2f686d6ecfeac636f4c8205c821dfff9cdef6049c329b6354e7731dc20f98640);
+CX_TYPEINFO_DECL(cx_generic_6326b240317c8edbd3a79d0a4fe702755dca984ced999051f000a61b0c11697f);
+CX_TYPEINFO_DECL(cx_generic_17deb312bd3ca855db5c0b5bcdc5807350ec8a88019bbfac0d56bbede9e64508);
+CX_TYPEINFO_DECL(cx_generic_60de6d9e27ddd859c4214611bb90bd660e6767b6073ddc2a147d320ca2575f85);
+CX_TYPEINFO_DECL(cx_generic_8b078e0bf7a5ebc0704c42aa0c63f3733eedfa9c025ed3a1ecba383e9b02eead);
+CX_TYPEINFO_DECL(cx_generic_8b9dc25b1b96bb9fb8d8394b7669ea707dd6e631cfe01e1ea16bd74dce52016b);
+CX_TYPEINFO_DECL(cx_generic_c985c84a30fdb7799d908928b3f663a38ff3e7df31d6e1a05fc0342b9f7bcc86);
+CX_TYPEINFO_DECL(cx_generic_4eddcadcc0777ea6030c910da3662b31e9fd177dbba5f416d29173b2cce17928);
+CX_TYPEINFO_DECL(cx_generic_b4ee8029f7b30fd4b68595fd4143d3fec089a5bce06894dc754dd0e7bb200b56);
+CX_TYPEINFO_DECL(cx_generic_6ae0cda6db4110aa6f9e85b0b6ef80581f659661152bcb6afc0afe31a9d3e706);
+CX_TYPEINFO_DECL(cx_generic_cc6c1311df955e9b22dfaed8e2179071fb68cdc2cce69dbf95a25c41822790c0);
+CX_TYPEINFO_DECL(cx_generic_879d622135e4f5b0ef46a910f6c1ce1357574939c529b2134578fc7bc978e200);
+CX_TYPEINFO_DECL(cx_generic_0eee0de8da4ea35b1d4397c91fa60c8717546518b064450076061c1035dbf211);
+CX_TYPEINFO_DECL(cx_generic_7dc01f1250fa58cce1090fdd71a6a33853a6bd571bc718581cd5c591ced553e5);
+CX_TYPEINFO_DECL(cx_generic_319bcdb940578ec073f68e6701a4b348428b39d6b5413824d8c45a24b3e4cf42);
+CX_TYPEINFO_DECL(cx_generic_afb1075f6907d0de34c2459885cde9b90043646f6cfd088bc3a6e64d821b253f);
+CX_TYPEINFO_DECL(cx_generic_887ea7614a201e829da3270ee6201390b5b03bd79ac90d1886edb24b68dbe47d);
+CX_TYPEINFO_DECL(cx_generic_6ae956dc705d195e2804dd50cbd1fa0c3b762429ba6125ec822cb04d6403b5d5);
+CX_TYPEINFO_DECL(cx_generic_b74146d9edb934e3baa64f2d8532323a20e8b1b71d72e08804a004c11ba45246);
+CX_TYPEINFO_DECL(cx_generic_0261f9686f47191c126fd97c4020fd428aba9b55e05be419d2f80109525e9af7);
+CX_TYPEINFO_DECL(cx_generic_f067901f482853f91fdf13bc60c5fd7e2eaec0d2542dfd2cdf657b65d7556337);
+CX_TYPEINFO_DECL(cx_generic_0fd110f804bf6dd4a5177d6996105b6f079fb1585fe46b652799f9b0b6690421);
+CX_TYPEINFO_DECL(cx_generic_d1c08be1a55931991f32d93c772558b8e1a04a3ea8289d339f9cea9833910d38);
+CX_TYPEINFO_DECL(cx_generic_0a7c38dd5d5f2daf00836da170a6e066229464c28f24993dbd0bafea656b2916);
+CX_TYPEINFO_DECL(cx_generic_a2d2c314be78b0ab824be211775934f95fdb98be90bdff6162e611c2cb34b5b0);
+CX_TYPEINFO_DECL(cx_generic_d9d5e1bdaa3dcb8d9978cfc970aa779ab236ed90a42b0eee3f0d503320329090);
+CX_TYPEINFO_DECL(cx_generic_1284ba415a848ac74ed52046b9e5dd84aa4b563d2cc60abb7b009727516eafec);
+CX_TYPEINFO_DECL(cx_generic_527ad6717a261202d6b6fd8d4f06e8b36a9419fa7950df7f0677df674e7bf4d4);
+CX_TYPEINFO_DECL(cx_generic_c6ca1aff54f35ad03314e43a49424bcfebda635b900c80348a3d438475f31e14);
+CX_TYPEINFO_DECL(cx_generic_92e5894bdece2c4a8e55e0b7d80e0ca2767c4f6450b667f65007bdfd5ce80ea2);
+CX_TYPEINFO_DECL(cx_generic_a53a88a801ef4750b162afd3a1070c404f7f9d6b6f4717776dc3a13eaccebf20);
+CX_TYPEINFO_DECL(cx_generic_1a067d47b911787f18a7f6019687bf5eda2623a16eeb463da49419c91aebba47);
+CX_TYPEINFO_DECL(cx_generic_c037af819c95e8e93faae1fd55b62d556839bfa31c77a7959ea43eb020aa5633);
+CX_TYPEINFO_DECL(cx_generic_27e7ea182fe0832d22bd1e8ebde379515e8bb936b89f57c6458d2bc97852f785);
+CX_TYPEINFO_DECL(cx_generic_4e2646fd257c9519428c0bab41b1384e8853a4d5163b2488fa55e7f1d7a626d5);
+#ifndef CX_FUNCTION_TYPE_CX_FN_9CEE2C7DD9EC429B
+#define CX_FUNCTION_TYPE_CX_FN_9CEE2C7DD9EC429B
+struct CX_FN_9CEE2C7DD9EC429B_invocation;
+typedef struct CX_FN_9CEE2C7DD9EC429B {
+    cx_byte (*__function)(void *__environment, cx_uint);
+    void *__environment;
+    cx_ptr __target;
+    const struct cx_reflection_function *__method;
+    struct CX_FN_9CEE2C7DD9EC429B_invocation *__invocation_list;
+} CX_FN_9CEE2C7DD9EC429B;
+#endif
 struct cxcore_System_IO_FileStream;
 typedef enum cxcore_System_IO_FileAccess {
     cxcore_System_IO_FileAccess_Read,
@@ -98,7 +357,11 @@ typedef enum cxcore_System_IO_FileShare {
     cxcore_System_IO_FileShare_None = 0,
     cxcore_System_IO_FileShare_Read = 1,
     cxcore_System_IO_FileShare_Write = 2,
-    cxcore_System_IO_FileShare_Delete = 4
+    cxcore_System_IO_FileShare_Delete = 4,
+    cxcore_System_IO_FileShare_ReadWrite = 3,
+    cxcore_System_IO_FileShare_ReadDelete = 5,
+    cxcore_System_IO_FileShare_WriteDelete = 6,
+    cxcore_System_IO_FileShare_ReadWriteDelete = 7
 } cxcore_System_IO_FileShare;
 CX_TYPEINFO_DECL(cxcore_System_IO_FileShare);
 typedef enum cxcore_System_IO_SearchOption {
@@ -112,9 +375,11 @@ typedef enum cxcore_System_IO_SeekOrigin {
     cxcore_System_IO_SeekOrigin_End
 } cxcore_System_IO_SeekOrigin;
 CX_TYPEINFO_DECL(cxcore_System_IO_SeekOrigin);
+CX_API cx_bool cxcore_System_IO_Directory_IsRecursive(cxcore_System_IO_SearchOption option);
+CX_API struct cx_iface_ref cxcore_System_IO_Directory_Enumerate(struct cxcore_System_String* path, struct cxcore_System_String* pattern, cx_int kind, cxcore_System_IO_SearchOption option);
 CX_TYPE_DEF(cxcore_System_ArgumentException) {
     struct cxcore_System_Exception __base;
-    struct cxcore_System_String* _paramName;
+    struct cxcore_System_Nullable _paramName;
 };
 CX_TYPE_DEF(cxcore_System_ArithmeticException) {
     struct cxcore_System_Exception __base;
@@ -134,9 +399,9 @@ CX_TYPE_DEF(cxcore_System_FormatException) {
 };
 CX_TYPE_DEF(cxcore_System_IO_IOException) {
     struct cxcore_System_Exception __base;
-    struct cxcore_System_String* _operation;
-    struct cxcore_System_String* _path;
-    struct cxcore_System_String* _nativeErrorDomain;
+    struct cxcore_System_Nullable _operation;
+    struct cxcore_System_Nullable _path;
+    struct cxcore_System_Nullable _nativeErrorDomain;
     cx_int _nativeErrorCode;
 };
 CX_TYPE_DEF(cxcore_System_IO_InvalidDataException) {
@@ -187,14 +452,14 @@ CX_TYPE_DEF(cxcore_System_IO_EndOfStreamException) {
 };
 CX_TYPE_DEF(cxcore_System_IO_FileNotFoundException) {
     struct cxcore_System_IO_IOException __base;
-    struct cxcore_System_String* _fileName;
+    struct cxcore_System_Nullable _fileName;
 };
 CX_TYPE_DEF(cxcore_System_IO_PathTooLongException) {
     struct cxcore_System_IO_IOException __base;
 };
 CX_TYPE_DEF(cxcore_System_ObjectDisposedException) {
     struct cxcore_System_InvalidOperationException __base;
-    struct cxcore_System_String* _objectName;
+    struct cxcore_System_Nullable _objectName;
 };
 CX_TYPE_DEF(cxcore_System_OverflowException) {
     struct cxcore_System_ArithmeticException __base;
@@ -292,7 +557,7 @@ CX_API struct cxcore_System_Collections_Array* cxcore_System_IO_Directory_GetFil
     struct cxcore_System_String* searchPattern,
     cxcore_System_IO_SearchOption searchOption
 );
-CX_API struct cxcore_System_IO_DirectoryInfo* cxcore_System_IO_Directory_GetParent(
+CX_API struct cxcore_System_Nullable cxcore_System_IO_Directory_GetParent(
     struct cxcore_System_String* path
 );
 CX_API cx_bool cxcore_System_IO_File_Exists(
@@ -370,47 +635,59 @@ CX_API void cxcore_System_IO_File_AppendAllLines(
 CX_API struct cx_iface_ref cxcore_System_IO_File_ReadLines(
     struct cxcore_System_String* path
 );
+CX_API void cxcore_System_IO_FileSystemInfo___constructor(
+    struct cxcore_System_IO_FileSystemInfo* __this,
+    struct cxcore_System_String* path,
+    cx_bool directoryKind
+);
+CX_API void cxcore_System_IO_FileSystemInfo_EnsureInitialized(
+    struct cxcore_System_IO_FileSystemInfo* __this
+);
+CX_API void cxcore_System_IO_FileSystemInfo_SetFullName(
+    struct cxcore_System_IO_FileSystemInfo* __this,
+    struct cxcore_System_String* path
+);
 CX_API struct cxcore_System_String* cxcore_System_IO_FileSystemInfo_FullName___const_get(
-    const struct cxcore_System_IO_FileSystemInfo* __this    
+    const struct cxcore_System_IO_FileSystemInfo* __this
 );
 CX_API struct cxcore_System_String* cxcore_System_IO_FileSystemInfo_Name___const_get(
-    const struct cxcore_System_IO_FileSystemInfo* __this    
+    const struct cxcore_System_IO_FileSystemInfo* __this
 );
 CX_API cx_bool cxcore_System_IO_FileSystemInfo_Exists___get(
-    struct cxcore_System_IO_FileSystemInfo* __this    
+    struct cxcore_System_IO_FileSystemInfo* __this
 );
 CX_API cxcore_System_IO_FileAttributes cxcore_System_IO_FileSystemInfo_Attributes___get(
-    struct cxcore_System_IO_FileSystemInfo* __this    
+    struct cxcore_System_IO_FileSystemInfo* __this
 );
 CX_API cx_bool cxcore_System_IO_FileSystemInfo_IsReadOnly___get(
-    struct cxcore_System_IO_FileSystemInfo* __this    
+    struct cxcore_System_IO_FileSystemInfo* __this
 );
 CX_API struct cxcore_System_DateTime cxcore_System_IO_FileSystemInfo_CreationTimeUtc___get(
-    struct cxcore_System_IO_FileSystemInfo* __this    
+    struct cxcore_System_IO_FileSystemInfo* __this
 );
 CX_API struct cxcore_System_DateTime cxcore_System_IO_FileSystemInfo_LastAccessTimeUtc___get(
-    struct cxcore_System_IO_FileSystemInfo* __this    
+    struct cxcore_System_IO_FileSystemInfo* __this
 );
 CX_API void cxcore_System_IO_FileSystemInfo_LastAccessTimeUtc___set(
     struct cxcore_System_IO_FileSystemInfo* __this,
-    struct cxcore_System_DateTime value    
+    struct cxcore_System_DateTime value
 );
 CX_API struct cxcore_System_DateTime cxcore_System_IO_FileSystemInfo_LastWriteTimeUtc___get(
-    struct cxcore_System_IO_FileSystemInfo* __this    
+    struct cxcore_System_IO_FileSystemInfo* __this
 );
 CX_API void cxcore_System_IO_FileSystemInfo_LastWriteTimeUtc___set(
     struct cxcore_System_IO_FileSystemInfo* __this,
-    struct cxcore_System_DateTime value    
+    struct cxcore_System_DateTime value
 );
 CX_API void cxcore_System_IO_FileSystemInfo_Refresh(
-    struct cxcore_System_IO_FileSystemInfo* __this    
+    struct cxcore_System_IO_FileSystemInfo* __this
 );
 CX_API void cxcore_System_IO_FileSystemInfo_SetReadOnly(
     struct cxcore_System_IO_FileSystemInfo* __this,
     cx_bool value
 );
 CX_API void cxcore_System_IO_FileSystemInfo_Delete(
-    struct cxcore_System_IO_FileSystemInfo* __this    
+    struct cxcore_System_IO_FileSystemInfo* __this
 );
 CX_API cx_char cxcore_System_IO_Path_DirectorySeparatorChar___const_get();
 CX_API cx_char cxcore_System_IO_Path_AltDirectorySeparatorChar___const_get();
@@ -443,7 +720,7 @@ CX_API struct cxcore_System_String* cxcore_System_IO_Path_GetFileName(
 CX_API struct cxcore_System_String* cxcore_System_IO_Path_GetFileNameWithoutExtension(
     struct cxcore_System_String* path
 );
-CX_API struct cxcore_System_String* cxcore_System_IO_Path_GetDirectoryName(
+CX_API struct cxcore_System_Nullable cxcore_System_IO_Path_GetDirectoryName(
     struct cxcore_System_String* path
 );
 CX_API struct cxcore_System_String* cxcore_System_IO_Path_GetExtension(
@@ -455,46 +732,226 @@ CX_API struct cxcore_System_String* cxcore_System_IO_Path_ChangeExtension(
 );
 CX_API struct cxcore_System_String* cxcore_System_IO_Path_GetTempPath();
 CX_API struct cxcore_System_String* cxcore_System_IO_Path_GetTempFileName();
+CX_API void cxcore_System_IO_Stream___constructor(
+    struct cxcore_System_IO_Stream* __this
+);
+CX_API cx_bool cxcore_System_IO_Stream_CanRead___get(
+    struct cxcore_System_IO_Stream* __this
+);
+CX_API cx_bool cxcore_System_IO_Stream_CanWrite___get(
+    struct cxcore_System_IO_Stream* __this
+);
+CX_API cx_bool cxcore_System_IO_Stream_CanSeek___get(
+    struct cxcore_System_IO_Stream* __this
+);
+CX_API cx_long cxcore_System_IO_Stream_Length___get(
+    struct cxcore_System_IO_Stream* __this
+);
+CX_API cx_long cxcore_System_IO_Stream_Position___get(
+    struct cxcore_System_IO_Stream* __this
+);
+CX_API void cxcore_System_IO_Stream_Position___set(
+    struct cxcore_System_IO_Stream* __this,
+    cx_long value
+);
+CX_API void cxcore_System_IO_Stream_Flush(
+    struct cxcore_System_IO_Stream* __this
+);
+CX_API cx_int cxcore_System_IO_Stream_Read(
+    struct cxcore_System_IO_Stream* __this,
+    struct cxcore_System_Collections_Array* buffer,
+    cx_uint offset,
+    cx_uint count
+);
+CX_API void cxcore_System_IO_Stream_Write(
+    struct cxcore_System_IO_Stream* __this,
+    struct cxcore_System_Collections_Array* buffer,
+    cx_uint offset,
+    cx_uint count
+);
+CX_API struct cx_generic_da8dc51a57f40bf840db285419f707191ac7e96fb939fa682bcb39a0a2207651* cxcore_System_IO_Stream_ReadAsync(
+    struct cxcore_System_IO_Stream* __this,
+    struct cxcore_System_Collections_Array* buffer,
+    cx_uint offset,
+    cx_uint count,
+    struct cxcore_System_Threading_Tasks_CancellationToken cancellationToken
+);
+CX_API struct cx_generic_da8dc51a57f40bf840db285419f707191ac7e96fb939fa682bcb39a0a2207651* cxcore_System_IO_Stream_ReadAsync__2(
+    struct cxcore_System_IO_Stream* __this,
+    struct cxcore_System_Collections_Array* buffer,
+    cx_uint offset,
+    cx_uint count
+);
+CX_API struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_IO_Stream_WriteAsync(
+    struct cxcore_System_IO_Stream* __this,
+    struct cxcore_System_Collections_Array* buffer,
+    cx_uint offset,
+    cx_uint count,
+    struct cxcore_System_Threading_Tasks_CancellationToken cancellationToken
+);
+CX_API struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_IO_Stream_WriteAsync__2(
+    struct cxcore_System_IO_Stream* __this,
+    struct cxcore_System_Collections_Array* buffer,
+    cx_uint offset,
+    cx_uint count
+);
+CX_API struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_IO_Stream_CopyToAsync(
+    struct cxcore_System_IO_Stream* __this,
+    struct cxcore_System_IO_Stream* destination
+);
+CX_API struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_IO_Stream_CopyToAsync__2(
+    struct cxcore_System_IO_Stream* __this,
+    struct cxcore_System_IO_Stream* destination,
+    struct cxcore_System_Threading_Tasks_CancellationToken cancellationToken
+);
+CX_API cx_long cxcore_System_IO_Stream_Seek(
+    struct cxcore_System_IO_Stream* __this,
+    cx_long offset,
+    cxcore_System_IO_SeekOrigin origin
+);
+CX_API void cxcore_System_IO_Stream_SetLength(
+    struct cxcore_System_IO_Stream* __this,
+    cx_long value
+);
+CX_API void cxcore_System_IO_Stream_Dispose(
+    struct cxcore_System_IO_Stream* __this
+);
+CX_API void cxcore_System_IO_Stream_ValidateBufferRange(
+    struct cxcore_System_IO_Stream* __this,
+    struct cxcore_System_Collections_Array* buffer,
+    cx_uint offset,
+    cx_uint count
+);
+CX_API cx_int cxcore_System_IO_Stream_ReadByte(
+    struct cxcore_System_IO_Stream* __this
+);
+CX_API void cxcore_System_IO_Stream_ReadExactly(
+    struct cxcore_System_IO_Stream* __this,
+    struct cxcore_System_Collections_Array* buffer,
+    cx_uint offset,
+    cx_uint count
+);
+CX_API void cxcore_System_IO_Stream_WriteByte(
+    struct cxcore_System_IO_Stream* __this,
+    cx_byte value
+);
+CX_API void cxcore_System_IO_Stream_CopyTo(
+    struct cxcore_System_IO_Stream* __this,
+    struct cxcore_System_IO_Stream* destination
+);
+CX_API void cxcore_System_IO_Stream_Close(
+    struct cxcore_System_IO_Stream* __this
+);
+CX_API cx_int cxcore_System_IO_TextReader_Read(
+    struct cxcore_System_IO_TextReader* __this
+);
+CX_API void cxcore_System_IO_TextReader_Dispose(
+    struct cxcore_System_IO_TextReader* __this
+);
+CX_API cx_int cxcore_System_IO_TextReader_Read__2(
+    struct cxcore_System_IO_TextReader* __this,
+    struct cxcore_System_Collections_Array* buffer,
+    cx_uint index,
+    cx_uint count
+);
+CX_API struct cxcore_System_Nullable cxcore_System_IO_TextReader_ReadLine(
+    struct cxcore_System_IO_TextReader* __this
+);
+CX_API struct cxcore_System_String* cxcore_System_IO_TextReader_ReadToEnd(
+    struct cxcore_System_IO_TextReader* __this
+);
+CX_API void cxcore_System_IO_TextReader_Close(
+    struct cxcore_System_IO_TextReader* __this
+);
+CX_API void cxcore_System_IO_TextReader___constructor(
+    struct cxcore_System_IO_TextReader* __this
+);
+CX_API struct cxcore_System_String* cxcore_System_IO_TextWriter_NewLine___const_get(
+    const struct cxcore_System_IO_TextWriter* __this
+);
+CX_API void cxcore_System_IO_TextWriter_NewLine___set(
+    struct cxcore_System_IO_TextWriter* __this,
+    struct cxcore_System_String* value
+);
+CX_API void cxcore_System_IO_TextWriter___constructor(
+    struct cxcore_System_IO_TextWriter* __this
+);
+CX_API void cxcore_System_IO_TextWriter_Write(
+    struct cxcore_System_IO_TextWriter* __this,
+    cx_char value
+);
+CX_API void cxcore_System_IO_TextWriter_Dispose(
+    struct cxcore_System_IO_TextWriter* __this
+);
+CX_API void cxcore_System_IO_TextWriter_Flush(
+    struct cxcore_System_IO_TextWriter* __this
+);
+CX_API void cxcore_System_IO_TextWriter_Write__2(
+    struct cxcore_System_IO_TextWriter* __this,
+    struct cxcore_System_String* value
+);
+CX_API void cxcore_System_IO_TextWriter_Write__3(
+    struct cxcore_System_IO_TextWriter* __this,
+    struct cxcore_System_Collections_Array* buffer,
+    cx_uint index,
+    cx_uint count
+);
+CX_API void cxcore_System_IO_TextWriter_WriteLine(
+    struct cxcore_System_IO_TextWriter* __this
+);
+CX_API void cxcore_System_IO_TextWriter_WriteLine__2(
+    struct cxcore_System_IO_TextWriter* __this,
+    struct cxcore_System_String* value
+);
+CX_API void cxcore_System_IO_TextWriter_WriteLine__3(
+    struct cxcore_System_IO_TextWriter* __this,
+    struct cxcore_System_Collections_Array* buffer,
+    cx_uint index,
+    cx_uint count
+);
+CX_API void cxcore_System_IO_TextWriter_Close(
+    struct cxcore_System_IO_TextWriter* __this
+);
 CX_API void cxcore_System_Threading_Tasks_ReusableValueTaskSource_SetException__2(
     struct cxcore_System_Threading_Tasks_ReusableValueTaskSource* __this,
     cx_uint version,
     struct cxcore_System_Exception* exception
 );
 CX_API void cxcore_System_ArgumentException___constructor(
-    struct cxcore_System_ArgumentException* __this    
+    struct cxcore_System_ArgumentException* __this
 );
 CX_API void cxcore_System_ArgumentException___constructor__4(
     struct cxcore_System_ArgumentException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_String* paramName,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable paramName,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_ArithmeticException___constructor(
-    struct cxcore_System_ArithmeticException* __this    
+    struct cxcore_System_ArithmeticException* __this
 );
 CX_API void cxcore_System_ArithmeticException___constructor__2(
     struct cxcore_System_ArithmeticException* __this,
-    const struct cxcore_System_String* message
+    const struct cxcore_System_Nullable message
 );
 CX_API void cxcore_System_ArithmeticException___constructor__3(
     struct cxcore_System_ArithmeticException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_Collections_KeyNotFoundException___constructor(
-    struct cxcore_System_Collections_KeyNotFoundException* __this    
+    struct cxcore_System_Collections_KeyNotFoundException* __this
 );
 CX_API void cxcore_System_Collections_KeyNotFoundException___constructor__2(
     struct cxcore_System_Collections_KeyNotFoundException* __this,
-    const struct cxcore_System_String* message
+    const struct cxcore_System_Nullable message
 );
 CX_API void cxcore_System_Collections_KeyNotFoundException___constructor__3(
     struct cxcore_System_Collections_KeyNotFoundException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API cx_uint cxcore_System_DependencyInjection_ServiceProviderDisposalException_ErrorCount___const_get(
-    const struct cxcore_System_DependencyInjection_ServiceProviderDisposalException* __this    
+    const struct cxcore_System_DependencyInjection_ServiceProviderDisposalException* __this
 );
 CX_API struct cxcore_System_Exception* cxcore_System_DependencyInjection_ServiceProviderDisposalException_GetError(
     const struct cxcore_System_DependencyInjection_ServiceProviderDisposalException* __this,
@@ -506,25 +963,25 @@ CX_API void cxcore_System_DependencyInjection_ServiceProviderDisposalException__
 );
 CX_API void cxcore_System_DependencyInjection_ServiceResolutionException___constructor(
     struct cxcore_System_DependencyInjection_ServiceResolutionException* __this,
-    const struct cxcore_System_String* message
+    const struct cxcore_System_Nullable message
 );
 CX_API void cxcore_System_FormatException___constructor__3(
     struct cxcore_System_FormatException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_IO_DirectoryInfo___constructor(
     struct cxcore_System_IO_DirectoryInfo* __this,
     struct cxcore_System_String* path
 );
-CX_API struct cxcore_System_IO_DirectoryInfo* cxcore_System_IO_DirectoryInfo_Parent___const_get(
-    const struct cxcore_System_IO_DirectoryInfo* __this    
+CX_API struct cxcore_System_Nullable cxcore_System_IO_DirectoryInfo_Parent___const_get(
+    const struct cxcore_System_IO_DirectoryInfo* __this
 );
 CX_API struct cxcore_System_IO_DirectoryInfo* cxcore_System_IO_DirectoryInfo_Create(
-    struct cxcore_System_IO_DirectoryInfo* __this    
+    struct cxcore_System_IO_DirectoryInfo* __this
 );
 CX_API void cxcore_System_IO_DirectoryInfo_Delete(
-    struct cxcore_System_IO_DirectoryInfo* __this    
+    struct cxcore_System_IO_DirectoryInfo* __this
 );
 CX_API void cxcore_System_IO_DirectoryInfo_Delete__2(
     struct cxcore_System_IO_DirectoryInfo* __this,
@@ -535,7 +992,7 @@ CX_API void cxcore_System_IO_DirectoryInfo_MoveTo(
     struct cxcore_System_String* destination
 );
 CX_API struct cxcore_System_Collections_Array* cxcore_System_IO_DirectoryInfo_GetFiles(
-    struct cxcore_System_IO_DirectoryInfo* __this    
+    struct cxcore_System_IO_DirectoryInfo* __this
 );
 CX_API struct cxcore_System_Collections_Array* cxcore_System_IO_DirectoryInfo_GetFiles__2(
     struct cxcore_System_IO_DirectoryInfo* __this,
@@ -547,7 +1004,7 @@ CX_API struct cxcore_System_Collections_Array* cxcore_System_IO_DirectoryInfo_Ge
     cxcore_System_IO_SearchOption searchOption
 );
 CX_API struct cxcore_System_Collections_Array* cxcore_System_IO_DirectoryInfo_GetDirectories(
-    struct cxcore_System_IO_DirectoryInfo* __this    
+    struct cxcore_System_IO_DirectoryInfo* __this
 );
 CX_API struct cxcore_System_Collections_Array* cxcore_System_IO_DirectoryInfo_GetDirectories__2(
     struct cxcore_System_IO_DirectoryInfo* __this,
@@ -558,8 +1015,20 @@ CX_API struct cxcore_System_Collections_Array* cxcore_System_IO_DirectoryInfo_Ge
     struct cxcore_System_String* searchPattern,
     cxcore_System_IO_SearchOption searchOption
 );
+CX_API struct cxcore_System_Collections_Array* cxcore_System_IO_DirectoryInfo_GetFileSystemEntries(
+    struct cxcore_System_IO_DirectoryInfo* __this
+);
+CX_API struct cxcore_System_Collections_Array* cxcore_System_IO_DirectoryInfo_GetFileSystemEntries__2(
+    struct cxcore_System_IO_DirectoryInfo* __this,
+    struct cxcore_System_String* searchPattern
+);
+CX_API struct cxcore_System_Collections_Array* cxcore_System_IO_DirectoryInfo_GetFileSystemEntries__3(
+    struct cxcore_System_IO_DirectoryInfo* __this,
+    struct cxcore_System_String* searchPattern,
+    cxcore_System_IO_SearchOption searchOption
+);
 CX_API struct cx_iface_ref cxcore_System_IO_DirectoryInfo_EnumerateFiles(
-    struct cxcore_System_IO_DirectoryInfo* __this    
+    struct cxcore_System_IO_DirectoryInfo* __this
 );
 CX_API struct cx_iface_ref cxcore_System_IO_DirectoryInfo_EnumerateFiles__2(
     struct cxcore_System_IO_DirectoryInfo* __this,
@@ -571,7 +1040,7 @@ CX_API struct cx_iface_ref cxcore_System_IO_DirectoryInfo_EnumerateFiles__3(
     cxcore_System_IO_SearchOption searchOption
 );
 CX_API struct cx_iface_ref cxcore_System_IO_DirectoryInfo_EnumerateDirectories(
-    struct cxcore_System_IO_DirectoryInfo* __this    
+    struct cxcore_System_IO_DirectoryInfo* __this
 );
 CX_API struct cx_iface_ref cxcore_System_IO_DirectoryInfo_EnumerateDirectories__2(
     struct cxcore_System_IO_DirectoryInfo* __this,
@@ -582,27 +1051,54 @@ CX_API struct cx_iface_ref cxcore_System_IO_DirectoryInfo_EnumerateDirectories__
     struct cxcore_System_String* searchPattern,
     cxcore_System_IO_SearchOption searchOption
 );
+CX_API struct cx_iface_ref cxcore_System_IO_DirectoryInfo_EnumerateFileSystemEntries(
+    struct cxcore_System_IO_DirectoryInfo* __this
+);
+CX_API struct cx_iface_ref cxcore_System_IO_DirectoryInfo_EnumerateFileSystemEntries__2(
+    struct cxcore_System_IO_DirectoryInfo* __this,
+    struct cxcore_System_String* searchPattern
+);
+CX_API struct cx_iface_ref cxcore_System_IO_DirectoryInfo_EnumerateFileSystemEntries__3(
+    struct cxcore_System_IO_DirectoryInfo* __this,
+    struct cxcore_System_String* searchPattern,
+    cxcore_System_IO_SearchOption searchOption
+);
 CX_API void cxcore_System_IO_FileInfo___constructor(
     struct cxcore_System_IO_FileInfo* __this,
     struct cxcore_System_String* path
 );
 CX_API struct cxcore_System_String* cxcore_System_IO_FileInfo_Extension___const_get(
-    const struct cxcore_System_IO_FileInfo* __this    
+    const struct cxcore_System_IO_FileInfo* __this
 );
-CX_API cx_bool cxcore_System_IO_FileInfo_Exists___const_get(
-    const struct cxcore_System_IO_FileInfo* __this    
+CX_API cx_bool cxcore_System_IO_FileInfo_Exists___get(
+    struct cxcore_System_IO_FileInfo* __this
 );
 CX_API cx_long cxcore_System_IO_FileInfo_Length___get(
-    struct cxcore_System_IO_FileInfo* __this    
+    struct cxcore_System_IO_FileInfo* __this
 );
 CX_API struct cxcore_System_IO_FileStream* cxcore_System_IO_FileInfo_OpenRead(
-    struct cxcore_System_IO_FileInfo* __this    
+    struct cxcore_System_IO_FileInfo* __this
+);
+CX_API struct cxcore_System_IO_FileStream* cxcore_System_IO_FileInfo_Open(
+    struct cxcore_System_IO_FileInfo* __this,
+    cxcore_System_IO_FileMode mode
+);
+CX_API struct cxcore_System_IO_FileStream* cxcore_System_IO_FileInfo_Open__2(
+    struct cxcore_System_IO_FileInfo* __this,
+    cxcore_System_IO_FileMode mode,
+    cxcore_System_IO_FileAccess access
+);
+CX_API struct cxcore_System_IO_FileStream* cxcore_System_IO_FileInfo_Open__3(
+    struct cxcore_System_IO_FileInfo* __this,
+    cxcore_System_IO_FileMode mode,
+    cxcore_System_IO_FileAccess access,
+    cxcore_System_IO_FileShare share
 );
 CX_API struct cxcore_System_IO_FileStream* cxcore_System_IO_FileInfo_OpenWrite(
-    struct cxcore_System_IO_FileInfo* __this    
+    struct cxcore_System_IO_FileInfo* __this
 );
 CX_API struct cxcore_System_IO_FileStream* cxcore_System_IO_FileInfo_Create(
-    struct cxcore_System_IO_FileInfo* __this    
+    struct cxcore_System_IO_FileInfo* __this
 );
 CX_API struct cxcore_System_IO_FileInfo* cxcore_System_IO_FileInfo_CopyTo(
     struct cxcore_System_IO_FileInfo* __this,
@@ -618,7 +1114,7 @@ CX_API void cxcore_System_IO_FileInfo_MoveTo(
     struct cxcore_System_String* destination
 );
 CX_API void cxcore_System_IO_FileInfo_Delete(
-    struct cxcore_System_IO_FileInfo* __this    
+    struct cxcore_System_IO_FileInfo* __this
 );
 CX_API void cxcore_System_IO_FileStream___constructor(
     struct cxcore_System_IO_FileStream* __this,
@@ -634,26 +1130,26 @@ CX_API void cxcore_System_IO_FileStream___constructor__2(
     cxcore_System_IO_FileShare share
 );
 CX_API cx_bool cxcore_System_IO_FileStream_CanRead___get(
-    struct cxcore_System_IO_FileStream* __this    
+    struct cxcore_System_IO_FileStream* __this
 );
 CX_API cx_bool cxcore_System_IO_FileStream_CanWrite___get(
-    struct cxcore_System_IO_FileStream* __this    
+    struct cxcore_System_IO_FileStream* __this
 );
 CX_API cx_bool cxcore_System_IO_FileStream_CanSeek___get(
-    struct cxcore_System_IO_FileStream* __this    
+    struct cxcore_System_IO_FileStream* __this
 );
 CX_API cx_long cxcore_System_IO_FileStream_Length___get(
-    struct cxcore_System_IO_FileStream* __this    
+    struct cxcore_System_IO_FileStream* __this
 );
 CX_API cx_long cxcore_System_IO_FileStream_Position___get(
-    struct cxcore_System_IO_FileStream* __this    
+    struct cxcore_System_IO_FileStream* __this
 );
 CX_API void cxcore_System_IO_FileStream_Position___set(
     struct cxcore_System_IO_FileStream* __this,
-    cx_long value    
+    cx_long value
 );
 CX_API void cxcore_System_IO_FileStream_Flush(
-    struct cxcore_System_IO_FileStream* __this    
+    struct cxcore_System_IO_FileStream* __this
 );
 CX_API cx_int cxcore_System_IO_FileStream_Read(
     struct cxcore_System_IO_FileStream* __this,
@@ -677,334 +1173,524 @@ CX_API void cxcore_System_IO_FileStream_SetLength(
     cx_long value
 );
 CX_API cx_int cxcore_System_IO_FileStream_ReadByte(
-    struct cxcore_System_IO_FileStream* __this    
+    struct cxcore_System_IO_FileStream* __this
 );
 CX_API void cxcore_System_IO_FileStream_WriteByte(
     struct cxcore_System_IO_FileStream* __this,
     cx_byte value
 );
 CX_API void cxcore_System_IO_FileStream_Dispose(
-    struct cxcore_System_IO_FileStream* __this    
+    struct cxcore_System_IO_FileStream* __this
 );
-CX_API struct cxcore_System_String* cxcore_System_IO_IOException_Operation___const_get(
-    const struct cxcore_System_IO_IOException* __this    
+CX_API struct cxcore_System_Nullable cxcore_System_IO_IOException_Operation___const_get(
+    const struct cxcore_System_IO_IOException* __this
 );
-CX_API struct cxcore_System_String* cxcore_System_IO_IOException_Path___const_get(
-    const struct cxcore_System_IO_IOException* __this    
+CX_API struct cxcore_System_Nullable cxcore_System_IO_IOException_Path___const_get(
+    const struct cxcore_System_IO_IOException* __this
 );
-CX_API struct cxcore_System_String* cxcore_System_IO_IOException_NativeErrorDomain___const_get(
-    const struct cxcore_System_IO_IOException* __this    
+CX_API struct cxcore_System_Nullable cxcore_System_IO_IOException_NativeErrorDomain___const_get(
+    const struct cxcore_System_IO_IOException* __this
 );
 CX_API cx_int cxcore_System_IO_IOException_NativeErrorCode___const_get(
-    const struct cxcore_System_IO_IOException* __this    
+    const struct cxcore_System_IO_IOException* __this
 );
 CX_API void cxcore_System_IO_IOException___constructor(
-    struct cxcore_System_IO_IOException* __this    
+    struct cxcore_System_IO_IOException* __this
 );
 CX_API void cxcore_System_IO_IOException___constructor__2(
     struct cxcore_System_IO_IOException* __this,
-    const struct cxcore_System_String* message
+    const struct cxcore_System_Nullable message
 );
 CX_API void cxcore_System_IO_IOException___constructor__3(
     struct cxcore_System_IO_IOException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_IO_IOException___constructor__4(
     struct cxcore_System_IO_IOException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_String* operation,
-    const struct cxcore_System_String* path,
-    const struct cxcore_System_String* nativeErrorDomain,
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable operation,
+    const struct cxcore_System_Nullable path,
+    const struct cxcore_System_Nullable nativeErrorDomain,
     cx_int nativeErrorCode,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_IO_IOException___constructor__5(
     struct cxcore_System_IO_IOException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_String* operation,
-    const struct cxcore_System_String* path,
-    const struct cxcore_System_String* nativeErrorDomain,
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable operation,
+    const struct cxcore_System_Nullable path,
+    const struct cxcore_System_Nullable nativeErrorDomain,
     cx_int nativeErrorCode
 );
 CX_API void cxcore_System_IO_InvalidDataException___constructor(
-    struct cxcore_System_IO_InvalidDataException* __this    
+    struct cxcore_System_IO_InvalidDataException* __this
 );
 CX_API void cxcore_System_IO_InvalidDataException___constructor__2(
     struct cxcore_System_IO_InvalidDataException* __this,
-    const struct cxcore_System_String* message
+    const struct cxcore_System_Nullable message
 );
 CX_API void cxcore_System_IO_InvalidDataException___constructor__3(
     struct cxcore_System_IO_InvalidDataException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
+);
+CX_API void cxcore_System_IO_MemoryStream___constructor(
+    struct cxcore_System_IO_MemoryStream* __this
+);
+CX_API void cxcore_System_IO_MemoryStream___constructor__2(
+    struct cxcore_System_IO_MemoryStream* __this,
+    cx_uint capacity
+);
+CX_API void cxcore_System_IO_MemoryStream___constructor__3(
+    struct cxcore_System_IO_MemoryStream* __this,
+    struct cxcore_System_Collections_Array* buffer
+);
+CX_API cx_bool cxcore_System_IO_MemoryStream_CanRead___get(
+    struct cxcore_System_IO_MemoryStream* __this
+);
+CX_API cx_bool cxcore_System_IO_MemoryStream_CanWrite___get(
+    struct cxcore_System_IO_MemoryStream* __this
+);
+CX_API cx_bool cxcore_System_IO_MemoryStream_CanSeek___get(
+    struct cxcore_System_IO_MemoryStream* __this
+);
+CX_API cx_long cxcore_System_IO_MemoryStream_Length___get(
+    struct cxcore_System_IO_MemoryStream* __this
+);
+CX_API cx_long cxcore_System_IO_MemoryStream_Position___get(
+    struct cxcore_System_IO_MemoryStream* __this
+);
+CX_API void cxcore_System_IO_MemoryStream_Position___set(
+    struct cxcore_System_IO_MemoryStream* __this,
+    cx_long value
+);
+CX_API void cxcore_System_IO_MemoryStream_Flush(
+    struct cxcore_System_IO_MemoryStream* __this
+);
+CX_API cx_int cxcore_System_IO_MemoryStream_Read(
+    struct cxcore_System_IO_MemoryStream* __this,
+    struct cxcore_System_Collections_Array* buffer,
+    cx_uint offset,
+    cx_uint count
+);
+CX_API cx_int cxcore_System_IO_MemoryStream_ReadByte(
+    struct cxcore_System_IO_MemoryStream* __this
+);
+CX_API void cxcore_System_IO_MemoryStream_Write(
+    struct cxcore_System_IO_MemoryStream* __this,
+    struct cxcore_System_Collections_Array* buffer,
+    cx_uint offset,
+    cx_uint count
+);
+CX_API void cxcore_System_IO_MemoryStream_WriteByte(
+    struct cxcore_System_IO_MemoryStream* __this,
+    cx_byte value
+);
+CX_API cx_long cxcore_System_IO_MemoryStream_Seek(
+    struct cxcore_System_IO_MemoryStream* __this,
+    cx_long offset,
+    cxcore_System_IO_SeekOrigin origin
+);
+CX_API void cxcore_System_IO_MemoryStream_SetLength(
+    struct cxcore_System_IO_MemoryStream* __this,
+    cx_long value
+);
+CX_API struct cxcore_System_Collections_Array* cxcore_System_IO_MemoryStream_ToArray(
+    struct cxcore_System_IO_MemoryStream* __this
+);
+CX_API void cxcore_System_IO_MemoryStream_Dispose(
+    struct cxcore_System_IO_MemoryStream* __this
+);
+CX_API void cxcore_System_IO_StreamReader___constructor(
+    struct cxcore_System_IO_StreamReader* __this,
+    struct cxcore_System_IO_Stream* stream
+);
+CX_API void cxcore_System_IO_StreamReader___constructor__2(
+    struct cxcore_System_IO_StreamReader* __this,
+    struct cxcore_System_IO_Stream* stream,
+    cx_bool leaveOpen
+);
+CX_API struct cxcore_System_IO_Stream* cxcore_System_IO_StreamReader_BaseStream___const_get(
+    const struct cxcore_System_IO_StreamReader* __this
+);
+CX_API cx_int cxcore_System_IO_StreamReader_Read(
+    struct cxcore_System_IO_StreamReader* __this
+);
+CX_API void cxcore_System_IO_StreamReader_Dispose(
+    struct cxcore_System_IO_StreamReader* __this
+);
+CX_API void cxcore_System_IO_StreamWriter___constructor(
+    struct cxcore_System_IO_StreamWriter* __this,
+    struct cxcore_System_IO_Stream* stream
+);
+CX_API void cxcore_System_IO_StreamWriter___constructor__2(
+    struct cxcore_System_IO_StreamWriter* __this,
+    struct cxcore_System_IO_Stream* stream,
+    cx_bool leaveOpen
+);
+CX_API struct cxcore_System_IO_Stream* cxcore_System_IO_StreamWriter_BaseStream___const_get(
+    const struct cxcore_System_IO_StreamWriter* __this
+);
+CX_API void cxcore_System_IO_StreamWriter_Write(
+    struct cxcore_System_IO_StreamWriter* __this,
+    cx_char value
+);
+CX_API void cxcore_System_IO_StreamWriter_Flush(
+    struct cxcore_System_IO_StreamWriter* __this
+);
+CX_API void cxcore_System_IO_StreamWriter_Dispose(
+    struct cxcore_System_IO_StreamWriter* __this
+);
+CX_API void cxcore_System_IO_StringReader___constructor(
+    struct cxcore_System_IO_StringReader* __this,
+    struct cxcore_System_String* text
+);
+CX_API cx_int cxcore_System_IO_StringReader_Read(
+    struct cxcore_System_IO_StringReader* __this
+);
+CX_API struct cxcore_System_String* cxcore_System_IO_StringReader_ReadToEnd(
+    struct cxcore_System_IO_StringReader* __this
+);
+CX_API void cxcore_System_IO_StringReader_Dispose(
+    struct cxcore_System_IO_StringReader* __this
+);
+CX_API void cxcore_System_IO_StringWriter___constructor(
+    struct cxcore_System_IO_StringWriter* __this
+);
+CX_API void cxcore_System_IO_StringWriter___constructor__2(
+    struct cxcore_System_IO_StringWriter* __this,
+    cx_uint capacity
+);
+CX_API void cxcore_System_IO_StringWriter_Write(
+    struct cxcore_System_IO_StringWriter* __this,
+    cx_char value
+);
+CX_API void cxcore_System_IO_StringWriter_Write__2(
+    struct cxcore_System_IO_StringWriter* __this,
+    struct cxcore_System_String* value
+);
+CX_API void cxcore_System_IO_StringWriter_Flush(
+    struct cxcore_System_IO_StringWriter* __this
+);
+CX_API struct cxcore_System_String* cxcore_System_IO_StringWriter_ToString(
+    struct cxcore_System_IO_StringWriter* __this
+);
+CX_API void cxcore_System_IO_StringWriter_Dispose(
+    struct cxcore_System_IO_StringWriter* __this
 );
 CX_API void cxcore_System_IndexOutOfRangeException___constructor__2(
     struct cxcore_System_IndexOutOfRangeException* __this,
-    const struct cxcore_System_String* message
+    const struct cxcore_System_Nullable message
 );
 CX_API void cxcore_System_IndexOutOfRangeException___constructor__3(
     struct cxcore_System_IndexOutOfRangeException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_InvalidCastException___constructor__3(
     struct cxcore_System_InvalidCastException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_InvalidOperationException___constructor(
-    struct cxcore_System_InvalidOperationException* __this    
+    struct cxcore_System_InvalidOperationException* __this
 );
 CX_API void cxcore_System_InvalidOperationException___constructor__3(
     struct cxcore_System_InvalidOperationException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_NotImplementedException___constructor(
-    struct cxcore_System_NotImplementedException* __this    
+    struct cxcore_System_NotImplementedException* __this
 );
 CX_API void cxcore_System_NotImplementedException___constructor__2(
     struct cxcore_System_NotImplementedException* __this,
-    const struct cxcore_System_String* message
+    const struct cxcore_System_Nullable message
 );
 CX_API void cxcore_System_NotImplementedException___constructor__3(
     struct cxcore_System_NotImplementedException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_NotSupportedException___constructor(
-    struct cxcore_System_NotSupportedException* __this    
+    struct cxcore_System_NotSupportedException* __this
 );
 CX_API void cxcore_System_NotSupportedException___constructor__2(
     struct cxcore_System_NotSupportedException* __this,
-    const struct cxcore_System_String* message
+    const struct cxcore_System_Nullable message
 );
 CX_API void cxcore_System_NotSupportedException___constructor__3(
     struct cxcore_System_NotSupportedException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_NullReferenceException___constructor__3(
     struct cxcore_System_NullReferenceException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_Threading_Tasks_OperationCanceledException___constructor__3(
     struct cxcore_System_Threading_Tasks_OperationCanceledException* __this,
-    const struct cxcore_System_String* message
+    const struct cxcore_System_Nullable message
 );
 CX_API void cxcore_System_Threading_Tasks_OperationCanceledException___constructor__4(
     struct cxcore_System_Threading_Tasks_OperationCanceledException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_Threading_Tasks_OperationCanceledException___constructor__5(
     struct cxcore_System_Threading_Tasks_OperationCanceledException* __this,
-    const struct cxcore_System_String* message,
+    const struct cxcore_System_Nullable message,
     struct cxcore_System_Threading_Tasks_CancellationToken cancellationToken
 );
 CX_API void cxcore_System_Threading_Tasks_OperationCanceledException___constructor__6(
     struct cxcore_System_Threading_Tasks_OperationCanceledException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException,
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException,
     struct cxcore_System_Threading_Tasks_CancellationToken cancellationToken
 );
 CX_API void cxcore_System_TimeoutException___constructor(
-    struct cxcore_System_TimeoutException* __this    
+    struct cxcore_System_TimeoutException* __this
 );
 CX_API void cxcore_System_TimeoutException___constructor__2(
     struct cxcore_System_TimeoutException* __this,
-    const struct cxcore_System_String* message
+    const struct cxcore_System_Nullable message
 );
 CX_API void cxcore_System_TimeoutException___constructor__3(
     struct cxcore_System_TimeoutException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_UnauthorizedAccessException___constructor(
-    struct cxcore_System_UnauthorizedAccessException* __this    
+    struct cxcore_System_UnauthorizedAccessException* __this
 );
 CX_API void cxcore_System_UnauthorizedAccessException___constructor__2(
     struct cxcore_System_UnauthorizedAccessException* __this,
-    const struct cxcore_System_String* message
+    const struct cxcore_System_Nullable message
 );
 CX_API void cxcore_System_UnauthorizedAccessException___constructor__3(
     struct cxcore_System_UnauthorizedAccessException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_ArgumentNullException___constructor(
-    struct cxcore_System_ArgumentNullException* __this    
+    struct cxcore_System_ArgumentNullException* __this
 );
 CX_API void cxcore_System_ArgumentNullException___constructor__2(
     struct cxcore_System_ArgumentNullException* __this,
-    const struct cxcore_System_String* paramName
+    const struct cxcore_System_Nullable paramName
 );
 CX_API void cxcore_System_ArgumentNullException___constructor__4(
     struct cxcore_System_ArgumentNullException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_String* paramName,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable paramName,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API struct cxcore_System_Nullable cxcore_System_ArgumentOutOfRangeException_ActualValue___const_get(
-    const struct cxcore_System_ArgumentOutOfRangeException* __this    
+    const struct cxcore_System_ArgumentOutOfRangeException* __this
 );
 CX_API void cxcore_System_ArgumentOutOfRangeException___constructor(
-    struct cxcore_System_ArgumentOutOfRangeException* __this    
+    struct cxcore_System_ArgumentOutOfRangeException* __this
 );
 CX_API void cxcore_System_ArgumentOutOfRangeException___constructor__2(
     struct cxcore_System_ArgumentOutOfRangeException* __this,
-    const struct cxcore_System_String* paramName
+    const struct cxcore_System_Nullable paramName
 );
 CX_API void cxcore_System_ArgumentOutOfRangeException___constructor__4(
     struct cxcore_System_ArgumentOutOfRangeException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_String* paramName,
-    const struct cxcore_System_Object* actualValue
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable paramName,
+    const struct cxcore_System_Nullable actualValue
 );
 CX_API void cxcore_System_ArgumentOutOfRangeException___constructor__5(
     struct cxcore_System_ArgumentOutOfRangeException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_String* paramName,
-    const struct cxcore_System_Object* actualValue,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable paramName,
+    const struct cxcore_System_Nullable actualValue,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_DivideByZeroException___constructor__3(
     struct cxcore_System_DivideByZeroException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_IO_DirectoryNotFoundException___constructor(
-    struct cxcore_System_IO_DirectoryNotFoundException* __this    
+    struct cxcore_System_IO_DirectoryNotFoundException* __this
 );
 CX_API void cxcore_System_IO_DirectoryNotFoundException___constructor__2(
     struct cxcore_System_IO_DirectoryNotFoundException* __this,
-    const struct cxcore_System_String* message
+    const struct cxcore_System_Nullable message
 );
 CX_API void cxcore_System_IO_DirectoryNotFoundException___constructor__3(
     struct cxcore_System_IO_DirectoryNotFoundException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_IO_DirectoryNotFoundException___constructor__4(
     struct cxcore_System_IO_DirectoryNotFoundException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_String* path
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable path
 );
 CX_API void cxcore_System_IO_DirectoryNotFoundException___constructor__5(
     struct cxcore_System_IO_DirectoryNotFoundException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_String* path,
-    const struct cxcore_System_String* operation,
-    const struct cxcore_System_String* nativeErrorDomain,
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable path,
+    const struct cxcore_System_Nullable operation,
+    const struct cxcore_System_Nullable nativeErrorDomain,
     cx_int nativeErrorCode
 );
 CX_API void cxcore_System_IO_DriveNotFoundException___constructor(
-    struct cxcore_System_IO_DriveNotFoundException* __this    
+    struct cxcore_System_IO_DriveNotFoundException* __this
 );
 CX_API void cxcore_System_IO_DriveNotFoundException___constructor__2(
     struct cxcore_System_IO_DriveNotFoundException* __this,
-    const struct cxcore_System_String* message
+    const struct cxcore_System_Nullable message
 );
 CX_API void cxcore_System_IO_DriveNotFoundException___constructor__3(
     struct cxcore_System_IO_DriveNotFoundException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_IO_DriveNotFoundException___constructor__4(
     struct cxcore_System_IO_DriveNotFoundException* __this,
-    const struct cxcore_System_String* message,
+    const struct cxcore_System_Nullable message,
     const struct cxcore_System_String* path
 );
 CX_API void cxcore_System_IO_EndOfStreamException___constructor(
-    struct cxcore_System_IO_EndOfStreamException* __this    
+    struct cxcore_System_IO_EndOfStreamException* __this
 );
 CX_API void cxcore_System_IO_EndOfStreamException___constructor__2(
     struct cxcore_System_IO_EndOfStreamException* __this,
-    const struct cxcore_System_String* message
+    const struct cxcore_System_Nullable message
 );
 CX_API void cxcore_System_IO_EndOfStreamException___constructor__3(
     struct cxcore_System_IO_EndOfStreamException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
-CX_API struct cxcore_System_String* cxcore_System_IO_FileNotFoundException_FileName___const_get(
-    const struct cxcore_System_IO_FileNotFoundException* __this    
+CX_API struct cxcore_System_Nullable cxcore_System_IO_FileNotFoundException_FileName___const_get(
+    const struct cxcore_System_IO_FileNotFoundException* __this
 );
 CX_API void cxcore_System_IO_FileNotFoundException___constructor(
-    struct cxcore_System_IO_FileNotFoundException* __this    
+    struct cxcore_System_IO_FileNotFoundException* __this
 );
 CX_API void cxcore_System_IO_FileNotFoundException___constructor__2(
     struct cxcore_System_IO_FileNotFoundException* __this,
-    const struct cxcore_System_String* message
+    const struct cxcore_System_Nullable message
 );
 CX_API void cxcore_System_IO_FileNotFoundException___constructor__3(
     struct cxcore_System_IO_FileNotFoundException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_IO_FileNotFoundException___constructor__4(
     struct cxcore_System_IO_FileNotFoundException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_String* fileName
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable fileName
 );
 CX_API void cxcore_System_IO_FileNotFoundException___constructor__5(
     struct cxcore_System_IO_FileNotFoundException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_String* fileName,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable fileName,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_IO_FileNotFoundException___constructor__6(
     struct cxcore_System_IO_FileNotFoundException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_String* fileName,
-    const struct cxcore_System_String* operation,
-    const struct cxcore_System_String* nativeErrorDomain,
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable fileName,
+    const struct cxcore_System_Nullable operation,
+    const struct cxcore_System_Nullable nativeErrorDomain,
     cx_int nativeErrorCode
 );
 CX_API void cxcore_System_IO_PathTooLongException___constructor(
-    struct cxcore_System_IO_PathTooLongException* __this    
+    struct cxcore_System_IO_PathTooLongException* __this
 );
 CX_API void cxcore_System_IO_PathTooLongException___constructor__2(
     struct cxcore_System_IO_PathTooLongException* __this,
-    const struct cxcore_System_String* message
+    const struct cxcore_System_Nullable message
 );
 CX_API void cxcore_System_IO_PathTooLongException___constructor__3(
     struct cxcore_System_IO_PathTooLongException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_IO_PathTooLongException___constructor__4(
     struct cxcore_System_IO_PathTooLongException* __this,
-    const struct cxcore_System_String* message,
+    const struct cxcore_System_Nullable message,
     const struct cxcore_System_String* path
 );
 CX_API void cxcore_System_IO_PathTooLongException___constructor__5(
     struct cxcore_System_IO_PathTooLongException* __this,
-    const struct cxcore_System_String* message,
+    const struct cxcore_System_Nullable message,
     const struct cxcore_System_String* path,
     const struct cxcore_System_String* operation,
     const struct cxcore_System_String* nativeErrorDomain,
     cx_int nativeErrorCode
 );
 CX_API void cxcore_System_ObjectDisposedException___constructor(
-    struct cxcore_System_ObjectDisposedException* __this    
+    struct cxcore_System_ObjectDisposedException* __this
 );
 CX_API void cxcore_System_ObjectDisposedException___constructor__2(
     struct cxcore_System_ObjectDisposedException* __this,
-    const struct cxcore_System_String* objectName
+    const struct cxcore_System_Nullable objectName
 );
 CX_API void cxcore_System_ObjectDisposedException___constructor__4(
     struct cxcore_System_ObjectDisposedException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_String* objectName,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable objectName,
+    const struct cxcore_System_Nullable innerException
 );
 CX_API void cxcore_System_OverflowException___constructor__3(
     struct cxcore_System_OverflowException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
+);
+extern void cxcore_System_IO_FileSystemInfo_RefreshNative(
+    struct cxcore_System_String* path,
+    struct cxcore_System_IO_FileSystemInfo* owner
+);
+extern void cxcore_System_IO_FileSystemInfo_SetTimestampNative(
+    struct cxcore_System_String* path,
+    cx_bool directoryKind,
+    cx_int timeKind,
+    cx_long milliseconds
+);
+extern void cxcore_System_IO_FileSystemInfo_SetReadOnlyNative(
+    struct cxcore_System_String* path,
+    cx_bool directoryKind,
+    cx_bool readOnly
+);
+extern void cxcore_System_IO_FileSystemInfo_EnsureExists(
+    struct cxcore_System_IO_FileSystemInfo* __this
+);
+extern void cxcore_System_IO_StreamReader_EnsureOpen(
+    struct cxcore_System_IO_StreamReader* __this
+);
+extern cx_int cxcore_System_IO_StreamReader_ReadByteCore(
+    struct cxcore_System_IO_StreamReader* __this
+);
+extern cx_int cxcore_System_IO_StreamReader_DecodeScalar(
+    struct cxcore_System_IO_StreamReader* __this
+);
+extern void cxcore_System_IO_StreamReader_InitializeDecoder(
+    struct cxcore_System_IO_StreamReader* __this
+);
+extern void cxcore_System_IO_StreamWriter_EnsureOpen(
+    struct cxcore_System_IO_StreamWriter* __this
+);
+extern void cxcore_System_IO_StreamWriter_FlushBuffer(
+    struct cxcore_System_IO_StreamWriter* __this
+);
+extern void cxcore_System_IO_StreamWriter_WriteByteCore(
+    struct cxcore_System_IO_StreamWriter* __this,
+    cx_byte value
+);
+extern void cxcore_System_IO_StringReader_EnsureOpen(
+    struct cxcore_System_IO_StringReader* __this
+);
+extern void cxcore_System_IO_StringWriter_EnsureOpen(
+    struct cxcore_System_IO_StringWriter* __this
 );
 extern cx_ptr cxcore_System_IO_DirectoryEnumerator_OpenNative(
     struct cxcore_System_String* path
@@ -1033,11 +1719,8 @@ extern void cxcore_System_IO_FileSystemInfo_SetReadOnlyNative(
     cx_bool directoryKind,
     cx_bool readOnly
 );
-extern cx_bool cxcore_System_IO_DirectoryEntriesEnumerator_IsCaseSensitiveNative();
-extern void cxcore_System_IO_DirectoryEntriesEnumerator___constructor(
-    struct cxcore_System_IO_DirectoryEntriesEnumerator* __this,
-    struct cxcore_System_String* path,
-    struct cxcore_System_String* pattern,
-    cx_int kind,
-    cx_bool recursive
-);
+CX_API struct cxcore_System_Collections_Array* cxcore_System_IO_Directory_GetEntriesNative(struct cxcore_System_String* path, struct cxcore_System_String* pattern, cx_int kind, cxcore_System_IO_SearchOption option);
+extern cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator_OpenNative(struct cxcore_System_String* path, struct cxcore_System_String* pattern, cx_int kind, cx_bool recursive);
+extern cx_bool cxcore_System_IO_DirectoryEntriesEnumerator_MoveNextNative(cx_ptr handle, struct cxcore_System_String* rootPath, struct cxcore_System_String* pattern, cx_int kind, cx_bool recursive, struct cxcore_System_IO_DirectoryEntriesEnumerator* owner);
+extern void cxcore_System_IO_DirectoryEntriesEnumerator_CloseNative(cx_ptr handle);
+extern cx_bool cxcore_System_IO_DirectoryEntriesEnumerator_IsCaseSensitiveNative(void);

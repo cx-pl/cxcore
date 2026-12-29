@@ -1,8 +1,16 @@
 namespace System;
+/** summary: Reports that an arithmetic operation exceeded its representable range. */
 public class OverflowException : ArithmeticException {
+    /// summary: Creates an overflow exception with the default message.
     public constructor() : this(null) { }
-    public constructor(const string message)
-        : base(message ?? "The arithmetic operation overflowed.") { }
-    public constructor(const string message, const Exception innerException)
-        : base(message ?? "The arithmetic operation overflowed.", innerException) { }
+    /// summary: Creates an overflow exception with a message.
+    /// params: { message: Description of the overflow; null selects the default message. }
+    public constructor(const string? message)
+        : base(System.Exception.NormalizeMessage(message, "The arithmetic operation overflowed.")) { }
+    /// summary: Creates an overflow exception with an inner cause.
+    /// params:
+    ///   message: Description of the overflow; null selects the default message.
+    ///   innerException: Exception that caused this error, when available.
+    public constructor(const string? message, const Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "The arithmetic operation overflowed."), innerException) { }
 }

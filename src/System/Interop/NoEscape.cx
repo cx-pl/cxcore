@@ -2,7 +2,9 @@ import System;
 
 namespace System.Interop;
 
+/// summary: "Marks a native function whose pointer arguments do not escape the call."
 @AnnotationUsage(targets = "function")
 public final class NoEscape : System.Annotation {
+    /// summary: "Creates the no-escape function annotation."
     public constructor() {}
 }

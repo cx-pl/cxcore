@@ -1,8 +1,26 @@
 namespace System;
 
+/**
+ * summary: Reads standard input and writes UTF-8 text to standard output.
+ * remarks: Read and ReadLine use nullable strings to distinguish EOF from a valid empty input.
+ */
 public static class Console {
-    public extern static string Read(uint length);
-    public extern static string ReadLine();
+    /// summary: Reads up to a requested number of bytes from standard input.
+    /// params: { length: Maximum number of bytes to read. }
+    /// returns: A present string when at least one byte was read or when length is zero, otherwise null at EOF.
+    public extern static string? Read(uint length);
+
+    /// summary: Reads one line from standard input.
+    /// returns: A present string for a newline-terminated line or final partial line, including an empty line; null when EOF occurs before any line characters.
+    public extern static string? ReadLine();
+
+    /// summary: Writes a string's UTF-8 bytes to standard output.
+    /// params: { str: String whose stored bytes will be written. }
+    /// returns: Number of bytes written.
     public extern static uint Write(const string str);
+
+    /// summary: Writes a string followed by the platform newline to standard output.
+    /// params: { str: String whose stored bytes will be written before the newline. }
+    /// returns: Number of string and newline bytes written.
     public extern static uint WriteLine(const string str);
 }

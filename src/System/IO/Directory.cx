@@ -2,13 +2,35 @@ import System.Collections;
 
 namespace System.IO;
 
+/// summary: Static operations for inspecting and changing directories and their entries.
 public static class Directory {
+    /// summary: Reports whether a directory exists at the specified path.
+    /// params:
+    ///   path: The path to check.
     public static extern bool Exists(string path);
+    /// summary: Creates the directory and any missing parent directories.
+    /// params:
+    ///   path: The directory path to create.
     public static extern DirectoryInfo CreateDirectory(string path);
+    /// summary: Deletes an empty directory at the specified path.
+    /// params:
+    ///   path: The directory path to delete.
     public static extern void Delete(string path);
+    /// summary: Deletes a directory, optionally including its contents and descendants.
+    /// params:
+    ///   path: The directory path to delete.
+    ///   recursive: True to delete contained entries and child directories; otherwise, delete only an empty directory.
     public static extern void Delete(string path, bool recursive);
+    /// summary: Moves a directory and its contents to a new path.
+    /// params:
+    ///   source: The existing directory path.
+    ///   destination: The new directory path.
     public static extern void Move(string source, string destination);
+    /// summary: Returns the process's current working directory.
     public static extern string GetCurrentDirectory();
+    /// summary: Changes the process's current working directory.
+    /// params:
+    ///   path: The directory to make current.
     public static extern void SetCurrentDirectory(string path);
 
     private static bool IsRecursive(SearchOption option) {
@@ -44,93 +66,168 @@ public static class Directory {
         return result.ToArray();
     }
 
+    /// summary: Lazily enumerates files directly inside a directory.
+    /// params:
+    ///   path: The directory to search.
     public static IEnumerable<string> EnumerateFiles(string path) {
         return Enumerate(path, "*", 1, SearchOption.TopDirectoryOnly);
     }
 
+    /// summary: Lazily enumerates files directly inside a directory that match a pattern.
+    /// params:
+    ///   path: The directory to search.
+    ///   searchPattern: The filename pattern to match.
     public static IEnumerable<string> EnumerateFiles(
         string path, string searchPattern) {
         return Enumerate(path, searchPattern, 1, SearchOption.TopDirectoryOnly);
     }
 
+    /// summary: Lazily enumerates matching files using the requested directory depth.
+    /// params:
+    ///   path: The directory to search.
+    ///   searchPattern: The filename pattern to match.
+    ///   searchOption: Whether to search only this directory or include descendants.
     public static IEnumerable<string> EnumerateFiles(
         string path, string searchPattern, SearchOption searchOption) {
         return Enumerate(path, searchPattern, 1, searchOption);
     }
 
+    /// summary: Lazily enumerates directories directly inside a directory.
+    /// params:
+    ///   path: The directory to search.
     public static IEnumerable<string> EnumerateDirectories(string path) {
         return Enumerate(path, "*", 2, SearchOption.TopDirectoryOnly);
     }
 
+    /// summary: Lazily enumerates directories directly inside a directory that match a pattern.
+    /// params:
+    ///   path: The directory to search.
+    ///   searchPattern: The directory-name pattern to match.
     public static IEnumerable<string> EnumerateDirectories(
         string path, string searchPattern) {
         return Enumerate(path, searchPattern, 2, SearchOption.TopDirectoryOnly);
     }
 
+    /// summary: Lazily enumerates matching directories using the requested directory depth.
+    /// params:
+    ///   path: The directory to search.
+    ///   searchPattern: The directory-name pattern to match.
+    ///   searchOption: Whether to search only this directory or include descendants.
     public static IEnumerable<string> EnumerateDirectories(
         string path, string searchPattern, SearchOption searchOption) {
         return Enumerate(path, searchPattern, 2, searchOption);
     }
 
+    /// summary: Lazily enumerates files and directories directly inside a directory.
+    /// params:
+    ///   path: The directory to search.
     public static IEnumerable<string> EnumerateFileSystemEntries(string path) {
         return Enumerate(path, "*", 0, SearchOption.TopDirectoryOnly);
     }
 
+    /// summary: Lazily enumerates matching files and directories directly inside a directory.
+    /// params:
+    ///   path: The directory to search.
+    ///   searchPattern: The entry-name pattern to match.
     public static IEnumerable<string> EnumerateFileSystemEntries(
         string path, string searchPattern) {
         return Enumerate(path, searchPattern, 0, SearchOption.TopDirectoryOnly);
     }
 
+    /// summary: Lazily enumerates matching entries using the requested directory depth.
+    /// params:
+    ///   path: The directory to search.
+    ///   searchPattern: The entry-name pattern to match.
+    ///   searchOption: Whether to search only this directory or include descendants.
     public static IEnumerable<string> EnumerateFileSystemEntries(
         string path, string searchPattern, SearchOption searchOption) {
         return Enumerate(path, searchPattern, 0, searchOption);
     }
 
+    /// summary: Returns file paths directly inside a directory.
+    /// params:
+    ///   path: The directory to search.
     public static string[] GetFiles(string path) {
         return GetEntries(path, "*", 1, SearchOption.TopDirectoryOnly);
     }
 
+    /// summary: Returns file paths directly inside a directory that match a pattern.
+    /// params:
+    ///   path: The directory to search.
+    ///   searchPattern: The filename pattern to match.
     public static string[] GetFiles(string path, string searchPattern) {
         return GetEntries(path, searchPattern, 1, SearchOption.TopDirectoryOnly);
     }
 
+    /// summary: Returns matching file paths using the requested directory depth.
+    /// params:
+    ///   path: The directory to search.
+    ///   searchPattern: The filename pattern to match.
+    ///   searchOption: Whether to search only this directory or include descendants.
     public static string[] GetFiles(
         string path, string searchPattern, SearchOption searchOption) {
         return GetEntries(path, searchPattern, 1, searchOption);
     }
 
+    /// summary: Returns directory paths directly inside a directory.
+    /// params:
+    ///   path: The directory to search.
     public static string[] GetDirectories(string path) {
         return GetEntries(path, "*", 2, SearchOption.TopDirectoryOnly);
     }
 
+    /// summary: Returns directory paths directly inside a directory that match a pattern.
+    /// params:
+    ///   path: The directory to search.
+    ///   searchPattern: The directory-name pattern to match.
     public static string[] GetDirectories(string path, string searchPattern) {
         return GetEntries(path, searchPattern, 2, SearchOption.TopDirectoryOnly);
     }
 
+    /// summary: Returns matching directory paths using the requested directory depth.
+    /// params:
+    ///   path: The directory to search.
+    ///   searchPattern: The directory-name pattern to match.
+    ///   searchOption: Whether to search only this directory or include descendants.
     public static string[] GetDirectories(
         string path, string searchPattern, SearchOption searchOption) {
         return GetEntries(path, searchPattern, 2, searchOption);
     }
 
+    /// summary: Returns file and directory paths directly inside a directory.
+    /// params:
+    ///   path: The directory to search.
     public static string[] GetFileSystemEntries(string path) {
         return GetEntries(path, "*", 0, SearchOption.TopDirectoryOnly);
     }
 
+    /// summary: Returns matching file and directory paths directly inside a directory.
+    /// params:
+    ///   path: The directory to search.
+    ///   searchPattern: The entry-name pattern to match.
     public static string[] GetFileSystemEntries(string path, string searchPattern) {
         return GetEntries(path, searchPattern, 0, SearchOption.TopDirectoryOnly);
     }
 
+    /// summary: Returns matching entry paths using the requested directory depth.
+    /// params:
+    ///   path: The directory to search.
+    ///   searchPattern: The entry-name pattern to match.
+    ///   searchOption: Whether to search only this directory or include descendants.
     public static string[] GetFileSystemEntries(
         string path, string searchPattern, SearchOption searchOption) {
         return GetEntries(path, searchPattern, 0, searchOption);
     }
 
-    public static DirectoryInfo GetParent(string path) {
+    /// summary: Returns the parent directory of a path, or null when it has no parent.
+    /// params:
+    ///   path: The directory path whose parent is requested.
+    public static DirectoryInfo? GetParent(string path) {
         string fullPath = Path.GetFullPath(path);
-        string parent = Path.GetDirectoryName(fullPath);
-        if (parent == null) {
+        string? parent = Path.GetDirectoryName(fullPath);
+        if (!parent.HasValue) {
             return null;
         }
-        return new DirectoryInfo(parent);
+        return new DirectoryInfo(parent.Value);
     }
 }

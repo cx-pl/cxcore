@@ -2,18 +2,21 @@ import System.Collections;
 import System.Threading.Tasks;
 
 namespace System.Collections.Query;
-/// <summary>
-/// Nonblocking provider execution. Providers may be supplied by external
-/// libraries. ExecuteAsync observes cancellation through completion and settles
-/// its task only after releasing resources. Stream defers opening work until the
-/// consumer advances its async enumerator; providers observe the token passed to
-/// GetAsyncEnumerator and release resources on completion, faults, cancellation,
-/// and partial-consumer disposal. Implementations must not block on async work.
-/// </summary>
+/// summary: "Nonblocking provider execution. Providers may be supplied by external libraries. ExecuteAsync observes cancellation through completion and settles its task only after releasing resources. Stream defers opening work until the consumer advances its async enumerator; providers observe the token passed to GetAsyncEnumerator and release resources on completion, faults, cancellation, and partial-consumer disposal. Implementations must not block on async work."
 public interface IAsyncQueryProvider {
+    /// summary: "Executes a query plan asynchronously and returns all results."
+    /// typeparams: { T: "The result element type." }
+    /// params:
+    ///   plan: "The query plan to execute."
+    ///   cancellationToken: "A token that requests cancellation during execution."
+    /// returns: "A task that produces the query results after provider resources are released."
     public Task<List<T>> ExecuteAsync<T>(
         QueryPlan<T> plan,
         CancellationToken cancellationToken);
 
+    /// summary: "Creates a deferred asynchronous stream for a query plan."
+    /// typeparams: { T: "The result element type." }
+    /// params: { plan: "The query plan to stream." }
+    /// returns: "An asynchronous sequence that opens provider work when enumeration begins."
     public IAsyncEnumerable<T> Stream<T>(QueryPlan<T> plan);
 }

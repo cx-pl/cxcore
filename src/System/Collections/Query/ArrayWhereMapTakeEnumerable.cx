@@ -1,6 +1,10 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "A deferred array query that filters, maps, and limits its output."
+/// typeparams:
+///   T: The array element type.
+///   TResult: The projected result type.
 public final class ArrayWhereMapTakeEnumerable<T, TResult> : IEnumerable<TResult> {
     private ArrayWhereMapEnumerable<T, TResult> _source;
     private uint _count;
@@ -12,10 +16,10 @@ public final class ArrayWhereMapTakeEnumerable<T, TResult> : IEnumerable<TResult
         _count = count;
     }
 
+    /// summary: "Creates an enumerator over projected values accepted within the limit."
     public IEnumerator<TResult> GetEnumerator() const {
         return new ArrayWhereMapEnumerator<T, TResult>(
             _source._source._source, _source._source._predicate,
-            _source._selector, _source._source._source.Length,
-            _count);
+            _source._selector, _count);
     }
 }

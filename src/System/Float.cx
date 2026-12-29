@@ -1,11 +1,18 @@
 namespace System;
 
+/** summary: Represents a 32-bit floating-point number. */
 public struct Float {
+    /// summary: Parses a floating-point value from decimal text.
+    /// params: { text: Text containing the floating-point value to parse. }
+    /// returns: The parsed value, or null when the text is invalid or outside the supported range.
     public static extern float? TryParse(string text);
 
     private float _value;
 
+    /// summary: Gets the smallest finite value of the floating-point type.
     public static extern const float MinValue;
+    /// summary: Gets the largest finite value of the floating-point type.
     public static extern const float MaxValue;
+    /// summary: Gets the sign classification of the stored value.
     public int Sign { extern const get; }
 }

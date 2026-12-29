@@ -4,37 +4,40 @@ import System.Threading.Tasks;
 namespace System.Collections.Query;
 // The value-type layout marker keeps per-T fields concrete when T is a class.
 internal final class AsyncArrayMaterializer<T, TLayout> {
-    private Task<List<T>> _listTask;
+    private Task<List<T>>? _listTask;
+    private bool _hasListTask;
     private Task<T[]> _completion;
-
-    internal constructor() {
-    }
 
     internal constructor(
         Task<List<T>> listTask,
         Task<T[]> completion) {
         _listTask = listTask;
+        _hasListTask = true;
         _completion = completion;
     }
 
     internal Task<T[]> Start() {
-        if (_listTask.IsCompleted) {
+        if (!_hasListTask) {
+            _completion.SetFault(new System.InvalidOperationException(
+                "The async list materializer has no active source task."));
+        } else if (_listTask.Value.IsCompleted) {
             Complete();
         } else {
             AsyncArrayMaterializer<T, TLayout> state = this;
-            _listTask.OnCompleted(() => state.Complete());
+            _listTask.Value.OnCompleted(() => state.Complete());
         }
         return _completion;
     }
 
     private void Complete() {
         try {
-            _completion.SetResult(_listTask.GetResult().ToArray());
+            _completion.SetResult(_listTask.Value.GetResult().ToArray());
         } catch (OperationCanceledException) {
             _completion.SetCanceled();
         } catch (System.Exception exception) {
             _completion.SetFault(exception);
         }
-        _listTask = default;
+        _hasListTask = false;
+        _listTask = null;
     }
 }

@@ -89,6 +89,11 @@ static cx_bool cx_module_descriptor_supported(const struct cx_module_info *descr
     return descriptor != CX_NULL && descriptor->formatVersion == CX_MODULE_METADATA_FORMAT_VERSION;
 }
 
+CX_STRING_DEF(cx_module_invalid_type_metadata,
+    "The module type metadata is invalid.");
+static CX_NORETURN void cx_module_throw_invalid_operation(
+    const struct cxcore_System_String *message);
+
 struct cxcore_System_Reflection_ModuleInfo cx_module_info_wrap(const struct cx_module_info *descriptor) {
     struct cxcore_System_Reflection_ModuleInfo result = {
         .Version = cx_module_version(cx_module_descriptor_supported(descriptor)
@@ -97,6 +102,8 @@ struct cxcore_System_Reflection_ModuleInfo cx_module_info_wrap(const struct cx_m
     struct cxcore_System_Collections_Array *types;
     cx_uint index;
     if (!cx_module_descriptor_supported(descriptor)) return result;
+    if (descriptor->typeCount != 0u && descriptor->types == CX_NULL)
+        cx_module_throw_invalid_operation(&cx_module_invalid_type_metadata);
     cx_gc_store_native_pointer((cx_ptr *)&result._descriptor,
                                (cx_ptr)descriptor);
     cx_gc_store_reference((cx_ptr *)&result.Name,
@@ -109,6 +116,8 @@ struct cxcore_System_Reflection_ModuleInfo cx_module_info_wrap(const struct cx_m
         (cx_uint)sizeof(struct cxcore_System_Reflection_TypeInfo));
     cx_gc_store_reference((cx_ptr *)&result.Types, (cx_ptr)types);
     for (index = 0; index < descriptor->typeCount; ++index) {
+        if (descriptor->types[index] == CX_NULL)
+            cx_module_throw_invalid_operation(&cx_module_invalid_type_metadata);
         cx_reflection_copy_type_info(
             (struct cxcore_System_Reflection_TypeInfo *)cx_array_at(
                 types, index, (cx_uint)sizeof(struct cxcore_System_Reflection_TypeInfo)),
@@ -123,7 +132,8 @@ static CX_NORETURN void cx_module_throw_invalid_operation(
     struct cxcore_System_InvalidOperationException *error =
         cx_exception_allocate_durable(
             cxcore_System_InvalidOperationException___typeinfo.Size);
-    cxcore_System_InvalidOperationException___constructor__2(error, message);
+    cxcore_System_InvalidOperationException___constructor__2(
+        error, cx_nullable_wrap_payload((cx_ptr)message));
     cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
 }
 
@@ -133,7 +143,8 @@ struct cxcore_System_Reflection_ModuleInfo cxcore_System_Reflection_TypeInfo_Get
         struct cxcore_System_NullReferenceException *error =
             cx_exception_allocate_durable(
                 cxcore_System_NullReferenceException___typeinfo.Size);
-        cxcore_System_NullReferenceException___constructor__2(error, CX_NULL);
+        cxcore_System_NullReferenceException___constructor__2(
+            error, cx_nullable_wrap_payload(CX_NULL));
         cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
     }
     if (self->_module == CX_NULL)
@@ -146,33 +157,98 @@ static const struct cx_reflection_array_entry *cx_module_array_reader(
     struct cxcore_System_Reflection_TypeInfo owner, cx_uint functionIndex) {
     const struct cx_module_info *descriptor = self == CX_NULL ? CX_NULL : self->_descriptor;
     cx_uint index;
-    if (!cx_module_descriptor_supported(descriptor)) return CX_NULL;
+    if (!cx_module_descriptor_supported(descriptor) ||
+        (descriptor->arrayReaderCount != 0u && descriptor->arrayReaders == CX_NULL))
+        return CX_NULL;
     for (index = 0u; index < descriptor->arrayReaderCount; ++index) {
         const struct cx_reflection_array_entry *entry = &descriptor->arrayReaders[index];
-        if (entry->declaringType->Hash == owner.Hash && entry->functionIndex == functionIndex) return entry;
+        if (entry->declaringType != CX_NULL && entry->read != CX_NULL &&
+            entry->elementType != CX_NULL &&
+            entry->declaringType->Hash == owner.Hash &&
+            entry->functionIndex == functionIndex) return entry;
     }
     return CX_NULL;
 }
 
+CX_STRING_DEF(cx_module_bad_generic_arguments, "The module generic argument metadata is invalid.");
 struct cxcore_System_Collections_Array *cxcore_System_Reflection_ModuleInfo_GetGenericArguments(
     const struct cxcore_System_Reflection_ModuleInfo *self, struct cxcore_System_Reflection_TypeInfo type) {
     const struct cx_module_info *descriptor = self == CX_NULL ? CX_NULL : self->_descriptor;
     cx_uint index;
+    if (type.GenericParams != CX_NULL) {
+        return (struct cxcore_System_Collections_Array *)type.GenericParams;
+    }
     if (cx_module_descriptor_supported(descriptor)) {
+        if (descriptor->genericTypeCount != 0u && descriptor->genericTypes == CX_NULL)
+            cx_module_throw_invalid_operation(&cx_module_bad_generic_arguments);
         for (index = 0u; index < descriptor->genericTypeCount; ++index) {
             const struct cx_reflection_generic_entry *entry = &descriptor->genericTypes[index];
-            if (entry->type()->Hash == type.Hash) {
+            const struct cxcore_System_Reflection_TypeInfo *closedType;
+            if (entry->type == CX_NULL)
+                cx_module_throw_invalid_operation(&cx_module_bad_generic_arguments);
+            closedType = entry->type();
+            if (closedType == CX_NULL)
+                cx_module_throw_invalid_operation(&cx_module_bad_generic_arguments);
+            if (closedType->Hash == type.Hash) {
                 struct cxcore_System_Collections_Array *result = cx_array_new(entry->argumentCount, sizeof(type));
                 cx_uint argument;
-                for (argument = 0u; argument < entry->argumentCount; ++argument)
+                if (entry->argumentCount != 0u && entry->arguments == CX_NULL)
+                    cx_module_throw_invalid_operation(&cx_module_bad_generic_arguments);
+                for (argument = 0u; argument < entry->argumentCount; ++argument) {
+                    const struct cxcore_System_Reflection_TypeInfo *argumentType;
+                    if (entry->arguments[argument] == CX_NULL)
+                        cx_module_throw_invalid_operation(&cx_module_bad_generic_arguments);
+                    argumentType = entry->arguments[argument]();
+                    if (argumentType == CX_NULL)
+                        cx_module_throw_invalid_operation(&cx_module_bad_generic_arguments);
                     cx_reflection_copy_type_info(
                         &((struct cxcore_System_Reflection_TypeInfo *)result->_data)[argument],
-                        entry->arguments[argument]());
+                        argumentType);
+                }
                 return result;
             }
         }
     }
     return cx_array_new(0u, sizeof(type));
+}
+
+const struct cxcore_System_Reflection_TypeInfo *cx_module_get_generic_argument(
+    const struct cx_module_info *descriptor,
+    const struct cxcore_System_Reflection_TypeInfo *typeInfo,
+    cx_uint argumentIndex) {
+    cx_uint index;
+    if (typeInfo == CX_NULL || argumentIndex >= typeInfo->GenericArity) {
+        return CX_NULL;
+    }
+    if (typeInfo->GenericParams != CX_NULL) {
+        const struct cxcore_System_Collections_Array *arguments =
+            typeInfo->GenericParams;
+        if (argumentIndex >= arguments->_length || arguments->_data == CX_NULL) {
+            return CX_NULL;
+        }
+        return &((const struct cxcore_System_Reflection_TypeInfo *)
+            arguments->_data)[argumentIndex];
+    }
+    if (!cx_module_descriptor_supported(descriptor)) return CX_NULL;
+    if (descriptor->genericTypeCount != 0u &&
+        descriptor->genericTypes == CX_NULL) {
+        return CX_NULL;
+    }
+    for (index = 0u; index < descriptor->genericTypeCount; ++index) {
+        const struct cx_reflection_generic_entry *entry =
+            &descriptor->genericTypes[index];
+        const struct cxcore_System_Reflection_TypeInfo *closedType =
+            entry->type == CX_NULL ? CX_NULL : entry->type();
+        if (closedType != CX_NULL && closedType->Hash == typeInfo->Hash) {
+            if (argumentIndex >= entry->argumentCount ||
+                entry->arguments == CX_NULL ||
+                entry->arguments[argumentIndex] == CX_NULL) {
+                return CX_NULL;
+            }
+            return entry->arguments[argumentIndex]();
+        }
+    }
+    return CX_NULL;
 }
 
 cx_bool cxcore_System_Reflection_ModuleInfo_CanReadFunctionArray(
@@ -182,6 +258,7 @@ cx_bool cxcore_System_Reflection_ModuleInfo_CanReadFunctionArray(
 }
 
 CX_STRING_DEF(cx_module_bad_array, "The reflected function has no supported array result reader.");
+CX_STRING_DEF(cx_module_null_array_result, "The reflected function's array reader returned null.");
 static void cx_module_reject_array(void) {
     cx_module_throw_invalid_operation(&cx_module_bad_array);
 }
@@ -190,9 +267,12 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Reflection_ModuleInfo_Get
     const struct cxcore_System_Reflection_ModuleInfo *self,
     struct cxcore_System_Reflection_TypeInfo owner, cx_uint functionIndex) {
     const struct cx_reflection_array_entry *entry = cx_module_array_reader(self, owner, functionIndex);
+    const struct cxcore_System_Reflection_TypeInfo *elementType;
     struct cxcore_System_Reflection_TypeInfo result = {0};
     if (entry == CX_NULL) cx_module_reject_array();
-    cx_reflection_copy_type_info(&result, entry->elementType());
+    elementType = entry->elementType();
+    if (elementType == CX_NULL) cx_module_reject_array();
+    cx_reflection_copy_type_info(&result, elementType);
     return result;
 }
 
@@ -201,8 +281,12 @@ struct cxcore_System_Collections_Array *cxcore_System_Reflection_ModuleInfo_Read
     struct cxcore_System_Reflection_TypeInfo owner, cx_uint functionIndex,
     struct cxcore_System_Object *value, cx_uint maximumLength) {
     const struct cx_reflection_array_entry *entry = cx_module_array_reader(self, owner, functionIndex);
+    struct cxcore_System_Collections_Array *result;
     if (entry == CX_NULL) cx_module_reject_array();
-    return entry->read(value, maximumLength);
+    result = entry->read(value, maximumLength);
+    if (result == CX_NULL)
+        cx_module_throw_invalid_operation(&cx_module_null_array_result);
+    return result;
 }
 
 struct cxcore_System_String *cxcore_System_Reflection_ModuleInfo_VersionText___const_get(
@@ -218,6 +302,7 @@ cx_uint cxcore_System_Reflection_ModuleInfo_ReferenceCount___const_get(
 }
 
 CX_STRING_DEF(cx_module_bad_reference, "The module reference index is out of range.");
+CX_STRING_DEF(cx_module_invalid_reference, "The module reference metadata is invalid.");
 CX_STRING_DEF(cx_module_index_parameter, "index");
 static CX_NORETURN void cx_module_throw_range(
     const struct cxcore_System_String *message) {
@@ -225,17 +310,26 @@ static CX_NORETURN void cx_module_throw_range(
         cx_exception_allocate_durable(
             cxcore_System_ArgumentOutOfRangeException___typeinfo.Size);
     cxcore_System_ArgumentOutOfRangeException___constructor__3(
-        error, message, &cx_module_index_parameter);
+        error, cx_nullable_wrap_payload((cx_ptr)message),
+        cx_nullable_wrap_payload((cx_ptr)&cx_module_index_parameter));
     cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
 }
 
 struct cxcore_System_Reflection_ModuleInfo cxcore_System_Reflection_ModuleInfo_GetReference(
     const struct cxcore_System_Reflection_ModuleInfo *self, cx_uint index) {
     const struct cx_module_info *descriptor = self == CX_NULL ? CX_NULL : self->_descriptor;
+    const struct cx_module_info *reference;
     if (!cx_module_descriptor_supported(descriptor))
         cx_module_throw_invalid_operation(&cx_module_bad_reference);
+    if (descriptor->referenceCount != 0u && descriptor->references == CX_NULL)
+        cx_module_throw_invalid_operation(&cx_module_invalid_reference);
     if (index >= descriptor->referenceCount) cx_module_throw_range(&cx_module_bad_reference);
-    return cx_module_info_wrap(descriptor->references[index]());
+    if (descriptor->references[index] == CX_NULL)
+        cx_module_throw_invalid_operation(&cx_module_invalid_reference);
+    reference = descriptor->references[index]();
+    if (!cx_module_descriptor_supported(reference))
+        cx_module_throw_invalid_operation(&cx_module_invalid_reference);
+    return cx_module_info_wrap(reference);
 }
 
 cx_uint cxcore_System_Reflection_ModuleInfo_AnnotationCount___const_get(
@@ -245,6 +339,7 @@ cx_uint cxcore_System_Reflection_ModuleInfo_AnnotationCount___const_get(
 }
 
 CX_STRING_DEF(cx_module_bad_annotation, "The module annotation index is out of range.");
+CX_STRING_DEF(cx_module_invalid_annotation, "The module annotation metadata is invalid.");
 struct cxcore_System_Reflection_AnnotationInfo cxcore_System_Reflection_ModuleInfo_GetAnnotation(
     const struct cxcore_System_Reflection_ModuleInfo *self, cx_uint index) {
     const struct cx_module_info *descriptor = self == CX_NULL ? CX_NULL : self->_descriptor;
@@ -257,7 +352,12 @@ struct cxcore_System_Reflection_AnnotationInfo cxcore_System_Reflection_ModuleIn
     if (!cx_module_descriptor_supported(descriptor))
         cx_module_throw_invalid_operation(&cx_module_bad_annotation);
     if (index >= descriptor->annotationCount) cx_module_throw_range(&cx_module_bad_annotation);
+    if (descriptor->annotations == CX_NULL)
+        cx_module_throw_invalid_operation(&cx_module_invalid_annotation);
     annotation = &descriptor->annotations[index];
+    if (annotation->declaringType == CX_NULL ||
+        (annotation->argumentCount != 0u && annotation->arguments == CX_NULL))
+        cx_module_throw_invalid_operation(&cx_module_invalid_annotation);
     cx_reflection_copy_type_info(&result.DeclaringType, annotation->declaringType);
     result.FunctionIndex = annotation->functionIndex;
     result.ParameterIndex = annotation->parameterIndex;

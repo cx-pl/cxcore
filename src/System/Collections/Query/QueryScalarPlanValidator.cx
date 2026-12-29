@@ -2,8 +2,10 @@ import System.Collections;
 import System.Threading.Tasks;
 
 namespace System.Collections.Query;
-/// <summary>Validates provider scalar terminals before execution.</summary>
+/// summary: "Validates provider scalar terminals before execution."
 public static class QueryScalarPlanValidator {
+    /// summary: "Validates a scalar terminal and its source plan before provider execution."
+    /// params: { plan: "The scalar terminal plan to validate." }
     public static void Validate(IQueryScalarPlanNode plan) {
         if (plan == null) {
             throw new System.ArgumentNullException("plan");
@@ -17,17 +19,17 @@ public static class QueryScalarPlanValidator {
             throw new System.InvalidOperationException(
                 "Unsupported query scalar terminal '" + plan.Kind + "'.");
         }
-        if (plan.Source == null) {
+        if (!plan.Source.HasValue) {
             throw new System.InvalidOperationException(
                 "Query scalar terminal '" + plan.Kind +
                 "' requires a preceding query plan.");
         }
-        QueryPlanValidator.Validate(plan.Source);
+        QueryPlanValidator.Validate(plan.Source.Value);
         if ((plan.Kind == "First" || plan.Kind == "FirstOrDefault" ||
             plan.Kind == "Last" || plan.Kind == "LastOrDefault" ||
             plan.Kind == "ElementAt" ||
             plan.Kind == "ElementAtOrDefault") &&
-            !QueryPlanValidator.HasPrimaryOrdering(plan.Source)) {
+            !QueryPlanValidator.HasPrimaryOrdering(plan.Source.Value)) {
             throw new System.InvalidOperationException(
                 "Query scalar terminal '" + plan.Kind +
                 "' requires an explicit ordering.");

@@ -1,0 +1,139 @@
+import System;
+import System.Collections;
+
+public delegate int Reader(int value);
+
+public class Probe {
+    public string Name;
+    public Probe? Child;
+    public static int GetCalls;
+    public static int IndexCalls;
+    public static int FallbackCalls;
+
+    public constructor() { Name = "present"; Child = null; }
+
+    public int Read(int value) { return value; }
+    public T ReadGeneric<T>(T value) { return value; }
+    public void Notify(int value) { IndexCalls += value; }
+
+    public static Probe? Missing() { GetCalls++; return null; }
+    public static Probe? Present() { GetCalls++; return new Probe(); }
+    public static Probe? PresentWithChild() {
+        GetCalls++;
+        var parent = new Probe();
+        parent.Child = new Probe();
+        return parent;
+    }
+    public static int[]? MissingArray() { GetCalls++; return null; }
+    public static int[]? PresentArray() { return new int[1](i => 7); }
+    public static Reader? MissingReader() { GetCalls++; return null; }
+    public static Reader? PresentReader() {
+        GetCalls++;
+        Reader reader = value => value + 1;
+        return reader;
+    }
+    public static int NextIndex() { IndexCalls++; return 0; }
+    public static int Fallback() { FallbackCalls++; return 42; }
+}
+
+IEnumerator<char> CreateStringEnumeratorAcrossCollection() {
+    string? source = "λ😀" + "!";
+    IEnumerator<char> enumerator = source.Value.GetEnumerator();
+    source = null;
+    GC.Collect();
+    return enumerator;
+}
+
+public int Main() {
+    var missing = Probe.Missing()?.Read(Probe.NextIndex()) ?? Probe.Fallback();
+    if (missing != 42 || Probe.GetCalls != 1 || Probe.IndexCalls != 0 ||
+        Probe.FallbackCalls != 1) { return 1; }
+
+    var present = Probe.Present()?.Read(Probe.NextIndex()) ?? Probe.Fallback();
+    if (present != 0 || Probe.GetCalls != 2 || Probe.IndexCalls != 1 ||
+        Probe.FallbackCalls != 1) { return 2; }
+
+    var nameLength = Probe.Present()?.Name.Length ?? 0u;
+    if (nameLength != 7u || Probe.GetCalls != 3) { return 3; }
+
+    Probe.IndexCalls = 0;
+    var missingIndex = Probe.MissingArray()?[Probe.NextIndex()] ?? Probe.Fallback();
+    if (missingIndex != 42 || Probe.GetCalls != 4 || Probe.IndexCalls != 0 ||
+        Probe.FallbackCalls != 2) { return 4; }
+
+    var presentIndex = Probe.PresentArray()?[Probe.NextIndex()] ?? Probe.Fallback();
+    if (presentIndex != 7 || Probe.IndexCalls != 1 || Probe.FallbackCalls != 2) {
+        return 5;
+    }
+
+    Probe.IndexCalls = 0;
+    Probe.Missing()?.Notify(Probe.NextIndex());
+    if (Probe.IndexCalls != 0) { return 6; }
+    Probe.Present()?.Notify(3);
+    if (Probe.IndexCalls != 3) { return 7; }
+
+    var missingReader = Probe.MissingReader()?.Invoke(7) ?? Probe.Fallback();
+    if (missingReader != 42 || Probe.FallbackCalls != 3) { return 8; }
+    var presentReader = Probe.PresentReader()?.Invoke(7) ?? Probe.Fallback();
+    if (presentReader != 8 || Probe.FallbackCalls != 3) { return 9; }
+
+    Probe.IndexCalls = 0;
+    var genericRead = Probe.Present()?.ReadGeneric<int>(Probe.NextIndex()) ?? -1;
+    if (genericRead != 0 || Probe.IndexCalls != 1) { return 10; }
+
+    Probe.IndexCalls = 0;
+    var absentChild = Probe.Present()?.Child?.Read(Probe.NextIndex()) ??
+        Probe.Fallback();
+    if (absentChild != 42 || Probe.IndexCalls != 0 ||
+        Probe.FallbackCalls != 4) { return 11; }
+
+    var presentChild = Probe.PresentWithChild()?.Child?.Read(8) ??
+        Probe.Fallback();
+    if (presentChild != 8 || Probe.FallbackCalls != 4) { return 12; }
+
+    var absentRoot = Probe.Missing()?.Child?.Read(Probe.NextIndex()) ??
+        Probe.Fallback();
+    if (absentRoot != 42 || Probe.IndexCalls != 0 ||
+        Probe.FallbackCalls != 5) { return 13; }
+
+    var textEnumerator = "cx".GetEnumerator();
+    var currentBeforeMoveRejected = false;
+    try { char beforeMove = textEnumerator.Current; }
+    catch (InvalidOperationException) { currentBeforeMoveRejected = true; }
+    if (!currentBeforeMoveRejected) return 14;
+    if (!textEnumerator.MoveNext() || textEnumerator.Current != 'c') return 15;
+    if (!textEnumerator.MoveNext() || textEnumerator.Current != 'x') return 16;
+    if (textEnumerator.MoveNext()) return 17;
+    var currentAfterEndRejected = false;
+    try { char afterEnd = textEnumerator.Current; }
+    catch (InvalidOperationException) { currentAfterEndRejected = true; }
+    if (!currentAfterEndRejected) return 18;
+    textEnumerator.Dispose();
+    var disposedEnumeratorRejected = false;
+    try { textEnumerator.MoveNext(); }
+    catch (ObjectDisposedException) { disposedEnumeratorRejected = true; }
+    if (!disposedEnumeratorRejected) return 19;
+
+    uint textLength = 0u;
+    foreach (char character in "cx") {
+        if (character != (textLength == 0u ? 'c' : 'x')) return 20;
+        textLength += 1u;
+    }
+    if (textLength != 2u) return 21;
+
+    string unicodeText = "λ😀";
+    var unicodeEnumerator = unicodeText.GetEnumerator();
+    if (!unicodeEnumerator.MoveNext() || unicodeEnumerator.Current != (char)955) return 22;
+    if (!unicodeEnumerator.MoveNext() || unicodeEnumerator.Current != (char)128512) return 23;
+    if (unicodeEnumerator.MoveNext()) return 24;
+    unicodeEnumerator.Dispose();
+
+    IEnumerator<char> retainedEnumerator = CreateStringEnumeratorAcrossCollection();
+    if (!retainedEnumerator.MoveNext() || retainedEnumerator.Current != (char)955) return 25;
+    if (!retainedEnumerator.MoveNext() || retainedEnumerator.Current != (char)128512) return 26;
+    if (!retainedEnumerator.MoveNext() || retainedEnumerator.Current != '!') return 27;
+    if (retainedEnumerator.MoveNext()) return 28;
+    retainedEnumerator.Dispose();
+
+    return 0;
+}

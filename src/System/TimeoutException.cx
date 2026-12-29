@@ -1,8 +1,16 @@
 namespace System;
+/** summary: Reports that an operation did not complete before its time limit. */
 public class TimeoutException : Exception {
+    /// summary: Creates a timeout exception with the default message.
     public constructor() : this(null) { }
-    public constructor(const string message)
-        : base(message ?? "The operation timed out.") { }
-    public constructor(const string message, const Exception innerException)
-        : base(message ?? "The operation timed out.", innerException) { }
+    /// summary: Creates a timeout exception with a message.
+    /// params: { message: Description of the timeout; null selects the default message. }
+    public constructor(const string? message)
+        : base(System.Exception.NormalizeMessage(message, "The operation timed out.")) { }
+    /// summary: Creates a timeout exception with an inner cause.
+    /// params:
+    ///   message: Description of the timeout; null selects the default message.
+    ///   innerException: Exception that caused this error, when available.
+    public constructor(const string? message, const Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "The operation timed out."), innerException) { }
 }

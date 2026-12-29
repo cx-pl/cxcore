@@ -1,24 +1,28 @@
 namespace System;
 
-// A reusable, synchronous allocation scope. The initial chunk is reserved by
-// the constructor and retained between Run calls until Dispose. References
-// allocated during Run are valid only until that call returns, even though the
-// backing memory is kept for reuse. Dispose this object when it is no longer
-// needed.
+/**
+ * summary: Provides a reusable synchronous scope for temporary managed allocations.
+ * remarks: Allocations are reset after each Run and the reserved chunks are retained until Dispose.
+ */
 public final class MemoryArena : IDisposable {
     private ptr _nativeArena;
     private bool _disposed;
     private bool _running;
 
+    /// summary: Reserves an arena with the requested initial capacity.
+    /// params: { initialCapacity: Initial capacity in bytes. }
     public extern constructor(uint initialCapacity);
-    // Adds a per-arena capacity ceiling. When maximumCapacity equals
-    // initialCapacity, the full fixed-capacity chunk is committed up front.
-    // A larger maximum allows growth up to that bound.
+    /// summary: Reserves an arena with an initial capacity and an upper capacity limit.
+    /// params:
+    ///   initialCapacity: Initial capacity in bytes; must be nonzero.
+    ///   maximumCapacity: Capacity ceiling in bytes; must be at least the initial capacity.
+    /// remarks: Equal capacities create a fixed-capacity arena; a larger maximum allows bounded growth.
     public extern constructor(uint initialCapacity, uint maximumCapacity);
-    // Runs one non-reentrant callback, clears its allocations for reuse on
-    // normal or exceptional exit, and rethrows any callback exception.
+    /// summary: Runs one synchronous allocation generation.
+    /// params: { action: Callback that performs temporary allocation work. }
+    /// remarks: The arena cannot be re-entered. Allocations are reset on normal or exceptional exit, and callback exceptions are rethrown.
     public extern void Run(delegate() => void action);
-    // Idempotently releases the retained chunks. A running arena cannot be
-    // disposed, and disposed arenas cannot be run again.
+    /// summary: Releases the arena's retained chunks.
+    /// remarks: Repeated disposal is harmless. Disposing an arena while it is running throws; a disposed arena cannot be run again.
     public extern void Dispose();
 }

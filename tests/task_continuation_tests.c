@@ -80,6 +80,7 @@ static struct cxcore_System_Threading_Tasks_ReusableValueTaskSource *
 create_reusable_value_task_source(void) {
     struct cxcore_System_Threading_Tasks_ReusableValueTaskSource *source;
     struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState *state;
+    struct cxcore_System_Nullable continuation_state;
     struct cx_arena_durable_scope durable_scope;
     cx_arena_enter_durable(&durable_scope);
     source = (struct cxcore_System_Threading_Tasks_ReusableValueTaskSource *)
@@ -88,7 +89,9 @@ create_reusable_value_task_source(void) {
         cxcore_System_Memory_Alloc((cx_uint)sizeof(*state));
     cxcore_System_Threading_Tasks_ReusableValueTaskSource___constructor(source);
     cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState___constructor(state);
-    cx_gc_store_reference((cx_ptr *)&source->_continuationState, (cx_ptr)state);
+    continuation_state = cx_nullable_wrap_payload((cx_ptr)state);
+    (void)cx_nullable_assign(
+        (cx_ptr)&source->_continuationState, &continuation_state);
     cx_arena_leave_durable(&durable_scope);
     return source;
 }
@@ -158,7 +161,7 @@ static void throw_native_arena_registration_callback(void *environment) {
         (cx_uint)(sizeof(failure_text) - 1u), (cx_ptr)failure_text);
     error = (struct cxcore_System_Exception *)cxcore_System_Memory_Alloc(
         (cx_uint)sizeof(*error));
-    cxcore_System_Exception___constructor(error, message);
+    cxcore_System_Exception___constructor(error, cx_nullable_wrap_payload((cx_ptr)message));
     cx_exception_throw(error, __FILE__, __LINE__);
 }
 
@@ -321,7 +324,8 @@ static void record_reentrant(cx_uint value) {
 static void complete_secondary_task(void *environment) {
     (void)environment;
     record_reentrant(1u);
-    cxcore_System_Threading_Tasks_TaskState_SetResult(reentrant_state, NULL);
+    cxcore_System_Threading_Tasks_TaskState_SetResult(
+        reentrant_state, (struct cxcore_System_Nullable){0});
 }
 
 static void register_after_secondary_completion(void *environment) {
@@ -491,7 +495,8 @@ int main(int argc, char **argv) {
         cx_arena_get_statistics(logical_scheduler_arena, &statistics);
         if (statistics.logical_reference_count != 2u) return 11;
         cx_gc_collect();
-        cxcore_System_Threading_Tasks_TaskState_SetResult(pending, NULL);
+        cxcore_System_Threading_Tasks_TaskState_SetResult(
+            pending, (struct cxcore_System_Nullable){0});
         cx_arena_get_statistics(logical_scheduler_arena, &statistics);
         if (statistics.logical_reference_count != 2u) return 12;
         if (!cxcore_System_Threading_Tasks_TaskScheduler_RunOne()) return 16;
@@ -597,7 +602,7 @@ int main(int argc, char **argv) {
         struct cxcore_System_Exception *cancellation_exception =
             (struct cxcore_System_Exception *)cxcore_System_Memory_Alloc(
                 (cx_uint)sizeof(*cancellation_exception));
-        cxcore_System_Exception___constructor(cancellation_exception, NULL);
+        cxcore_System_Exception___constructor(cancellation_exception, cx_nullable_wrap_payload((cx_ptr)NULL));
         scheduler_callback_exception = (cx_ptr)cancellation_exception;
         cx_arena_retain_logical(logical_scheduler_arena);
         cx_arena_enter(logical_scheduler_arena, &scope);
@@ -735,7 +740,7 @@ int main(int argc, char **argv) {
         struct cxcore_System_Exception *thread_exception =
             (struct cxcore_System_Exception *)cxcore_System_Memory_Alloc(
                 (cx_uint)sizeof(*thread_exception));
-        cxcore_System_Exception___constructor(thread_exception, NULL);
+        cxcore_System_Exception___constructor(thread_exception, cx_nullable_wrap_payload((cx_ptr)NULL));
         scheduler_callback_exception = (cx_ptr)thread_exception;
         cx_arena_enter(logical_scheduler_arena, &scope);
         captured_context = (struct task_continuation_context *)
@@ -924,7 +929,7 @@ int main(int argc, char **argv) {
             cx_arena_enter_durable(&durable_scope);
             thread_exception = (struct cxcore_System_Exception *)
                 cxcore_System_Memory_Alloc((cx_uint)sizeof(*thread_exception));
-            cxcore_System_Exception___constructor(thread_exception, NULL);
+            cxcore_System_Exception___constructor(thread_exception, cx_nullable_wrap_payload((cx_ptr)NULL));
             cx_arena_leave_durable(&durable_scope);
             scheduler_callback_exception = (cx_ptr)thread_exception;
         }
@@ -1126,7 +1131,7 @@ int main(int argc, char **argv) {
         cx_arena_retain_logical(logical_scheduler_arena);
         exception = (struct cxcore_System_Exception *)cxcore_System_Memory_Alloc(
             (cx_uint)sizeof(*exception));
-        cxcore_System_Exception___constructor(exception, NULL);
+        cxcore_System_Exception___constructor(exception, cx_nullable_wrap_payload((cx_ptr)NULL));
         scheduler_callback_exception = (cx_ptr)exception;
         scheduler_completion_count = 0u;
         callback.__function = throw_scheduler_callback;
@@ -1446,9 +1451,12 @@ int main(int argc, char **argv) {
         cx_arena_leave(&scope);
         if (!invoke_native_arena_registration(failure_registration)) return 64;
         {
-            struct cxcore_System_Exception *failure =
+            struct cxcore_System_Nullable failureValue =
                 cxcore_System_Interop_NativeCallbackRegistration_LastException___const_get(
                     failure_registration);
+            struct cxcore_System_Exception *failure =
+                (struct cxcore_System_Exception *)cx_nullable_get_reference(
+                    &failureValue);
             if (failure == NULL || !cx_gc_is_durable_reference((cx_ptr)failure) ||
                 failure->_message == NULL ||
                 failure->_message->_length != sizeof("native arena callback failure") - 1u ||
@@ -1459,9 +1467,12 @@ int main(int argc, char **argv) {
             failure_registration, unregister);
         cx_gc_collect();
         {
-            struct cxcore_System_Exception *failure =
+            struct cxcore_System_Nullable failureValue =
                 cxcore_System_Interop_NativeCallbackRegistration_LastException___const_get(
                     failure_registration);
+            struct cxcore_System_Exception *failure =
+                (struct cxcore_System_Exception *)cx_nullable_get_reference(
+                    &failureValue);
             if (failure == NULL || !cx_gc_is_durable_reference((cx_ptr)failure) ||
                 failure->_message == NULL ||
                 failure->_message->_length != sizeof("native arena callback failure") - 1u ||
@@ -1512,7 +1523,7 @@ int main(int argc, char **argv) {
     cx_gc_collect();
     cxcore_System_Threading_Tasks_TaskState_SetResult(
         (struct cxcore_System_Threading_Tasks_TaskState *)state,
-        NULL);
+        (struct cxcore_System_Nullable){0});
     if (cxcore_System_Threading_Tasks_TaskScheduler_Run() != 1u ||
         observed_value != 0x18c0ffeeu) {
         fputs("pending-task continuation lost its captured GC object\n", stderr);
@@ -1585,7 +1596,8 @@ int main(int argc, char **argv) {
         cxcore_System_Threading_Tasks_TaskState_OnCompleted(
             reentrant_state, observe_secondary);
         cx_gc_collect();
-        cxcore_System_Threading_Tasks_TaskState_SetResult(primary, NULL);
+        cxcore_System_Threading_Tasks_TaskState_SetResult(
+            primary, (struct cxcore_System_Nullable){0});
         cx_gc_collect();
         if (cxcore_System_Threading_Tasks_TaskScheduler_Run() != 4u ||
             reentrant_count != 4u || reentrant_order[0] != 1u ||
@@ -1748,7 +1760,7 @@ int main(int argc, char **argv) {
         struct cxcore_System_Exception *exception =
             (struct cxcore_System_Exception *)cxcore_System_Memory_Alloc((cx_uint)sizeof(*exception));
         cx_bool caught = CX_FALSE;
-        cxcore_System_Exception___constructor(exception, NULL);
+        cxcore_System_Exception___constructor(exception, cx_nullable_wrap_payload((cx_ptr)NULL));
         scheduler_callback_exception = (cx_ptr)exception;
         scheduler_callback_count = 0;
         failing.__function = throw_scheduler_callback;
@@ -1778,7 +1790,7 @@ int main(int argc, char **argv) {
         struct cxcore_System_Exception *exception =
             (struct cxcore_System_Exception *)cxcore_System_Memory_Alloc((cx_uint)sizeof(*exception));
         cx_bool caught = CX_FALSE;
-        cxcore_System_Exception___constructor(exception, NULL);
+        cxcore_System_Exception___constructor(exception, cx_nullable_wrap_payload((cx_ptr)NULL));
         scheduler_callback_exception = (cx_ptr)exception;
         scheduler_completion_count = 0u;
         action.__function = throw_scheduler_callback;
@@ -1827,7 +1839,7 @@ int main(int argc, char **argv) {
             return 1;
         }
         cxcore_System_Threading_Tasks_TaskState_SetResult(
-            &pending, NULL);
+            &pending, (struct cxcore_System_Nullable){0});
         if (scheduler_completion_count != 0u ||
             !cxcore_System_Threading_Tasks_TaskScheduler_RunOne() ||
             scheduler_completion_count != 2u ||
@@ -1840,7 +1852,7 @@ int main(int argc, char **argv) {
         cxcore_System_Threading_Tasks_TaskState___constructor(
             &completed);
         cxcore_System_Threading_Tasks_TaskState_SetResult(
-            &completed, NULL);
+            &completed, (struct cxcore_System_Nullable){0});
         scheduler_completion_count = 0u;
         cx_task_state_on_completed_with_acknowledgement(
             &completed, action, record_scheduler_completion, NULL);

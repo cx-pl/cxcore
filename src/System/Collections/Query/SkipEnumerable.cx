@@ -1,7 +1,8 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>A deferred offset over an enumerable source.</summary>
+/// summary: "A deferred offset over an enumerable source."
+/// typeparams: { T: "The source and result element type." }
 public final class SkipEnumerable<T> : IEnumerable<T> {
     private IEnumerable<T> _source;
     private uint _count;
@@ -11,6 +12,7 @@ public final class SkipEnumerable<T> : IEnumerable<T> {
         _count = count;
     }
 
+    /// summary: "Creates an enumerator that advances past the configured prefix."
     public IEnumerator<T> GetEnumerator() const {
         return new SkipEnumerator<T>(_source.GetEnumerator(), _count);
     }

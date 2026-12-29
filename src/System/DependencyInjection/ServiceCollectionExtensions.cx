@@ -3,7 +3,12 @@ import System;
 import System.Collections;
 
 namespace System.DependencyInjection;
+/// summary: Registration helpers for transient, scoped, and singleton services.
 public extension ServiceCollectionExtensions : IServiceCollection {
+    /// summary: Registers an implementation type as a transient service.
+    /// typeparams:
+    ///   TService: The service type exposed to consumers.
+    ///   TImplementation: The concrete type created for the service.
     public IServiceCollection AddTransient<TService, TImplementation>()
         where TService : class
         where TImplementation : TService {
@@ -11,11 +16,19 @@ public extension ServiceCollectionExtensions : IServiceCollection {
         return collection.AddTransient(typeof(TService), typeof(TImplementation));
     }
 
+    /// summary: Registers a type as its own transient service.
+    /// typeparams:
+    ///   TService: The service type created for each resolution.
     public IServiceCollection AddTransient<TService>() where TService : class {
         IServiceCollection collection = (IServiceCollection)this;
         return collection.AddTransient(typeof(TService), typeof(TService));
     }
 
+    /// summary: Registers a factory that creates a transient service.
+    /// params:
+    ///   factory: The factory invoked for each service resolution.
+    /// typeparams:
+    ///   TService: The service type returned by the factory.
     public IServiceCollection AddTransient<TService>(
         delegate(IServiceProvider) => TService factory) where TService : class {
         IServiceCollection collection = (IServiceCollection)this;
@@ -24,6 +37,10 @@ public extension ServiceCollectionExtensions : IServiceCollection {
         return this;
     }
 
+    /// summary: Registers an implementation type as a transient service.
+    /// params:
+    ///   serviceType: The service type exposed to consumers.
+    ///   implementationType: The concrete type created for the service.
     public IServiceCollection AddTransient(
         TypeInfo serviceType, TypeInfo implementationType) {
         IServiceCollection collection = (IServiceCollection)this;
@@ -31,6 +48,10 @@ public extension ServiceCollectionExtensions : IServiceCollection {
         return this;
     }
 
+    /// summary: Registers a factory that creates a transient service.
+    /// params:
+    ///   serviceType: The service type exposed to consumers.
+    ///   factory: The factory invoked for each service resolution.
     public IServiceCollection AddTransient(
         TypeInfo serviceType,
         delegate(IServiceProvider) => object factory) {
@@ -39,6 +60,10 @@ public extension ServiceCollectionExtensions : IServiceCollection {
         return this;
     }
 
+    /// summary: Registers an implementation type as a scoped service.
+    /// typeparams:
+    ///   TService: The service type exposed to consumers.
+    ///   TImplementation: The concrete type created for the service.
     public IServiceCollection AddScoped<TService, TImplementation>()
         where TService : class
         where TImplementation : TService {
@@ -46,11 +71,19 @@ public extension ServiceCollectionExtensions : IServiceCollection {
         return collection.AddScoped(typeof(TService), typeof(TImplementation));
     }
 
+    /// summary: Registers a type as its own scoped service.
+    /// typeparams:
+    ///   TService: The service type created once per scope.
     public IServiceCollection AddScoped<TService>() where TService : class {
         IServiceCollection collection = (IServiceCollection)this;
         return collection.AddScoped(typeof(TService), typeof(TService));
     }
 
+    /// summary: Registers a factory that creates a scoped service.
+    /// params:
+    ///   factory: The factory invoked once per scope when the service is resolved.
+    /// typeparams:
+    ///   TService: The service type returned by the factory.
     public IServiceCollection AddScoped<TService>(
         delegate(IServiceProvider) => TService factory) where TService : class {
         IServiceCollection collection = (IServiceCollection)this;
@@ -59,6 +92,10 @@ public extension ServiceCollectionExtensions : IServiceCollection {
         return this;
     }
 
+    /// summary: Registers an implementation type as a scoped service.
+    /// params:
+    ///   serviceType: The service type exposed to consumers.
+    ///   implementationType: The concrete type created for the service.
     public IServiceCollection AddScoped(
         TypeInfo serviceType, TypeInfo implementationType) {
         IServiceCollection collection = (IServiceCollection)this;
@@ -66,6 +103,10 @@ public extension ServiceCollectionExtensions : IServiceCollection {
         return this;
     }
 
+    /// summary: Registers a factory that creates a scoped service.
+    /// params:
+    ///   serviceType: The service type exposed to consumers.
+    ///   factory: The factory invoked once per scope when the service is resolved.
     public IServiceCollection AddScoped(
         TypeInfo serviceType,
         delegate(IServiceProvider) => object factory) {
@@ -74,6 +115,10 @@ public extension ServiceCollectionExtensions : IServiceCollection {
         return this;
     }
 
+    /// summary: Registers an implementation type as a singleton service.
+    /// typeparams:
+    ///   TService: The service type exposed to consumers.
+    ///   TImplementation: The concrete type created for the service.
     public IServiceCollection AddSingleton<TService, TImplementation>()
         where TService : class
         where TImplementation : TService {
@@ -81,11 +126,19 @@ public extension ServiceCollectionExtensions : IServiceCollection {
         return collection.AddSingleton(typeof(TService), typeof(TImplementation));
     }
 
+    /// summary: Registers a type as its own singleton service.
+    /// typeparams:
+    ///   TService: The service type created once by the provider.
     public IServiceCollection AddSingleton<TService>() where TService : class {
         IServiceCollection collection = (IServiceCollection)this;
         return collection.AddSingleton(typeof(TService), typeof(TService));
     }
 
+    /// summary: Registers a factory that creates a singleton service.
+    /// params:
+    ///   factory: The factory invoked once by the provider when the service is resolved.
+    /// typeparams:
+    ///   TService: The service type returned by the factory.
     public IServiceCollection AddSingleton<TService>(
         delegate(IServiceProvider) => TService factory) where TService : class {
         IServiceCollection collection = (IServiceCollection)this;
@@ -94,6 +147,11 @@ public extension ServiceCollectionExtensions : IServiceCollection {
         return this;
     }
 
+    /// summary: Registers an existing instance as a singleton service.
+    /// params:
+    ///   instance: The service instance returned by resolutions.
+    /// typeparams:
+    ///   TService: The service type exposed to consumers.
     public IServiceCollection AddSingleton<TService>(TService instance)
         where TService : class {
         IServiceCollection collection = (IServiceCollection)this;
@@ -101,6 +159,10 @@ public extension ServiceCollectionExtensions : IServiceCollection {
         return this;
     }
 
+    /// summary: Registers an implementation type as a singleton service.
+    /// params:
+    ///   serviceType: The service type exposed to consumers.
+    ///   implementationType: The concrete type created for the service.
     public IServiceCollection AddSingleton(
         TypeInfo serviceType, TypeInfo implementationType) {
         IServiceCollection collection = (IServiceCollection)this;
@@ -108,6 +170,10 @@ public extension ServiceCollectionExtensions : IServiceCollection {
         return this;
     }
 
+    /// summary: Registers a factory that creates a singleton service.
+    /// params:
+    ///   serviceType: The service type exposed to consumers.
+    ///   factory: The factory invoked once by the provider when the service is resolved.
     public IServiceCollection AddSingleton(
         TypeInfo serviceType,
         delegate(IServiceProvider) => object factory) {
@@ -116,17 +182,25 @@ public extension ServiceCollectionExtensions : IServiceCollection {
         return this;
     }
 
+    /// summary: Registers an existing instance as a singleton service.
+    /// params:
+    ///   serviceType: The service type exposed to consumers.
+    ///   instance: The service instance returned by resolutions.
     public IServiceCollection AddSingleton(TypeInfo serviceType, object instance) {
         IServiceCollection collection = (IServiceCollection)this;
         collection.Add(new ServiceDescriptor(serviceType, instance));
         return this;
     }
 
+    /// summary: Builds a service provider from the registrations in this collection.
     public ServiceProvider BuildServiceProvider() {
         IServiceCollection collection = (IServiceCollection)this;
         return new ServiceProvider(collection);
     }
 
+    /// summary: Builds a service provider from these registrations and the supplied options.
+    /// params:
+    ///   options: The validation and resolution options for the provider.
     public ServiceProvider BuildServiceProvider(ServiceProviderOptions options) {
         IServiceCollection collection = (IServiceCollection)this;
         return new ServiceProvider(collection, options);

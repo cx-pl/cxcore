@@ -1,3 +1,11 @@
 namespace System.IO;
 
-public enum FileAccess { Read, Write, ReadWrite }
+/// summary: "Specifies whether a file stream can read, write, or do both."
+public enum FileAccess {
+    /// summary: "Read access."
+    Read,
+    /// summary: "Write access."
+    Write,
+    /// summary: "Read and write access."
+    ReadWrite
+}

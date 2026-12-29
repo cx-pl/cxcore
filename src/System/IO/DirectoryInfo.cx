@@ -1,81 +1,142 @@
 namespace System.IO;
 
+/// summary: Instance-based information and operations for a directory path.
 public class DirectoryInfo : FileSystemInfo {
+    /// summary: Creates a directory information object for a path.
+    /// params:
+    ///   path: The directory path to represent.
     public constructor(string path) : base(path, true) {}
-    public DirectoryInfo Parent { const get { return Directory.GetParent(_fullName); } }
+    /// summary: Gets the parent directory, or null when the directory has no parent.
+    public DirectoryInfo? Parent { const get { return Directory.GetParent(_fullName); } }
 
+    /// summary: Creates the represented directory and any missing parent directories.
     public DirectoryInfo Create() {
         return Directory.CreateDirectory(_fullName);
     }
 
+    /// summary: Deletes the represented directory when it is empty.
     public override void Delete() {
         Directory.Delete(_fullName);
         Refresh();
     }
 
+    /// summary: Deletes the represented directory, optionally including descendants.
+    /// params:
+    ///   recursive: True to delete contained entries and child directories; otherwise, delete only an empty directory.
     public void Delete(bool recursive) {
         Directory.Delete(_fullName, recursive);
     }
 
+    /// summary: Moves the represented directory and updates this object's path.
+    /// params:
+    ///   destination: The new directory path.
     public void MoveTo(string destination) {
         Directory.Move(_fullName, destination);
         SetFullName(destination);
     }
 
+    /// summary: Returns file paths directly inside the represented directory.
     public string[] GetFiles() { return Directory.GetFiles(_fullName); }
+    /// summary: Returns matching file paths directly inside the represented directory.
+    /// params:
+    ///   searchPattern: The filename pattern to match.
     public string[] GetFiles(string searchPattern) {
         return Directory.GetFiles(_fullName, searchPattern);
     }
+    /// summary: Returns matching file paths using the requested directory depth.
+    /// params:
+    ///   searchPattern: The filename pattern to match.
+    ///   searchOption: Whether to search only this directory or include descendants.
     public string[] GetFiles(string searchPattern, SearchOption searchOption) {
         return Directory.GetFiles(_fullName, searchPattern, searchOption);
     }
+    /// summary: Returns directory paths directly inside the represented directory.
     public string[] GetDirectories() {
         return Directory.GetDirectories(_fullName);
     }
+    /// summary: Returns matching directory paths directly inside the represented directory.
+    /// params:
+    ///   searchPattern: The directory-name pattern to match.
     public string[] GetDirectories(string searchPattern) {
         return Directory.GetDirectories(_fullName, searchPattern);
     }
+    /// summary: Returns matching directory paths using the requested directory depth.
+    /// params:
+    ///   searchPattern: The directory-name pattern to match.
+    ///   searchOption: Whether to search only this directory or include descendants.
     public string[] GetDirectories(string searchPattern, SearchOption searchOption) {
         return Directory.GetDirectories(_fullName, searchPattern, searchOption);
     }
+    /// summary: Returns file and directory paths directly inside the represented directory.
     public string[] GetFileSystemEntries() {
         return Directory.GetFileSystemEntries(_fullName);
     }
+    /// summary: Returns matching file and directory paths directly inside the represented directory.
+    /// params:
+    ///   searchPattern: The entry-name pattern to match.
     public string[] GetFileSystemEntries(string searchPattern) {
         return Directory.GetFileSystemEntries(_fullName, searchPattern);
     }
+    /// summary: Returns matching entry paths using the requested directory depth.
+    /// params:
+    ///   searchPattern: The entry-name pattern to match.
+    ///   searchOption: Whether to search only this directory or include descendants.
     public string[] GetFileSystemEntries(
         string searchPattern, SearchOption searchOption) {
         return Directory.GetFileSystemEntries(
             _fullName, searchPattern, searchOption);
     }
+    /// summary: Lazily enumerates file paths directly inside the represented directory.
     public System.Collections.IEnumerable<string> EnumerateFiles() {
         return Directory.EnumerateFiles(_fullName);
     }
+    /// summary: Lazily enumerates matching file paths directly inside the represented directory.
+    /// params:
+    ///   searchPattern: The filename pattern to match.
     public System.Collections.IEnumerable<string> EnumerateFiles(string searchPattern) {
         return Directory.EnumerateFiles(_fullName, searchPattern);
     }
+    /// summary: Lazily enumerates matching file paths using the requested directory depth.
+    /// params:
+    ///   searchPattern: The filename pattern to match.
+    ///   searchOption: Whether to search only this directory or include descendants.
     public System.Collections.IEnumerable<string> EnumerateFiles(
         string searchPattern, SearchOption searchOption) {
         return Directory.EnumerateFiles(_fullName, searchPattern, searchOption);
     }
+    /// summary: Lazily enumerates directory paths directly inside the represented directory.
     public System.Collections.IEnumerable<string> EnumerateDirectories() {
         return Directory.EnumerateDirectories(_fullName);
     }
+    /// summary: Lazily enumerates matching directory paths directly inside the represented directory.
+    /// params:
+    ///   searchPattern: The directory-name pattern to match.
     public System.Collections.IEnumerable<string> EnumerateDirectories(string searchPattern) {
         return Directory.EnumerateDirectories(_fullName, searchPattern);
     }
+    /// summary: Lazily enumerates matching directory paths using the requested directory depth.
+    /// params:
+    ///   searchPattern: The directory-name pattern to match.
+    ///   searchOption: Whether to search only this directory or include descendants.
     public System.Collections.IEnumerable<string> EnumerateDirectories(
         string searchPattern, SearchOption searchOption) {
         return Directory.EnumerateDirectories(_fullName, searchPattern, searchOption);
     }
+    /// summary: Lazily enumerates file and directory paths directly inside the represented directory.
     public System.Collections.IEnumerable<string> EnumerateFileSystemEntries() {
         return Directory.EnumerateFileSystemEntries(_fullName);
     }
+    /// summary: Lazily enumerates matching file and directory paths directly inside the represented directory.
+    /// params:
+    ///   searchPattern: The entry-name pattern to match.
     public System.Collections.IEnumerable<string> EnumerateFileSystemEntries(
         string searchPattern) {
         return Directory.EnumerateFileSystemEntries(_fullName, searchPattern);
     }
+    /// summary: Lazily enumerates matching entry paths using the requested directory depth.
+    /// params:
+    ///   searchPattern: The entry-name pattern to match.
+    ///   searchOption: Whether to search only this directory or include descendants.
     public System.Collections.IEnumerable<string> EnumerateFileSystemEntries(
         string searchPattern, SearchOption searchOption) {
         return Directory.EnumerateFileSystemEntries(

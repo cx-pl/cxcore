@@ -5,7 +5,7 @@ internal final class TaskHandleWhenAllState {
     private TaskHandle[] _children;
     private TaskHandle _completion;
     private uint _remaining;
-    private Exception _firstException;
+    private Exception? _firstException;
     private bool _wasCanceled;
 
     public TaskHandle Task { const get => _completion; }
@@ -14,7 +14,7 @@ internal final class TaskHandleWhenAllState {
         if (children == null) {
             throw new ArgumentNullException("children");
         }
-        _children = new TaskHandle[children.Length];
+        _children = new TaskHandle[children.Length](index => new TaskHandle());
         for (uint index = 0u; index < children.Length; index += 1u) {
             if (children[index] == null) {
                 throw new ArgumentNullException("children");
@@ -51,7 +51,7 @@ internal final class TaskHandleWhenAllState {
             try {
                 child.GetResult();
             } catch (Exception exception) {
-                if (_firstException == null) {
+                if (!_firstException.HasValue) {
                     _firstException = exception;
                 }
             }
@@ -61,8 +61,8 @@ internal final class TaskHandleWhenAllState {
         if (_remaining != 0u) {
             return;
         }
-        if (_firstException != null) {
-            _completion.SetFault(_firstException);
+        if (_firstException.HasValue) {
+            _completion.SetFault(_firstException.Value);
         } else if (_wasCanceled) {
             _completion.SetCanceled();
         } else {
@@ -70,3 +70,4 @@ internal final class TaskHandleWhenAllState {
         }
     }
 }
+

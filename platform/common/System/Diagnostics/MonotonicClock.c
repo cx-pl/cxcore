@@ -16,7 +16,7 @@ static CX_NORETURN void cx_clock_fail(void) {
         cx_exception_allocate_durable(
             cxcore_System_InvalidOperationException___typeinfo.Size);
     cxcore_System_InvalidOperationException___constructor__2(
-        error, &cx_clock_unavailable);
+        error, cx_nullable_wrap_payload((cx_ptr)&cx_clock_unavailable));
     cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
 }
 

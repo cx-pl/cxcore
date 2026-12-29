@@ -1,14 +1,18 @@
 namespace System.IO;
 
+/// summary: "Writes characters into an in-memory string buffer."
 public final class StringWriter : TextWriter {
     private System.StringBuilder _builder;
     private bool _disposed;
 
+    /// summary: "Creates a string writer with an empty buffer."
     public constructor() {
         _builder = new System.StringBuilder();
         _disposed = false;
     }
 
+    /// summary: "Creates a string writer with an initial buffer capacity."
+    /// params: { capacity: "The initial number of characters reserved in the buffer." }
     public constructor(uint capacity) {
         _builder = new System.StringBuilder(capacity);
         _disposed = false;
@@ -20,29 +24,49 @@ public final class StringWriter : TextWriter {
         }
     }
 
+    /// summary: "Appends one character to the buffer."
+    /// params: { value: "The character to append." }
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The writer has been disposed.
     public override void Write(char value) {
         EnsureOpen();
         _builder.Append(value);
     }
 
+    /// summary: "Appends a string to the buffer."
+    /// params: { value: "The string to append." }
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The string is null.
+    ///   - type: System.ObjectDisposedException
+    ///     when: The writer has been disposed.
     public override void Write(string value) {
         EnsureOpen();
-        if (value != null) {
-            _builder.Append(value);
-        }
+        if (value == null) throw new System.ArgumentNullException("value");
+        _builder.Append(value);
     }
 
+    /// summary: "Checks that the writer remains open."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The writer has been disposed.
     public override void Flush() {
         EnsureOpen();
     }
 
+    /// summary: "Gets the text currently stored in the buffer."
+    /// returns: "A string containing the buffered characters."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The writer has been disposed.
     public string ToString() {
         EnsureOpen();
         return _builder.ToString();
     }
 
+    /// summary: "Marks the writer as disposed."
     public override void Dispose() {
         _disposed = true;
-        _builder = null;
     }
 }

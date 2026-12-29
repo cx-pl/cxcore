@@ -1,8 +1,16 @@
 namespace System;
+/// summary: "Represents input that does not match an expected format."
 public class FormatException : Exception {
+    /// summary: "Creates a format exception with the default message."
     public constructor() : this(null) { }
-    public constructor(const string message)
-        : base(message ?? "The input format is invalid.") { }
-    public constructor(const string message, const Exception innerException)
-        : base(message ?? "The input format is invalid.", innerException) { }
+    /// summary: "Creates a format exception with a message."
+    /// params: { message: "The error message, or null to use the default message." }
+    public constructor(const string? message)
+        : base(System.Exception.NormalizeMessage(message, "The input format is invalid.")) { }
+    /// summary: "Creates a format exception with a message and inner exception."
+    /// params:
+    ///   message: "The error message, or null to use the default message."
+    ///   innerException: "The exception that caused this error, when available."
+    public constructor(const string? message, const Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "The input format is invalid."), innerException) { }
 }

@@ -72,3 +72,26 @@ add_custom_command(TARGET cxcore_directory_benchmarks POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         $<TARGET_FILE:cxcore>
         $<TARGET_FILE_DIR:cxcore_directory_benchmarks>)
+
+add_executable(cxcore_nullable_benchmarks nullable-benchmarks.c)
+target_link_libraries(cxcore_nullable_benchmarks PRIVATE cxcore)
+target_include_directories(cxcore_nullable_benchmarks PRIVATE
+    "${CXCORE_SOURCE_DIR}/includelude"
+    "${CXCORE_SOURCE_DIR}/src"
+    "${CXCORE_SOURCE_DIR}/include"
+    "${CXCORE_SOURCE_DIR}/platform/common")
+target_compile_features(cxcore_nullable_benchmarks PRIVATE c_std_11)
+target_compile_definitions(cxcore_nullable_benchmarks PRIVATE
+    CXCORE_ARENA_BENCHMARK)
+if(MSVC)
+    target_compile_options(cxcore_nullable_benchmarks PRIVATE /W4 /WX /wd4100)
+else()
+    target_compile_options(cxcore_nullable_benchmarks PRIVATE
+        -Wall -Wextra -Werror)
+endif()
+set_target_properties(cxcore_nullable_benchmarks PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+add_custom_command(TARGET cxcore_nullable_benchmarks POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        $<TARGET_FILE:cxcore>
+        $<TARGET_FILE_DIR:cxcore_nullable_benchmarks>)

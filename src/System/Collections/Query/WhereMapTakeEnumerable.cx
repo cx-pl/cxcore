@@ -1,6 +1,10 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "A deferred filtered query that projects and limits its output."
+/// typeparams:
+///   T: The source element type.
+///   TResult: The projected result type.
 public final class WhereMapTakeEnumerable<T, TResult> : IEnumerable<TResult> {
     private WhereMapEnumerable<T, TResult> _source;
     private uint _count;
@@ -10,6 +14,7 @@ public final class WhereMapTakeEnumerable<T, TResult> : IEnumerable<TResult> {
         _count = count;
     }
 
+    /// summary: "Creates an enumerator over projected values accepted within the limit."
     public IEnumerator<TResult> GetEnumerator() const {
         return new WhereMapTakeEnumerator<T, TResult>(
             _source.Source.Source, _source.Source.Predicate,

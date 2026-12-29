@@ -1,25 +1,48 @@
-namespace System.Collections;
-public final class LinkedListEnumerator<T> : IEnumerator<T> {
-    private LinkedListNode<T> _next;
-    private T _current;
+import System;
 
-    public constructor(LinkedListNode<T> first) {
+namespace System.Collections;
+/// summary: "Enumerates linked-list nodes from first to last."
+/// typeparams: { T: "The linked-list value type." }
+public final class LinkedListEnumerator<T> : IEnumerator<T> {
+    private LinkedListNode<T>? _next;
+    private T? _current;
+    private bool _hasCurrent;
+
+    /// summary: "Creates an enumerator beginning at the first node."
+    /// params: { first: "The first node, or null for an empty list." }
+    public constructor(LinkedListNode<T>? first) {
         _next = first;
+        _hasCurrent = false;
     }
 
-    public T Current { const get { return _current; } }
+    /// summary: "Gets the value at the current node."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The enumerator is not positioned on a node.
+    public T Current { const get {
+        if (!_hasCurrent) throw new InvalidOperationException();
+        return _current.Value;
+    } }
 
+    /// summary: "Advances to the next node."
+    /// returns: "True when a node is available; otherwise false."
     public bool MoveNext() {
-        if (_next == null) {
+        _hasCurrent = false;
+        _current = null;
+        if (!_next.HasValue) {
             return false;
         }
-        _current = _next.Value;
-        _next = _next.Next;
+        var next = _next.Value;
+        _current = next.Value;
+        _hasCurrent = true;
+        _next = next.Next;
         return true;
     }
 
+    /// summary: "Releases the enumerator's node references."
     public void Dispose() {
-        _next = default;
-        _current = default;
+        _next = null;
+        _current = null;
+        _hasCurrent = false;
     }
 }

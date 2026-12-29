@@ -1,40 +1,45 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>Scans indexed storage until a filtered output prefix is complete.</summary>
+/// summary: "Scans indexed storage until a filtered output prefix is complete."
+/// typeparams: { T: "The source and result element type." }
 public final class IndexedWhereTakeEnumerator<T> : IEnumerator<T> {
-    private Array<T> _source;
+    private Array<T>? _source;
     private delegate(T) => bool _predicate;
     private uint _index;
-    private uint _length;
     private uint _skip;
     private uint _remaining;
+    private bool _hasCurrent;
     private T _current;
-    private bool _disposed;
 
-    public T Current { const get { return _current; } }
+    /// summary: "Gets the current accepted value; requires a successful MoveNext call."
+    public T Current { const get {
+        if (!_hasCurrent) throw new System.InvalidOperationException();
+        return _current;
+    } }
 
     internal constructor(
         Array<T> source,
         delegate(T) => bool predicate,
-        uint length,
         uint skip,
         uint count) {
         _source = source;
         _predicate = predicate;
-        _length = length;
         _skip = skip;
         _remaining = count;
+        _hasCurrent = false;
     }
 
+    /// summary: "Advances past accepted skipped values to the next value within the limit."
     public bool MoveNext() {
-        if (_disposed || _remaining == 0u) {
+        _hasCurrent = false;
+        if (_source == null || _remaining == 0u) {
             Dispose();
             return false;
         }
         try {
-            while (_index < _length) {
-                T value = _source.Get(_index);
+            while (_index < _source.Value.Length) {
+                T value = _source.Value.Get(_index);
                 _index += 1u;
                 if (!_predicate(value)) { continue; }
                 if (_skip > 0u) {
@@ -42,6 +47,7 @@ public final class IndexedWhereTakeEnumerator<T> : IEnumerator<T> {
                     continue;
                 }
                 _current = value;
+                _hasCurrent = true;
                 _remaining -= 1u;
                 if (_remaining == 0u) { ReleaseSource(); }
                 return true;
@@ -55,15 +61,16 @@ public final class IndexedWhereTakeEnumerator<T> : IEnumerator<T> {
     }
 
     private void ReleaseSource() {
-        if (!_disposed) {
-            _disposed = true;
+        if (_source != null) {
             _source = null;
-            _predicate = default;
+            System.Memory.ClearField(this, "_predicate");
         }
     }
 
+    /// summary: "Releases the source and predicate and clears the current value."
     public void Dispose() {
         ReleaseSource();
-        _current = default;
+        _hasCurrent = false;
+        System.Memory.ClearField(this, "_current", typeof(T));
     }
 }

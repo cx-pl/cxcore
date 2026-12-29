@@ -3,51 +3,111 @@ import System;
 
 namespace System.DependencyInjection;
 
+/// summary: "Describes one service registration and how its instance is created."
 public final class ServiceDescriptor {
     private TypeInfoHolder _serviceType;
     private ServiceLifetime _lifetime;
     private TypeInfoHolder _implementationType;
     private uint _activationKind;
     private delegate(IServiceProvider) => object _factory;
-    private object _instance;
+    private object? _instance = null;
 
+    /// summary: "Gets the type requested by consumers of this registration."
     public TypeInfo ServiceType { const get { return _serviceType.GetValue(); } }
+    /// summary: "Gets the lifetime assigned to this registration."
     public ServiceLifetime Lifetime { const get { return _lifetime; } }
+    /// summary: "Gets the concrete type used to create the service when type activation is configured."
     public TypeInfo ImplementationType { const get { return _implementationType.GetValue(); } }
+    /// summary: "Gets whether this registration uses an implementation type."
     public bool HasImplementationType { const get { return _activationKind == 1u; } }
+    /// summary: "Gets whether this registration uses a factory."
+    public bool HasFactory { const get { return _activationKind == 2u; } }
+    /// summary: "Gets the factory associated with this registration."
     public delegate(IServiceProvider) => object Factory { const get { return _factory; } }
-    public object Instance { const get { return _instance; } }
+    /// summary: "Gets the supplied instance when this registration uses an instance."
+    public object? Instance { const get { return _instance; } }
 
+    /// summary: "Creates a registration that constructs an implementation type."
+    /// params:
+    ///   serviceType: "The service type exposed to consumers."
+    ///   lifetime: "The lifetime used for created instances."
+    ///   implementationType: "The concrete class created for the service."
+    /// exceptions:
+    ///   - type: System.ArgumentException
+    ///     when: The implementation type is not assignable to the service type or the service type is reserved.
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The lifetime value is invalid.
+    ///   - type: System.NotSupportedException
+    ///     when: An open generic service or implementation type is supplied.
     public constructor(
         TypeInfo serviceType,
         ServiceLifetime lifetime,
         TypeInfo implementationType) {
         _serviceType = new TypeInfoHolder(serviceType);
         _lifetime = lifetime;
+        _implementationType = new TypeInfoHolder(serviceType);
+        _factory = UnconfiguredFactory;
         _implementationType = new TypeInfoHolder(implementationType);
         _activationKind = 1u;
         Validate();
     }
 
+    /// summary: "Creates a registration that invokes a factory for the service."
+    /// params:
+    ///   serviceType: "The service type exposed to consumers."
+    ///   lifetime: "The lifetime used for factory results."
+    ///   factory: "The callback that creates a service using the provider."
+    /// exceptions:
+    ///   - type: System.ArgumentException
+    ///     when: The service type is not a class or interface, or it is reserved.
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The lifetime value is invalid.
+    ///   - type: System.NotSupportedException
+    ///     when: An open generic service type is supplied.
     public constructor(
         TypeInfo serviceType,
         ServiceLifetime lifetime,
         delegate(IServiceProvider) => object factory) {
         _serviceType = new TypeInfoHolder(serviceType);
         _lifetime = lifetime;
+        _implementationType = new TypeInfoHolder(serviceType);
+        _factory = UnconfiguredFactory;
         _factory = factory;
         _activationKind = 2u;
         Validate();
     }
 
+    /// summary: "Creates a singleton registration from an existing instance."
+    /// params:
+    ///   serviceType: "The service type exposed to consumers."
+    ///   instance: "The non-null object returned for the service."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The instance is null.
+    ///   - type: System.ArgumentException
+    ///     when: The instance does not implement the service type or the type is reserved.
     public constructor(TypeInfo serviceType, object instance) {
         _serviceType = new TypeInfoHolder(serviceType);
         _lifetime = ServiceLifetime.Singleton;
+        _implementationType = new TypeInfoHolder(serviceType);
+        _factory = UnconfiguredFactory;
         _instance = instance;
         _activationKind = 3u;
         Validate();
     }
 
+    /// summary: "Checks the registration's service type, lifetime, and activation form."
+    /// exceptions:
+    ///   - type: System.ArgumentException
+    ///     when: The service type or implementation is invalid or incompatible.
+    ///   - type: System.ArgumentNullException
+    ///     when: An instance registration contains a null instance.
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The lifetime value is invalid.
+    ///   - type: System.InvalidOperationException
+    ///     when: The descriptor does not contain exactly one activation form.
+    ///   - type: System.NotSupportedException
+    ///     when: An open generic type is registered.
     public void Validate() const {
         TypeInfo serviceType = ServiceType;
         if (!IsServiceType(serviceType)) {
@@ -77,14 +137,14 @@ public final class ServiceDescriptor {
             if (_instance == null) {
                 throw new ArgumentNullException("instance");
             }
-            if (!serviceType.IsAssignableFrom(_instance.Type)) {
+            if (!serviceType.IsAssignableFrom(_instance.Value.Type)) {
                 throw new ArgumentException("The supplied instance is not assignable to the service type.", "instance");
             }
             return;
         }
 
         if (_activationKind == 1u) {
-            TypeInfo implementationType = ImplementationType;
+        TypeInfo implementationType = ImplementationType;
             if ((implementationType.Flags & 0x00010000u) == 0u ||
                 (implementationType.Flags & 0x00000010u) != 0u ||
                 (implementationType.Flags & 0x00020000u) != 0u ||
@@ -92,14 +152,16 @@ public final class ServiceDescriptor {
                 IsOpenGeneric(implementationType)) {
                 throw new ArgumentException("An implementation type must be a concrete class.", "implementationType");
             }
-            if (!serviceType.IsAssignableFrom(implementationType)) {
+            bool implementationAssignable = serviceType.IsAssignableFrom(implementationType);
+            if (!implementationAssignable) {
                 throw new ArgumentException("The implementation type is not assignable to the service type.", "implementationType");
             }
         }
 
-        if (_activationKind == 2u && _factory == null) {
-            throw new ArgumentNullException("factory");
-        }
+    }
+
+    private static object UnconfiguredFactory(IServiceProvider provider) {
+        throw new InvalidOperationException("This service descriptor does not contain a factory.");
     }
 
     private static bool IsServiceType(TypeInfo typeInfo) {

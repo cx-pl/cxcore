@@ -1,32 +1,53 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "Enumerates source values accepted by one predicate."
+/// typeparams: { T: "The source element type." }
 public final class WhereEnumerator<T> : IEnumerator<T> {
-    private IEnumerator<T> _source;
+    private IEnumerator<T>? _source;
     private delegate(T) => bool _predicate;
-    private T _current;
+    private bool _hasPredicate;
+    private T? _current;
+    private bool _hasCurrent;
     private bool _disposed;
 
-    public T Current { const get { return _current; } }
+    /// summary: "Gets the current accepted value."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The enumerator is not positioned on a value.
+    public T Current { const get { if (!_hasCurrent) throw new System.InvalidOperationException(); return _current.Value; } }
 
+    /// summary: "Creates a filtering enumerator over a source."
+    /// params:
+    ///   source: "The source enumerator owned by this enumerator."
+    ///   predicate: "Returns true for values to include."
     public constructor(
         IEnumerator<T> source,
         delegate(T) => bool predicate) {
         _source = source;
         _predicate = predicate;
+        _hasPredicate = true;
         _disposed = false;
     }
 
+    /// summary: "Advances until a source value satisfies the predicate."
+    /// returns: "True when an accepted value is available; otherwise false."
     public bool MoveNext() {
+        _hasCurrent = false;
+        _current = null;
         if (_disposed) {
             Dispose();
             return false;
         }
+        if (!_hasPredicate) {
+            throw new System.InvalidOperationException();
+        }
         try {
-            while (_source.MoveNext()) {
-                T value = _source.Current;
+            while (_source.Value.MoveNext()) {
+                T value = _source.Value.Current;
                 if (_predicate(value)) {
                     _current = value;
+                    _hasCurrent = true;
                     return true;
                 }
             }
@@ -38,19 +59,23 @@ public final class WhereEnumerator<T> : IEnumerator<T> {
         return false;
     }
 
+    /// summary: "Disposes the source enumerator and releases filter state."
     public void Dispose() {
         if (!_disposed) {
             _disposed = true;
-            IEnumerator<T> source = _source;
-            _source = default;
+            IEnumerator<T>? source = _source;
+            _source = null;
+            _hasPredicate = false;
             _predicate = default;
             try {
-                source.Dispose();
+                if (source.HasValue) source.Value.Dispose();
             } finally {
-                _current = default;
+                _current = null;
+                _hasCurrent = false;
             }
         } else {
-            _current = default;
+            _current = null;
+            _hasCurrent = false;
         }
     }
 }

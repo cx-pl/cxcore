@@ -9,7 +9,8 @@ static inline void cx_threading_raise(const struct cxcore_System_String *message
     cx_ptr exception = cx_exception_allocate_durable(
         cxcore_System_InvalidOperationException___typeinfo.Size);
     cxcore_System_InvalidOperationException___constructor__2(
-        (struct cxcore_System_InvalidOperationException *)exception, message);
+        (struct cxcore_System_InvalidOperationException *)exception,
+        cx_nullable_wrap_payload((cx_ptr)message));
     cx_exception_throw(exception, __FILE__, __LINE__);
 }
 
@@ -25,7 +26,8 @@ static inline void cx_threading_raise_argument_null(
         cxcore_System_ArgumentNullException___typeinfo.Size);
     cxcore_System_ArgumentNullException___constructor__3(
         (struct cxcore_System_ArgumentNullException *)exception,
-        message, paramName);
+        cx_nullable_wrap_payload((cx_ptr)message),
+        cx_nullable_wrap_payload((cx_ptr)paramName));
     cx_exception_throw(exception, __FILE__, __LINE__);
 }
 
@@ -36,7 +38,8 @@ static inline void cx_threading_raise_argument_out_of_range(
         cxcore_System_ArgumentOutOfRangeException___typeinfo.Size);
     cxcore_System_ArgumentOutOfRangeException___constructor__3(
         (struct cxcore_System_ArgumentOutOfRangeException *)exception,
-        message, paramName);
+        cx_nullable_wrap_payload((cx_ptr)message),
+        cx_nullable_wrap_payload((cx_ptr)paramName));
     cx_exception_throw(exception, __FILE__, __LINE__);
 }
 

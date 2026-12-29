@@ -2,12 +2,16 @@ import System.Collections;
 import System.Threading.Tasks;
 
 namespace System.Collections.Query;
-/// <summary>Typed storage for a constant expression value.</summary>
+/// summary: "Typed storage for a constant expression value."
+/// typeparams: { T: "The constant value type." }
 public final class QueryConstant<T> {
     private T _value;
 
+    /// summary: "Gets the stored constant value."
     public T Value { const get { return _value; } }
 
+    /// summary: "Creates a constant wrapper for a value."
+    /// params: { value: "The value to store." }
     public constructor(T value) {
         _value = value;
     }

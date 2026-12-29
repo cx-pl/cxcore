@@ -1,5 +1,7 @@
 namespace System;
 
+/// summary: "Provides operations for controlling garbage collection."
 public static class GC {
+    /// summary: "Requests a garbage collection cycle."
     public static extern void Collect();
 }

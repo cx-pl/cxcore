@@ -2,22 +2,62 @@ import System.Interop;
 
 namespace System;
 
+/**
+ * summary: Represents immutable text stored as wide-character code units.
+ * remarks: Length and Item use code units; ScalarCount and ScalarAt use Unicode scalar values.
+ */
 public final class WideString : Object {
     private uint _length;
     private ptr _data;
 
+    /// summary: Gets the shared empty wide string.
     public static WideString Empty { extern const get; }
+    /// summary: Gets the number of wide-character code units.
     public uint Length { extern const get; }
+    /// summary: Gets the code unit at an index.
+    /// params: { index: Zero-based code-unit index. }
     public wchar Item { extern const get(uint index); }
+    /// summary: Gets the number of Unicode scalar values after validating the code units.
+    /// remarks: Throws EncodingException when the code units contain an invalid surrogate sequence.
     public uint ScalarCount { extern const get; }
+    /// summary: Gets a Unicode scalar value by scalar index.
+    /// params: { index: Zero-based Unicode scalar index. }
+    /// returns: The scalar value at the index, or a negative value when the index is outside the string.
+    /// remarks: Throws EncodingException when the code units contain an invalid surrogate sequence.
     @NoEscape public extern char ScalarAt(uint index) const;
+    /// summary: Gets a raw wide-character code unit by index.
+    /// params: { index: Zero-based code-unit index. }
+    /// returns: The code unit at the index.
+    /// remarks: Throws EncodingException when the index is outside the string.
     @NoEscape public extern wchar CodeUnitAt(uint index) const;
+    /// summary: Creates an empty wide string.
     public extern constructor();
+    /// summary: Copies wide-character code units from native memory into a new wide string.
+    /// params:
+    ///   data: Pointer to the source code units.
+    ///   length: Number of code units to copy.
+    /// remarks: The input buffer is copied; later changes to it do not change this string.
     public unsafe extern constructor(ptr<const wchar> data, uint length);
+    /// summary: Converts this wide string to UTF-8 text.
+    /// returns: A string containing the same Unicode scalar values.
+    /// remarks: Throws EncodingException when the code units contain an invalid surrogate sequence.
     public override extern string ToString() const;
-    public override extern bool Equals(object other) const;
+    /// summary: Tests content equality with another object.
+    /// params: { other: Object to compare with this wide string. }
+    /// returns: True when other is a wide string with equal code units; otherwise false.
+    public override extern bool Equals(object? other) const;
+    /// summary: Gets a hash code derived from the wide-character code units.
     public override extern int GetHashCode() const;
+    /// summary: Compares two wide strings by their code units in ordinal order.
+    /// params: { other: Wide string to compare with this value. }
+    /// returns: A negative value when this string sorts first, zero when equal, or a positive value when it sorts after other.
     public extern int CompareOrdinal(WideString other) const;
+    /// summary: Tests whether two wide strings have equal contents.
+    /// params: { other: Wide string to compare with this value. }
+    /// returns: True when the code units are equal.
     public extern bool operator ==(WideString other) const;
+    /// summary: Tests whether two wide strings have different contents.
+    /// params: { other: Wide string to compare with this value. }
+    /// returns: True when the code units differ.
     public extern bool operator !=(WideString other) const;
 }

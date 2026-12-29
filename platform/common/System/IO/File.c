@@ -39,7 +39,9 @@ static CX_NORETURN void cx_file_invalid_value(const char *parameter) {
         cx_exception_allocate_durable(cxcore_System_ArgumentException___typeinfo.Size);
     if (strcmp(parameter, "source") == 0) name = &cx_file_parameter_source;
     else if (strcmp(parameter, "destination") == 0) name = &cx_file_parameter_destination;
-    cxcore_System_ArgumentException___constructor__3(error, &cx_file_invalid_path, name);
+    cxcore_System_ArgumentException___constructor__3(
+        error, cx_nullable_wrap_payload((cx_ptr)&cx_file_invalid_path),
+        cx_nullable_wrap_payload((cx_ptr)name));
     cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
 }
 
@@ -149,7 +151,8 @@ static CX_NORETURN void cx_file_throw_error(
             cx_exception_allocate_durable(
                 cxcore_System_IO_PathTooLongException___typeinfo.Size);
         cxcore_System_IO_PathTooLongException___constructor__5(error,
-            &cx_file_error_message, durablePath, operation, domain, nativeErrorCode);
+            cx_nullable_wrap_payload((cx_ptr)&cx_file_error_message),
+            durablePath, operation, domain, nativeErrorCode);
         cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
     }
     if (nativeErrorCode == ERROR_FILE_NOT_FOUND) {
@@ -157,7 +160,10 @@ static CX_NORETURN void cx_file_throw_error(
             cx_exception_allocate_durable(
                 cxcore_System_IO_FileNotFoundException___typeinfo.Size);
         cxcore_System_IO_FileNotFoundException___constructor__6(error,
-            &cx_file_error_message, durablePath, operation, domain, nativeErrorCode);
+            cx_nullable_wrap_payload((cx_ptr)&cx_file_error_message),
+            cx_nullable_wrap_payload((cx_ptr)durablePath),
+            cx_nullable_wrap_payload((cx_ptr)operation),
+            cx_nullable_wrap_payload((cx_ptr)domain), nativeErrorCode);
         cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
     }
     if (nativeErrorCode == ERROR_PATH_NOT_FOUND) {
@@ -165,7 +171,10 @@ static CX_NORETURN void cx_file_throw_error(
             cx_exception_allocate_durable(
                 cxcore_System_IO_DirectoryNotFoundException___typeinfo.Size);
         cxcore_System_IO_DirectoryNotFoundException___constructor__5(error,
-            &cx_file_error_message, durablePath, operation, domain, nativeErrorCode);
+            cx_nullable_wrap_payload((cx_ptr)&cx_file_error_message),
+            cx_nullable_wrap_payload((cx_ptr)durablePath),
+            cx_nullable_wrap_payload((cx_ptr)operation),
+            cx_nullable_wrap_payload((cx_ptr)domain), nativeErrorCode);
         cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
     }
     if (nativeErrorCode == ERROR_ACCESS_DENIED) {
@@ -173,7 +182,7 @@ static CX_NORETURN void cx_file_throw_error(
             cx_exception_allocate_durable(
                 cxcore_System_UnauthorizedAccessException___typeinfo.Size);
         cxcore_System_UnauthorizedAccessException___constructor__2(
-            error, &cx_file_error_message);
+            error, cx_nullable_wrap_payload((cx_ptr)&cx_file_error_message));
         cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
     }
 #else
@@ -182,7 +191,10 @@ static CX_NORETURN void cx_file_throw_error(
             cx_exception_allocate_durable(
                 cxcore_System_IO_FileNotFoundException___typeinfo.Size);
         cxcore_System_IO_FileNotFoundException___constructor__6(error,
-            &cx_file_error_message, durablePath, operation, domain, nativeErrorCode);
+            cx_nullable_wrap_payload((cx_ptr)&cx_file_error_message),
+            cx_nullable_wrap_payload((cx_ptr)durablePath),
+            cx_nullable_wrap_payload((cx_ptr)operation),
+            cx_nullable_wrap_payload((cx_ptr)domain), nativeErrorCode);
         cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
     }
     if (nativeErrorCode == ENOTDIR || isMissingDirectory) {
@@ -190,7 +202,10 @@ static CX_NORETURN void cx_file_throw_error(
             cx_exception_allocate_durable(
                 cxcore_System_IO_DirectoryNotFoundException___typeinfo.Size);
         cxcore_System_IO_DirectoryNotFoundException___constructor__5(error,
-            &cx_file_error_message, durablePath, operation, domain, nativeErrorCode);
+            cx_nullable_wrap_payload((cx_ptr)&cx_file_error_message),
+            cx_nullable_wrap_payload((cx_ptr)durablePath),
+            cx_nullable_wrap_payload((cx_ptr)operation),
+            cx_nullable_wrap_payload((cx_ptr)domain), nativeErrorCode);
         cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
     }
     if (nativeErrorCode == ENAMETOOLONG) {
@@ -198,7 +213,8 @@ static CX_NORETURN void cx_file_throw_error(
             cx_exception_allocate_durable(
                 cxcore_System_IO_PathTooLongException___typeinfo.Size);
         cxcore_System_IO_PathTooLongException___constructor__5(error,
-            &cx_file_error_message, durablePath, operation, domain, nativeErrorCode);
+            cx_nullable_wrap_payload((cx_ptr)&cx_file_error_message),
+            durablePath, operation, domain, nativeErrorCode);
         cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
     }
     if (nativeErrorCode == EACCES || nativeErrorCode == EPERM) {
@@ -206,14 +222,17 @@ static CX_NORETURN void cx_file_throw_error(
             cx_exception_allocate_durable(
                 cxcore_System_UnauthorizedAccessException___typeinfo.Size);
         cxcore_System_UnauthorizedAccessException___constructor__2(
-            error, &cx_file_error_message);
+            error, cx_nullable_wrap_payload((cx_ptr)&cx_file_error_message));
         cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
     }
 #endif
     struct cxcore_System_IO_IOException *error =
         cx_exception_allocate_durable(cxcore_System_IO_IOException___typeinfo.Size);
-    cxcore_System_IO_IOException___constructor__5(error, &cx_file_error_message,
-        operation, durablePath, domain, nativeErrorCode);
+    cxcore_System_IO_IOException___constructor__5(error,
+        cx_nullable_wrap_payload((cx_ptr)&cx_file_error_message),
+        cx_nullable_wrap_payload((cx_ptr)operation),
+        cx_nullable_wrap_payload((cx_ptr)durablePath),
+        cx_nullable_wrap_payload((cx_ptr)domain), nativeErrorCode);
     cx_exception_throw((struct cxcore_System_Exception *)error, __FILE__, __LINE__);
 }
 

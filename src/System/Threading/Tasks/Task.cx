@@ -7,56 +7,98 @@ alias Task = TaskHandle;
 alias ValueTask = ValueTaskHandle;
 
 alias TaskCompletionSource = TaskCompletionSourceVoid;
+/// summary: "Represents an asynchronous operation that produces a result of type T."
+/// typeparams: { T: "The type of the result produced by the task." }
 public class Task<T> {
     private bool _isCompleted;
     private bool _isFaulted;
     private bool _isCanceled;
-    private Exception _exception;
-    private ptr _continuations;
+    private ptr _exceptionOrContinuations;
+    private bool _hasResult;
+    // Keep successful results inline; task completion and fault/cancel state
+    // determine whether this value may be observed.
     private T _result;
 
+    /// summary: "Gets whether the task has completed."
     public bool IsCompleted { const get => _isCompleted; }
+    /// summary: "Gets whether the completed task was canceled."
     public bool IsCanceled { const get => _isCanceled; }
+    /// summary: "Gets whether the completed task ended with a fault."
     public bool IsFaulted { const get => _isFaulted; }
+    /// summary: "Gets the task result or throws its fault or cancellation."
+    /// returns: "The result produced by the task."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The task has not completed or contains no result.
+    ///   - type: System.Threading.Tasks.OperationCanceledException
+    ///     when: The task was canceled.
+    ///   - type: System.Exception
+    ///     when: The task faulted.
     public T GetResult() const {
         TaskState.ThrowIfNotCompleted(_isCompleted);
         TaskRuntime.MarkFaultObserved(this);
         OperationCanceledException.ThrowIfCanceled(
             _isCanceled, CancellationToken.None);
-        VoidTask.ThrowIfFaulted(_isFaulted, _exception);
+        if (_isFaulted) {
+            VoidTask.ThrowIfFaulted(
+                true, TaskRuntime.GetFaultException(this));
+        }
+        if (!_hasResult) throw new System.InvalidOperationException();
         return _result;
     }
 
+    /// summary: "Creates a task that is already completed with a result."
+    /// params: { result: "The result stored by the completed task." }
     public constructor(T result) {
         _result = result;
+        _hasResult = true;
         _isCompleted = true;
     }
 
+    /// summary: "Creates a task that has not yet completed."
     public constructor() { }
 
+    /// summary: "Completes the task successfully with a result."
+    /// params: { result: "The result produced by the task." }
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The task has already completed.
     public void SetResult(T result) {
         TaskRuntime.ThrowIfAlreadyCompleted(this);
         _result = result;
+        _hasResult = true;
         CompleteStoredResult();
     }
 
     internal void StoreResultValue(T result) {
         TaskRuntime.ThrowIfAlreadyCompleted(this);
         _result = result;
+        _hasResult = true;
     }
 
     internal void CompleteStoredResult() {
         TaskRuntime.ThrowIfAlreadyCompleted(this);
+        if (!_hasResult) throw new System.InvalidOperationException();
         _isFaulted = false;
         _isCanceled = false;
-        _exception = null;
         _isCompleted = true;
         TaskRuntime.ScheduleContinuations(this);
     }
+    /// summary: "Completes the task with a fault."
+    /// params: { exception: "The exception stored as the task fault." }
     public void SetFault(Exception exception) {
         TaskRuntime.SetFault(this, exception);
+        _hasResult = false;
+        TaskRuntime.ClearResult(this);
     }
-    public void SetCanceled() { TaskRuntime.SetCanceled(this); }
+    /// summary: "Completes the task as canceled."
+    public void SetCanceled() {
+        TaskRuntime.SetCanceled(this);
+        _hasResult = false;
+        TaskRuntime.ClearResult(this);
+    }
+    /// summary: "Registers a callback to run when the task completes."
+    /// params: { continuation: "The callback invoked after task completion." }
     public void OnCompleted(delegate() => void continuation) {
         TaskRuntime.OnCompleted(this, continuation);
     }

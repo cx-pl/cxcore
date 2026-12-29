@@ -1,4 +1,6 @@
 namespace System.Collections;
+/// summary: "Advances asynchronously through a sequence and exposes its current value."
+/// typeparams: { T: "The element type produced by the enumerator." }
 public interface IAsyncEnumerator<T> : System.IAsyncDisposable {
     T Current { const get; }
     System.Threading.Tasks.ValueTask<bool> MoveNextAsync();

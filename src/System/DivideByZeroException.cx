@@ -1,8 +1,16 @@
 namespace System;
+/** summary: Reports an attempt to divide by zero. */
 public class DivideByZeroException : ArithmeticException {
+    /// summary: Creates a divide-by-zero exception with the default message.
     public constructor() : this(null) { }
-    public constructor(const string message)
-        : base(message ?? "Attempted to divide by zero.") { }
-    public constructor(const string message, const Exception innerException)
-        : base(message ?? "Attempted to divide by zero.", innerException) { }
+    /// summary: Creates a divide-by-zero exception with a message.
+    /// params: { message: Description of the division error; null selects the default message. }
+    public constructor(const string? message)
+        : base(System.Exception.NormalizeMessage(message, "Attempted to divide by zero.")) { }
+    /// summary: Creates a divide-by-zero exception with an inner cause.
+    /// params:
+    ///   message: Description of the division error; null selects the default message.
+    ///   innerException: Exception that caused this error, when available.
+    public constructor(const string? message, const Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "Attempted to divide by zero."), innerException) { }
 }

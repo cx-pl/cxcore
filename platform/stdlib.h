@@ -4,6 +4,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#if defined(__GNUC__) || defined(__clang__)
+#include_next <stdlib.h>
+#endif
+
 #ifndef EXIT_SUCCESS
 #define EXIT_SUCCESS 0
 #endif
@@ -13,11 +17,20 @@
 
 #if defined(_MSC_VER)
 #include <corecrt_malloc.h>
+_ACRTIMP __declspec(noreturn) void __cdecl exit(int);
+_ACRTIMP unsigned long __cdecl strtoul(const char *text, char **end, int radix);
+_ACRTIMP void __cdecl qsort(void *base, size_t count, size_t width,
+                            int (__cdecl *compare)(const void *, const void *));
+#include <locale.h>
+_ACRTIMP float __cdecl _strtof_l(const char *text, char **end, _locale_t locale);
+_ACRTIMP double __cdecl _strtod_l(const char *text, char **end, _locale_t locale);
 #else
 // This compatibility header shadows the CRT header on generated-C include
 // paths. Keep the allocation declarations used by native integrations visible.
 void *malloc(size_t size);
+void *calloc(size_t count, size_t size);
 void free(void *memory);
+void *realloc(void *memory, size_t size);
 #endif
 
 // Generated delegate invocation helpers use abort for a null delegate. This

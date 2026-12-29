@@ -29,6 +29,13 @@ static struct cx_registration_state *cx_registration_states;
 static CX_THREAD_LOCAL struct cx_native_registration_scope *cx_registration_current;
 CX_STRING_DEF(cx_registration_invalid, "Invalid callback registration, signature, or self unregistration");
 
+static void cx_registration_set_last_exception(
+    cx_registration *self, cx_ptr exception) {
+    self->_lastException._hasValue = CX_FALSE;
+    (void)cx_gc_store_reference(&self->_lastException._obj, exception);
+    self->_lastException._hasValue = exception == NULL ? CX_FALSE : CX_TRUE;
+}
+
 static CX_NORETURN void cx_registration_error(void) {
     cx_threading_raise(&cx_registration_invalid);
     abort();
@@ -58,7 +65,7 @@ void cxcore_System_Interop_NativeCallbackRegistration___constructor(cx_registrat
     cxcore_System_Object___constructor(&self->__base);
     CX_INIT_VTABLE(self, cxcore_System_Interop_NativeCallbackRegistration);
     (void)cx_gc_store_native_pointer(&self->_state, NULL);
-    (void)cx_gc_store_reference((cx_ptr *)&self->_lastException, NULL);
+    cx_registration_set_last_exception(self, NULL);
 }
 cx_registration *cx_interop_registration_create(const void *callback, size_t size, const char *signature, cx_ptr owner) {
     struct cx_registration_state *state;
@@ -211,12 +218,14 @@ cx_ptr cxcore_System_Interop_NativeCallbackRegistration_Context___const_get(cons
     if (self == NULL || self->_state == NULL) cx_registration_error();
     return self->_state;
 }
-struct cxcore_System_Exception *cxcore_System_Interop_NativeCallbackRegistration_LastException___const_get(const cx_registration *self) {
+struct cxcore_System_Nullable cxcore_System_Interop_NativeCallbackRegistration_LastException___const_get(const cx_registration *self) {
     struct cx_registration_state *state;
     cx_ptr failure;
     cx_gc_runtime_lock(); state = self == NULL ? NULL : cx_registration_find(self->_state);
-    failure = state == NULL || state->closed ? (self == NULL ? NULL : self->_lastException) : state->failure;
-    cx_gc_runtime_unlock(); return failure;
+    failure = state == NULL || state->closed
+        ? (self == NULL ? (cx_ptr)NULL : cx_nullable_get_reference(&self->_lastException))
+        : state->failure;
+    cx_gc_runtime_unlock(); return cx_nullable_wrap_payload(failure);
 }
 void cxcore_System_Interop_NativeCallbackRegistration_Unregister(cx_registration *self, cx_action unregister) {
     struct cx_registration_state *volatile state;
@@ -272,7 +281,7 @@ void cxcore_System_Interop_NativeCallbackRegistration_Unregister(cx_registration
     state->logical_arena = NULL;
     state->unregistering = CX_FALSE; state->unregister_owner = 0; cx_gc_runtime_wake();
     cx_gc_runtime_unlock();
-    (void)cx_gc_store_reference((cx_ptr *)&self->_lastException, failure);
+    cx_registration_set_last_exception(self, failure);
     cx_gc_remove_root(callback_root); cx_gc_remove_root(owner_root); cx_gc_remove_root(failure_root);
     if (logical_arena != NULL) cx_arena_release_logical(logical_arena);
     free(payload); free(state->signature); state->signature = NULL;

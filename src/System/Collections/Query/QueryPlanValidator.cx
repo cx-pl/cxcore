@@ -2,20 +2,19 @@ import System.Collections;
 import System.Threading.Tasks;
 
 namespace System.Collections.Query;
-/// <summary>Validation helpers for provider plans built through public constructors.</summary>
-/// <remarks>A source node may carry an opaque provider payload; only operator nodes link to parent plans.</remarks>
+/// summary: "Validation helpers for provider plans built through public constructors."
+/// remarks: |
+///   A source node may carry an opaque provider payload; only operator nodes link to parent plans.
 public static class QueryPlanValidator {
-    /// <summary>
-    /// Validates plan structure before provider execution. Each primary
-    /// ordering may use at most eight keys total: one primary and seven secondary.
-    /// </summary>
+    /// summary: "Validates plan structure before provider execution. Each primary ordering may use at most eight keys total: one primary and seven secondary."
+    /// params: { plan: "The query plan to validate." }
     public static void Validate(IQueryPlanNode plan) {
         if (plan == null) {
             throw new System.ArgumentNullException("plan");
         }
         IQueryPlanNode current = plan;
         uint secondaryOrderingCount = 0u;
-        while (current != null) {
+        while (true) {
             if (current.Kind != "Source" && current.Kind != "Filter" &&
                 current.Kind != "Select" && current.Kind != "OrderBy" &&
                 current.Kind != "OrderByDescending" &&
@@ -26,21 +25,19 @@ public static class QueryPlanValidator {
                 throw new System.InvalidOperationException(
                     "Unsupported query-plan node '" + current.Kind + "'.");
             }
-            if (current.Kind != "Source" &&
-                (current.Source as IQueryPlanNode) == null) {
+            IQueryPlanNode? parent = GetPlanNode(current.Source);
+            if (current.Kind != "Source" && !parent.HasValue) {
                 throw new System.InvalidOperationException(
                     "Query-plan node '" + current.Kind +
                     "' requires a preceding query-plan source.");
             }
-            if (current.Kind == "Source" &&
-                current.Source as IQueryPlanNode != null) {
-                throw new System.InvalidOperationException(
-                    "A query-plan source node cannot have a preceding node.");
+            if (current.Kind == "Source" && parent.HasValue) {
+                throw new System.InvalidOperationException();
             }
             if (current.Kind == "Source" &&
-                (current.SourceName == null || current.SourceName.Length == 0u)) {
-                throw new System.InvalidOperationException(
-                    "A query-plan source node requires a source name.");
+                (!current.SourceName.HasValue ||
+                current.SourceName.Value.Length == 0u)) {
+                throw new System.InvalidOperationException();
             }
             if ((current.Kind == "Filter" || current.Kind == "Select" ||
                 current.Kind == "OrderBy" ||
@@ -56,28 +53,39 @@ public static class QueryPlanValidator {
                 current.Kind == "ThenOrderByDescending") {
                 secondaryOrderingCount++;
                 if (secondaryOrderingCount > 7u) {
-                    throw new System.InvalidOperationException(
-                        "A query plan supports at most eight ordering keys.");
+                    throw new System.InvalidOperationException();
                 }
-                if (!HasPrimaryOrdering(current.Source as IQueryPlanNode)) {
-                    throw new System.InvalidOperationException(
-                        "A secondary ordering requires a preceding primary ordering.");
+                if (!HasPrimaryOrdering(parent)) {
+                    throw new System.InvalidOperationException();
                 }
             } else if (current.Kind == "OrderBy" ||
                 current.Kind == "OrderByDescending") {
                 secondaryOrderingCount = 0u;
             }
-            current = current.Source as IQueryPlanNode;
+            if (!parent.HasValue) {
+                break;
+            }
+            current = parent.Value;
         }
     }
 
-    public static bool HasPrimaryOrdering(IQueryPlanNode source) {
-        IQueryPlanNode current = source;
-        while (current != null) {
-            if (current.Kind == "OrderBy" || current.Kind == "OrderByDescending") {
+    private static IQueryPlanNode? GetPlanNode(object? source) {
+        if (!source.HasValue) {
+            return null;
+        }
+        return source.Value as IQueryPlanNode;
+    }
+
+    /// summary: "Reports whether a plan ancestry contains a primary ordering node."
+    /// params: { source: "The plan node whose ancestry is inspected." }
+    /// returns: "True when the ancestry contains OrderBy or OrderByDescending."
+    public static bool HasPrimaryOrdering(IQueryPlanNode? source) {
+        IQueryPlanNode? current = source;
+        while (current.HasValue) {
+            if (current.Value.Kind == "OrderBy" || current.Value.Kind == "OrderByDescending") {
                 return true;
             }
-            current = current.Source as IQueryPlanNode;
+            current = GetPlanNode(current.Value.Source);
         }
         return false;
     }

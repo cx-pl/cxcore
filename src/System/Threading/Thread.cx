@@ -2,14 +2,32 @@ namespace System.Threading;
 
 // Copies share one managed worker state. Start publishes the delegate before
 // native startup; Join establishes publication and rethrows a worker failure.
+/// summary: "Represents a managed worker thread."
+/// remarks: |
+///   Copies refer to the same worker state. Join waits for the worker and
+///   propagates an exception raised by its action.
 public struct Thread {
     private ptr _state;
+    /// summary: "Creates a thread value without starting a worker."
     public extern constructor();
+    /// summary: "Starts a worker thread that runs an action."
+    /// params: { action: "The callback executed by the worker." }
+    /// returns: "A handle to the started worker thread."
     public static extern Thread Start(delegate() => void action);
+    /// summary: "Waits for the worker thread to finish."
+    /// exceptions:
+    ///   - type: System.Exception
+    ///     when: The worker action failed.
     public extern void Join() const;
+    /// summary: "Gets whether the worker thread is still running."
     public bool IsAlive { extern const get; }
+    /// summary: "Gets the worker thread's identifier."
     public ulong Id { extern const get; }
+    /// summary: "Gets the identifier of the current thread."
     public static ulong CurrentId { extern const get; }
+    /// summary: "Pauses the current thread for a duration."
+    /// params: { milliseconds: "The requested pause duration in milliseconds." }
     public static extern void Sleep(int milliseconds);
+    /// summary: "Yields the current thread's execution opportunity."
     public static extern void Yield();
 }

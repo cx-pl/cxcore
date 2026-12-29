@@ -1,5 +1,6 @@
 namespace System;
 
+/// summary: "Provides an asynchronous method for releasing resources."
 public interface IAsyncDisposable {
     System.Threading.Tasks.ValueTask DisposeAsync();
 }

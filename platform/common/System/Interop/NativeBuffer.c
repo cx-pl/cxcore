@@ -16,6 +16,24 @@
 
 typedef struct cxcore_System_WideString cx_wide_string;
 
+#ifdef CXCORE_TESTING
+static CX_THREAD_LOCAL cx_bool cx_native_buffer_fail_next_allocation;
+
+CX_API void cx_native_buffer_test_fail_next_allocation(void) {
+    cx_native_buffer_fail_next_allocation = CX_TRUE;
+}
+
+static void *cx_native_buffer_malloc(size_t size) {
+    if (cx_native_buffer_fail_next_allocation) {
+        cx_native_buffer_fail_next_allocation = CX_FALSE;
+        return NULL;
+    }
+    return malloc(size);
+}
+#else
+#define cx_native_buffer_malloc malloc
+#endif
+
 typedef struct cxcore_System_Interop_NativeBuffer cx_native_buffer;
 
 struct cx_native_buffer_stream_io {
@@ -99,8 +117,8 @@ cx_native_buffer *cxcore_System_Interop_NativeBuffer_Allocate(cx_ulong length) {
     result = cxcore_System_Memory_Alloc((cx_uint)sizeof(*result));
     cxcore_System_Interop_NativeBuffer___constructor(result);
     (void)cx_gc_store_native_pointer(&result->_data,
-        malloc(length == 0 ? 1 : (size_t)length));
-    if (result->_data == NULL) abort();
+        cx_native_buffer_malloc(length == 0 ? 1 : (size_t)length));
+    if (result->_data == NULL) cx_text_out_of_memory();
     (void)cx_gc_store_native_pointer(&result->_allocation, result->_data);
     result->_byteLength = length;
     return result;
@@ -117,15 +135,22 @@ cx_native_buffer *cxcore_System_Interop_NativeBuffer_AllocateAligned(cx_ulong le
     result = cxcore_System_Memory_Alloc((cx_uint)sizeof(*result));
     cxcore_System_Interop_NativeBuffer___constructor(result);
     capacity = (size_t)(length == 0 ? 1 : length) + alignment - 1;
-    (void)cx_gc_store_native_pointer(&result->_allocation, malloc(capacity));
-    if (result->_allocation == NULL) abort();
+    (void)cx_gc_store_native_pointer(&result->_allocation,
+        cx_native_buffer_malloc(capacity));
+    if (result->_allocation == NULL) cx_text_out_of_memory();
     (void)cx_gc_store_native_pointer(&result->_data,
         cx_interop_align_pointer(result->_allocation, alignment));
     result->_byteLength = length;
     return result;
 }
-cx_ptr cxcore_System_Interop_NativeBuffer_Data___const_get(const cx_native_buffer *self) { return self->_data; }
-cx_ulong cxcore_System_Interop_NativeBuffer_ByteLength___const_get(const cx_native_buffer *self) { return self->_byteLength; }
+cx_ptr cxcore_System_Interop_NativeBuffer_Data___const_get(const cx_native_buffer *self) {
+    if (self == NULL) cx_text_null_reference();
+    return self->_data;
+}
+cx_ulong cxcore_System_Interop_NativeBuffer_ByteLength___const_get(const cx_native_buffer *self) {
+    if (self == NULL) cx_text_null_reference();
+    return self->_byteLength;
+}
 cx_byte cxcore_System_Interop_NativeBuffer_ReadByte(const cx_native_buffer *self, cx_ulong offset) {
     if (self == NULL) cx_text_argument_null("self");
     if (self->_data == NULL) cx_text_object_disposed();

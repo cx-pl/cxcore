@@ -1,7 +1,13 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "Adds projection to a deferred array filter query."
+/// typeparams: { T: "The array element type." }
 public extension ArrayWhereMapExtensions<T> : ArrayWhereEnumerable<T> {
+    /// summary: "Projects each array value accepted by the source predicate."
+    /// typeparams: { TResult: "The projected result type." }
+    /// params: { selector: "The function that converts each accepted value." }
+    /// returns: "A deferred filtered and projected array sequence."
     public ArrayWhereMapEnumerable<T, TResult> Map<TResult>(
         delegate(T) => TResult selector) const {
         if (this == null) {

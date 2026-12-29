@@ -3,12 +3,22 @@ import System;
 
 namespace System.DependencyInjection;
 
+/// summary: "Represents one or more failures while disposing owned services."
 public class ServiceProviderDisposalException : Exception {
     private List<Exception> _errors;
 
+    /// summary: "Gets the number of disposal failures captured."
     public uint ErrorCount { const get { return _errors.Count; } }
+    /// summary: "Gets a captured disposal failure by index."
+    /// params: { index: "The zero-based index of a captured failure." }
+    /// returns: "The exception raised while disposing an owned service."
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The index is greater than or equal to ErrorCount.
     public Exception GetError(uint index) const { return _errors.Get(index); }
 
+    /// summary: "Creates an exception containing disposal failures."
+    /// params: { errors: "The failures collected while disposing owned services." }
     public constructor(List<Exception> errors)
         : base() {
         _errors = errors;

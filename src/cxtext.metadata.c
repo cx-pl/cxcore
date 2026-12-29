@@ -2,20 +2,26 @@
 
 #include "cxcore.h"
 #include "cxruntime.h"
+CX_API struct cxcore_System_Reflection_ModuleInfo cx_module_info_wrap(const struct cx_module_info *descriptor);
 #if defined(_MSC_VER)
 #pragma warning(disable:4100 4101) /* unused generated parameters and temporaries */
 #elif defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__)
+#pragma clang diagnostic ignored "-Wparentheses-equality"
+#endif
 #pragma GCC diagnostic ignored "-Wunused-parameter"
 #pragma GCC diagnostic ignored "-Wunused-variable"
 #pragma GCC diagnostic ignored "-Wunused-function"
 #pragma GCC diagnostic ignored "-Wunused-value"
+#if !defined(__clang__)
 #pragma GCC diagnostic ignored "-Wclobbered"
+#endif
 #pragma GCC diagnostic ignored "-Wmissing-braces"
 #endif
 #include <stdlib.h>
 #include <string.h>
-#if !defined(CX_RUNTIME_ABI_VERSION) || CX_RUNTIME_ABI_VERSION != 1
-#error This generated code requires cxcore runtime ABI version 1.
+#if !defined(CX_RUNTIME_ABI_VERSION) || CX_RUNTIME_ABI_VERSION != 6
+#error This generated code requires cxcore runtime ABI version 6.
 #endif
 #if defined(_WIN32)
 #define NOMINMAX
@@ -23,18 +29,23 @@
 #include <windows.h>
 #endif
 
+static inline void __cx_delegate_invoke_CX_FN_136FFEE706DF35B2(CX_FN_136FFEE706DF35B2 value);
+static inline CX_FN_136FFEE706DF35B2 __cx_delegate_store_CX_FN_136FFEE706DF35B2(CX_FN_136FFEE706DF35B2 *destination, CX_FN_136FFEE706DF35B2 value);
+
 //
 // Strings
 //
 
-CX_STRING_DEF(__name_System_EncodingException, "EncodingException");
 CX_STRING_DEF(__name_System_WChar, "WChar");
 CX_STRING_DEF(__name_System_Interop_NativeBuffer, "NativeBuffer");
 CX_STRING_DEF(__name_System_Interop_NativeCallbackRegistration, "NativeCallbackRegistration");
 CX_STRING_DEF(__name_System_Interop_NativeLibrary, "NativeLibrary");
 CX_STRING_DEF(__name_System_WideString, "WideString");
+CX_STRING_DEF(__name_System_EncodingException, "EncodingException");
+CX_STRING_DEF(__name_System_OutOfMemoryException, "OutOfMemoryException");
 CX_STRING_DEF(__text_namespace_System, "System");
 CX_STRING_DEF(__text_namespace_System_Interop, "System.Interop");
+CX_STRING_DEF(cxcore___string_21B2C7447A189475, "Insufficient memory to continue the execution of the program.");
 
 //
 // Static fields
@@ -56,121 +67,14 @@ static void __cx_register_static_roots_CXCORE(void)
 //
 // TypeInfos
 //
-extern struct cxcore_System_Reflection_TypeInfo cxcore_System_EncodingException___typeinfo;
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_WChar___typeinfo;
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_Interop_NativeBuffer___typeinfo;
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_Interop_NativeCallbackRegistration___typeinfo;
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_Interop_NativeLibrary___typeinfo;
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_WideString___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_EncodingException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_OutOfMemoryException___typeinfo;
 
-
-#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
-#pragma warning(push)
-#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
-#endif
-CX_BEGIN_VTABLE_DEF(cxcore_System_EncodingException)
-CX_END_VTABLE_DEF;
-#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
-#pragma warning(pop)
-#endif
-#if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_field cxcore_System_EncodingException___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_EncodingException, _position), &cxcore_System_UInt___typeinfo, "_position", (cx_uint)sizeof(((struct cxcore_System_EncodingException*)0)->_position) },
-};
-#else
-static struct cx_reflection_field cxcore_System_EncodingException___reflection_fields[1];
-#endif
-static const cx_reflection_invoker cxcore_System_EncodingException___reflection_invokers[] = {
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-};
-#if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_parameter cxcore_System_EncodingException___reflection_params_1[] = {
-    { 0, &cxcore_System_UInt___typeinfo, "position", CX_NULL },
-};
-#else
-static struct cx_reflection_parameter cxcore_System_EncodingException___reflection_params_1[1];
-#endif
-#if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_parameter cxcore_System_EncodingException___reflection_params_2[] = {
-    { 0, &cxcore_System_String___typeinfo, "message", CX_NULL },
-};
-#else
-static struct cx_reflection_parameter cxcore_System_EncodingException___reflection_params_2[1];
-#endif
-#if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_parameter cxcore_System_EncodingException___reflection_params_3[] = {
-    { 0, &cxcore_System_String___typeinfo, "message", CX_NULL },
-    { 0, &cxcore_System_Exception___typeinfo, "innerException", CX_NULL },
-};
-#else
-static struct cx_reflection_parameter cxcore_System_EncodingException___reflection_params_3[2];
-#endif
-#if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_parameter cxcore_System_EncodingException___reflection_params_4[] = {
-    { 0, &cxcore_System_String___typeinfo, "message", CX_NULL },
-    { 0, &cxcore_System_UInt___typeinfo, "position", CX_NULL },
-};
-#else
-static struct cx_reflection_parameter cxcore_System_EncodingException___reflection_params_4[2];
-#endif
-#if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_function cxcore_System_EncodingException___reflection_functions[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", cxcore_System_EncodingException___reflection_params_1, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", cxcore_System_EncodingException___reflection_params_2, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", cxcore_System_EncodingException___reflection_params_3, 2 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", cxcore_System_EncodingException___reflection_params_4, 2 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_UInt___typeinfo, "Position", CX_NULL, 0 },
-};
-#else
-static struct cx_reflection_function cxcore_System_EncodingException___reflection_functions[6];
-#endif
-static cx_ptr cxcore_System_EncodingException___reflection_create_instance(void) {
-    struct cxcore_System_EncodingException *__instance = (struct cxcore_System_EncodingException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_EncodingException));
-    cxcore_System_EncodingException___constructor(__instance);
-    CX_INIT_VTABLE(__instance, cxcore_System_EncodingException);
-    return __instance;
-}
-static const struct cx_runtime_type_info cxcore_System_EncodingException___runtime_type_info = {
-    .interfaces = CX_NULL,
-    .interfaceCount = 0,
-    .fields = (const struct cx_reflection_field*)cxcore_System_EncodingException___reflection_fields,
-    .fieldCount = 1,
-    .functions = (const struct cx_reflection_function*)cxcore_System_EncodingException___reflection_functions,
-    .functionCount = 6,
-    .createInstance = cxcore_System_EncodingException___reflection_create_instance,
-    .invokers = (const cx_reflection_invoker*)cxcore_System_EncodingException___reflection_invokers,
-};
-#if !defined(CX_DYNAMIC_MODULE)
-struct cxcore_System_Reflection_TypeInfo cxcore_System_EncodingException___typeinfo = {
-    .Hash = 0x5093224D9F5BCC39,
-    ._module = (cx_ptr)&CXCORE___module_info,
-    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
-    .Size = sizeof(struct cxcore_System_EncodingException),
-    .Name = &__name_System_EncodingException,
-    .Namespace = &__text_namespace_System,
-    .BaseType = { ._obj = &cxcore_System_Exception___typeinfo },
-    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_EncodingException___runtime_type_info,
-    .GenericArity = 0,
-};
-#else
-struct cxcore_System_Reflection_TypeInfo cxcore_System_EncodingException___typeinfo = {
-    .Hash = 0x5093224D9F5BCC39,
-    ._module = (cx_ptr)&CXCORE___module_info,
-    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
-    .Size = sizeof(struct cxcore_System_EncodingException),
-    .Name = &__name_System_EncodingException,
-    .Namespace = &__text_namespace_System,
-    .BaseType = { ._obj = CX_NULL },
-    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_EncodingException___runtime_type_info,
-    .GenericArity = 0,
-};
-#endif
 
 #if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
 #pragma warning(push)
@@ -183,7 +87,7 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_WChar___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_WChar, _value), &cxcore_System_WChar___typeinfo, "_value", (cx_uint)sizeof(((struct cxcore_System_WChar*)0)->_value) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_WChar, _value), &cxcore_System_WChar___typeinfo, "_value", (cx_uint)sizeof(((struct cxcore_System_WChar*)0)->_value), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_WChar___reflection_fields[1];
@@ -210,7 +114,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_WChar___typeinfo = {
     .Size = sizeof(struct cxcore_System_WChar),
     .Name = &__name_System_WChar,
     .Namespace = &__text_namespace_System,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_WChar___runtime_type_info,
     .GenericArity = 0,
 };
@@ -222,7 +126,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_WChar___typeinfo = {
     .Size = sizeof(struct cxcore_System_WChar),
     .Name = &__name_System_WChar,
     .Namespace = &__text_namespace_System,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_WChar___runtime_type_info,
     .GenericArity = 0,
 };
@@ -242,9 +146,9 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Interop_NativeBuffer___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Interop_NativeBuffer, _data), CX_NULL, "_data", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeBuffer*)0)->_data) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Interop_NativeBuffer, _byteLength), &cxcore_System_ULong___typeinfo, "_byteLength", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeBuffer*)0)->_byteLength) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Interop_NativeBuffer, _allocation), CX_NULL, "_allocation", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeBuffer*)0)->_allocation) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Interop_NativeBuffer, _data), CX_NULL, "_data", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeBuffer*)0)->_data), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Interop_NativeBuffer, _byteLength), &cxcore_System_ULong___typeinfo, "_byteLength", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeBuffer*)0)->_byteLength), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Interop_NativeBuffer, _allocation), CX_NULL, "_allocation", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeBuffer*)0)->_allocation), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Interop_NativeBuffer___reflection_fields[3];
@@ -282,95 +186,95 @@ static const cx_reflection_invoker cxcore_System_Interop_NativeBuffer___reflecti
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_0[] = {
-    { 0, &cxcore_System_ULong___typeinfo, "byteLength", CX_NULL },
+    { 0u, &cxcore_System_ULong___typeinfo, "byteLength", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_0[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_1[] = {
-    { 0, &cxcore_System_ULong___typeinfo, "byteLength", CX_NULL },
-    { 0, &cxcore_System_UInt___typeinfo, "alignment", CX_NULL },
+    { 0u, &cxcore_System_ULong___typeinfo, "byteLength", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "alignment", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_1[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_2[] = {
-    { 0, &cxcore_System_String___typeinfo, "value", CX_NULL },
-    { 0, &cxcore_System_Bool___typeinfo, "terminated", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "value", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "terminated", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_2[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_3[] = {
-    { 0, &cxcore_System_WideString___typeinfo, "value", CX_NULL },
-    { 0, &cxcore_System_Bool___typeinfo, "terminated", CX_NULL },
+    { 0u, &cxcore_System_WideString___typeinfo, "value", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "terminated", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_3[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_4[] = {
-    { 0, &cxcore_System_ULong___typeinfo, "byteOffset", CX_NULL },
+    { 0u, &cxcore_System_ULong___typeinfo, "byteOffset", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_4[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_5[] = {
-    { 0, &cxcore_System_ULong___typeinfo, "byteOffset", CX_NULL },
-    { 0, &cxcore_System_Byte___typeinfo, "value", CX_NULL },
+    { 0u, &cxcore_System_ULong___typeinfo, "byteOffset", CX_NULL },
+    { 0u, &cxcore_System_Byte___typeinfo, "value", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_5[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_6[] = {
-    { 0, &cxcore_System_ULong___typeinfo, "byteOffset", CX_NULL },
-    { 0, &cxcore_System_UInt___typeinfo, "length", CX_NULL },
+    { 0u, &cxcore_System_ULong___typeinfo, "byteOffset", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "length", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_6[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_7[] = {
-    { 0, &cxcore_System_ULong___typeinfo, "byteOffset", CX_NULL },
-    { 0, &cxcore_System_UInt___typeinfo, "length", CX_NULL },
+    { 0u, &cxcore_System_ULong___typeinfo, "byteOffset", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "length", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_7[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_8[] = {
-    { 0, &cxcore_System_Interop_NativeBuffer___typeinfo, "destination", CX_NULL },
-    { 0, &cxcore_System_ULong___typeinfo, "sourceOffset", CX_NULL },
-    { 0, &cxcore_System_ULong___typeinfo, "destinationOffset", CX_NULL },
-    { 0, &cxcore_System_ULong___typeinfo, "byteLength", CX_NULL },
+    { 0u, &cxcore_System_Interop_NativeBuffer___typeinfo, "destination", CX_NULL },
+    { 0u, &cxcore_System_ULong___typeinfo, "sourceOffset", CX_NULL },
+    { 0u, &cxcore_System_ULong___typeinfo, "destinationOffset", CX_NULL },
+    { 0u, &cxcore_System_ULong___typeinfo, "byteLength", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_8[4];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_9[] = {
-    { 0, &cxcore_System_UInt___typeinfo, "byteLength", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "byteLength", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_9[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_10[] = {
-    { 0, &cxcore_System_UInt___typeinfo, "codeUnitLength", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "codeUnitLength", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_10[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_12[] = {
-    { 0, CX_NULL, "destination", CX_NULL },
-    { 0, CX_NULL, "source", CX_NULL },
-    { 0, &cxcore_System_ULong___typeinfo, "byteLength", CX_NULL },
+    { 0u, CX_NULL, "destination", CX_NULL },
+    { 0u, CX_NULL, "source", CX_NULL },
+    { 0u, &cxcore_System_ULong___typeinfo, "byteLength", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Interop_NativeBuffer___reflection_params_12[3];
@@ -421,7 +325,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Interop_NativeBuffer___ty
     .Size = sizeof(struct cxcore_System_Interop_NativeBuffer),
     .Name = &__name_System_Interop_NativeBuffer,
     .Namespace = &__text_namespace_System_Interop,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Interop_NativeBuffer___runtime_type_info,
     .GenericArity = 0,
 };
@@ -433,7 +337,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Interop_NativeBuffer___ty
     .Size = sizeof(struct cxcore_System_Interop_NativeBuffer),
     .Name = &__name_System_Interop_NativeBuffer,
     .Namespace = &__text_namespace_System_Interop,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Interop_NativeBuffer___runtime_type_info,
     .GenericArity = 0,
 };
@@ -453,8 +357,8 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Interop_NativeCallbackRegistration___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Interop_NativeCallbackRegistration, _state), CX_NULL, "_state", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeCallbackRegistration*)0)->_state) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Interop_NativeCallbackRegistration, _lastException), CX_NULL, "_lastException", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeCallbackRegistration*)0)->_lastException) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Interop_NativeCallbackRegistration, _state), CX_NULL, "_state", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeCallbackRegistration*)0)->_state), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Interop_NativeCallbackRegistration, _lastException), &cxcore_System_Nullable___typeinfo, "_lastException", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeCallbackRegistration*)0)->_lastException), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Interop_NativeCallbackRegistration___reflection_fields[2];
@@ -468,7 +372,7 @@ static const cx_reflection_invoker cxcore_System_Interop_NativeCallbackRegistrat
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Interop_NativeCallbackRegistration___reflection_params_2[] = {
-    { 0, CX_NULL, "unregister", CX_NULL },
+    { 0u, CX_NULL, "unregister", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Interop_NativeCallbackRegistration___reflection_params_2[1];
@@ -476,10 +380,10 @@ static struct cx_reflection_parameter cxcore_System_Interop_NativeCallbackRegist
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_function cxcore_System_Interop_NativeCallbackRegistration___reflection_functions[] = {
     { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NativeCallbackRegistration", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, CX_NULL, "Function", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_GENERIC, CX_REFLECTION_NO_SLOT, CX_NULL, "Function", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Unregister", cxcore_System_Interop_NativeCallbackRegistration___reflection_params_2, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "Context", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Exception___typeinfo, "LastException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Nullable___typeinfo, "LastException", CX_NULL, 0 },
 };
 #else
 static struct cx_reflection_function cxcore_System_Interop_NativeCallbackRegistration___reflection_functions[5];
@@ -502,7 +406,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Interop_NativeCallbackReg
     .Size = sizeof(struct cxcore_System_Interop_NativeCallbackRegistration),
     .Name = &__name_System_Interop_NativeCallbackRegistration,
     .Namespace = &__text_namespace_System_Interop,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Interop_NativeCallbackRegistration___runtime_type_info,
     .GenericArity = 0,
 };
@@ -514,7 +418,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Interop_NativeCallbackReg
     .Size = sizeof(struct cxcore_System_Interop_NativeCallbackRegistration),
     .Name = &__name_System_Interop_NativeCallbackRegistration,
     .Namespace = &__text_namespace_System_Interop,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Interop_NativeCallbackRegistration___runtime_type_info,
     .GenericArity = 0,
 };
@@ -534,7 +438,7 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_Interop_NativeLibrary___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Interop_NativeLibrary, _handle), CX_NULL, "_handle", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeLibrary*)0)->_handle) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Interop_NativeLibrary, _handle), CX_NULL, "_handle", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeLibrary*)0)->_handle), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_Interop_NativeLibrary___reflection_fields[1];
@@ -546,14 +450,14 @@ static const cx_reflection_invoker cxcore_System_Interop_NativeLibrary___reflect
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Interop_NativeLibrary___reflection_params_1[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Interop_NativeLibrary___reflection_params_1[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_Interop_NativeLibrary___reflection_params_2[] = {
-    { 0, &cxcore_System_String___typeinfo, "name", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "name", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_Interop_NativeLibrary___reflection_params_2[1];
@@ -562,7 +466,7 @@ static struct cx_reflection_parameter cxcore_System_Interop_NativeLibrary___refl
 static const struct cx_reflection_function cxcore_System_Interop_NativeLibrary___reflection_functions[] = {
     { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NativeLibrary", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Interop_NativeLibrary___typeinfo, "Load", cxcore_System_Interop_NativeLibrary___reflection_params_1, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, CX_NULL, "Resolve", cxcore_System_Interop_NativeLibrary___reflection_params_2, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_GENERIC, CX_REFLECTION_NO_SLOT, CX_NULL, "Resolve", cxcore_System_Interop_NativeLibrary___reflection_params_2, 1 },
 };
 #else
 static struct cx_reflection_function cxcore_System_Interop_NativeLibrary___reflection_functions[3];
@@ -585,7 +489,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Interop_NativeLibrary___t
     .Size = sizeof(struct cxcore_System_Interop_NativeLibrary),
     .Name = &__name_System_Interop_NativeLibrary,
     .Namespace = &__text_namespace_System_Interop,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Interop_NativeLibrary___runtime_type_info,
     .GenericArity = 0,
 };
@@ -597,7 +501,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_Interop_NativeLibrary___t
     .Size = sizeof(struct cxcore_System_Interop_NativeLibrary),
     .Name = &__name_System_Interop_NativeLibrary,
     .Namespace = &__text_namespace_System_Interop,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Interop_NativeLibrary___runtime_type_info,
     .GenericArity = 0,
 };
@@ -617,8 +521,8 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_WideString___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_WideString, _length), &cxcore_System_UInt___typeinfo, "_length", (cx_uint)sizeof(((struct cxcore_System_WideString*)0)->_length) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_WideString, _data), CX_NULL, "_data", (cx_uint)sizeof(((struct cxcore_System_WideString*)0)->_data) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_WideString, _length), &cxcore_System_UInt___typeinfo, "_length", (cx_uint)sizeof(((struct cxcore_System_WideString*)0)->_length), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_WideString, _data), CX_NULL, "_data", (cx_uint)sizeof(((struct cxcore_System_WideString*)0)->_data), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_WideString___reflection_fields[2];
@@ -641,57 +545,57 @@ static const cx_reflection_invoker cxcore_System_WideString___reflection_invoker
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_WideString___reflection_params_0[] = {
-    { 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "index", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_WideString___reflection_params_0[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_WideString___reflection_params_1[] = {
-    { 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "index", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_WideString___reflection_params_1[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_WideString___reflection_params_3[] = {
-    { 0, CX_NULL, "data", CX_NULL },
-    { 0, &cxcore_System_UInt___typeinfo, "length", CX_NULL },
+    { 0u, CX_NULL, "data", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "length", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_WideString___reflection_params_3[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_WideString___reflection_params_5[] = {
-    { 0, &cxcore_System_Object___typeinfo, "other", CX_NULL },
+    { CX_REFLECTION_PARAMETER_NULLABLE_REFERENCE, &cxcore_System_Object___typeinfo, "other", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_WideString___reflection_params_5[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_WideString___reflection_params_7[] = {
-    { 0, &cxcore_System_WideString___typeinfo, "other", CX_NULL },
+    { 0u, &cxcore_System_WideString___typeinfo, "other", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_WideString___reflection_params_7[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_WideString___reflection_params_8[] = {
-    { 0, &cxcore_System_WideString___typeinfo, "other", CX_NULL },
+    { 0u, &cxcore_System_WideString___typeinfo, "other", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_WideString___reflection_params_8[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_WideString___reflection_params_9[] = {
-    { 0, &cxcore_System_WideString___typeinfo, "other", CX_NULL },
+    { 0u, &cxcore_System_WideString___typeinfo, "other", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_WideString___reflection_params_9[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_WideString___reflection_params_12[] = {
-    { 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "index", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_WideString___reflection_params_12[1];
@@ -740,7 +644,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_WideString___typeinfo = {
     .Size = sizeof(struct cxcore_System_WideString),
     .Name = &__name_System_WideString,
     .Namespace = &__text_namespace_System,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_WideString___runtime_type_info,
     .GenericArity = 0,
 };
@@ -752,11 +656,246 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_WideString___typeinfo = {
     .Size = sizeof(struct cxcore_System_WideString),
     .Name = &__name_System_WideString,
     .Namespace = &__text_namespace_System,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_WideString___runtime_type_info,
     .GenericArity = 0,
 };
 #endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_EncodingException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_field cxcore_System_EncodingException___reflection_fields[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_EncodingException, _position), &cxcore_System_UInt___typeinfo, "_position", (cx_uint)sizeof(((struct cxcore_System_EncodingException*)0)->_position), CX_REFLECTION_NO_GENERIC_PARAMETER },
+};
+#else
+static struct cx_reflection_field cxcore_System_EncodingException___reflection_fields[1];
+#endif
+static const cx_reflection_invoker cxcore_System_EncodingException___reflection_invokers[] = {
+    CX_NULL,
+    CX_NULL,
+    CX_NULL,
+    CX_NULL,
+    CX_NULL,
+    CX_NULL,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_EncodingException___reflection_params_1[] = {
+    { 0u, &cxcore_System_UInt___typeinfo, "position", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_EncodingException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_EncodingException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_EncodingException___reflection_params_2[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_EncodingException___reflection_params_3[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_EncodingException___reflection_params_3[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_EncodingException___reflection_params_4[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "position", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_EncodingException___reflection_params_4[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_EncodingException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", cxcore_System_EncodingException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", cxcore_System_EncodingException___reflection_params_2, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", cxcore_System_EncodingException___reflection_params_3, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", cxcore_System_EncodingException___reflection_params_4, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_UInt___typeinfo, "Position", CX_NULL, 0 },
+};
+#else
+static struct cx_reflection_function cxcore_System_EncodingException___reflection_functions[6];
+#endif
+static cx_ptr cxcore_System_EncodingException___reflection_create_instance(void) {
+    struct cxcore_System_EncodingException *__instance = (struct cxcore_System_EncodingException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_EncodingException));
+    cxcore_System_EncodingException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_EncodingException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_EncodingException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = (const struct cx_reflection_field*)cxcore_System_EncodingException___reflection_fields,
+    .fieldCount = 1,
+    .functions = (const struct cx_reflection_function*)cxcore_System_EncodingException___reflection_functions,
+    .functionCount = 6,
+    .createInstance = cxcore_System_EncodingException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_EncodingException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_EncodingException___typeinfo = {
+    .Hash = 0x5093224D9F5BCC39,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_EncodingException),
+    .Name = &__name_System_EncodingException,
+    .Namespace = &__text_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Exception___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_EncodingException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_EncodingException___typeinfo = {
+    .Hash = 0x5093224D9F5BCC39,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_EncodingException),
+    .Name = &__name_System_EncodingException,
+    .Namespace = &__text_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_EncodingException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_OutOfMemoryException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_OutOfMemoryException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_OutOfMemoryException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_OutOfMemoryException *__instance = (struct cxcore_System_OutOfMemoryException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_OutOfMemoryException));
+    cxcore_System_OutOfMemoryException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_OutOfMemoryException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_OutOfMemoryException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_OutOfMemoryException *__instance = (struct cxcore_System_OutOfMemoryException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_OutOfMemoryException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_OutOfMemoryException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_OutOfMemoryException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_OutOfMemoryException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_OutOfMemoryException *__instance = (struct cxcore_System_OutOfMemoryException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_OutOfMemoryException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_OutOfMemoryException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_OutOfMemoryException___reflection_invokers[] = {
+    cxcore_System_OutOfMemoryException___reflection_invoke_0,
+    cxcore_System_OutOfMemoryException___reflection_invoke_1,
+    cxcore_System_OutOfMemoryException___reflection_invoke_2,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_OutOfMemoryException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_OutOfMemoryException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_OutOfMemoryException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_OutOfMemoryException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_OutOfMemoryException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OutOfMemoryException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OutOfMemoryException", cxcore_System_OutOfMemoryException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OutOfMemoryException", cxcore_System_OutOfMemoryException___reflection_params_2, 2 },
+};
+#else
+static struct cx_reflection_function cxcore_System_OutOfMemoryException___reflection_functions[3];
+#endif
+static cx_ptr cxcore_System_OutOfMemoryException___reflection_create_instance(void) {
+    struct cxcore_System_OutOfMemoryException *__instance = (struct cxcore_System_OutOfMemoryException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_OutOfMemoryException));
+    cxcore_System_OutOfMemoryException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_OutOfMemoryException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_OutOfMemoryException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_OutOfMemoryException___reflection_functions,
+    .functionCount = 3,
+    .createInstance = cxcore_System_OutOfMemoryException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_OutOfMemoryException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_OutOfMemoryException___typeinfo = {
+    .Hash = 0x9AEBAF3CDE5214BE,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_OutOfMemoryException),
+    .Name = &__name_System_OutOfMemoryException,
+    .Namespace = &__text_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Exception___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_OutOfMemoryException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_OutOfMemoryException___typeinfo = {
+    .Hash = 0x9AEBAF3CDE5214BE,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_OutOfMemoryException),
+    .Name = &__name_System_OutOfMemoryException,
+    .Namespace = &__text_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_OutOfMemoryException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
 static struct cx_runtime_once __cx_module_once_CXCORE;
 void CX_API __cx_text_init_CXCORE(void)
 {
@@ -772,110 +911,119 @@ void CX_API __cx_text_init_CXCORE(void)
         __name_System_Interop_NativeBuffer.__base.__vtable = cxcore_System_String___vtable;
         __name_System_Interop_NativeCallbackRegistration.__base.__vtable = cxcore_System_String___vtable;
         __name_System_Interop_NativeLibrary.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_OutOfMemoryException.__base.__vtable = cxcore_System_String___vtable;
         __name_System_WChar.__base.__vtable = cxcore_System_String___vtable;
         __name_System_WideString.__base.__vtable = cxcore_System_String___vtable;
         __text_namespace_System.__base.__vtable = cxcore_System_String___vtable;
         __text_namespace_System_Interop.__base.__vtable = cxcore_System_String___vtable;
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_EncodingException___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Exception___typeinfo);
-        cxcore_System_EncodingException___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_EncodingException, _position), &cxcore_System_UInt___typeinfo, "_position", (cx_uint)sizeof(((struct cxcore_System_EncodingException*)0)->_position) };
-        cxcore_System_EncodingException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", CX_NULL, 0 };
-        cxcore_System_EncodingException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "position", CX_NULL };
-        cxcore_System_EncodingException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", cxcore_System_EncodingException___reflection_params_1, 1 };
-        cxcore_System_EncodingException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "message", CX_NULL };
-        cxcore_System_EncodingException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", cxcore_System_EncodingException___reflection_params_2, 1 };
-        cxcore_System_EncodingException___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "message", CX_NULL };
-        cxcore_System_EncodingException___reflection_params_3[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Exception___typeinfo, "innerException", CX_NULL };
-        cxcore_System_EncodingException___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", cxcore_System_EncodingException___reflection_params_3, 2 };
-        cxcore_System_EncodingException___reflection_params_4[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "message", CX_NULL };
-        cxcore_System_EncodingException___reflection_params_4[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "position", CX_NULL };
-        cxcore_System_EncodingException___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", cxcore_System_EncodingException___reflection_params_4, 2 };
-        cxcore_System_EncodingException___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_UInt___typeinfo, "Position", CX_NULL, 0 };
-        cxcore_System_WChar___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_WChar, _value), &cxcore_System_WChar___typeinfo, "_value", (cx_uint)sizeof(((struct cxcore_System_WChar*)0)->_value) };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_Interop_NativeBuffer___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
-        cxcore_System_Interop_NativeBuffer___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Interop_NativeBuffer, _data), CX_NULL, "_data", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeBuffer*)0)->_data) };
-        cxcore_System_Interop_NativeBuffer___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Interop_NativeBuffer, _byteLength), &cxcore_System_ULong___typeinfo, "_byteLength", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeBuffer*)0)->_byteLength) };
-        cxcore_System_Interop_NativeBuffer___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Interop_NativeBuffer, _allocation), CX_NULL, "_allocation", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeBuffer*)0)->_allocation) };
-        cxcore_System_Interop_NativeBuffer___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_ULong___typeinfo, "byteLength", CX_NULL };
+        cxcore___string_21B2C7447A189475.__base.__vtable = cxcore_System_String___vtable;
+        cxcore_System_WChar___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_WChar, _value), &cxcore_System_WChar___typeinfo, "_value", (cx_uint)sizeof(((struct cxcore_System_WChar*)0)->_value), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_Interop_NativeBuffer___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
+        cxcore_System_Interop_NativeBuffer___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Interop_NativeBuffer, _data), CX_NULL, "_data", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeBuffer*)0)->_data), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Interop_NativeBuffer___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Interop_NativeBuffer, _byteLength), &cxcore_System_ULong___typeinfo, "_byteLength", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeBuffer*)0)->_byteLength), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Interop_NativeBuffer___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Interop_NativeBuffer, _allocation), CX_NULL, "_allocation", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeBuffer*)0)->_allocation), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Interop_NativeBuffer___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_ULong___typeinfo, "byteLength", CX_NULL };
         cxcore_System_Interop_NativeBuffer___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Interop_NativeBuffer___typeinfo, "Allocate", cxcore_System_Interop_NativeBuffer___reflection_params_0, 1 };
-        cxcore_System_Interop_NativeBuffer___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_ULong___typeinfo, "byteLength", CX_NULL };
-        cxcore_System_Interop_NativeBuffer___reflection_params_1[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "alignment", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_ULong___typeinfo, "byteLength", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_1[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "alignment", CX_NULL };
         cxcore_System_Interop_NativeBuffer___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Interop_NativeBuffer___typeinfo, "AllocateAligned", cxcore_System_Interop_NativeBuffer___reflection_params_1, 2 };
-        cxcore_System_Interop_NativeBuffer___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "value", CX_NULL };
-        cxcore_System_Interop_NativeBuffer___reflection_params_2[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "terminated", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "value", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "terminated", CX_NULL };
         cxcore_System_Interop_NativeBuffer___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_NO_ESCAPE, CX_REFLECTION_NO_SLOT, &cxcore_System_Interop_NativeBuffer___typeinfo, "FromUtf8", cxcore_System_Interop_NativeBuffer___reflection_params_2, 2 };
-        cxcore_System_Interop_NativeBuffer___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_WideString___typeinfo, "value", CX_NULL };
-        cxcore_System_Interop_NativeBuffer___reflection_params_3[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "terminated", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_WideString___typeinfo, "value", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "terminated", CX_NULL };
         cxcore_System_Interop_NativeBuffer___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_NO_ESCAPE, CX_REFLECTION_NO_SLOT, &cxcore_System_Interop_NativeBuffer___typeinfo, "FromUtf16", cxcore_System_Interop_NativeBuffer___reflection_params_3, 2 };
-        cxcore_System_Interop_NativeBuffer___reflection_params_4[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_ULong___typeinfo, "byteOffset", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_ULong___typeinfo, "byteOffset", CX_NULL };
         cxcore_System_Interop_NativeBuffer___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, &cxcore_System_Byte___typeinfo, "ReadByte", cxcore_System_Interop_NativeBuffer___reflection_params_4, 1 };
-        cxcore_System_Interop_NativeBuffer___reflection_params_5[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_ULong___typeinfo, "byteOffset", CX_NULL };
-        cxcore_System_Interop_NativeBuffer___reflection_params_5[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Byte___typeinfo, "value", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_5[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_ULong___typeinfo, "byteOffset", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_5[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Byte___typeinfo, "value", CX_NULL };
         cxcore_System_Interop_NativeBuffer___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_NO_ESCAPE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "WriteByte", cxcore_System_Interop_NativeBuffer___reflection_params_5, 2 };
-        cxcore_System_Interop_NativeBuffer___reflection_params_6[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_ULong___typeinfo, "byteOffset", CX_NULL };
-        cxcore_System_Interop_NativeBuffer___reflection_params_6[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "length", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_6[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_ULong___typeinfo, "byteOffset", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_6[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "length", CX_NULL };
         cxcore_System_Interop_NativeBuffer___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_UInt___typeinfo, "ReadFromStandardInput", cxcore_System_Interop_NativeBuffer___reflection_params_6, 2 };
-        cxcore_System_Interop_NativeBuffer___reflection_params_7[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_ULong___typeinfo, "byteOffset", CX_NULL };
-        cxcore_System_Interop_NativeBuffer___reflection_params_7[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "length", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_7[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_ULong___typeinfo, "byteOffset", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_7[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "length", CX_NULL };
         cxcore_System_Interop_NativeBuffer___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_UInt___typeinfo, "WriteToStandardOutput", cxcore_System_Interop_NativeBuffer___reflection_params_7, 2 };
-        cxcore_System_Interop_NativeBuffer___reflection_params_8[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Interop_NativeBuffer___typeinfo, "destination", CX_NULL };
-        cxcore_System_Interop_NativeBuffer___reflection_params_8[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_ULong___typeinfo, "sourceOffset", CX_NULL };
-        cxcore_System_Interop_NativeBuffer___reflection_params_8[2] = (struct cx_reflection_parameter){ 0, &cxcore_System_ULong___typeinfo, "destinationOffset", CX_NULL };
-        cxcore_System_Interop_NativeBuffer___reflection_params_8[3] = (struct cx_reflection_parameter){ 0, &cxcore_System_ULong___typeinfo, "byteLength", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_8[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Interop_NativeBuffer___typeinfo, "destination", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_8[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_ULong___typeinfo, "sourceOffset", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_8[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_ULong___typeinfo, "destinationOffset", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_8[3] = (struct cx_reflection_parameter){ 0u, &cxcore_System_ULong___typeinfo, "byteLength", CX_NULL };
         cxcore_System_Interop_NativeBuffer___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "CopyTo", cxcore_System_Interop_NativeBuffer___reflection_params_8, 4 };
-        cxcore_System_Interop_NativeBuffer___reflection_params_9[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "byteLength", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_9[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "byteLength", CX_NULL };
         cxcore_System_Interop_NativeBuffer___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_NO_ESCAPE, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "ToUtf8String", cxcore_System_Interop_NativeBuffer___reflection_params_9, 1 };
-        cxcore_System_Interop_NativeBuffer___reflection_params_10[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "codeUnitLength", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_10[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "codeUnitLength", CX_NULL };
         cxcore_System_Interop_NativeBuffer___reflection_functions[10] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_NO_ESCAPE, CX_REFLECTION_NO_SLOT, &cxcore_System_WideString___typeinfo, "ToWideString", cxcore_System_Interop_NativeBuffer___reflection_params_10, 1 };
         cxcore_System_Interop_NativeBuffer___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_NO_ESCAPE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 };
-        cxcore_System_Interop_NativeBuffer___reflection_params_12[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "destination", CX_NULL };
-        cxcore_System_Interop_NativeBuffer___reflection_params_12[1] = (struct cx_reflection_parameter){ 0, CX_NULL, "source", CX_NULL };
-        cxcore_System_Interop_NativeBuffer___reflection_params_12[2] = (struct cx_reflection_parameter){ 0, &cxcore_System_ULong___typeinfo, "byteLength", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_12[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "destination", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_12[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "source", CX_NULL };
+        cxcore_System_Interop_NativeBuffer___reflection_params_12[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_ULong___typeinfo, "byteLength", CX_NULL };
         cxcore_System_Interop_NativeBuffer___reflection_functions[12] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_NO_ESCAPE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Copy", cxcore_System_Interop_NativeBuffer___reflection_params_12, 3 };
         cxcore_System_Interop_NativeBuffer___reflection_functions[13] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NativeBuffer", CX_NULL, 0 };
         cxcore_System_Interop_NativeBuffer___reflection_functions[14] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "Data", CX_NULL, 0 };
         cxcore_System_Interop_NativeBuffer___reflection_functions[15] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_ULong___typeinfo, "ByteLength", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_Interop_NativeCallbackRegistration___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
-        cxcore_System_Interop_NativeCallbackRegistration___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Interop_NativeCallbackRegistration, _state), CX_NULL, "_state", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeCallbackRegistration*)0)->_state) };
-        cxcore_System_Interop_NativeCallbackRegistration___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_Interop_NativeCallbackRegistration, _lastException), CX_NULL, "_lastException", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeCallbackRegistration*)0)->_lastException) };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_Interop_NativeCallbackRegistration___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
+        cxcore_System_Interop_NativeCallbackRegistration___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Interop_NativeCallbackRegistration, _state), CX_NULL, "_state", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeCallbackRegistration*)0)->_state), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_Interop_NativeCallbackRegistration___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE | CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE, (cx_uint)offsetof(struct cxcore_System_Interop_NativeCallbackRegistration, _lastException), &cxcore_System_Nullable___typeinfo, "_lastException", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeCallbackRegistration*)0)->_lastException), CX_REFLECTION_NO_GENERIC_PARAMETER };
         cxcore_System_Interop_NativeCallbackRegistration___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NativeCallbackRegistration", CX_NULL, 0 };
-        cxcore_System_Interop_NativeCallbackRegistration___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, CX_NULL, "Function", CX_NULL, 0 };
-        cxcore_System_Interop_NativeCallbackRegistration___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "unregister", CX_NULL };
+        cxcore_System_Interop_NativeCallbackRegistration___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_GENERIC, CX_REFLECTION_NO_SLOT, CX_NULL, "Function", CX_NULL, 0 };
+        cxcore_System_Interop_NativeCallbackRegistration___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "unregister", CX_NULL };
         cxcore_System_Interop_NativeCallbackRegistration___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Unregister", cxcore_System_Interop_NativeCallbackRegistration___reflection_params_2, 1 };
         cxcore_System_Interop_NativeCallbackRegistration___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "Context", CX_NULL, 0 };
-        cxcore_System_Interop_NativeCallbackRegistration___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Exception___typeinfo, "LastException", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_Interop_NativeLibrary___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
-        cxcore_System_Interop_NativeLibrary___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Interop_NativeLibrary, _handle), CX_NULL, "_handle", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeLibrary*)0)->_handle) };
+        cxcore_System_Interop_NativeCallbackRegistration___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Nullable___typeinfo, "LastException", CX_NULL, 0 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_Interop_NativeLibrary___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
+        cxcore_System_Interop_NativeLibrary___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_Interop_NativeLibrary, _handle), CX_NULL, "_handle", (cx_uint)sizeof(((struct cxcore_System_Interop_NativeLibrary*)0)->_handle), CX_REFLECTION_NO_GENERIC_PARAMETER };
         cxcore_System_Interop_NativeLibrary___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NativeLibrary", CX_NULL, 0 };
-        cxcore_System_Interop_NativeLibrary___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_Interop_NativeLibrary___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
         cxcore_System_Interop_NativeLibrary___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Interop_NativeLibrary___typeinfo, "Load", cxcore_System_Interop_NativeLibrary___reflection_params_1, 1 };
-        cxcore_System_Interop_NativeLibrary___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "name", CX_NULL };
-        cxcore_System_Interop_NativeLibrary___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, CX_NULL, "Resolve", cxcore_System_Interop_NativeLibrary___reflection_params_2, 1 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_WideString___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
-        cxcore_System_WideString___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_WideString, _length), &cxcore_System_UInt___typeinfo, "_length", (cx_uint)sizeof(((struct cxcore_System_WideString*)0)->_length) };
-        cxcore_System_WideString___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_WideString, _data), CX_NULL, "_data", (cx_uint)sizeof(((struct cxcore_System_WideString*)0)->_data) };
-        cxcore_System_WideString___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        cxcore_System_Interop_NativeLibrary___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "name", CX_NULL };
+        cxcore_System_Interop_NativeLibrary___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_GENERIC, CX_REFLECTION_NO_SLOT, CX_NULL, "Resolve", cxcore_System_Interop_NativeLibrary___reflection_params_2, 1 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_WideString___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
+        cxcore_System_WideString___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_WideString, _length), &cxcore_System_UInt___typeinfo, "_length", (cx_uint)sizeof(((struct cxcore_System_WideString*)0)->_length), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_WideString___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_WideString, _data), CX_NULL, "_data", (cx_uint)sizeof(((struct cxcore_System_WideString*)0)->_data), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_WideString___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
         cxcore_System_WideString___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_NO_ESCAPE, CX_REFLECTION_NO_SLOT, &cxcore_System_Char___typeinfo, "ScalarAt", cxcore_System_WideString___reflection_params_0, 1 };
-        cxcore_System_WideString___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        cxcore_System_WideString___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
         cxcore_System_WideString___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_NO_ESCAPE, CX_REFLECTION_NO_SLOT, &cxcore_System_WChar___typeinfo, "CodeUnitAt", cxcore_System_WideString___reflection_params_1, 1 };
         cxcore_System_WideString___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "WideString", CX_NULL, 0 };
-        cxcore_System_WideString___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "data", CX_NULL };
-        cxcore_System_WideString___reflection_params_3[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "length", CX_NULL };
+        cxcore_System_WideString___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "data", CX_NULL };
+        cxcore_System_WideString___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "length", CX_NULL };
         cxcore_System_WideString___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "WideString", cxcore_System_WideString___reflection_params_3, 2 };
         cxcore_System_WideString___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, 1, &cxcore_System_String___typeinfo, "ToString", CX_NULL, 0 };
-        cxcore_System_WideString___reflection_params_5[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Object___typeinfo, "other", CX_NULL };
+        cxcore_System_WideString___reflection_params_5[0] = (struct cx_reflection_parameter){ CX_REFLECTION_PARAMETER_NULLABLE_REFERENCE, &cxcore_System_Object___typeinfo, "other", CX_NULL };
         cxcore_System_WideString___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, 2, &cxcore_System_Bool___typeinfo, "Equals", cxcore_System_WideString___reflection_params_5, 1 };
         cxcore_System_WideString___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, 3, &cxcore_System_Int___typeinfo, "GetHashCode", CX_NULL, 0 };
-        cxcore_System_WideString___reflection_params_7[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_WideString___typeinfo, "other", CX_NULL };
+        cxcore_System_WideString___reflection_params_7[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_WideString___typeinfo, "other", CX_NULL };
         cxcore_System_WideString___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, &cxcore_System_Int___typeinfo, "CompareOrdinal", cxcore_System_WideString___reflection_params_7, 1 };
-        cxcore_System_WideString___reflection_params_8[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_WideString___typeinfo, "other", CX_NULL };
+        cxcore_System_WideString___reflection_params_8[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_WideString___typeinfo, "other", CX_NULL };
         cxcore_System_WideString___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "__cx_operator_equal", cxcore_System_WideString___reflection_params_8, 1 };
-        cxcore_System_WideString___reflection_params_9[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_WideString___typeinfo, "other", CX_NULL };
+        cxcore_System_WideString___reflection_params_9[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_WideString___typeinfo, "other", CX_NULL };
         cxcore_System_WideString___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "__cx_operator_not_equal", cxcore_System_WideString___reflection_params_9, 1 };
         cxcore_System_WideString___reflection_functions[10] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_WideString___typeinfo, "Empty", CX_NULL, 0 };
         cxcore_System_WideString___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_UInt___typeinfo, "Length", CX_NULL, 0 };
-        cxcore_System_WideString___reflection_params_12[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        cxcore_System_WideString___reflection_params_12[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
         cxcore_System_WideString___reflection_functions[12] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_WChar___typeinfo, "Item", cxcore_System_WideString___reflection_params_12, 1 };
         cxcore_System_WideString___reflection_functions[13] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_UInt___typeinfo, "ScalarCount", CX_NULL, 0 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_EncodingException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Exception___typeinfo }));
+        cxcore_System_EncodingException___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_EncodingException, _position), &cxcore_System_UInt___typeinfo, "_position", (cx_uint)sizeof(((struct cxcore_System_EncodingException*)0)->_position), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_EncodingException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", CX_NULL, 0 };
+        cxcore_System_EncodingException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "position", CX_NULL };
+        cxcore_System_EncodingException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", cxcore_System_EncodingException___reflection_params_1, 1 };
+        cxcore_System_EncodingException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_EncodingException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", cxcore_System_EncodingException___reflection_params_2, 1 };
+        cxcore_System_EncodingException___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_EncodingException___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_EncodingException___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", cxcore_System_EncodingException___reflection_params_3, 2 };
+        cxcore_System_EncodingException___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_EncodingException___reflection_params_4[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "position", CX_NULL };
+        cxcore_System_EncodingException___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EncodingException", cxcore_System_EncodingException___reflection_params_4, 2 };
+        cxcore_System_EncodingException___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_UInt___typeinfo, "Position", CX_NULL, 0 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_OutOfMemoryException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Exception___typeinfo }));
+        cxcore_System_OutOfMemoryException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OutOfMemoryException", CX_NULL, 0 };
+        cxcore_System_OutOfMemoryException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_OutOfMemoryException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OutOfMemoryException", cxcore_System_OutOfMemoryException___reflection_params_1, 1 };
+        cxcore_System_OutOfMemoryException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_OutOfMemoryException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_OutOfMemoryException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OutOfMemoryException", cxcore_System_OutOfMemoryException___reflection_params_2, 2 };
         #endif
         cx_exception_pop(&__cx_module_exception_frame);
         cx_runtime_once_complete(&__cx_module_once_CXCORE);
@@ -904,6 +1052,10 @@ static inline CX_FN_136FFEE706DF35B2 __cx_delegate_store_CX_FN_136FFEE706DF35B2(
 }
 static inline cx_bool __cx_delegate_is_null_CX_FN_136FFEE706DF35B2(CX_FN_136FFEE706DF35B2 value) {
     return value.__function == NULL && value.__invocation_list == NULL ? CX_TRUE : CX_FALSE;
+}
+static inline CX_FN_136FFEE706DF35B2 __cx_delegate_require_nonnull_CX_FN_136FFEE706DF35B2(CX_FN_136FFEE706DF35B2 value) {
+    if (__cx_delegate_is_null_CX_FN_136FFEE706DF35B2(value)) (void)cx_interop_require_nonnull_result(CX_NULL);
+    return value;
 }
 static inline cx_uint __cx_delegate_count_CX_FN_136FFEE706DF35B2(CX_FN_136FFEE706DF35B2 value) {
     cx_uint count = 0;
@@ -1037,13 +1189,48 @@ static inline cx_ptr __cx_delegate_dynamic_invoke_CX_FN_136FFEE706DF35B2(CX_FN_1
 #endif /* CX_FUNCTION_HELPERS_CX_FN_136FFEE706DF35B2 */
 
 
-#line 7 "C:\\workspace\\cx-pl\\.build\\text-metadata-671ca01911dc4fa5988e737d86b8872d\\sources\\NativeBuffer.cx"
+#line 7 "C:\\workspace\\cx-pl\\.build\\text-metadata-8c2afd7cef044a588afa71a074519a54\\sources\\NativeBuffer.cx"
 void cxcore_System_Interop_NativeBuffer___constructor(struct cxcore_System_Interop_NativeBuffer* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_text_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_Object___constructor(&__this->__base);
     CX_INIT_VTABLE(__this, cxcore_System_Interop_NativeBuffer);
+}
+
+#line 3 "C:\\workspace\\cx-pl\\.build\\text-metadata-8c2afd7cef044a588afa71a074519a54\\sources\\OutOfMemoryException.cx"
+void cxcore_System_OutOfMemoryException___constructor(struct cxcore_System_OutOfMemoryException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_text_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_OutOfMemoryException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "C:\\workspace\\cx-pl\\.build\\text-metadata-8c2afd7cef044a588afa71a074519a54\\sources\\OutOfMemoryException.cx"
+void cxcore_System_OutOfMemoryException___constructor__2(struct cxcore_System_OutOfMemoryException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_text_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_1;
+    cxcore_System_Exception___constructor(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_1 = message), (__cx_coalesce_left_1._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_1._obj : &cxcore___string_21B2C7447A189475)))));
+    CX_INIT_VTABLE(__this, cxcore_System_OutOfMemoryException);
+}
+
+#line 6 "C:\\workspace\\cx-pl\\.build\\text-metadata-8c2afd7cef044a588afa71a074519a54\\sources\\OutOfMemoryException.cx"
+void cxcore_System_OutOfMemoryException___constructor__3(struct cxcore_System_OutOfMemoryException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_text_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_2;
+    cxcore_System_Exception___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_2 = message), (__cx_coalesce_left_2._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_2._obj : &cxcore___string_21B2C7447A189475)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_OutOfMemoryException);
 }
 

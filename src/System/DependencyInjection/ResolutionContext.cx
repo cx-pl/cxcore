@@ -7,7 +7,7 @@ internal final class ResolutionContext {
     public List<uint> Slots;
     public List<TypeInfo> Keys;
     public uint SingletonDepth;
-    public string CyclePath;
+    public string? CyclePath;
 
     public constructor() {
         Slots = new List<uint>();

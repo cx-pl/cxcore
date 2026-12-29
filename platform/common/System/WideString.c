@@ -37,7 +37,10 @@ void cxcore_System_WideString___constructor__2(
     self->_length = length;
 }
 cx_wide_string *cxcore_System_WideString_Empty___const_get(void) { return &cx_wide_empty; }
-cx_uint cxcore_System_WideString_Length___const_get(const cx_wide_string *self) { return self->_length; }
+cx_uint cxcore_System_WideString_Length___const_get(const cx_wide_string *self) {
+    if (self == NULL) cx_text_null_reference();
+    return self->_length;
+}
 cx_wchar cxcore_System_WideString_Item___const_get(const cx_wide_string *self, cx_uint index) {
     if (self == NULL) cx_text_null_reference();
     if (index >= self->_length) cx_text_index_range();
@@ -119,7 +122,9 @@ cx_bool cxcore_System_WideString___cx_operator_equal(const cx_wide_string *self,
 cx_bool cxcore_System_WideString___cx_operator_not_equal(const cx_wide_string *self, cx_wide_string *other) {
     return !cxcore_System_WideString___cx_operator_equal(self, other);
 }
-cx_bool cxcore_System_WideString_Equals(const cx_wide_string *self, struct cxcore_System_Object *other) {
+cx_bool cxcore_System_WideString_Equals(const cx_wide_string *self, struct cxcore_System_Nullable nullableOther) {
+    struct cxcore_System_Object *other =
+        (struct cxcore_System_Object *)cx_nullable_get_reference(&nullableOther);
     if (other == NULL) return 0;
     if (CX_GET_TYPEINFO(other).Hash != cxcore_System_WideString___typeinfo.Hash) return 0;
     return cxcore_System_WideString___cx_operator_equal(self, (cx_wide_string *)other);

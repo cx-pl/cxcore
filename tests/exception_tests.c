@@ -17,6 +17,13 @@ struct test_delegate_exception {
     cx_action callback;
 };
 
+struct test_nullable_exception {
+    struct cxcore_System_Exception base;
+    struct cxcore_System_Nullable detail;
+    struct cxcore_System_Nullable code;
+    struct cxcore_System_Nullable object;
+};
+
 static cx_ptr observed_callback_environment;
 static struct cxcore_System_Reflection_TypeInfo cx_test_action___typeinfo;
 static const struct cx_reflection_field test_delegate_exception_fields[] = {
@@ -41,12 +48,56 @@ static struct cxcore_System_Reflection_TypeInfo test_delegate_exception_typeinfo
     .Hash = 0xC0A002u,
     .Flags = CX_REFLECTION_FLAG_TYPE_CLASS,
     .Size = (cx_uint)sizeof(struct test_delegate_exception),
-    .BaseType = {._obj = CX_NULL},
+    .BaseType = {._hasValue = 0u, ._obj = CX_NULL},
     .RuntimeTypeInfo = (cx_ptr)&test_delegate_exception_runtime,
 };
 static union cx_vtable_entry test_delegate_exception_vtable[] = {
     {.data = &test_delegate_exception_typeinfo},
 };
+static struct cxcore_System_Reflection_TypeInfo test_nullable_exception_typeinfo = {
+    .Hash = 0xC0A003u,
+    .Flags = CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = (cx_uint)sizeof(struct test_nullable_exception),
+};
+static struct cx_reflection_field test_nullable_exception_fields[] = {
+    {
+        CX_REFLECTION_FLAG_VISIBILITY_PUBLIC |
+            CX_REFLECTION_FLAG_FIELD_NULLABLE |
+            CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE,
+        (cx_uint)offsetof(struct test_nullable_exception, detail),
+        CX_NULL,
+        "Detail",
+        (cx_uint)sizeof(struct cxcore_System_Nullable),
+        CX_REFLECTION_NO_GENERIC_PARAMETER,
+    },
+    {
+        CX_REFLECTION_FLAG_VISIBILITY_PUBLIC |
+            CX_REFLECTION_FLAG_FIELD_NULLABLE,
+        (cx_uint)offsetof(struct test_nullable_exception, code),
+        CX_NULL,
+        "Code",
+        (cx_uint)sizeof(struct cxcore_System_Nullable),
+        CX_REFLECTION_NO_GENERIC_PARAMETER,
+    },
+    {
+        CX_REFLECTION_FLAG_VISIBILITY_PUBLIC |
+            CX_REFLECTION_FLAG_FIELD_NULLABLE,
+        (cx_uint)offsetof(struct test_nullable_exception, object),
+        CX_NULL,
+        "Object",
+        (cx_uint)sizeof(struct cxcore_System_Nullable),
+        CX_REFLECTION_NO_GENERIC_PARAMETER,
+    },
+};
+static struct cx_runtime_type_info test_nullable_exception_runtime = {
+    .fields = test_nullable_exception_fields,
+    .fieldCount = 3u,
+};
+static union cx_vtable_entry test_nullable_exception_vtable[] = {
+    {.data = &test_nullable_exception_typeinfo},
+};
+static cx_ptr nullable_exception_source_payload;
+static cx_ptr nullable_exception_source_object_payload;
 
 static type_info exception_type = {.Hash = 1};
 static type_info unrelated_type = {.Hash = 2};
@@ -68,9 +119,8 @@ static void throw_arena_owned_derived_exception(
         sizeof(*error), _Alignof(struct cxcore_System_EncodingException));
     assert(error != NULL);
     cxcore_System_EncodingException___constructor__2(error, 37u);
-    (void)cx_gc_store_reference(
-        (cx_ptr *)&error->__base._innerException._obj,
-        innerException);
+    error->__base._innerException =
+        cx_nullable_wrap_payload((cx_ptr)innerException);
     CX_THROW(error);
 }
 
@@ -86,7 +136,7 @@ static void throw_arena_owned_exception_with_scoped_field(
             sizeof(*source), _Alignof(struct cxcore_System_Threading_Tasks_CancellationTokenSource));
     assert(source != NULL);
     cxcore_System_Threading_Tasks_CancellationTokenSource___constructor(source);
-    token._source = source;
+    token._source = cx_nullable_wrap_payload((cx_ptr)source);
     error = (struct cxcore_System_Threading_Tasks_OperationCanceledException *)
         cx_arena_allocate_current(
             sizeof(struct cxcore_System_Threading_Tasks_OperationCanceledException),
@@ -105,7 +155,7 @@ static void throw_arena_owned_exception_with_durable_field(
     struct cxcore_System_Threading_Tasks_OperationCanceledException *error;
     assert(arena != NULL && source != NULL);
     cx_arena_enter(arena, &arena_scope);
-    token._source = source;
+    token._source = cx_nullable_wrap_payload((cx_ptr)source);
     error = (struct cxcore_System_Threading_Tasks_OperationCanceledException *)
         cx_arena_allocate_current(
             sizeof(*error), _Alignof(struct cxcore_System_Threading_Tasks_OperationCanceledException));
@@ -127,13 +177,36 @@ static void throw_arena_owned_delegate_exception(
     error = (struct test_delegate_exception *)cx_arena_allocate_current(
         sizeof(*error), _Alignof(struct test_delegate_exception));
     assert(error != NULL);
-    cxcore_System_Exception___constructor(&error->base, CX_NULL);
+    cxcore_System_Exception___constructor(&error->base, cx_nullable_wrap_payload((cx_ptr)CX_NULL));
     error->base.__base.__vtable = test_delegate_exception_vtable;
     error->callback = (cx_action){
         .__function = record_callback_environment,
         .__environment = callbackEnvironment,
         .__target = callbackEnvironment,
     };
+    CX_THROW(error);
+}
+
+static void throw_arena_owned_nullable_exception(
+    struct cx_arena *arena, const struct cxcore_System_String *detail) {
+    struct cx_arena_scope arena_scope;
+    struct test_nullable_exception *error;
+    cx_int code = 0x57a3;
+    cx_ptr object = (cx_ptr)cxcore_System_String_Empty___const_get();
+    cx_arena_enter(arena, &arena_scope);
+    error = (struct test_nullable_exception *)cx_arena_allocate_current(
+        sizeof(*error), _Alignof(struct test_nullable_exception));
+    assert(error != NULL);
+    cxcore_System_Exception___constructor(
+        &error->base, cx_nullable_wrap_payload(CX_NULL));
+    error->base.__base.__vtable = test_nullable_exception_vtable;
+    error->detail = cx_nullable_wrap_payload((cx_ptr)detail);
+    error->code._obj = cxcore_System_Nullable_CreateTypedValueStorage(
+        &code, (cx_uint)sizeof(code), &cxcore_System_Int___typeinfo);
+    error->code._hasValue = CX_TRUE;
+    nullable_exception_source_payload = error->code._obj;
+    error->object = cx_nullable_wrap_payload(object);
+    nullable_exception_source_object_payload = object;
     CX_THROW(error);
 }
 
@@ -147,11 +220,11 @@ static void throw_arena_owned_delegate_exception_with_scoped_environment(
         cx_arena_allocate_current(
             sizeof(*callbackEnvironment), _Alignof(struct cxcore_System_Exception));
     assert(callbackEnvironment != NULL);
-    cxcore_System_Exception___constructor(callbackEnvironment, CX_NULL);
+    cxcore_System_Exception___constructor(callbackEnvironment, cx_nullable_wrap_payload((cx_ptr)CX_NULL));
     error = (struct test_delegate_exception *)cx_arena_allocate_current(
         sizeof(*error), _Alignof(struct test_delegate_exception));
     assert(error != NULL);
-    cxcore_System_Exception___constructor(&error->base, CX_NULL);
+    cxcore_System_Exception___constructor(&error->base, cx_nullable_wrap_payload((cx_ptr)CX_NULL));
     error->base.__base.__vtable = test_delegate_exception_vtable;
     error->callback = (cx_action){
         .__function = record_callback_environment,
@@ -169,6 +242,65 @@ int main(void) {
 
     test_delegate_exception_typeinfo.BaseType._obj =
         &cxcore_System_Exception___typeinfo;
+    test_delegate_exception_typeinfo.BaseType._hasValue = 1u;
+    {
+        struct cxcore_System_Reflection_TypeInfo nullableIntType =
+            cx_typeof_nullable(cxcore_System_Int___typeinfo);
+        struct cxcore_System_Reflection_TypeInfo nullableObjectType =
+            cx_typeof_nullable(cxcore_System_Object___typeinfo);
+        test_nullable_exception_typeinfo.BaseType._obj =
+            &cxcore_System_Exception___typeinfo;
+        test_nullable_exception_typeinfo.BaseType._hasValue = 1u;
+        test_nullable_exception_typeinfo.RuntimeTypeInfo =
+            (cx_ptr)&test_nullable_exception_runtime;
+        test_nullable_exception_fields[0].typeInfo =
+            &cxcore_System_Nullable___typeinfo;
+        test_nullable_exception_fields[1].typeInfo = (cx_ptr)&nullableIntType;
+        test_nullable_exception_fields[2].typeInfo = &nullableObjectType;
+
+        arena = cx_arena_create(4096u, 4096u, 1);
+        assert(arena != NULL);
+        nullable_exception_source_payload = NULL;
+        nullable_exception_source_object_payload = NULL;
+        cx_exception_push(&outer_frame);
+        if (setjmp(outer_frame.environment) == 0) {
+            throw_arena_owned_nullable_exception(
+                arena, cxcore_System_String_Empty___const_get());
+            assert(0);
+        } else {
+            struct test_nullable_exception *error = cx_exception_current();
+            struct cxcore_System_Nullable *copiedCode;
+            assert(CX_GET_TYPEINFO(error).Hash ==
+                   test_nullable_exception_typeinfo.Hash);
+            assert(error->detail._hasValue == CX_TRUE &&
+                   error->detail._obj == cxcore_System_String_Empty___const_get());
+            assert(error->code._hasValue == CX_TRUE &&
+                   error->code._obj != nullable_exception_source_payload);
+            assert(error->object._hasValue == CX_TRUE &&
+                   error->object._obj == nullable_exception_source_object_payload &&
+                   error->object._obj ==
+                       cxcore_System_String_Empty___const_get());
+            copiedCode = &error->code;
+            assert(*(cx_int *)cxcore_System_Nullable_GetValueChecked(
+                copiedCode, __FILE__, __LINE__) == 0x57a3);
+            assert(cx_gc_is_durable_reference((cx_ptr)error));
+            cx_exception_pop(&outer_frame);
+            cx_arena_destroy(arena);
+            cx_gc_collect();
+            error = cx_exception_current();
+            assert(CX_GET_TYPEINFO(error).Hash ==
+                   test_nullable_exception_typeinfo.Hash);
+            assert(error->detail._hasValue == CX_TRUE &&
+                   error->detail._obj == cxcore_System_String_Empty___const_get());
+            assert(error->code._hasValue == CX_TRUE &&
+                   *(cx_int *)cxcore_System_Nullable_GetValueChecked(
+                       &error->code, __FILE__, __LINE__) == 0x57a3);
+            assert(error->object._hasValue == CX_TRUE &&
+                   error->object._obj ==
+                       cxcore_System_String_Empty___const_get());
+            cx_exception_clear();
+        }
+    }
 
     cx_exception_push(&outer_frame);
     if (setjmp(outer_frame.environment) == 0) {
@@ -209,7 +341,7 @@ int main(void) {
     durable_inner_exception = cxcore_System_Memory_Alloc(
         (cx_uint)sizeof(*durable_inner_exception));
     assert(durable_inner_exception != NULL);
-    cxcore_System_Exception___constructor(durable_inner_exception, CX_NULL);
+    cxcore_System_Exception___constructor(durable_inner_exception, cx_nullable_wrap_payload((cx_ptr)CX_NULL));
     cx_exception_push(&outer_frame);
     if (setjmp(outer_frame.environment) == 0) {
         throw_arena_owned_derived_exception(arena, durable_inner_exception);
@@ -252,8 +384,8 @@ int main(void) {
             assert(CX_GET_TYPEINFO(error).Hash ==
                    cxcore_System_Threading_Tasks_OperationCanceledException___typeinfo.Hash);
             token = cxcore_System_Threading_Tasks_OperationCanceledException_CancellationToken___const_get(error);
-            assert(token._source == source);
-            assert(cx_gc_is_durable_reference(token._source));
+            assert(token._source._hasValue && token._source._obj == source);
+            assert(cx_gc_is_durable_reference(token._source._obj));
             assert(cx_gc_is_durable_reference(error));
             cx_arena_destroy(arena);
             cx_gc_collect();
@@ -261,7 +393,7 @@ int main(void) {
             assert(CX_GET_TYPEINFO(error).Hash ==
                    cxcore_System_Threading_Tasks_OperationCanceledException___typeinfo.Hash);
             token = cxcore_System_Threading_Tasks_OperationCanceledException_CancellationToken___const_get(error);
-            assert(token._source == source);
+            assert(token._source._hasValue && token._source._obj == source);
             cx_exception_clear();
         }
     }
@@ -271,7 +403,7 @@ int main(void) {
             cxcore_System_Memory_Alloc((cx_uint)sizeof(*callback_environment));
         struct test_delegate_exception *error;
         assert(callback_environment != NULL);
-        cxcore_System_Exception___constructor(callback_environment, CX_NULL);
+        cxcore_System_Exception___constructor(callback_environment, cx_nullable_wrap_payload((cx_ptr)CX_NULL));
         arena = cx_arena_create(4096u, 4096u, 1);
         assert(arena != NULL);
         observed_callback_environment = NULL;

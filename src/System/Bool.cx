@@ -1,8 +1,11 @@
 namespace System;
 
+/** summary: Represents a Boolean value. */
 public struct Bool {
     private bool _value;
 
+    /// summary: Gets the lowercase text representation of false.
     public static const string FalseString = "false";
+    /// summary: Gets the lowercase text representation of true.
     public static const string TrueString = "true";
 }

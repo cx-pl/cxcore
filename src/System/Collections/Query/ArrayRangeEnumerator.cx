@@ -1,36 +1,53 @@
+import System;
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "Enumerates an array over a bounded range of indexes."
+/// typeparams: { T: "The array element type." }
 public final class ArrayRangeEnumerator<T> : IEnumerator<T> {
-    private Array<T> _source;
+    private Array<T>? _source;
     private uint _nextIndex;
     private uint _endIndex;
+    private bool _hasCurrent;
     private T _current;
-    private bool _disposed;
 
-    public T Current { const get { return _current; } }
+    /// summary: "Gets the current array value; requires a successful MoveNext call."
+    public T Current { const get {
+        if (!_hasCurrent) throw new System.InvalidOperationException();
+        return _current;
+    } }
 
     internal constructor(Array<T> source, uint nextIndex, uint endIndex) {
         _source = source;
         _nextIndex = nextIndex;
         _endIndex = endIndex;
+        _hasCurrent = false;
     }
 
+    /// summary: "Advances to the next array value within the configured range."
     public bool MoveNext() {
-        if (_disposed || _nextIndex >= _endIndex) {
+        _hasCurrent = false;
+        if (_source == null || _nextIndex >= _endIndex) {
             Dispose();
             return false;
         }
-        _current = _source.Get(_nextIndex);
-        _nextIndex += 1u;
-        return true;
+        try {
+            _current = _source.Value.Get(_nextIndex);
+            _hasCurrent = true;
+            _nextIndex += 1u;
+            return true;
+        } catch (System.Exception) {
+            Dispose();
+            throw;
+        }
     }
 
+    /// summary: "Releases the array reference and clears the current value."
     public void Dispose() {
-        if (!_disposed) {
-            _disposed = true;
+        if (_source != null) {
             _source = null;
-            _current = default;
         }
+        _hasCurrent = false;
+        System.Memory.ClearField(this, "_current", typeof(T));
     }
 }

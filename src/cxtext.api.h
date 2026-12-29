@@ -4,6 +4,7 @@
 #define __CXTEXT_API_H__
 
 #include <cx.h>
+#include <stdlib.h>
 
 #if defined(CX_CXCORE_BUILD)
 #define CX_CXCORE_API CX_EXPORT
@@ -26,12 +27,13 @@
 // Forward type declarations
 //
 
-struct cxcore_System_EncodingException;
 struct cxcore_System_WChar;
 struct cxcore_System_Interop_NativeBuffer;
 struct cxcore_System_Interop_NativeCallbackRegistration;
 struct cxcore_System_Interop_NativeLibrary;
 struct cxcore_System_WideString;
+struct cxcore_System_EncodingException;
+struct cxcore_System_OutOfMemoryException;
 
 
 //
@@ -40,10 +42,6 @@ struct cxcore_System_WideString;
 
 CX_TYPE_DEF(cxcore_System_WChar) {
     cx_wchar _value;
-};
-CX_TYPE_DEF(cxcore_System_EncodingException) {
-    struct cxcore_System_Exception __base;
-    cx_uint _position;
 };
 CX_TYPE_DEF(cxcore_System_Interop_NativeBuffer) {
     struct cxcore_System_Object __base;
@@ -54,7 +52,7 @@ CX_TYPE_DEF(cxcore_System_Interop_NativeBuffer) {
 CX_TYPE_DEF(cxcore_System_Interop_NativeCallbackRegistration) {
     struct cxcore_System_Object __base;
     cx_ptr _state;
-    void* _lastException;
+    struct cxcore_System_Nullable _lastException;
 };
 CX_TYPE_DEF(cxcore_System_Interop_NativeLibrary) {
     struct cxcore_System_Object __base;
@@ -65,6 +63,13 @@ CX_TYPE_DEF(cxcore_System_WideString) {
     cx_uint _length;
     cx_ptr _data;
 };
+CX_TYPE_DEF(cxcore_System_EncodingException) {
+    struct cxcore_System_Exception __base;
+    cx_uint _position;
+};
+CX_TYPE_DEF(cxcore_System_OutOfMemoryException) {
+    struct cxcore_System_Exception __base;
+};
 
 //
 // Function and property declarations
@@ -74,30 +79,6 @@ extern CX_CXCORE_API void __cx_text_init_CXCORE(void);
 struct cx_module_info;
 extern CX_CXCORE_DATA_API const struct cx_module_info CXCORE___module_info;
 extern CX_CXCORE_API const struct cx_module_info *__cx_module_info_CXCORE(void);
-extern CX_CXCORE_API cx_uint cxcore_System_EncodingException_Position___const_get(
-    const struct cxcore_System_EncodingException* __this
-);
-extern CX_CXCORE_API void cxcore_System_EncodingException___constructor(
-    struct cxcore_System_EncodingException* __this
-);
-extern CX_CXCORE_API void cxcore_System_EncodingException___constructor__2(
-    struct cxcore_System_EncodingException* __this,
-    cx_uint position
-);
-extern CX_CXCORE_API void cxcore_System_EncodingException___constructor__3(
-    struct cxcore_System_EncodingException* __this,
-    const struct cxcore_System_String* message
-);
-extern CX_CXCORE_API void cxcore_System_EncodingException___constructor__4(
-    struct cxcore_System_EncodingException* __this,
-    const struct cxcore_System_String* message,
-    const struct cxcore_System_Exception* innerException
-);
-extern CX_CXCORE_API void cxcore_System_EncodingException___constructor__5(
-    struct cxcore_System_EncodingException* __this,
-    const struct cxcore_System_String* message,
-    cx_uint position
-);
 extern CX_CXCORE_API cx_ptr cxcore_System_Interop_NativeBuffer_Data___const_get(
     const struct cxcore_System_Interop_NativeBuffer* __this
 );
@@ -170,7 +151,7 @@ extern void cxcore_System_Interop_NativeCallbackRegistration___constructor(
 extern CX_CXCORE_API cx_ptr cxcore_System_Interop_NativeCallbackRegistration_Context___const_get(
     const struct cxcore_System_Interop_NativeCallbackRegistration* __this
 );
-extern CX_CXCORE_API struct cxcore_System_Exception* cxcore_System_Interop_NativeCallbackRegistration_LastException___const_get(
+extern CX_CXCORE_API struct cxcore_System_Nullable cxcore_System_Interop_NativeCallbackRegistration_LastException___const_get(
     const struct cxcore_System_Interop_NativeCallbackRegistration* __this
 );
 extern CX_CXCORE_API void cxcore_System_Interop_NativeCallbackRegistration_Unregister(
@@ -216,7 +197,7 @@ extern CX_CXCORE_API struct cxcore_System_String* cxcore_System_WideString_ToStr
 );
 extern CX_CXCORE_API cx_bool cxcore_System_WideString_Equals(
     const struct cxcore_System_WideString* __this,
-    struct cxcore_System_Object* other
+    struct cxcore_System_Nullable other
 );
 extern CX_CXCORE_API cx_int cxcore_System_WideString_GetHashCode(
     const struct cxcore_System_WideString* __this
@@ -232,6 +213,42 @@ extern CX_CXCORE_API cx_bool cxcore_System_WideString___cx_operator_equal(
 extern CX_CXCORE_API cx_bool cxcore_System_WideString___cx_operator_not_equal(
     const struct cxcore_System_WideString* __this,
     struct cxcore_System_WideString* other
+);
+extern CX_CXCORE_API cx_uint cxcore_System_EncodingException_Position___const_get(
+    const struct cxcore_System_EncodingException* __this
+);
+extern CX_CXCORE_API void cxcore_System_EncodingException___constructor(
+    struct cxcore_System_EncodingException* __this
+);
+extern CX_CXCORE_API void cxcore_System_EncodingException___constructor__2(
+    struct cxcore_System_EncodingException* __this,
+    cx_uint position
+);
+extern CX_CXCORE_API void cxcore_System_EncodingException___constructor__3(
+    struct cxcore_System_EncodingException* __this,
+    const struct cxcore_System_Nullable message
+);
+extern CX_CXCORE_API void cxcore_System_EncodingException___constructor__4(
+    struct cxcore_System_EncodingException* __this,
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
+);
+extern CX_CXCORE_API void cxcore_System_EncodingException___constructor__5(
+    struct cxcore_System_EncodingException* __this,
+    const struct cxcore_System_Nullable message,
+    cx_uint position
+);
+extern CX_CXCORE_API void cxcore_System_OutOfMemoryException___constructor(
+    struct cxcore_System_OutOfMemoryException* __this
+);
+extern CX_CXCORE_API void cxcore_System_OutOfMemoryException___constructor__2(
+    struct cxcore_System_OutOfMemoryException* __this,
+    const struct cxcore_System_Nullable message
+);
+extern CX_CXCORE_API void cxcore_System_OutOfMemoryException___constructor__3(
+    struct cxcore_System_OutOfMemoryException* __this,
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
 );
 
 

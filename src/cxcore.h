@@ -27,8 +27,9 @@ struct cxcore_System_IO_FileNotFoundException;
 struct cxcore_System_ArgumentOutOfRangeException;
 struct cxcore_System_ArgumentNullException;
 struct cxcore_System_ArgumentException;
-CX_API void cxcore_System_Exception___constructor__3(
-    struct cxcore_System_Exception *self);
+extern CX_API void cxcore_System_Exception___constructor__3(
+    struct cxcore_System_Exception* __this    
+);
 
 //
 // Forward type declarations
@@ -91,10 +92,13 @@ CX_TYPE_DEF(cxcore_System_Object) {
     void *__vtable;
     cx_ptr _box;
 };
-#include "cxthreading.h"
 CX_TYPE_DEF(cxcore_System_Nullable) {
+    cx_bool _hasValue;
     cx_ptr _obj;
 };
+CX_API struct cxcore_System_Nullable cx_nullable_wrap_payload(cx_ptr payload);
+CX_API cx_ptr cx_nullable_get_reference(const struct cxcore_System_Nullable *value);
+#include "cxthreading.h"
 CX_TYPE_DEF(cxcore_System_Reflection_TypeInfo) {
     cx_ulong Hash;
     cx_uint Flags;
@@ -123,6 +127,7 @@ CX_TYPE_DEF(cxcore_System_Collections_Array) {
     struct cxcore_System_Object __base;
     cx_uint _length;
     cx_ptr _data;
+    cx_bool _queryShared;
 };
 CX_TYPE_DEF(cxcore_System_Collections_ArrayEnumerator) {
     struct cxcore_System_Object __base;
@@ -130,6 +135,8 @@ CX_TYPE_DEF(cxcore_System_Collections_ArrayEnumerator) {
     cx_uint _count;
     cx_uint _nextIndex;
     cx_bool _reverse;
+    struct cxcore_System_Nullable _current;
+    cx_bool _hasCurrent;
 };
 CX_TYPE_DEF(cxcore_System_Collections_Dictionary) {
     struct cxcore_System_Object __base;
@@ -137,7 +144,7 @@ CX_TYPE_DEF(cxcore_System_Collections_Dictionary) {
     struct cxcore_System_Collections_Array* _values;
     struct cxcore_System_Collections_Array* _buckets;
     cx_int _bucketMask;
-    struct cx_iface_ref _comparer;
+    struct cxcore_System_Nullable _comparer;
     cx_uint _count;
 };
 CX_TYPE_DEF(cxcore_System_Collections_List) {
@@ -204,7 +211,7 @@ CX_TYPE_DEF(cxcore_System_Exception) {
     struct cxcore_System_Object __base;
     struct cxcore_System_String * _message;
     struct cxcore_System_Nullable _innerException;
-    struct cxcore_System_String * _stackTrace;
+    struct cxcore_System_Nullable _stackTrace;
 };
 extern CX_CXCORE_DATA_API struct cxcore_System_Reflection_TypeInfo
     cxcore_System_InvalidCastException___typeinfo;
@@ -232,59 +239,76 @@ extern CX_CXCORE_DATA_API struct cxcore_System_Reflection_TypeInfo
     cxcore_System_IO_IOException___typeinfo;
 extern CX_CXCORE_DATA_API struct cxcore_System_Reflection_TypeInfo
     cxcore_System_IO_FileNotFoundException___typeinfo;
-CX_API void cxcore_System_InvalidCastException___constructor(
-    struct cxcore_System_InvalidCastException *self);
-CX_API void cxcore_System_InvalidCastException___constructor__2(
-    struct cxcore_System_InvalidCastException *self,
-    const struct cxcore_System_String *message);
-CX_API void cxcore_System_ArgumentException___constructor__2(
-    struct cxcore_System_ArgumentException *self,
-    const struct cxcore_System_String *message);
-CX_API void cxcore_System_ArgumentException___constructor__3(
-    struct cxcore_System_ArgumentException *self,
-    const struct cxcore_System_String *message,
-    const struct cxcore_System_String *paramName);
-CX_API void cxcore_System_IndexOutOfRangeException___constructor(
-    struct cxcore_System_IndexOutOfRangeException *self);
-CX_API void cxcore_System_NullReferenceException___constructor(
-    struct cxcore_System_NullReferenceException *self);
-CX_API void cxcore_System_OverflowException___constructor(
-    struct cxcore_System_OverflowException *self);
-CX_API void cxcore_System_DivideByZeroException___constructor(
-    struct cxcore_System_DivideByZeroException *self);
-CX_API void cxcore_System_FormatException___constructor(
-    struct cxcore_System_FormatException *self);
-CX_API void cxcore_System_OverflowException___constructor__2(
-    struct cxcore_System_OverflowException *self,
-    const struct cxcore_System_String *message);
-CX_API void cxcore_System_DivideByZeroException___constructor__2(
-    struct cxcore_System_DivideByZeroException *self,
-    const struct cxcore_System_String *message);
-CX_API void cxcore_System_FormatException___constructor__2(
-    struct cxcore_System_FormatException *self,
-    const struct cxcore_System_String *message);
-CX_API void cxcore_System_InvalidOperationException___constructor__2(
-    struct cxcore_System_InvalidOperationException *self,
-    const struct cxcore_System_String *message);
-CX_API void cxcore_System_ArgumentOutOfRangeException___constructor__3(
-    struct cxcore_System_ArgumentOutOfRangeException *self,
-    const struct cxcore_System_String *message,
-    const struct cxcore_System_String *paramName);
-CX_API void cxcore_System_ArgumentNullException___constructor__3(
-    struct cxcore_System_ArgumentNullException *self,
-    const struct cxcore_System_String *message,
-    const struct cxcore_System_String *paramName);
-CX_API void cxcore_System_ObjectDisposedException___constructor__3(
-    struct cxcore_System_ObjectDisposedException *self,
-    const struct cxcore_System_String *message,
-    const struct cxcore_System_String *objectName);
-CX_API void cxcore_System_NullReferenceException___constructor__2(
-    struct cxcore_System_NullReferenceException *self,
-    const struct cxcore_System_String *message);
-CX_API struct cxcore_System_String *
+extern CX_API void cxcore_System_InvalidCastException___constructor(
+    struct cxcore_System_InvalidCastException* __this    
+);
+extern CX_API void cxcore_System_InvalidCastException___constructor__2(
+    struct cxcore_System_InvalidCastException* __this,
+    const struct cxcore_System_Nullable message
+);
+extern CX_API void cxcore_System_ArgumentException___constructor__2(
+    struct cxcore_System_ArgumentException* __this,
+    const struct cxcore_System_Nullable message
+);
+extern CX_API void cxcore_System_ArgumentException___constructor__3(
+    struct cxcore_System_ArgumentException* __this,
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable paramName
+);
+extern CX_API void cxcore_System_IndexOutOfRangeException___constructor(
+    struct cxcore_System_IndexOutOfRangeException* __this    
+);
+extern CX_API void cxcore_System_NullReferenceException___constructor(
+    struct cxcore_System_NullReferenceException* __this    
+);
+extern CX_API void cxcore_System_OverflowException___constructor(
+    struct cxcore_System_OverflowException* __this    
+);
+extern CX_API void cxcore_System_DivideByZeroException___constructor(
+    struct cxcore_System_DivideByZeroException* __this    
+);
+extern CX_API void cxcore_System_FormatException___constructor(
+    struct cxcore_System_FormatException* __this    
+);
+extern CX_API void cxcore_System_OverflowException___constructor__2(
+    struct cxcore_System_OverflowException* __this,
+    const struct cxcore_System_Nullable message
+);
+extern CX_API void cxcore_System_DivideByZeroException___constructor__2(
+    struct cxcore_System_DivideByZeroException* __this,
+    const struct cxcore_System_Nullable message
+);
+extern CX_API void cxcore_System_FormatException___constructor__2(
+    struct cxcore_System_FormatException* __this,
+    const struct cxcore_System_Nullable message
+);
+extern CX_API void cxcore_System_InvalidOperationException___constructor__2(
+    struct cxcore_System_InvalidOperationException* __this,
+    const struct cxcore_System_Nullable message
+);
+extern CX_API void cxcore_System_ArgumentOutOfRangeException___constructor__3(
+    struct cxcore_System_ArgumentOutOfRangeException* __this,
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable paramName
+);
+extern CX_API void cxcore_System_ArgumentNullException___constructor__3(
+    struct cxcore_System_ArgumentNullException* __this,
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable paramName
+);
+extern CX_API void cxcore_System_ObjectDisposedException___constructor__3(
+    struct cxcore_System_ObjectDisposedException* __this,
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable objectName
+);
+extern CX_API void cxcore_System_NullReferenceException___constructor__2(
+    struct cxcore_System_NullReferenceException* __this,
+    const struct cxcore_System_Nullable message
+);
+CX_API struct cxcore_System_Nullable
 cxcore_System_ArgumentException_ParamName___const_get(
     const struct cxcore_System_ArgumentException *self);
-CX_API struct cxcore_System_String *
+CX_API struct cxcore_System_Nullable
 cxcore_System_ObjectDisposedException_ObjectName___const_get(
     const struct cxcore_System_ObjectDisposedException *self);
 CX_TYPE_DEF(cxcore_System_Threading_Tasks_OperationCanceledException) {
@@ -345,7 +369,7 @@ CX_TYPE_DEF(cxcore_System_Random) {
 CX_TYPE_DEF(cxcore_System_Reflection_FieldInfo) {
     cx_uint Flags;
     cx_uint Offset;
-    const struct cxcore_System_Reflection_TypeInfo Type;
+    const struct cxcore_System_Nullable Type;
     const struct cxcore_System_String * Name;
 };
 CX_TYPE_DEF(cxcore_System_Reflection_FunctionInfo) {
@@ -364,10 +388,13 @@ CX_TYPE_DEF(cxcore_System_Reflection_FunctionParamInfo) {
 CX_API struct cxcore_System_Reflection_FunctionInfo
 cx_reflection_get_function_info(const struct cx_reflection_function *function);
 CX_API struct cxcore_System_Reflection_FunctionInfo cxcore_System_Reflection_TypeInfo_GetFunction(const struct cxcore_System_Reflection_TypeInfo *self, cx_uint index);
+CX_API struct cxcore_System_String *cxcore_System_Reflection_TypeInfo_GetFunctionName(const struct cxcore_System_Reflection_TypeInfo *self, cx_uint index);
+CX_API cx_uint cxcore_System_Reflection_TypeInfo_GetFunctionFlags(const struct cxcore_System_Reflection_TypeInfo *self, cx_uint index);
+CX_API cx_uint cxcore_System_Reflection_TypeInfo_GetFunctionParameterCount(const struct cxcore_System_Reflection_TypeInfo *self, cx_uint index);
 CX_API cx_uint cxcore_System_Reflection_TypeInfo_GetFunctionCount(const struct cxcore_System_Reflection_TypeInfo *self);
 CX_API struct cxcore_System_Object *cxcore_System_Reflection_TypeInfo_ConvertValue(const struct cxcore_System_Reflection_TypeInfo *self, struct cxcore_System_Object *value);
 CX_API cx_bool cxcore_System_Reflection_TypeInfo_CanInvokeFunction(const struct cxcore_System_Reflection_TypeInfo *self, cx_uint index);
-CX_API struct cxcore_System_Object *cxcore_System_Reflection_TypeInfo_InvokeFunction(const struct cxcore_System_Reflection_TypeInfo *self, struct cxcore_System_Object *target, cx_uint index, const struct cxcore_System_Collections_Array *arguments);
+CX_API struct cxcore_System_Nullable cxcore_System_Reflection_TypeInfo_InvokeFunction(const struct cxcore_System_Reflection_TypeInfo *self, struct cxcore_System_Nullable target, cx_uint index, const struct cxcore_System_Collections_Array *arguments);
 CX_TYPE_DEF(cxcore_System_Reflection_ModuleInfo) {
     cx_uint Flags;
     const struct cxcore_System_String * Name;
@@ -408,6 +435,7 @@ extern CX_CXCORE_DATA_API struct cxcore_System_Reflection_TypeInfo cxcore_System
 extern CX_CXCORE_DATA_API struct cxcore_System_Reflection_TypeInfo cxcore_System_MemoryArena___typeinfo;
 CX_API struct cxcore_System_Collections_Array *cxcore_System_Reflection_ModuleInfo_GetGenericArguments(const struct cxcore_System_Reflection_ModuleInfo *self, struct cxcore_System_Reflection_TypeInfo type);
 CX_API struct cxcore_System_Collections_Array *cxcore_System_Reflection_TypeInfo_GetInterfaces(const struct cxcore_System_Reflection_TypeInfo *self);
+CX_API struct cxcore_System_Collections_Array *cxcore_System_Reflection_TypeInfo_GetFields(const struct cxcore_System_Reflection_TypeInfo *self);
 CX_API cx_bool cxcore_System_Reflection_ModuleInfo_CanReadFunctionArray(const struct cxcore_System_Reflection_ModuleInfo *self, struct cxcore_System_Reflection_TypeInfo owner, cx_uint functionIndex);
 CX_API struct cxcore_System_Reflection_TypeInfo cxcore_System_Reflection_ModuleInfo_GetFunctionArrayElementType(const struct cxcore_System_Reflection_ModuleInfo *self, struct cxcore_System_Reflection_TypeInfo owner, cx_uint functionIndex);
 CX_API struct cxcore_System_Collections_Array *cxcore_System_Reflection_ModuleInfo_ReadFunctionArray(const struct cxcore_System_Reflection_ModuleInfo *self, struct cxcore_System_Reflection_TypeInfo owner, cx_uint functionIndex, struct cxcore_System_Object *value, cx_uint maximumLength);
@@ -468,11 +496,12 @@ extern CX_API struct cxcore_System_Reflection_TypeInfo
 extern CX_API struct cxcore_System_String *cxcore_System_Object_ToString(const struct cxcore_System_Object * __this);
 extern CX_API cx_bool cxcore_System_Object_Equals(
     const struct cxcore_System_Object * __this,
-    struct cxcore_System_Object *other);
+    struct cxcore_System_Nullable other);
 extern CX_API cx_int cxcore_System_Object_GetHashCode(
     const struct cxcore_System_Object * __this);
 extern CX_API cx_bool cxcore_System_Object_ReferenceEquals(
-    struct cxcore_System_Object *left, struct cxcore_System_Object *right);
+    struct cxcore_System_Nullable left,
+    struct cxcore_System_Nullable right);
 extern CX_API cx_int cxcore_System_Object_IdentityHashCode(
     struct cxcore_System_Object *value);
 extern CX_API void cxcore_System_Object___constructor(struct cxcore_System_Object * __this);
@@ -480,14 +509,15 @@ extern CX_API void cxcore_System_Nullable_Null___const_get(void *__returnValue);
 extern CX_API cx_bool cxcore_System_Nullable_HasValue___const_get(const struct cxcore_System_Nullable * __this);
 extern CX_API void cxcore_System_Nullable_Value___const_get(const struct cxcore_System_Nullable * __this,
                                         void *__returnValue);
-extern CX_API void cxcore_System_Nullable_Value___set(struct cxcore_System_Nullable * __this, void *value);
-extern CX_API void cxcore_System_Nullable___constructor(struct cxcore_System_Nullable * __this,
-                                          cx_ptr obj);
-extern CX_API cx_ptr cxcore_System_Nullable_CreateValueStorage(cx_ptr value,
-                                                                           cx_uint size);
+extern CX_API cx_ptr cxcore_System_Nullable_CreateDelegateStorage(
+    cx_ptr value, cx_uint size);
 extern CX_API cx_ptr cxcore_System_Nullable_CreateTypedValueStorage(
-    cx_ptr value, cx_uint size,
-    const struct cxcore_System_Reflection_TypeInfo *typeInfo);
+    cx_ptr value, cx_uint size, cx_ptr typeInfo);
+extern CX_API cx_ptr cx_nullable_assign_delegate(
+    cx_ptr destination, const void *source, cx_uint size);
+extern CX_API cx_ptr cxcore_System_Nullable_GetValueChecked(
+    struct cxcore_System_Nullable *value,
+    cx_ptr fileName, cx_int line);
 extern CX_API cx_bool cxcore_System_Reflection_TypeInfo_IsAssignableFrom(
     const struct cxcore_System_Reflection_TypeInfo * __this,
     const struct cxcore_System_Reflection_TypeInfo source);
@@ -513,16 +543,20 @@ extern CX_API struct cxcore_System_Object *
 cxcore_System_Reflection_TypeInfo_CreateCollectionFromSequence(
     const struct cxcore_System_Reflection_TypeInfo * __this,
     struct cxcore_System_Object *value);
-extern CX_API struct cxcore_System_Object *cxcore_System_Reflection_TypeInfo_CreateInstance(
+extern CX_API struct cxcore_System_Nullable cxcore_System_Reflection_TypeInfo_CreateInstance(
     const struct cxcore_System_Reflection_TypeInfo * __this);
-extern CX_API struct cxcore_System_Object *cxcore_System_Reflection_TypeInfo_CreateInstance__2(
+extern CX_API struct cxcore_System_Nullable cxcore_System_Reflection_TypeInfo_CreateInstance__2(
     const struct cxcore_System_Reflection_TypeInfo * __this,
     const struct cxcore_System_Collections_Array *arguments);
-extern CX_API struct cxcore_System_Object *cxcore_System_Reflection_TypeInfo_Invoke(
+extern CX_API struct cxcore_System_Nullable cxcore_System_Reflection_TypeInfo_Invoke(
     const struct cxcore_System_Reflection_TypeInfo * __this,
-    struct cxcore_System_Object * target,
+    struct cxcore_System_Nullable target,
     const struct cxcore_System_String * name,
     const struct cxcore_System_Collections_Array * arguments);
+extern CX_API struct cxcore_System_Nullable cxcore_System_Reflection_TypeInfo_InvokeConstructor(
+    const struct cxcore_System_Reflection_TypeInfo * __this,
+    cx_uint functionIndex,
+    const struct cxcore_System_Collections_Array *arguments);
 extern CX_API void
     cxcore_System_Reflection_VersionInfo___constructor(struct cxcore_System_Reflection_VersionInfo * __this,
                            cx_int major, cx_int minor, cx_int patch, cx_int revision);
@@ -550,9 +584,9 @@ extern CX_API cx_int cxcore_System_Char_NumBytes___const_get(const struct cxcore
 extern CX_API cx_bool cxcore_System_Char_IsBetween(cx_char c, cx_char min, cx_char max);
 extern CX_API cx_char cxcore_System_Char_ToLower(const struct cxcore_System_Char * __this);
 extern CX_API cx_char cxcore_System_Char_ToUpper(const struct cxcore_System_Char * __this);
-extern CX_API struct cxcore_System_String *
+extern CX_API struct cxcore_System_Nullable
     cxcore_System_Console_Read(cx_uint length);
-extern CX_API struct cxcore_System_String * cxcore_System_Console_ReadLine();
+extern CX_API struct cxcore_System_Nullable cxcore_System_Console_ReadLine();
 extern CX_API cx_uint cxcore_System_Console_Write(const struct cxcore_System_String * str);
 extern CX_API cx_uint cxcore_System_Console_WriteLine(const struct cxcore_System_String * str);
 extern CX_API cx_long cxcore_System_DateTime_Milliseconds___const_get(const struct cxcore_System_DateTime * __this);
@@ -603,13 +637,17 @@ extern CX_API struct cxcore_System_Nullable
     cxcore_System_Exception_InnerException___const_get(const struct cxcore_System_Exception * __this);
 extern CX_API struct cxcore_System_Reflection_TypeInfo
     cxcore_System_Exception_RuntimeType___const_get(const struct cxcore_System_Exception * __this);
-extern CX_API struct cxcore_System_String *
+extern CX_API struct cxcore_System_Nullable
     cxcore_System_Exception_StackTrace___const_get(const struct cxcore_System_Exception * __this);
-extern CX_API void cxcore_System_Exception___constructor(struct cxcore_System_Exception * __this,
-                                          const struct cxcore_System_String * message);
-extern CX_API void cxcore_System_Exception___constructor__2(struct cxcore_System_Exception * __this,
-                               const struct cxcore_System_String * message,
-                               const struct cxcore_System_Exception * innerException);
+extern CX_API void cxcore_System_Exception___constructor(
+    struct cxcore_System_Exception* __this,
+    const struct cxcore_System_Nullable message
+);
+extern CX_API void cxcore_System_Exception___constructor__2(
+    struct cxcore_System_Exception* __this,
+    const struct cxcore_System_Nullable message,
+    const struct cxcore_System_Nullable innerException
+);
 extern CX_API void cxcore_System_Exception_Throw(const struct cxcore_System_Exception * exception);
 extern CX_API cx_bool cxcore_System_Exception_Matches(const struct cxcore_System_Exception * exception,
                                        const struct cxcore_System_Reflection_TypeInfo
@@ -658,6 +696,13 @@ extern CX_API cx_ptr cxcore_System_Memory_Alloc(cx_uint size);
 extern CX_API cx_ptr cxcore_System_Memory_Realloc(cx_ptr block, cx_uint size);
 extern CX_API void cxcore_System_Memory_Free(cx_ptr block);
 extern CX_API void cxcore_System_Memory_Copy(cx_ptr dest, cx_ptr src, cx_uint size);
+extern CX_API void cxcore_System_Memory_ClearField(
+    struct cxcore_System_Object *target,
+    struct cxcore_System_String *fieldName);
+extern CX_API void cxcore_System_Memory_ClearField__2(
+    struct cxcore_System_Object *target,
+    struct cxcore_System_String *fieldName,
+    struct cxcore_System_Reflection_TypeInfo fieldType);
 extern CX_API cx_bool cxcore_System_Memory_SetProcessMemoryBudget(cx_ulong maximumBytes);
 extern CX_API void cxcore_System_Memory_WithArena(cx_action action);
 extern CX_API void cxcore_System_Memory_WithArena__2(cx_uint capacity, cx_action action);
@@ -709,7 +754,7 @@ extern CX_API cx_char cxcore_System_String_Item___const_get(const struct cxcore_
 extern CX_API struct cxcore_System_String *cxcore_System_String_ToString(const struct cxcore_System_String * __this);
 extern CX_API cx_bool cxcore_System_String_Equals(
     const struct cxcore_System_String * __this,
-    struct cxcore_System_Object *other);
+    struct cxcore_System_Nullable other);
 extern CX_API cx_int cxcore_System_String_GetHashCode(
     const struct cxcore_System_String * __this);
 extern CX_API struct cxcore_System_String *cxcore_System_String___cx_operator_plus(
@@ -766,28 +811,6 @@ extern CX_API void cxcore_System_Uuid___constructor(struct cxcore_System_Uuid * 
 
 CX_API struct cxcore_System_WideString *cxcore_System_String_ToWideString(
     const struct cxcore_System_String *self);
-CX_API void cx_interop_library_resolve(const struct cxcore_System_Interop_NativeLibrary *library,
-    const struct cxcore_System_String *name, void *result, size_t resultSize);
-struct cx_arena;
-struct cx_native_registration_scope {
-    void *state;
-    struct cx_native_registration_scope *previous;
-    struct cx_arena *logical_arena;
-    void *arena_scope;
-};
-CX_API struct cxcore_System_Interop_NativeCallbackRegistration *cx_interop_registration_create(
-    const void *callback, size_t callbackSize, const char *signature, cx_ptr owner);
-CX_API void cx_interop_registration_require(const struct cxcore_System_Interop_NativeCallbackRegistration *registration,
-    const char *signature);
-CX_API cx_bool cx_interop_registration_acquire(void *context, struct cx_native_registration_scope *scope);
-CX_API cx_bool cx_interop_registration_enter_logical(
-    struct cx_native_registration_scope *scope,
-    const volatile char *callback_stack_boundary);
-CX_API void cx_interop_registration_leave_logical(
-    struct cx_native_registration_scope *scope);
-CX_API void cx_interop_registration_release(struct cx_native_registration_scope *scope);
-CX_API const void *cx_interop_registration_payload(void *context);
-CX_API void cx_interop_registration_failed(void *context, cx_ptr error);
 #include "cxio.api.h"
 
 #endif // __CXCORE_H__

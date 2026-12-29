@@ -67,7 +67,7 @@ shared targets supplied by that SDK.
 
 The independent Windows/OpenGL/MongoDB/X11 packages and package-consuming runners are in the workspace's `native-bindings/` directory. C varargs, C++ ABI/COM, automatic marshaling, automatic header-to-CX generation, and unloading are not supported.
 
-ABI policy: these features use experimental ABI version 1. Apps check the runtime version. Before a stable release, publish architecture/SDK/toolchain constraints and increment the ABI version for incompatible layouts, representations or calling conventions. Regenerate text metadata with tools/update-text-metadata.ps1 whenever core CX declarations change.
+ABI policy: these features use experimental ABI version 6. Apps check the runtime version. Before a stable release, publish architecture/SDK/toolchain constraints and increment the ABI version for incompatible layouts, representations or calling conventions. Regenerate text metadata with tools/update-text-metadata.ps1 whenever core CX declarations change.
 
 MSVC x64 CRT longjmp normally adds SEH unwinding. CX implements its own catch/finally
 transfers and clears the target CRT jump buffer's optional SEH frame before a CX
@@ -77,3 +77,4 @@ adjustment, and `platform/linux/System/Exception.c` uses ordinary `longjmp`.
 This avoids MSVC's invalid-stack unwind failure for functions realigned for
 SDK records, while preserving CX cleanup.
 See [Microsoft's x64 setjmp/longjmp convention](https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention?view=msvc-170#setjmplongjmp).
+

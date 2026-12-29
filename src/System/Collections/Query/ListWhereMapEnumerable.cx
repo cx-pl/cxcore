@@ -1,6 +1,10 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "A deferred list query that filters values before projecting them."
+/// typeparams:
+///   T: The list element type.
+///   TResult: The projected result type.
 public final class ListWhereMapEnumerable<T, TResult> : IEnumerable<TResult> {
     internal ListWhereEnumerable<T> _source;
     internal delegate(T) => TResult _selector;
@@ -12,12 +16,16 @@ public final class ListWhereMapEnumerable<T, TResult> : IEnumerable<TResult> {
         _selector = selector;
     }
 
+    /// summary: "Creates an enumerator over projected values accepted by the predicate."
     public IEnumerator<TResult> GetEnumerator() const {
         return new ListWhereMapEnumerator<T, TResult>(
             _source._source.GetQueryStorage(), _source._predicate,
-            _selector, _source._source.Count, 4294967295u);
+            _selector, 4294967295u);
     }
 
+    /// summary: "Limits the filtered and projected sequence to a number of values."
+    /// params: { count: "The maximum number of accepted values to include." }
+    /// returns: "A deferred sequence containing at most count projected values."
     public ListWhereMapTakeEnumerable<T, TResult> Take(uint count) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");

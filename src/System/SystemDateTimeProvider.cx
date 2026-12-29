@@ -1,6 +1,9 @@
 namespace System;
 
+/// summary: "Provides the system's current UTC and local date and time."
 public final class SystemDateTimeProvider : IDateTimeProvider {
+    /// summary: "Gets the current system time in UTC."
     public extern DateTime GetUtcNow() const;
+    /// summary: "Gets the current system time in the local time zone."
     public extern DateTime GetLocalNow() const;
 }

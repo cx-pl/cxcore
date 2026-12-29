@@ -1,15 +1,30 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "Enumerates mapped values from an indexed array source."
+/// typeparams:
+///   T: "The source element type."
+///   TResult: "The mapped result type."
 public final class IndexedMapEnumerator<T, TResult> : IEnumerator<TResult> {
-    private Array<T> _source;
+    private Array<T>? _source;
     private delegate(T) => TResult _selector;
+    private bool _hasSelector;
     private uint _index;
     private uint _length;
-    private TResult _current;
+    private TResult? _current;
+    private bool _hasCurrent;
     private bool _disposed;
 
-    public TResult Current { const get { return _current; } }
+    /// summary: "Gets the current mapped value."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The enumerator is not positioned on a value.
+    public TResult Current {
+        const get {
+            if (!_hasCurrent) throw new System.InvalidOperationException();
+            return _current.Value;
+        }
+    }
 
     internal constructor(
         Array<T> source,
@@ -17,18 +32,22 @@ public final class IndexedMapEnumerator<T, TResult> : IEnumerator<TResult> {
         uint length) {
         _source = source;
         _selector = selector;
+        _hasSelector = true;
         _length = length;
     }
 
+    /// summary: "Maps and advances to the next source element."
+    /// returns: "True when a mapped value is available; otherwise false."
     public bool MoveNext() {
-        if (_disposed || _index >= _length) {
+        if (!_hasSelector || _disposed || _index >= _length) {
             Dispose();
             return false;
         }
         try {
-            T value = _source.Get(_index);
+            T value = _source.Value.Get(_index);
             _index += 1u;
             _current = _selector(value);
+            _hasCurrent = true;
             return true;
         } catch (System.Exception) {
             Dispose();
@@ -36,12 +55,15 @@ public final class IndexedMapEnumerator<T, TResult> : IEnumerator<TResult> {
         }
     }
 
+    /// summary: "Releases the source and selector references."
     public void Dispose() {
         if (!_disposed) {
             _disposed = true;
             _source = null;
+            _hasSelector = false;
             _selector = default;
-            _current = default;
+            _hasCurrent = false;
+            _current = null;
         }
     }
 }

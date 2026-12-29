@@ -1,5 +1,7 @@
 namespace System;
 
+/// summary: "Base type for metadata annotations applied to declarations."
 public abstract class Annotation {
+    /// summary: "Creates an annotation instance."
     public extern constructor();
 }

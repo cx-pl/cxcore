@@ -1,28 +1,46 @@
 namespace System.Collections;
 
+/// summary: "Stores values using first-in, first-out ordering."
+/// typeparams: { T: "The type of values stored in the queue." }
 public final class Queue<T> : ICollection<T> {
     private List<T> _items;
     private uint _count;
 
+    /// summary: "Gets the number of values in the queue."
     public uint Count { const get { return _count; } }
 
+    /// summary: "Creates an enumerator that visits values from oldest to newest."
+    /// returns: "An enumerator over the queue in dequeue order."
     public IEnumerator<T> GetEnumerator() const {
         return _items.GetEnumerator();
     }
 
+    /// summary: "Creates an empty queue."
     public constructor() {
         _items = new List<T>();
     }
 
+    /// summary: "Adds a value to the end of the queue."
+    /// params: { value: "The value to enqueue." }
     public void Enqueue(T value) {
         _items.Add(value);
         _count += 1u;
     }
 
+    /// summary: "Gets the value at the front without removing it."
+    /// returns: "The oldest enqueued value."
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The queue is empty.
     public T Peek() const {
         return _items.Get(0u);
     }
 
+    /// summary: "Removes and returns the value at the front of the queue."
+    /// returns: "The oldest enqueued value."
+    /// exceptions:
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The queue is empty.
     public T Dequeue() {
         T value = _items.Get(0u);
         _items.RemoveAt(0u);
@@ -30,6 +48,7 @@ public final class Queue<T> : ICollection<T> {
         return value;
     }
 
+    /// summary: "Removes all values from the queue."
     public void Clear() {
         _items.Clear();
         _count = 0u;

@@ -1,7 +1,8 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>Fuses indexed list filtering with a bounded output prefix.</summary>
+/// summary: "Fuses indexed list filtering with a bounded output prefix."
+/// typeparams: { T: "The list element type." }
 public final class ListWhereTakeEnumerable<T> : IEnumerable<T> {
     private ListWhereEnumerable<T> _source;
     private uint _count;
@@ -11,9 +12,9 @@ public final class ListWhereTakeEnumerable<T> : IEnumerable<T> {
         _count = count;
     }
 
+    /// summary: "Creates an enumerator over accepted list values within the limit."
     public IEnumerator<T> GetEnumerator() const {
-        return new IndexedWhereTakeEnumerator<T>(
-            _source._source.GetQueryStorage(), _source._predicate,
-            _source._source.Count, 0u, _count);
+        return new IndexedFilterTakeEnumerator<T>(
+            _source._source.GetQueryStorage(), _source._predicate, _count);
     }
 }

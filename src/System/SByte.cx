@@ -1,10 +1,16 @@
 namespace System;
 
+/** summary: Represents a signed 8-bit integer. */
 public struct SByte {
+    /// summary: Parses a signed 8-bit integer from decimal text.
+    /// params: { text: Text containing the integer to parse. }
+    /// returns: The parsed value, or null when the text is invalid or outside the type's range.
     public static extern sbyte? TryParse(string text);
 
     private sbyte _value;
 
+    /// summary: Gets the smallest value of the signed 8-bit integer type.
     public static extern const sbyte MinValue;
+    /// summary: Gets the largest value of the signed 8-bit integer type.
     public static extern const sbyte MaxValue;
 }

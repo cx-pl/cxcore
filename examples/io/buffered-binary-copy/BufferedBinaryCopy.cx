@@ -5,7 +5,7 @@ public static class BufferedBinaryCopy {
         string sourcePath = System.IO.Path.GetTempFileName();
         string destinationPath = System.IO.Path.GetTempFileName();
         try {
-            byte[] expected = new byte[7u];
+            byte[] expected = new byte[7u](index => (byte)0);
             expected[0u] = (byte)0u;
             expected[1u] = (byte)1u;
             expected[2u] = (byte)2u;
@@ -17,7 +17,7 @@ public static class BufferedBinaryCopy {
 
             System.IO.FileStream source = System.IO.File.OpenRead(sourcePath);
             System.IO.FileStream destination = System.IO.File.Create(destinationPath);
-            byte[] buffer = new byte[65536u];
+            byte[] buffer = new byte[65536u](index => (byte)0);
             try {
                 while (true) {
                     int count = source.Read(buffer, 0u, buffer.Length);

@@ -2,13 +2,33 @@ namespace System.Threading;
 
 // Copies share one atomic cell. All operations synchronize participating
 // threads; arithmetic wraps in the 32-bit representation.
+/// summary: "Stores a shared integer value with atomic operations."
+/// remarks: |
+///   Copies of an AtomicInt share one underlying cell. Increment and decrement
+///   use wrapping 32-bit arithmetic.
 public struct AtomicInt {
     private ptr _state;
+    /// summary: "Creates an atomic integer initialized to a value."
+    /// params: { value: "The initial integer value." }
     public extern constructor(int value);
+    /// summary: "Creates an atomic integer initialized to zero."
     public extern constructor();
+    /// summary: "Gets or atomically replaces the stored integer value."
     public int Value { extern const get; extern set; }
+    /// summary: "Atomically increments the value by one."
+    /// returns: "The value after incrementing."
     public extern int Increment() const;
+    /// summary: "Atomically decrements the value by one."
+    /// returns: "The value after decrementing."
     public extern int Decrement() const;
+    /// summary: "Atomically replaces the value with another value."
+    /// params: { value: "The replacement value." }
+    /// returns: "The value observed before the replacement."
     public extern int Exchange(int value) const;
+    /// summary: "Replaces the value only when it equals the comparand."
+    /// params:
+    ///   value: "The replacement value."
+    ///   comparand: "The value that must currently be stored for replacement."
+    /// returns: "The value observed before the conditional replacement."
     public extern int CompareExchange(int value, int comparand) const;
 }

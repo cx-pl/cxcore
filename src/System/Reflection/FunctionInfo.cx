@@ -1,9 +1,15 @@
 namespace System.Reflection;
 
+/// summary: "Describes a function's reflected signature and metadata."
 public struct FunctionInfo {
+    /// summary: "Gets flags describing the reflected function."
     public const uint Flags;
+    /// summary: "Gets the function's native or generated offset metadata."
     public const uint Offset;
+    /// summary: "Gets the reflected return type."
     public const TypeInfo ReturnType;
+    /// summary: "Gets the function name."
     public const string Name;
+    /// summary: "Gets the reflected parameter metadata in declaration order."
     public const FunctionParamInfo[] Params;
 }

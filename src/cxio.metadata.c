@@ -2,20 +2,26 @@
 
 #include "cxcore.h"
 #include "cxruntime.h"
+CX_API struct cxcore_System_Reflection_ModuleInfo cx_module_info_wrap(const struct cx_module_info *descriptor);
 #if defined(_MSC_VER)
 #pragma warning(disable:4100 4101) /* unused generated parameters and temporaries */
 #elif defined(__GNUC__) || defined(__clang__)
+#if defined(__clang__)
+#pragma clang diagnostic ignored "-Wparentheses-equality"
+#endif
 #pragma GCC diagnostic ignored "-Wunused-parameter"
 #pragma GCC diagnostic ignored "-Wunused-variable"
 #pragma GCC diagnostic ignored "-Wunused-function"
 #pragma GCC diagnostic ignored "-Wunused-value"
+#if !defined(__clang__)
 #pragma GCC diagnostic ignored "-Wclobbered"
+#endif
 #pragma GCC diagnostic ignored "-Wmissing-braces"
 #endif
 #include <stdlib.h>
 #include <string.h>
-#if !defined(CX_RUNTIME_ABI_VERSION) || CX_RUNTIME_ABI_VERSION != 1
-#error This generated code requires cxcore runtime ABI version 1.
+#if !defined(CX_RUNTIME_ABI_VERSION) || CX_RUNTIME_ABI_VERSION != 6
+#error This generated code requires cxcore runtime ABI version 6.
 #endif
 #if defined(_WIN32)
 #define NOMINMAX
@@ -23,10 +29,15 @@
 #include <windows.h>
 #endif
 
+static inline cx_byte __cx_delegate_invoke_CX_FN_9CEE2C7DD9EC429B(CX_FN_9CEE2C7DD9EC429B value, cx_uint);
+static inline CX_FN_9CEE2C7DD9EC429B __cx_delegate_store_CX_FN_9CEE2C7DD9EC429B(CX_FN_9CEE2C7DD9EC429B *destination, CX_FN_9CEE2C7DD9EC429B value);
+
 //
 // Strings
 //
 
+CX_STRING_DEF(__name_System_Collections_IEnumerable, "IEnumerable");
+CX_STRING_DEF(__name_System_Collections_IEnumerator, "IEnumerator");
 CX_STRING_DEF(__name_System_IO_Directory, "Directory");
 CX_STRING_DEF(__name_System_IO_File, "File");
 CX_STRING_DEF(__name_System_IO_Path, "Path");
@@ -37,15 +48,92 @@ CX_STRING_DEF(__name_System_IO_FileSystemInfo, "FileSystemInfo");
 CX_STRING_DEF(__name_System_IO_Stream, "Stream");
 CX_STRING_DEF(__name_System_IO_TextReader, "TextReader");
 CX_STRING_DEF(__name_System_IO_TextWriter, "TextWriter");
+CX_STRING_DEF(__name_System_ArgumentException, "ArgumentException");
+CX_STRING_DEF(__name_System_ArithmeticException, "ArithmeticException");
+CX_STRING_DEF(__name_System_Collections_KeyNotFoundException, "KeyNotFoundException");
+CX_STRING_DEF(__name_System_FormatException, "FormatException");
 CX_STRING_DEF(__name_System_IO_DirectoryInfo, "DirectoryInfo");
 CX_STRING_DEF(__name_System_IO_FileInfo, "FileInfo");
+CX_STRING_DEF(__name_System_IO_IOException, "IOException");
+CX_STRING_DEF(__name_System_IO_InvalidDataException, "InvalidDataException");
 CX_STRING_DEF(__name_System_IO_StreamReader, "StreamReader");
 CX_STRING_DEF(__name_System_IO_StreamWriter, "StreamWriter");
 CX_STRING_DEF(__name_System_IO_StringReader, "StringReader");
 CX_STRING_DEF(__name_System_IO_StringWriter, "StringWriter");
+CX_STRING_DEF(__name_System_IndexOutOfRangeException, "IndexOutOfRangeException");
+CX_STRING_DEF(__name_System_InvalidCastException, "InvalidCastException");
+CX_STRING_DEF(__name_System_InvalidOperationException, "InvalidOperationException");
+CX_STRING_DEF(__name_System_NotImplementedException, "NotImplementedException");
+CX_STRING_DEF(__name_System_NotSupportedException, "NotSupportedException");
+CX_STRING_DEF(__name_System_NullReferenceException, "NullReferenceException");
+CX_STRING_DEF(__name_System_OutOfMemoryException, "OutOfMemoryException");
+CX_STRING_DEF(__name_System_TimeoutException, "TimeoutException");
+CX_STRING_DEF(__name_System_UnauthorizedAccessException, "UnauthorizedAccessException");
+CX_STRING_DEF(__name_System_ArgumentNullException, "ArgumentNullException");
+CX_STRING_DEF(__name_System_ArgumentOutOfRangeException, "ArgumentOutOfRangeException");
+CX_STRING_DEF(__name_System_DivideByZeroException, "DivideByZeroException");
+CX_STRING_DEF(__name_System_IO_DirectoryNotFoundException, "DirectoryNotFoundException");
+CX_STRING_DEF(__name_System_IO_DriveNotFoundException, "DriveNotFoundException");
+CX_STRING_DEF(__name_System_IO_EndOfStreamException, "EndOfStreamException");
+CX_STRING_DEF(__name_System_IO_FileNotFoundException, "FileNotFoundException");
+CX_STRING_DEF(__name_System_IO_PathTooLongException, "PathTooLongException");
+CX_STRING_DEF(__name_System_ObjectDisposedException, "ObjectDisposedException");
+CX_STRING_DEF(__name_System_OverflowException, "OverflowException");
 CX_STRING_DEF(__name_System_IO_FileAttributes, "FileAttributes");
 CX_STRING_DEF(__name_System_IO_SearchOption, "SearchOption");
+CX_STRING_DEF(__io_namespace_System_Collections, "System.Collections");
+CX_STRING_DEF(__io_namespace_System, "System");
 CX_STRING_DEF(__io_namespace_System_IO, "System.IO");
+CX_STRING_DEF(cxcore___string_12862A9C68E649FE, "searchOption");
+CX_STRING_DEF(cxcore___string_ED725292F5F32D61, "*");
+CX_STRING_DEF(cxcore___string_D070C7ECB482689E, "path");
+CX_STRING_DEF(cxcore___string_F381B5201F1307A9, "searchPattern");
+CX_STRING_DEF(cxcore___string_D02D6B5EB3BD085A, "The search pattern must be a non-empty file-name pattern.");
+CX_STRING_DEF(cxcore___string_403B8C7CFEC849D8, "kind");
+CX_STRING_DEF(cxcore___string_12AE32CB1EC02D01, "");
+CX_STRING_DEF(cxcore___string_C8125312E8FB54DA, "DirectoryEntriesEnumerator");
+CX_STRING_DEF(cxcore___string_A09AF8F60E95B9CB, "DirectoryEnumerator");
+CX_STRING_DEF(cxcore___string_A45140973209F588, "buffer");
+CX_STRING_DEF(cxcore___string_8A76C15ACAFA28C8, "index");
+CX_STRING_DEF(cxcore___string_CC3EC73CD71163B2, "count");
+CX_STRING_DEF(cxcore___string_A0B7821A11DB5319, "value");
+CX_STRING_DEF(cxcore___string_8C84653FCBDF66D7, "stream");
+CX_STRING_DEF(cxcore___string_45BF550F40B4D1CA, "The stream is not readable.");
+CX_STRING_DEF(cxcore___string_B2F222D11BEF1AAD, "StreamReader");
+CX_STRING_DEF(cxcore___string_DF1468C0DF1C7FEA, "Invalid UTF-8 leading byte.");
+CX_STRING_DEF(cxcore___string_4C8CDD04D415743B, "Incomplete UTF-8 sequence.");
+CX_STRING_DEF(cxcore___string_F70F37F148304768, "Invalid UTF-8 continuation byte.");
+CX_STRING_DEF(cxcore___string_33D64FE1DC4C5FC1, "Invalid UTF-8 code point.");
+CX_STRING_DEF(cxcore___string_70DA53F10A852390, "The stream is not writable.");
+CX_STRING_DEF(cxcore___string_2A7AA0EB25BD20B5, "StreamWriter");
+CX_STRING_DEF(cxcore___string_7119FF4585BC386A, "Invalid Unicode scalar value.");
+CX_STRING_DEF(cxcore___string_1E1D0F251D3A76FA, "text");
+CX_STRING_DEF(cxcore___string_FDE730C12916645B, "StringReader");
+CX_STRING_DEF(cxcore___string_B31F053B08010F6A, "StringWriter");
+CX_STRING_DEF(cxcore___string_45F3D1CF190808AA, "An arithmetic error occurred.");
+CX_STRING_DEF(cxcore___string_7BB7E3E3222B2DE7, "The requested key was not present in the collection.");
+CX_STRING_DEF(cxcore___string_0C62031E6286BCD2, "The input format is invalid.");
+CX_STRING_DEF(cxcore___string_A844ED87C43272DA, "An I/O error occurred.");
+CX_STRING_DEF(cxcore___string_EAC5CD94F7362F9A, "The data is invalid.");
+CX_STRING_DEF(cxcore___string_BF48B7609ED5103D, "The index is outside the valid range.");
+CX_STRING_DEF(cxcore___string_7225F438547E1E33, "The requested cast is not valid.");
+CX_STRING_DEF(cxcore___string_2A8424626ECE14FB, "The operation is invalid in the current state.");
+CX_STRING_DEF(cxcore___string_522A218DA628B7B1, "The requested operation is not implemented.");
+CX_STRING_DEF(cxcore___string_6CAF65D39F8A45E3, "The requested operation is not supported.");
+CX_STRING_DEF(cxcore___string_AF586845D6EE7204, "A required object reference is null.");
+CX_STRING_DEF(cxcore___string_21B2C7447A189475, "Insufficient memory to continue the execution of the program.");
+CX_STRING_DEF(cxcore___string_D3D9917729AE64EF, "The operation timed out.");
+CX_STRING_DEF(cxcore___string_214DE6C28355691C, "Access to the requested resource was denied.");
+CX_STRING_DEF(cxcore___string_6370F156F0C0525E, "Value cannot be null.");
+CX_STRING_DEF(cxcore___string_77039C802F3616E5, "Value was outside the valid range.");
+CX_STRING_DEF(cxcore___string_00E0166CD767704E, "Attempted to divide by zero.");
+CX_STRING_DEF(cxcore___string_B00F6C20B7593BB7, "The specified directory was not found.");
+CX_STRING_DEF(cxcore___string_DD865ED40EBEF19B, "The specified drive was not found.");
+CX_STRING_DEF(cxcore___string_EF9C79C5832E99B3, "The stream ended before the required data was read.");
+CX_STRING_DEF(cxcore___string_E5A2DA128CBE55A7, "The specified file was not found.");
+CX_STRING_DEF(cxcore___string_C69B926EDF0761B9, "The specified path is too long.");
+CX_STRING_DEF(cxcore___string_EFABC936F4D00D46, "The object has been disposed.");
+CX_STRING_DEF(cxcore___string_7F55C7ECAB3B91F1, "The arithmetic operation overflowed.");
 
 //
 // Static fields
@@ -62,6 +150,60 @@ static void __cx_register_static_roots_CXCORE(void)
 // Interface dispatch thunks
 //
 
+extern union cx_vtable_entry cxcore_System_IO_DirectoryEntriesEnumerable___iface_System_Collections_IEnumerable___vtable[];
+extern union cx_vtable_entry cxcore_System_IO_DirectoryEntriesEnumerator___iface_System_Collections_IEnumerator___vtable[];
+extern union cx_vtable_entry cxcore_System_IO_DirectoryEntriesEnumerator___iface_System_IDisposable___vtable[];
+extern union cx_vtable_entry cxcore_System_IO_TextReader___iface_System_IDisposable___vtable[];
+extern union cx_vtable_entry cxcore_System_IO_TextWriter___iface_System_IDisposable___vtable[];
+extern union cx_vtable_entry cxcore_System_IO_StreamReader___iface_System_IDisposable___vtable[];
+extern union cx_vtable_entry cxcore_System_IO_StreamWriter___iface_System_IDisposable___vtable[];
+extern union cx_vtable_entry cxcore_System_IO_StringReader___iface_System_IDisposable___vtable[];
+extern union cx_vtable_entry cxcore_System_IO_StringWriter___iface_System_IDisposable___vtable[];
+
+static struct cx_iface_ref cxcore_System_IO_DirectoryEntriesEnumerable___iface_System_Collections_IEnumerable___vtable_slot_1(cx_ptr __root) {
+    __cx_io_init_CXCORE();
+    return cxcore_System_IO_DirectoryEntriesEnumerable_GetEnumerator((const struct cxcore_System_IO_DirectoryEntriesEnumerable*)__root);
+}
+
+static void cxcore_System_IO_DirectoryEntriesEnumerator___iface_System_Collections_IEnumerator___vtable_slot_1(cx_ptr __root) {
+    __cx_io_init_CXCORE();
+    cxcore_System_IO_DirectoryEntriesEnumerator_Dispose((struct cxcore_System_IO_DirectoryEntriesEnumerator*)__root);
+}
+
+static struct cxcore_System_String* cxcore_System_IO_DirectoryEntriesEnumerator___iface_System_Collections_IEnumerator___vtable_slot_2(cx_ptr __root) {
+    __cx_io_init_CXCORE();
+    return (((struct cxcore_System_IO_DirectoryEntriesEnumerator*)__root))->_current;
+}
+
+static cx_bool cxcore_System_IO_DirectoryEntriesEnumerator___iface_System_Collections_IEnumerator___vtable_slot_3(cx_ptr __root) {
+    __cx_io_init_CXCORE();
+    return cxcore_System_IO_DirectoryEntriesEnumerator_MoveNext((struct cxcore_System_IO_DirectoryEntriesEnumerator*)__root);
+}
+
+static void cxcore_System_IO_DirectoryEntriesEnumerator___iface_System_IDisposable___vtable_slot_1(cx_ptr __root) {
+    __cx_io_init_CXCORE();
+    cxcore_System_IO_DirectoryEntriesEnumerator_Dispose((struct cxcore_System_IO_DirectoryEntriesEnumerator*)__root);
+}
+
+static void cxcore_System_IO_StreamReader___iface_System_IDisposable___vtable_slot_1(cx_ptr __root) {
+    __cx_io_init_CXCORE();
+    ((void (*)(struct cxcore_System_IO_TextReader*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextReader*)__root))[5].function)((struct cxcore_System_IO_TextReader*)__root);
+}
+
+static void cxcore_System_IO_StreamWriter___iface_System_IDisposable___vtable_slot_1(cx_ptr __root) {
+    __cx_io_init_CXCORE();
+    ((void (*)(struct cxcore_System_IO_TextWriter*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextWriter*)__root))[5].function)((struct cxcore_System_IO_TextWriter*)__root);
+}
+
+static void cxcore_System_IO_StringReader___iface_System_IDisposable___vtable_slot_1(cx_ptr __root) {
+    __cx_io_init_CXCORE();
+    ((void (*)(struct cxcore_System_IO_TextReader*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextReader*)__root))[5].function)((struct cxcore_System_IO_TextReader*)__root);
+}
+
+static void cxcore_System_IO_StringWriter___iface_System_IDisposable___vtable_slot_1(cx_ptr __root) {
+    __cx_io_init_CXCORE();
+    ((void (*)(struct cxcore_System_IO_TextWriter*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextWriter*)__root))[5].function)((struct cxcore_System_IO_TextWriter*)__root);
+}
 
 
 //
@@ -69,6 +211,11 @@ static void __cx_register_static_roots_CXCORE(void)
 //
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_FileAttributes___typeinfo;
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_SearchOption___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_Collections_IEnumerable___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_Collections_IEnumerator___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_DateTime___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_Environment___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IDisposable___typeinfo;
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_Directory___typeinfo;
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_File___typeinfo;
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_DirectoryEntriesEnumerable___typeinfo;
@@ -78,14 +225,375 @@ extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_FileSystemInfo_
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_Stream___typeinfo;
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_TextReader___typeinfo;
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_TextWriter___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_ArgumentException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_ArithmeticException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_Collections_KeyNotFoundException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_FormatException___typeinfo;
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_DirectoryInfo___typeinfo;
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_FileInfo___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_IOException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_InvalidDataException___typeinfo;
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_StreamReader___typeinfo;
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_StreamWriter___typeinfo;
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_StringReader___typeinfo;
 extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_StringWriter___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IndexOutOfRangeException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_InvalidCastException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_InvalidOperationException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_NotImplementedException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_NotSupportedException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_NullReferenceException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_OutOfMemoryException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_TimeoutException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_UnauthorizedAccessException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_ArgumentNullException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_ArgumentOutOfRangeException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_DivideByZeroException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_DirectoryNotFoundException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_DriveNotFoundException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_EndOfStreamException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_FileNotFoundException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_PathTooLongException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_ObjectDisposedException___typeinfo;
+extern struct cxcore_System_Reflection_TypeInfo cxcore_System_OverflowException___typeinfo;
 
 
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_Collections_IEnumerable)
+{ .function = (cx_vtable_function)0 },
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static const cx_reflection_invoker cxcore_System_Collections_IEnumerable___reflection_invokers[] = {
+    CX_NULL,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_Collections_IEnumerable___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_CONST_CALL, 1, CX_NULL, "GetEnumerator", CX_NULL, 0 },
+};
+#else
+static struct cx_reflection_function cxcore_System_Collections_IEnumerable___reflection_functions[1];
+#endif
+static const struct cx_runtime_type_info cxcore_System_Collections_IEnumerable___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_Collections_IEnumerable___reflection_functions,
+    .functionCount = 1,
+    .createInstance = CX_NULL,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_Collections_IEnumerable___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_Collections_IEnumerable___typeinfo = {
+    .Hash = 0x370A7BDC68F8CEC8,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_GENERIC | CX_REFLECTION_FLAG_TYPE_GENERIC | CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_INTERFACE,
+    .Size = 0,
+    .Name = &__name_System_Collections_IEnumerable,
+    .Namespace = &__io_namespace_System_Collections,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Collections_IEnumerable___runtime_type_info,
+    .GenericArity = 1,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_Collections_IEnumerable___typeinfo = {
+    .Hash = 0x370A7BDC68F8CEC8,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_GENERIC | CX_REFLECTION_FLAG_TYPE_GENERIC | CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_INTERFACE,
+    .Size = 0,
+    .Name = &__name_System_Collections_IEnumerable,
+    .Namespace = &__io_namespace_System_Collections,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Collections_IEnumerable___runtime_type_info,
+    .GenericArity = 1,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_Collections_IEnumerator)
+{ .function = (cx_vtable_function)0 },
+{ .function = (cx_vtable_function)0 },
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static const cx_reflection_invoker cxcore_System_Collections_IEnumerator___reflection_invokers[] = {
+    CX_NULL,
+    CX_NULL,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_Collections_IEnumerator___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_FUNCTION_NO_ESCAPE, 3, CX_NULL, "MoveNext", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "Current", CX_NULL, 0 },
+};
+#else
+static struct cx_reflection_function cxcore_System_Collections_IEnumerator___reflection_functions[2];
+#endif
+static const struct cx_runtime_type_info cxcore_System_Collections_IEnumerator___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_Collections_IEnumerator___reflection_functions,
+    .functionCount = 2,
+    .createInstance = CX_NULL,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_Collections_IEnumerator___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_Collections_IEnumerator___typeinfo = {
+    .Hash = 0x4C399CED09088897,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_GENERIC | CX_REFLECTION_FLAG_TYPE_GENERIC | CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_INTERFACE,
+    .Size = 0,
+    .Name = &__name_System_Collections_IEnumerator,
+    .Namespace = &__io_namespace_System_Collections,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Collections_IEnumerator___runtime_type_info,
+    .GenericArity = 1,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_Collections_IEnumerator___typeinfo = {
+    .Hash = 0x4C399CED09088897,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_GENERIC | CX_REFLECTION_FLAG_TYPE_GENERIC | CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_INTERFACE,
+    .Size = 0,
+    .Name = &__name_System_Collections_IEnumerator,
+    .Namespace = &__io_namespace_System_Collections,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Collections_IEnumerator___runtime_type_info,
+    .GenericArity = 1,
+};
+#endif
+
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_7(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_7(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    const cxcore_System_IO_SearchOption __cx_value_argument_0 = *((const cxcore_System_IO_SearchOption*)cx_unbox_value(__arguments[0], &cxcore_System_IO_SearchOption___typeinfo));
+    cx_bool __cx_value_return = cxcore_System_IO_Directory_IsRecursive(__cx_value_argument_0);
+    return cx_box_value(&__cx_value_return, (cx_uint)sizeof(__cx_value_return), &cxcore_System_Bool___typeinfo);
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_8(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_8(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 4 || (4 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    const cx_int __cx_value_argument_2 = *((const cx_int*)cx_unbox_value(__arguments[2], &cxcore_System_Int___typeinfo));
+    const cxcore_System_IO_SearchOption __cx_value_argument_3 = *((const cxcore_System_IO_SearchOption*)cx_unbox_value(__arguments[3], &cxcore_System_IO_SearchOption___typeinfo));
+    return (cx_ptr)(cxcore_System_IO_Directory_Enumerate((struct cxcore_System_String*)__arguments[0], (struct cxcore_System_String*)__arguments[1], __cx_value_argument_2, __cx_value_argument_3)).instance;
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_10(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_10(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    return (cx_ptr)(cxcore_System_IO_Directory_EnumerateFiles((struct cxcore_System_String*)__arguments[0])).instance;
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_11(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_11(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    return (cx_ptr)(cxcore_System_IO_Directory_EnumerateFiles__2((struct cxcore_System_String*)__arguments[0], (struct cxcore_System_String*)__arguments[1])).instance;
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_12(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_12(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 3 || (3 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    const cxcore_System_IO_SearchOption __cx_value_argument_2 = *((const cxcore_System_IO_SearchOption*)cx_unbox_value(__arguments[2], &cxcore_System_IO_SearchOption___typeinfo));
+    return (cx_ptr)(cxcore_System_IO_Directory_EnumerateFiles__3((struct cxcore_System_String*)__arguments[0], (struct cxcore_System_String*)__arguments[1], __cx_value_argument_2)).instance;
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_13(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_13(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    return (cx_ptr)(cxcore_System_IO_Directory_EnumerateDirectories((struct cxcore_System_String*)__arguments[0])).instance;
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_14(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_14(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    return (cx_ptr)(cxcore_System_IO_Directory_EnumerateDirectories__2((struct cxcore_System_String*)__arguments[0], (struct cxcore_System_String*)__arguments[1])).instance;
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_15(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_15(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 3 || (3 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    const cxcore_System_IO_SearchOption __cx_value_argument_2 = *((const cxcore_System_IO_SearchOption*)cx_unbox_value(__arguments[2], &cxcore_System_IO_SearchOption___typeinfo));
+    return (cx_ptr)(cxcore_System_IO_Directory_EnumerateDirectories__3((struct cxcore_System_String*)__arguments[0], (struct cxcore_System_String*)__arguments[1], __cx_value_argument_2)).instance;
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_16(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_16(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    return (cx_ptr)(cxcore_System_IO_Directory_EnumerateFileSystemEntries((struct cxcore_System_String*)__arguments[0])).instance;
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_17(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_17(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    return (cx_ptr)(cxcore_System_IO_Directory_EnumerateFileSystemEntries__2((struct cxcore_System_String*)__arguments[0], (struct cxcore_System_String*)__arguments[1])).instance;
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_18(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_18(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 3 || (3 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    const cxcore_System_IO_SearchOption __cx_value_argument_2 = *((const cxcore_System_IO_SearchOption*)cx_unbox_value(__arguments[2], &cxcore_System_IO_SearchOption___typeinfo));
+    return (cx_ptr)(cxcore_System_IO_Directory_EnumerateFileSystemEntries__3((struct cxcore_System_String*)__arguments[0], (struct cxcore_System_String*)__arguments[1], __cx_value_argument_2)).instance;
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_19(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_19(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    return (cx_ptr)cxcore_System_IO_Directory_GetFiles((struct cxcore_System_String*)__arguments[0]);
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_20(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_20(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    return (cx_ptr)cxcore_System_IO_Directory_GetFiles__2((struct cxcore_System_String*)__arguments[0], (struct cxcore_System_String*)__arguments[1]);
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_21(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_21(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 3 || (3 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    const cxcore_System_IO_SearchOption __cx_value_argument_2 = *((const cxcore_System_IO_SearchOption*)cx_unbox_value(__arguments[2], &cxcore_System_IO_SearchOption___typeinfo));
+    return (cx_ptr)cxcore_System_IO_Directory_GetFiles__3((struct cxcore_System_String*)__arguments[0], (struct cxcore_System_String*)__arguments[1], __cx_value_argument_2);
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_22(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_22(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    return (cx_ptr)cxcore_System_IO_Directory_GetDirectories((struct cxcore_System_String*)__arguments[0]);
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_23(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_23(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    return (cx_ptr)cxcore_System_IO_Directory_GetDirectories__2((struct cxcore_System_String*)__arguments[0], (struct cxcore_System_String*)__arguments[1]);
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_24(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_24(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 3 || (3 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    const cxcore_System_IO_SearchOption __cx_value_argument_2 = *((const cxcore_System_IO_SearchOption*)cx_unbox_value(__arguments[2], &cxcore_System_IO_SearchOption___typeinfo));
+    return (cx_ptr)cxcore_System_IO_Directory_GetDirectories__3((struct cxcore_System_String*)__arguments[0], (struct cxcore_System_String*)__arguments[1], __cx_value_argument_2);
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_25(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_25(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    return (cx_ptr)cxcore_System_IO_Directory_GetFileSystemEntries((struct cxcore_System_String*)__arguments[0]);
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_26(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_26(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    return (cx_ptr)cxcore_System_IO_Directory_GetFileSystemEntries__2((struct cxcore_System_String*)__arguments[0], (struct cxcore_System_String*)__arguments[1]);
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_27(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_27(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 3 || (3 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    const cxcore_System_IO_SearchOption __cx_value_argument_2 = *((const cxcore_System_IO_SearchOption*)cx_unbox_value(__arguments[2], &cxcore_System_IO_SearchOption___typeinfo));
+    return (cx_ptr)cxcore_System_IO_Directory_GetFileSystemEntries__3((struct cxcore_System_String*)__arguments[0], (struct cxcore_System_String*)__arguments[1], __cx_value_argument_2);
+}
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_28(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_Directory___reflection_invoke_28(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    struct cxcore_System_Nullable __cx_value_return = cxcore_System_IO_Directory_GetParent((struct cxcore_System_String*)__arguments[0]);
+    return cx_box_value(&__cx_value_return, (cx_uint)sizeof(__cx_value_return), CX_NULL);
+}
 static const cx_reflection_invoker cxcore_System_IO_Directory___reflection_invokers[] = {
     CX_NULL,
     CX_NULL,
@@ -94,220 +602,250 @@ static const cx_reflection_invoker cxcore_System_IO_Directory___reflection_invok
     CX_NULL,
     CX_NULL,
     CX_NULL,
+    cxcore_System_IO_Directory___reflection_invoke_7,
+    cxcore_System_IO_Directory___reflection_invoke_8,
     CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
+    cxcore_System_IO_Directory___reflection_invoke_10,
+    cxcore_System_IO_Directory___reflection_invoke_11,
+    cxcore_System_IO_Directory___reflection_invoke_12,
+    cxcore_System_IO_Directory___reflection_invoke_13,
+    cxcore_System_IO_Directory___reflection_invoke_14,
+    cxcore_System_IO_Directory___reflection_invoke_15,
+    cxcore_System_IO_Directory___reflection_invoke_16,
+    cxcore_System_IO_Directory___reflection_invoke_17,
+    cxcore_System_IO_Directory___reflection_invoke_18,
+    cxcore_System_IO_Directory___reflection_invoke_19,
+    cxcore_System_IO_Directory___reflection_invoke_20,
+    cxcore_System_IO_Directory___reflection_invoke_21,
+    cxcore_System_IO_Directory___reflection_invoke_22,
+    cxcore_System_IO_Directory___reflection_invoke_23,
+    cxcore_System_IO_Directory___reflection_invoke_24,
+    cxcore_System_IO_Directory___reflection_invoke_25,
+    cxcore_System_IO_Directory___reflection_invoke_26,
+    cxcore_System_IO_Directory___reflection_invoke_27,
+    cxcore_System_IO_Directory___reflection_invoke_28,
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_0[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_0[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_1[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_1[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_2[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_2[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_3[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_3[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_4[] = {
-    { 0, &cxcore_System_String___typeinfo, "source", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "destination", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "source", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "destination", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_4[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_6[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_6[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_7[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_IO_SearchOption___typeinfo, "option", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_7[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_8[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
+    { 0u, &cxcore_System_Int___typeinfo, "kind", CX_NULL },
+    { 0u, &cxcore_System_IO_SearchOption___typeinfo, "option", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_8[1];
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_8[4];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_9[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
+    { 0u, &cxcore_System_Int___typeinfo, "kind", CX_NULL },
+    { 0u, &cxcore_System_IO_SearchOption___typeinfo, "option", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_9[2];
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_9[4];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_10[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
-    { 0, &cxcore_System_IO_SearchOption___typeinfo, "option", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_10[3];
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_10[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_11[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_11[1];
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_11[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_12[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+    { 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_12[2];
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_12[3];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_13[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
-    { 0, &cxcore_System_IO_SearchOption___typeinfo, "option", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_13[3];
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_13[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_14[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_14[1];
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_14[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_15[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+    { 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_15[2];
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_15[3];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_16[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
-    { 0, &cxcore_System_IO_SearchOption___typeinfo, "option", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_16[3];
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_16[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_17[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_17[1];
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_17[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_18[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+    { 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_18[2];
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_18[3];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_19[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
-    { 0, &cxcore_System_IO_SearchOption___typeinfo, "option", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_19[3];
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_19[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_20[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_20[1];
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_20[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_21[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+    { 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_21[2];
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_21[3];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_22[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
-    { 0, &cxcore_System_IO_SearchOption___typeinfo, "option", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_22[3];
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_22[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_23[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_23[1];
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_23[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_24[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+    { 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_24[2];
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_24[3];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_25[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
-    { 0, &cxcore_System_IO_SearchOption___typeinfo, "option", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_25[3];
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_25[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_26[] = {
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_26[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_27[] = {
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+    { 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_27[3];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_28[] = {
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_Directory___reflection_params_28[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_function cxcore_System_IO_Directory___reflection_functions[] = {
@@ -318,28 +856,31 @@ static const struct cx_reflection_function cxcore_System_IO_Directory___reflecti
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Move", cxcore_System_IO_Directory___reflection_params_4, 2 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "GetCurrentDirectory", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetCurrentDirectory", cxcore_System_IO_Directory___reflection_params_6, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_DirectoryInfo___typeinfo, "GetParent", cxcore_System_IO_Directory___reflection_params_7, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFiles", cxcore_System_IO_Directory___reflection_params_8, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFiles", cxcore_System_IO_Directory___reflection_params_9, 2 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFiles", cxcore_System_IO_Directory___reflection_params_10, 3 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetDirectories", cxcore_System_IO_Directory___reflection_params_11, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetDirectories", cxcore_System_IO_Directory___reflection_params_12, 2 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetDirectories", cxcore_System_IO_Directory___reflection_params_13, 3 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFileSystemEntries", cxcore_System_IO_Directory___reflection_params_14, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFileSystemEntries", cxcore_System_IO_Directory___reflection_params_15, 2 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFileSystemEntries", cxcore_System_IO_Directory___reflection_params_16, 3 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateFiles", cxcore_System_IO_Directory___reflection_params_17, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateFiles", cxcore_System_IO_Directory___reflection_params_18, 2 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateFiles", cxcore_System_IO_Directory___reflection_params_19, 3 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateDirectories", cxcore_System_IO_Directory___reflection_params_20, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateDirectories", cxcore_System_IO_Directory___reflection_params_21, 2 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateDirectories", cxcore_System_IO_Directory___reflection_params_22, 3 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateFileSystemEntries", cxcore_System_IO_Directory___reflection_params_23, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateFileSystemEntries", cxcore_System_IO_Directory___reflection_params_24, 2 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateFileSystemEntries", cxcore_System_IO_Directory___reflection_params_25, 3 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsRecursive", cxcore_System_IO_Directory___reflection_params_7, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "Enumerate", cxcore_System_IO_Directory___reflection_params_8, 4 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetEntriesNative", cxcore_System_IO_Directory___reflection_params_9, 4 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFiles", cxcore_System_IO_Directory___reflection_params_10, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFiles", cxcore_System_IO_Directory___reflection_params_11, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFiles", cxcore_System_IO_Directory___reflection_params_12, 3 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateDirectories", cxcore_System_IO_Directory___reflection_params_13, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateDirectories", cxcore_System_IO_Directory___reflection_params_14, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateDirectories", cxcore_System_IO_Directory___reflection_params_15, 3 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFileSystemEntries", cxcore_System_IO_Directory___reflection_params_16, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFileSystemEntries", cxcore_System_IO_Directory___reflection_params_17, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFileSystemEntries", cxcore_System_IO_Directory___reflection_params_18, 3 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFiles", cxcore_System_IO_Directory___reflection_params_19, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFiles", cxcore_System_IO_Directory___reflection_params_20, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFiles", cxcore_System_IO_Directory___reflection_params_21, 3 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetDirectories", cxcore_System_IO_Directory___reflection_params_22, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetDirectories", cxcore_System_IO_Directory___reflection_params_23, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetDirectories", cxcore_System_IO_Directory___reflection_params_24, 3 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFileSystemEntries", cxcore_System_IO_Directory___reflection_params_25, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFileSystemEntries", cxcore_System_IO_Directory___reflection_params_26, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFileSystemEntries", cxcore_System_IO_Directory___reflection_params_27, 3 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, CX_NULL, "GetParent", cxcore_System_IO_Directory___reflection_params_28, 1 },
 };
 #else
-static struct cx_reflection_function cxcore_System_IO_Directory___reflection_functions[26];
+static struct cx_reflection_function cxcore_System_IO_Directory___reflection_functions[29];
 #endif
 static const struct cx_runtime_type_info cxcore_System_IO_Directory___runtime_type_info = {
     .interfaces = CX_NULL,
@@ -347,7 +888,7 @@ static const struct cx_runtime_type_info cxcore_System_IO_Directory___runtime_ty
     .fields = CX_NULL,
     .fieldCount = 0,
     .functions = (const struct cx_reflection_function*)cxcore_System_IO_Directory___reflection_functions,
-    .functionCount = 26,
+    .functionCount = 29,
     .createInstance = CX_NULL,
     .invokers = (const cx_reflection_invoker*)cxcore_System_IO_Directory___reflection_invokers,
 };
@@ -359,7 +900,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_Directory___typeinfo =
     .Size = 0,
     .Name = &__name_System_IO_Directory,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_Directory___runtime_type_info,
     .GenericArity = 0,
 };
@@ -371,7 +912,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_Directory___typeinfo =
     .Size = 0,
     .Name = &__name_System_IO_Directory,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_Directory___runtime_type_info,
     .GenericArity = 0,
 };
@@ -386,39 +927,39 @@ static const cx_reflection_invoker cxcore_System_IO_File___reflection_invokers[]
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_File___reflection_params_0[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_File___reflection_params_0[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_File___reflection_params_1[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_File___reflection_params_1[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_File___reflection_params_2[] = {
-    { 0, &cxcore_System_String___typeinfo, "source", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "destination", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "source", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "destination", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_File___reflection_params_2[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_File___reflection_params_3[] = {
-    { 0, &cxcore_System_String___typeinfo, "source", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "destination", CX_NULL },
-    { 0, &cxcore_System_Bool___typeinfo, "overwrite", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "source", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "destination", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "overwrite", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_File___reflection_params_3[3];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_File___reflection_params_4[] = {
-    { 0, &cxcore_System_String___typeinfo, "source", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "destination", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "source", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "destination", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_File___reflection_params_4[2];
@@ -452,7 +993,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_File___typeinfo = {
     .Size = 0,
     .Name = &__name_System_IO_File,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_File___runtime_type_info,
     .GenericArity = 0,
 };
@@ -464,7 +1005,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_File___typeinfo = {
     .Size = 0,
     .Name = &__name_System_IO_File,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_File___runtime_type_info,
     .GenericArity = 0,
 };
@@ -491,81 +1032,81 @@ static const cx_reflection_invoker cxcore_System_IO_Path___reflection_invokers[]
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_0[] = {
-    { 0, &cxcore_System_String___typeinfo, "path1", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "path2", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path1", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path2", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_0[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_1[] = {
-    { 0, &cxcore_System_String___typeinfo, "path1", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "path2", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path1", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path2", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_1[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_2[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_2[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_3[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "basePath", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "basePath", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_3[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_4[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_4[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_5[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_5[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_6[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_6[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_7[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_7[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_8[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_8[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_9[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_9[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_10[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "newExtension", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "newExtension", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Path___reflection_params_10[2];
@@ -580,7 +1121,7 @@ static const struct cx_reflection_function cxcore_System_IO_Path___reflection_fu
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsPathFullyQualified", cxcore_System_IO_Path___reflection_params_5, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "GetFileName", cxcore_System_IO_Path___reflection_params_6, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "GetFileNameWithoutExtension", cxcore_System_IO_Path___reflection_params_7, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "GetDirectoryName", cxcore_System_IO_Path___reflection_params_8, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "GetDirectoryName", cxcore_System_IO_Path___reflection_params_8, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "GetExtension", cxcore_System_IO_Path___reflection_params_9, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "ChangeExtension", cxcore_System_IO_Path___reflection_params_10, 2 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "GetTempPath", CX_NULL, 0 },
@@ -611,7 +1152,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_Path___typeinfo = {
     .Size = 0,
     .Name = &__name_System_IO_Path,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_Path___runtime_type_info,
     .GenericArity = 0,
 };
@@ -623,7 +1164,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_Path___typeinfo = {
     .Size = 0,
     .Name = &__name_System_IO_Path,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_Path___runtime_type_info,
     .GenericArity = 0,
 };
@@ -641,18 +1182,46 @@ CX_END_VTABLE_DEF;
 #if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
 #pragma warning(pop)
 #endif
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_INTERFACE_VTABLE_DEF(cxcore_System_IO_DirectoryEntriesEnumerable___iface_System_Collections_IEnumerable___vtable, cxcore_System_IO_DirectoryEntriesEnumerable)
+CX_VTABLE_ENTRY(cxcore_System_IO_DirectoryEntriesEnumerable___iface_System_Collections_IEnumerable___vtable_slot_1)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_interface_impl cxcore_System_IO_DirectoryEntriesEnumerable___interfaces[] = {
+    { &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, cxcore_System_IO_DirectoryEntriesEnumerable___iface_System_Collections_IEnumerable___vtable },
+};
+#else
+static struct cx_interface_impl cxcore_System_IO_DirectoryEntriesEnumerable___interfaces[1];
+#endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_IO_DirectoryEntriesEnumerable___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerable, _path), &cxcore_System_String___typeinfo, "_path", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerable*)0)->_path) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerable, _pattern), &cxcore_System_String___typeinfo, "_pattern", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerable*)0)->_pattern) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerable, _kind), &cxcore_System_Int___typeinfo, "_kind", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerable*)0)->_kind) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerable, _recursive), &cxcore_System_Bool___typeinfo, "_recursive", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerable*)0)->_recursive) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerable, _path), &cxcore_System_String___typeinfo, "_path", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerable*)0)->_path), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerable, _pattern), &cxcore_System_String___typeinfo, "_pattern", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerable*)0)->_pattern), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerable, _kind), &cxcore_System_Int___typeinfo, "_kind", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerable*)0)->_kind), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerable, _recursive), &cxcore_System_Bool___typeinfo, "_recursive", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerable*)0)->_recursive), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_IO_DirectoryEntriesEnumerable___reflection_fields[4];
 #endif
 static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerable___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
 static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerable___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    cx_bool __cx_value_return = cxcore_System_IO_DirectoryEntriesEnumerable_HasOnlyFileNameCharacters((struct cxcore_System_String*)__arguments[0]);
+    return cx_box_value(&__cx_value_return, (cx_uint)sizeof(__cx_value_return), &cxcore_System_Bool___typeinfo);
+}
+static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerable___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerable___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
 {
     if (__argumentCount != 4 || (4 != 0 && __arguments == CX_NULL))
     {
@@ -665,35 +1234,54 @@ static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerable___reflection_invoke_0(
     cxcore_System_IO_DirectoryEntriesEnumerable___constructor(__instance, (struct cxcore_System_String*)__arguments[0], (struct cxcore_System_String*)__arguments[1], __cx_value_argument_2, __cx_value_argument_3);
     return (cx_ptr)__instance;
 }
+static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerable___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerable___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    return (cx_ptr)(cxcore_System_IO_DirectoryEntriesEnumerable_GetEnumerator((const struct cxcore_System_IO_DirectoryEntriesEnumerable*)__target)).instance;
+}
 static const cx_reflection_invoker cxcore_System_IO_DirectoryEntriesEnumerable___reflection_invokers[] = {
     cxcore_System_IO_DirectoryEntriesEnumerable___reflection_invoke_0,
-    CX_NULL,
+    cxcore_System_IO_DirectoryEntriesEnumerable___reflection_invoke_1,
+    cxcore_System_IO_DirectoryEntriesEnumerable___reflection_invoke_2,
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_0[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
-    { 0, &cxcore_System_Int___typeinfo, "kind", CX_NULL },
-    { 0, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_0[4];
+static struct cx_reflection_parameter cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_0[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_1[] = {
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
+    { 0u, &cxcore_System_Int___typeinfo, "kind", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_1[4];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_function cxcore_System_IO_DirectoryEntriesEnumerable___reflection_functions[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DirectoryEntriesEnumerable", cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_0, 4 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, CX_NULL, "GetEnumerator", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "HasOnlyFileNameCharacters", cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_0, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DirectoryEntriesEnumerable", cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_1, 4 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, &cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___typeinfo, "GetEnumerator", CX_NULL, 0 },
 };
 #else
-static struct cx_reflection_function cxcore_System_IO_DirectoryEntriesEnumerable___reflection_functions[2];
+static struct cx_reflection_function cxcore_System_IO_DirectoryEntriesEnumerable___reflection_functions[3];
 #endif
 static const struct cx_runtime_type_info cxcore_System_IO_DirectoryEntriesEnumerable___runtime_type_info = {
-    .interfaces = CX_NULL,
-    .interfaceCount = 0,
+    .interfaces = (const struct cx_interface_impl*)cxcore_System_IO_DirectoryEntriesEnumerable___interfaces,
+    .interfaceCount = 1,
     .fields = (const struct cx_reflection_field*)cxcore_System_IO_DirectoryEntriesEnumerable___reflection_fields,
     .fieldCount = 4,
     .functions = (const struct cx_reflection_function*)cxcore_System_IO_DirectoryEntriesEnumerable___reflection_functions,
-    .functionCount = 2,
+    .functionCount = 3,
     .createInstance = CX_NULL,
     .invokers = (const cx_reflection_invoker*)cxcore_System_IO_DirectoryEntriesEnumerable___reflection_invokers,
 };
@@ -705,7 +1293,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_DirectoryEntriesEnumer
     .Size = sizeof(struct cxcore_System_IO_DirectoryEntriesEnumerable),
     .Name = &__name_System_IO_DirectoryEntriesEnumerable,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_DirectoryEntriesEnumerable___runtime_type_info,
     .GenericArity = 0,
 };
@@ -717,7 +1305,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_DirectoryEntriesEnumer
     .Size = sizeof(struct cxcore_System_IO_DirectoryEntriesEnumerable),
     .Name = &__name_System_IO_DirectoryEntriesEnumerable,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_DirectoryEntriesEnumerable___runtime_type_info,
     .GenericArity = 0,
 };
@@ -735,20 +1323,50 @@ CX_END_VTABLE_DEF;
 #if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
 #pragma warning(pop)
 #endif
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_INTERFACE_VTABLE_DEF(cxcore_System_IO_DirectoryEntriesEnumerator___iface_System_Collections_IEnumerator___vtable, cxcore_System_IO_DirectoryEntriesEnumerator)
+CX_VTABLE_ENTRY(cxcore_System_IO_DirectoryEntriesEnumerator___iface_System_Collections_IEnumerator___vtable_slot_1)
+CX_VTABLE_ENTRY(cxcore_System_IO_DirectoryEntriesEnumerator___iface_System_Collections_IEnumerator___vtable_slot_2)
+CX_VTABLE_ENTRY(cxcore_System_IO_DirectoryEntriesEnumerator___iface_System_Collections_IEnumerator___vtable_slot_3)
+{ .data = cxcore_System_IO_DirectoryEntriesEnumerator___iface_System_IDisposable___vtable },
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_INTERFACE_VTABLE_DEF(cxcore_System_IO_DirectoryEntriesEnumerator___iface_System_IDisposable___vtable, cxcore_System_IO_DirectoryEntriesEnumerator)
+CX_VTABLE_ENTRY(cxcore_System_IO_DirectoryEntriesEnumerator___iface_System_IDisposable___vtable_slot_1)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
 #if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_field cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _directories), CX_NULL, "_directories", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_directories) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _rootPath), &cxcore_System_String___typeinfo, "_rootPath", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_rootPath) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _pattern), &cxcore_System_String___typeinfo, "_pattern", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_pattern) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _kind), &cxcore_System_Int___typeinfo, "_kind", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_kind) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _recursive), &cxcore_System_Bool___typeinfo, "_recursive", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_recursive) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _started), &cxcore_System_Bool___typeinfo, "_started", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_started) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _finished), &cxcore_System_Bool___typeinfo, "_finished", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_finished) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_disposed) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _current), &cxcore_System_String___typeinfo, "_current", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_current) },
+static const struct cx_interface_impl cxcore_System_IO_DirectoryEntriesEnumerator___interfaces[] = {
+    { &cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___typeinfo, cxcore_System_IO_DirectoryEntriesEnumerator___iface_System_Collections_IEnumerator___vtable },
+    { &cxcore_System_IDisposable___typeinfo, cxcore_System_IO_DirectoryEntriesEnumerator___iface_System_IDisposable___vtable },
 };
 #else
-static struct cx_reflection_field cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[9];
+static struct cx_interface_impl cxcore_System_IO_DirectoryEntriesEnumerator___interfaces[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_field cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _handle), CX_NULL, "_handle", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_handle), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _rootPath), &cxcore_System_String___typeinfo, "_rootPath", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_rootPath), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _pattern), &cxcore_System_String___typeinfo, "_pattern", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_pattern), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _kind), &cxcore_System_Int___typeinfo, "_kind", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_kind), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _recursive), &cxcore_System_Bool___typeinfo, "_recursive", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_recursive), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _finished), &cxcore_System_Bool___typeinfo, "_finished", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_finished), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_disposed), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _current), &cxcore_System_String___typeinfo, "_current", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_current), CX_REFLECTION_NO_GENERIC_PARAMETER },
+};
+#else
+static struct cx_reflection_field cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[8];
 #endif
 static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
 static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
@@ -764,8 +1382,31 @@ static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_0(
     cxcore_System_IO_DirectoryEntriesEnumerator___constructor(__instance, (struct cxcore_System_String*)__arguments[0], (struct cxcore_System_String*)__arguments[1], __cx_value_argument_2, __cx_value_argument_3);
     return (cx_ptr)__instance;
 }
-static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
-static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_5(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_5(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    const cx_char __cx_value_argument_0 = *((const cx_char*)cx_unbox_value(__arguments[0], &cxcore_System_Char___typeinfo));
+    cx_char __cx_value_return = cxcore_System_IO_DirectoryEntriesEnumerator_FoldAscii(__cx_value_argument_0);
+    return cx_box_value(&__cx_value_return, (cx_uint)sizeof(__cx_value_return), &cxcore_System_Char___typeinfo);
+}
+static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_6(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_6(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__target;
+    cx_bool __cx_value_return = cxcore_System_IO_DirectoryEntriesEnumerator_MatchesPattern((struct cxcore_System_String*)__arguments[0], (struct cxcore_System_String*)__arguments[1]);
+    return cx_box_value(&__cx_value_return, (cx_uint)sizeof(__cx_value_return), &cxcore_System_Bool___typeinfo);
+}
+static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_7(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_7(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
 {
     if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
     {
@@ -775,8 +1416,8 @@ static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_2(
     cx_bool __cx_value_return = cxcore_System_IO_DirectoryEntriesEnumerator_MoveNext((struct cxcore_System_IO_DirectoryEntriesEnumerator*)__target);
     return cx_box_value(&__cx_value_return, (cx_uint)sizeof(__cx_value_return), &cxcore_System_Bool___typeinfo);
 }
-static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
-static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_8(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_8(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
 {
     if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
     {
@@ -789,38 +1430,92 @@ static cx_ptr cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_3(
 static const cx_reflection_invoker cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invokers[] = {
     cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_0,
     CX_NULL,
-    cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_2,
-    cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_3,
+    CX_NULL,
+    CX_NULL,
+    CX_NULL,
+    cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_5,
+    cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_6,
+    cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_7,
+    cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invoke_8,
     CX_NULL,
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_0[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
-    { 0, &cxcore_System_Int___typeinfo, "kind", CX_NULL },
-    { 0, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
+    { 0u, &cxcore_System_Int___typeinfo, "kind", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_0[4];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_1[] = {
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
+    { 0u, &cxcore_System_Int___typeinfo, "kind", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_1[4];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_2[] = {
+    { 0u, CX_NULL, "handle", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "rootPath", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
+    { 0u, &cxcore_System_Int___typeinfo, "kind", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL },
+    { 0u, &cxcore_System_IO_DirectoryEntriesEnumerator___typeinfo, "owner", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_2[6];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_3[] = {
+    { 0u, CX_NULL, "handle", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_3[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_5[] = {
+    { 0u, &cxcore_System_Char___typeinfo, "value", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_5[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_6[] = {
+    { 0u, &cxcore_System_String___typeinfo, "value", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "pattern", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_6[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_function cxcore_System_IO_DirectoryEntriesEnumerator___reflection_functions[] = {
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DirectoryEntriesEnumerator", cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_0, 4 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "OpenNative", cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_1, 4 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "MoveNextNative", cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_2, 6 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "CloseNative", cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_3, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCaseSensitiveNative", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Char___typeinfo, "FoldAscii", cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_5, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "MatchesPattern", cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_6, 2 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "MoveNext", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "Current", CX_NULL, 0 },
 };
 #else
-static struct cx_reflection_function cxcore_System_IO_DirectoryEntriesEnumerator___reflection_functions[5];
+static struct cx_reflection_function cxcore_System_IO_DirectoryEntriesEnumerator___reflection_functions[10];
 #endif
 static const struct cx_runtime_type_info cxcore_System_IO_DirectoryEntriesEnumerator___runtime_type_info = {
-    .interfaces = CX_NULL,
-    .interfaceCount = 0,
+    .interfaces = (const struct cx_interface_impl*)cxcore_System_IO_DirectoryEntriesEnumerator___interfaces,
+    .interfaceCount = 2,
     .fields = (const struct cx_reflection_field*)cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields,
-    .fieldCount = 9,
+    .fieldCount = 8,
     .functions = (const struct cx_reflection_function*)cxcore_System_IO_DirectoryEntriesEnumerator___reflection_functions,
-    .functionCount = 5,
+    .functionCount = 10,
     .createInstance = CX_NULL,
     .invokers = (const cx_reflection_invoker*)cxcore_System_IO_DirectoryEntriesEnumerator___reflection_invokers,
 };
@@ -832,7 +1527,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_DirectoryEntriesEnumer
     .Size = sizeof(struct cxcore_System_IO_DirectoryEntriesEnumerator),
     .Name = &__name_System_IO_DirectoryEntriesEnumerator,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_DirectoryEntriesEnumerator___runtime_type_info,
     .GenericArity = 0,
 };
@@ -844,7 +1539,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_DirectoryEntriesEnumer
     .Size = sizeof(struct cxcore_System_IO_DirectoryEntriesEnumerator),
     .Name = &__name_System_IO_DirectoryEntriesEnumerator,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_DirectoryEntriesEnumerator___runtime_type_info,
     .GenericArity = 0,
 };
@@ -864,16 +1559,17 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_IO_DirectoryEnumerator___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _handle), CX_NULL, "_handle", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_handle) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _path), &cxcore_System_String___typeinfo, "_path", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_path) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _currentName), &cxcore_System_String___typeinfo, "_currentName", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_currentName) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _currentIsDirectory), &cxcore_System_Bool___typeinfo, "_currentIsDirectory", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_currentIsDirectory) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _currentIsLink), &cxcore_System_Bool___typeinfo, "_currentIsLink", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_currentIsLink) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _finished), &cxcore_System_Bool___typeinfo, "_finished", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_finished) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_disposed) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _handle), CX_NULL, "_handle", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_handle), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _path), &cxcore_System_String___typeinfo, "_path", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_path), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _currentName), &cxcore_System_String___typeinfo, "_currentName", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_currentName), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _currentIsDirectory), &cxcore_System_Bool___typeinfo, "_currentIsDirectory", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_currentIsDirectory), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _currentIsLink), &cxcore_System_Bool___typeinfo, "_currentIsLink", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_currentIsLink), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _hasCurrent), &cxcore_System_Bool___typeinfo, "_hasCurrent", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_hasCurrent), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _finished), &cxcore_System_Bool___typeinfo, "_finished", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_finished), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_disposed), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
-static struct cx_reflection_field cxcore_System_IO_DirectoryEnumerator___reflection_fields[7];
+static struct cx_reflection_field cxcore_System_IO_DirectoryEnumerator___reflection_fields[8];
 #endif
 static cx_ptr cxcore_System_IO_DirectoryEnumerator___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
 static cx_ptr cxcore_System_IO_DirectoryEnumerator___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
@@ -923,31 +1619,31 @@ static const cx_reflection_invoker cxcore_System_IO_DirectoryEnumerator___reflec
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_DirectoryEnumerator___reflection_params_0[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_DirectoryEnumerator___reflection_params_0[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_DirectoryEnumerator___reflection_params_1[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_DirectoryEnumerator___reflection_params_1[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_DirectoryEnumerator___reflection_params_2[] = {
-    { 0, CX_NULL, "handle", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_IO_DirectoryEnumerator___typeinfo, "owner", CX_NULL },
+    { 0u, CX_NULL, "handle", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_IO_DirectoryEnumerator___typeinfo, "owner", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_DirectoryEnumerator___reflection_params_2[3];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_DirectoryEnumerator___reflection_params_3[] = {
-    { 0, CX_NULL, "handle", CX_NULL },
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, CX_NULL, "handle", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_DirectoryEnumerator___reflection_params_3[2];
@@ -972,7 +1668,7 @@ static const struct cx_runtime_type_info cxcore_System_IO_DirectoryEnumerator___
     .interfaces = CX_NULL,
     .interfaceCount = 0,
     .fields = (const struct cx_reflection_field*)cxcore_System_IO_DirectoryEnumerator___reflection_fields,
-    .fieldCount = 7,
+    .fieldCount = 8,
     .functions = (const struct cx_reflection_function*)cxcore_System_IO_DirectoryEnumerator___reflection_functions,
     .functionCount = 10,
     .createInstance = CX_NULL,
@@ -986,7 +1682,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_DirectoryEnumerator___
     .Size = sizeof(struct cxcore_System_IO_DirectoryEnumerator),
     .Name = &__name_System_IO_DirectoryEnumerator,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_DirectoryEnumerator___runtime_type_info,
     .GenericArity = 0,
 };
@@ -998,7 +1694,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_DirectoryEnumerator___
     .Size = sizeof(struct cxcore_System_IO_DirectoryEnumerator),
     .Name = &__name_System_IO_DirectoryEnumerator,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_DirectoryEnumerator___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1019,29 +1715,84 @@ CX_END_VTABLE_DEF;
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_IO_FileSystemInfo___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PROTECTED, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _fullName), &cxcore_System_String___typeinfo, "_fullName", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_fullName) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _directoryKind), &cxcore_System_Bool___typeinfo, "_directoryKind", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_directoryKind) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _initialized), &cxcore_System_Bool___typeinfo, "_initialized", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_initialized) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PROTECTED, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _exists), &cxcore_System_Bool___typeinfo, "_exists", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_exists) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _isReadOnly), &cxcore_System_Bool___typeinfo, "_isReadOnly", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_isReadOnly) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _attributes), &cxcore_System_IO_FileAttributes___typeinfo, "_attributes", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_attributes) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PROTECTED, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _length), &cxcore_System_Long___typeinfo, "_length", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_length) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _creationTimeUtc), CX_NULL, "_creationTimeUtc", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_creationTimeUtc) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _lastAccessTimeUtc), CX_NULL, "_lastAccessTimeUtc", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_lastAccessTimeUtc) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _lastWriteTimeUtc), CX_NULL, "_lastWriteTimeUtc", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_lastWriteTimeUtc) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PROTECTED, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _fullName), &cxcore_System_String___typeinfo, "_fullName", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_fullName), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _directoryKind), &cxcore_System_Bool___typeinfo, "_directoryKind", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_directoryKind), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _initialized), &cxcore_System_Bool___typeinfo, "_initialized", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_initialized), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PROTECTED, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _exists), &cxcore_System_Bool___typeinfo, "_exists", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_exists), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _isReadOnly), &cxcore_System_Bool___typeinfo, "_isReadOnly", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_isReadOnly), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _attributes), &cxcore_System_IO_FileAttributes___typeinfo, "_attributes", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_attributes), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PROTECTED, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _length), &cxcore_System_Long___typeinfo, "_length", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_length), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _creationTimeUtc), &cxcore_System_DateTime___typeinfo, "_creationTimeUtc", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_creationTimeUtc), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _lastAccessTimeUtc), &cxcore_System_DateTime___typeinfo, "_lastAccessTimeUtc", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_lastAccessTimeUtc), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _lastWriteTimeUtc), &cxcore_System_DateTime___typeinfo, "_lastWriteTimeUtc", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_lastWriteTimeUtc), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_IO_FileSystemInfo___reflection_fields[10];
 #endif
+static cx_ptr cxcore_System_IO_FileSystemInfo___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_FileSystemInfo___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    cxcore_System_IO_FileSystemInfo_EnsureInitialized((struct cxcore_System_IO_FileSystemInfo*)__target);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_FileSystemInfo___reflection_invoke_5(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_FileSystemInfo___reflection_invoke_5(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    cxcore_System_IO_FileSystemInfo_EnsureExists((struct cxcore_System_IO_FileSystemInfo*)__target);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_FileSystemInfo___reflection_invoke_6(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_FileSystemInfo___reflection_invoke_6(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    cxcore_System_IO_FileSystemInfo_SetFullName((struct cxcore_System_IO_FileSystemInfo*)__target, (struct cxcore_System_String*)__arguments[0]);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_FileSystemInfo___reflection_invoke_7(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_FileSystemInfo___reflection_invoke_7(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    cxcore_System_IO_FileSystemInfo_Refresh((struct cxcore_System_IO_FileSystemInfo*)__target);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_FileSystemInfo___reflection_invoke_8(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_FileSystemInfo___reflection_invoke_8(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    const cx_bool __cx_value_argument_0 = *((const cx_bool*)cx_unbox_value(__arguments[0], &cxcore_System_Bool___typeinfo));
+    cxcore_System_IO_FileSystemInfo_SetReadOnly((struct cxcore_System_IO_FileSystemInfo*)__target, __cx_value_argument_0);
+    return CX_NULL;
+}
 static const cx_reflection_invoker cxcore_System_IO_FileSystemInfo___reflection_invokers[] = {
     CX_NULL,
     CX_NULL,
     CX_NULL,
     CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
+    cxcore_System_IO_FileSystemInfo___reflection_invoke_4,
+    cxcore_System_IO_FileSystemInfo___reflection_invoke_5,
+    cxcore_System_IO_FileSystemInfo___reflection_invoke_6,
+    cxcore_System_IO_FileSystemInfo___reflection_invoke_7,
+    cxcore_System_IO_FileSystemInfo___reflection_invoke_8,
     CX_NULL,
     CX_NULL,
     CX_NULL,
@@ -1056,91 +1807,92 @@ static const cx_reflection_invoker cxcore_System_IO_FileSystemInfo___reflection_
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_0[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_Bool___typeinfo, "directoryKind", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "directoryKind", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_0[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_1[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_IO_FileSystemInfo___typeinfo, "owner", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_IO_FileSystemInfo___typeinfo, "owner", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_1[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_2[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_Bool___typeinfo, "directoryKind", CX_NULL },
-    { 0, &cxcore_System_Int___typeinfo, "timeKind", CX_NULL },
-    { 0, &cxcore_System_Long___typeinfo, "milliseconds", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "directoryKind", CX_NULL },
+    { 0u, &cxcore_System_Int___typeinfo, "timeKind", CX_NULL },
+    { 0u, &cxcore_System_Long___typeinfo, "milliseconds", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_2[4];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_3[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
-    { 0, &cxcore_System_Bool___typeinfo, "directoryKind", CX_NULL },
-    { 0, &cxcore_System_Bool___typeinfo, "readOnly", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "directoryKind", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "readOnly", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_3[3];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_5[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+static const struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_6[] = {
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_5[1];
+static struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_6[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_7[] = {
-    { 0, &cxcore_System_Bool___typeinfo, "value", CX_NULL },
+static const struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_8[] = {
+    { 0u, &cxcore_System_Bool___typeinfo, "value", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_7[1];
+static struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_8[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_16[] = {
-    { 0, CX_NULL, "value", CX_NULL },
+static const struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_17[] = {
+    { 0u, &cxcore_System_DateTime___typeinfo, "value", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_16[1];
+static struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_17[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_18[] = {
-    { 0, CX_NULL, "value", CX_NULL },
+static const struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_19[] = {
+    { 0u, &cxcore_System_DateTime___typeinfo, "value", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_18[1];
+static struct cx_reflection_parameter cxcore_System_IO_FileSystemInfo___reflection_params_19[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_function cxcore_System_IO_FileSystemInfo___reflection_functions[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PROTECTED | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FileSystemInfo", cxcore_System_IO_FileSystemInfo___reflection_params_0, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PROTECTED | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FileSystemInfo", cxcore_System_IO_FileSystemInfo___reflection_params_0, 2 },
     { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "RefreshNative", cxcore_System_IO_FileSystemInfo___reflection_params_1, 2 },
     { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetTimestampNative", cxcore_System_IO_FileSystemInfo___reflection_params_2, 4 },
     { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetReadOnlyNative", cxcore_System_IO_FileSystemInfo___reflection_params_3, 3 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PROTECTED | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EnsureInitialized", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PROTECTED | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetFullName", cxcore_System_IO_FileSystemInfo___reflection_params_5, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Refresh", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetReadOnly", cxcore_System_IO_FileSystemInfo___reflection_params_7, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PROTECTED, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EnsureInitialized", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EnsureExists", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PROTECTED, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetFullName", cxcore_System_IO_FileSystemInfo___reflection_params_6, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Refresh", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetReadOnly", cxcore_System_IO_FileSystemInfo___reflection_params_8, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_ABSTRACT, 4, &cxcore_System_Void___typeinfo, "Delete", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "FullName", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "Name", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "Exists", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_FileAttributes___typeinfo, "Attributes", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsReadOnly", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "CreationTimeUtc", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "LastAccessTimeUtc", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_SET, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "LastAccessTimeUtc", cxcore_System_IO_FileSystemInfo___reflection_params_16, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "LastWriteTimeUtc", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_SET, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "LastWriteTimeUtc", cxcore_System_IO_FileSystemInfo___reflection_params_18, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "FullName", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "Name", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "Exists", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_FileAttributes___typeinfo, "Attributes", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsReadOnly", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_DateTime___typeinfo, "CreationTimeUtc", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_DateTime___typeinfo, "LastAccessTimeUtc", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_SET, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "LastAccessTimeUtc", cxcore_System_IO_FileSystemInfo___reflection_params_17, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_DateTime___typeinfo, "LastWriteTimeUtc", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_SET, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "LastWriteTimeUtc", cxcore_System_IO_FileSystemInfo___reflection_params_19, 1 },
 };
 #else
-static struct cx_reflection_function cxcore_System_IO_FileSystemInfo___reflection_functions[19];
+static struct cx_reflection_function cxcore_System_IO_FileSystemInfo___reflection_functions[20];
 #endif
 static const struct cx_runtime_type_info cxcore_System_IO_FileSystemInfo___runtime_type_info = {
     .interfaces = CX_NULL,
@@ -1148,7 +1900,7 @@ static const struct cx_runtime_type_info cxcore_System_IO_FileSystemInfo___runti
     .fields = (const struct cx_reflection_field*)cxcore_System_IO_FileSystemInfo___reflection_fields,
     .fieldCount = 10,
     .functions = (const struct cx_reflection_function*)cxcore_System_IO_FileSystemInfo___reflection_functions,
-    .functionCount = 19,
+    .functionCount = 20,
     .createInstance = CX_NULL,
     .invokers = (const cx_reflection_invoker*)cxcore_System_IO_FileSystemInfo___reflection_invokers,
 };
@@ -1160,7 +1912,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_FileSystemInfo___typei
     .Size = sizeof(struct cxcore_System_IO_FileSystemInfo),
     .Name = &__name_System_IO_FileSystemInfo,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_FileSystemInfo___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1172,7 +1924,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_FileSystemInfo___typei
     .Size = sizeof(struct cxcore_System_IO_FileSystemInfo),
     .Name = &__name_System_IO_FileSystemInfo,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_FileSystemInfo___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1219,40 +1971,40 @@ static const cx_reflection_invoker cxcore_System_IO_Stream___reflection_invokers
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Stream___reflection_params_1[] = {
-    { 0, &cxcore_System_Collections_Array___typeinfo, "buffer", CX_NULL },
-    { 0, &cxcore_System_UInt___typeinfo, "offset", CX_NULL },
-    { 0, &cxcore_System_UInt___typeinfo, "count", CX_NULL },
+    { 0u, &cxcore_System_Collections_Array___typeinfo, "buffer", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "offset", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "count", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Stream___reflection_params_1[3];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Stream___reflection_params_2[] = {
-    { 0, &cxcore_System_Collections_Array___typeinfo, "buffer", CX_NULL },
-    { 0, &cxcore_System_UInt___typeinfo, "offset", CX_NULL },
-    { 0, &cxcore_System_UInt___typeinfo, "count", CX_NULL },
+    { 0u, &cxcore_System_Collections_Array___typeinfo, "buffer", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "offset", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "count", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Stream___reflection_params_2[3];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Stream___reflection_params_3[] = {
-    { 0, &cxcore_System_Long___typeinfo, "offset", CX_NULL },
-    { 0, CX_NULL, "origin", CX_NULL },
+    { 0u, &cxcore_System_Long___typeinfo, "offset", CX_NULL },
+    { 0u, CX_NULL, "origin", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Stream___reflection_params_3[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Stream___reflection_params_4[] = {
-    { 0, &cxcore_System_Long___typeinfo, "value", CX_NULL },
+    { 0u, &cxcore_System_Long___typeinfo, "value", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Stream___reflection_params_4[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_Stream___reflection_params_12[] = {
-    { 0, &cxcore_System_Long___typeinfo, "value", CX_NULL },
+    { 0u, &cxcore_System_Long___typeinfo, "value", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_Stream___reflection_params_12[1];
@@ -1294,7 +2046,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_Stream___typeinfo = {
     .Size = sizeof(struct cxcore_System_IO_Stream),
     .Name = &__name_System_IO_Stream,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_Stream___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1306,7 +2058,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_Stream___typeinfo = {
     .Size = sizeof(struct cxcore_System_IO_Stream),
     .Name = &__name_System_IO_Stream,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_Stream___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1322,6 +2074,7 @@ CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
 CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
 { .function = (cx_vtable_function)0 },
 { .function = (cx_vtable_function)0 },
+CX_VTABLE_ENTRY(cxcore_System_IO_TextReader_Read__2)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextReader_ReadLine)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextReader_ReadToEnd)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextReader_Close)
@@ -1329,41 +2082,126 @@ CX_END_VTABLE_DEF;
 #if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
 #pragma warning(pop)
 #endif
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_INTERFACE_VTABLE_DEF(cxcore_System_IO_TextReader___iface_System_IDisposable___vtable, cxcore_System_IO_TextReader)
+{ .function = (cx_vtable_function)0 },
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_interface_impl cxcore_System_IO_TextReader___interfaces[] = {
+    { &cxcore_System_IDisposable___typeinfo, cxcore_System_IO_TextReader___iface_System_IDisposable___vtable },
+};
+#else
+static struct cx_interface_impl cxcore_System_IO_TextReader___interfaces[1];
+#endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_IO_TextReader___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_TextReader, _hasPendingCharacter), &cxcore_System_Bool___typeinfo, "_hasPendingCharacter", (cx_uint)sizeof(((struct cxcore_System_IO_TextReader*)0)->_hasPendingCharacter) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_TextReader, _pendingCharacter), &cxcore_System_Int___typeinfo, "_pendingCharacter", (cx_uint)sizeof(((struct cxcore_System_IO_TextReader*)0)->_pendingCharacter) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_TextReader, _hasPendingCharacter), &cxcore_System_Bool___typeinfo, "_hasPendingCharacter", (cx_uint)sizeof(((struct cxcore_System_IO_TextReader*)0)->_hasPendingCharacter), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_TextReader, _pendingCharacter), &cxcore_System_Int___typeinfo, "_pendingCharacter", (cx_uint)sizeof(((struct cxcore_System_IO_TextReader*)0)->_pendingCharacter), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_IO_TextReader___reflection_fields[2];
 #endif
+static cx_ptr cxcore_System_IO_TextReader___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_TextReader___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 3 || (3 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    const cx_uint __cx_value_argument_1 = *((const cx_uint*)cx_unbox_value(__arguments[1], &cxcore_System_UInt___typeinfo));
+    const cx_uint __cx_value_argument_2 = *((const cx_uint*)cx_unbox_value(__arguments[2], &cxcore_System_UInt___typeinfo));
+    cx_int __cx_value_return = ((cx_int (*)(struct cxcore_System_IO_TextReader*, struct cxcore_System_Collections_Array*, cx_uint, cx_uint))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextReader*)__target))[6].function)((struct cxcore_System_IO_TextReader*)__target, (struct cxcore_System_Collections_Array*)__arguments[0], __cx_value_argument_1, __cx_value_argument_2);
+    return cx_box_value(&__cx_value_return, (cx_uint)sizeof(__cx_value_return), &cxcore_System_Int___typeinfo);
+}
+static cx_ptr cxcore_System_IO_TextReader___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_TextReader___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    cx_int __cx_value_return = cxcore_System_IO_TextReader_ReadCore((struct cxcore_System_IO_TextReader*)__target);
+    return cx_box_value(&__cx_value_return, (cx_uint)sizeof(__cx_value_return), &cxcore_System_Int___typeinfo);
+}
+static cx_ptr cxcore_System_IO_TextReader___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_TextReader___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    struct cxcore_System_Nullable __cx_value_return = ((struct cxcore_System_Nullable (*)(struct cxcore_System_IO_TextReader*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextReader*)__target))[7].function)((struct cxcore_System_IO_TextReader*)__target);
+    return cx_box_value(&__cx_value_return, (cx_uint)sizeof(__cx_value_return), CX_NULL);
+}
+static cx_ptr cxcore_System_IO_TextReader___reflection_invoke_5(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_TextReader___reflection_invoke_5(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    return (cx_ptr)((struct cxcore_System_String* (*)(struct cxcore_System_IO_TextReader*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextReader*)__target))[8].function)((struct cxcore_System_IO_TextReader*)__target);
+}
+static cx_ptr cxcore_System_IO_TextReader___reflection_invoke_6(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_TextReader___reflection_invoke_6(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    ((void (*)(struct cxcore_System_IO_TextReader*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextReader*)__target))[9].function)((struct cxcore_System_IO_TextReader*)__target);
+    return CX_NULL;
+}
 static const cx_reflection_invoker cxcore_System_IO_TextReader___reflection_invokers[] = {
     CX_NULL,
     CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
+    cxcore_System_IO_TextReader___reflection_invoke_2,
+    cxcore_System_IO_TextReader___reflection_invoke_3,
+    cxcore_System_IO_TextReader___reflection_invoke_4,
+    cxcore_System_IO_TextReader___reflection_invoke_5,
+    cxcore_System_IO_TextReader___reflection_invoke_6,
     CX_NULL,
 };
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_TextReader___reflection_params_2[] = {
+    { 0u, &cxcore_System_Collections_Array___typeinfo, "buffer", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "index", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "count", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_TextReader___reflection_params_2[3];
+#endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_function cxcore_System_IO_TextReader___reflection_functions[] = {
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_ABSTRACT, 4, &cxcore_System_Int___typeinfo, "Read", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_ABSTRACT, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 6, &cxcore_System_String___typeinfo, "ReadLine", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 7, &cxcore_System_String___typeinfo, "ReadToEnd", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 8, &cxcore_System_Void___typeinfo, "Close", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 6, &cxcore_System_Int___typeinfo, "Read", cxcore_System_IO_TextReader___reflection_params_2, 3 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Int___typeinfo, "ReadCore", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 7, CX_NULL, "ReadLine", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 8, &cxcore_System_String___typeinfo, "ReadToEnd", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 9, &cxcore_System_Void___typeinfo, "Close", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PROTECTED | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TextReader", CX_NULL, 0 },
 };
 #else
-static struct cx_reflection_function cxcore_System_IO_TextReader___reflection_functions[6];
+static struct cx_reflection_function cxcore_System_IO_TextReader___reflection_functions[8];
 #endif
 static const struct cx_runtime_type_info cxcore_System_IO_TextReader___runtime_type_info = {
-    .interfaces = CX_NULL,
-    .interfaceCount = 0,
+    .interfaces = (const struct cx_interface_impl*)cxcore_System_IO_TextReader___interfaces,
+    .interfaceCount = 1,
     .fields = (const struct cx_reflection_field*)cxcore_System_IO_TextReader___reflection_fields,
     .fieldCount = 2,
     .functions = (const struct cx_reflection_function*)cxcore_System_IO_TextReader___reflection_functions,
-    .functionCount = 6,
+    .functionCount = 8,
     .createInstance = CX_NULL,
     .invokers = (const cx_reflection_invoker*)cxcore_System_IO_TextReader___reflection_invokers,
 };
@@ -1375,7 +2213,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_TextReader___typeinfo 
     .Size = sizeof(struct cxcore_System_IO_TextReader),
     .Name = &__name_System_IO_TextReader,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_TextReader___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1387,7 +2225,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_TextReader___typeinfo 
     .Size = sizeof(struct cxcore_System_IO_TextReader),
     .Name = &__name_System_IO_TextReader,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_TextReader___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1405,83 +2243,201 @@ CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
 { .function = (cx_vtable_function)0 },
 CX_VTABLE_ENTRY(cxcore_System_IO_TextWriter_Flush)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextWriter_Write__2)
+CX_VTABLE_ENTRY(cxcore_System_IO_TextWriter_Write__3)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextWriter_WriteLine)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextWriter_WriteLine__2)
+CX_VTABLE_ENTRY(cxcore_System_IO_TextWriter_WriteLine__3)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextWriter_Close)
 CX_END_VTABLE_DEF;
 #if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
 #pragma warning(pop)
 #endif
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_INTERFACE_VTABLE_DEF(cxcore_System_IO_TextWriter___iface_System_IDisposable___vtable, cxcore_System_IO_TextWriter)
+{ .function = (cx_vtable_function)0 },
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_interface_impl cxcore_System_IO_TextWriter___interfaces[] = {
+    { &cxcore_System_IDisposable___typeinfo, cxcore_System_IO_TextWriter___iface_System_IDisposable___vtable },
+};
+#else
+static struct cx_interface_impl cxcore_System_IO_TextWriter___interfaces[1];
+#endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_IO_TextWriter___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_TextWriter, _newLine), &cxcore_System_String___typeinfo, "_newLine", (cx_uint)sizeof(((struct cxcore_System_IO_TextWriter*)0)->_newLine) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_TextWriter, _newLine), &cxcore_System_String___typeinfo, "_newLine", (cx_uint)sizeof(((struct cxcore_System_IO_TextWriter*)0)->_newLine), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_IO_TextWriter___reflection_fields[1];
 #endif
+static cx_ptr cxcore_System_IO_TextWriter___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_TextWriter___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    ((void (*)(struct cxcore_System_IO_TextWriter*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextWriter*)__target))[6].function)((struct cxcore_System_IO_TextWriter*)__target);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_TextWriter___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_TextWriter___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    ((void (*)(struct cxcore_System_IO_TextWriter*, struct cxcore_System_String*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextWriter*)__target))[7].function)((struct cxcore_System_IO_TextWriter*)__target, (struct cxcore_System_String*)__arguments[0]);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_TextWriter___reflection_invoke_5(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_TextWriter___reflection_invoke_5(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 3 || (3 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    const cx_uint __cx_value_argument_1 = *((const cx_uint*)cx_unbox_value(__arguments[1], &cxcore_System_UInt___typeinfo));
+    const cx_uint __cx_value_argument_2 = *((const cx_uint*)cx_unbox_value(__arguments[2], &cxcore_System_UInt___typeinfo));
+    ((void (*)(struct cxcore_System_IO_TextWriter*, struct cxcore_System_Collections_Array*, cx_uint, cx_uint))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextWriter*)__target))[8].function)((struct cxcore_System_IO_TextWriter*)__target, (struct cxcore_System_Collections_Array*)__arguments[0], __cx_value_argument_1, __cx_value_argument_2);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_TextWriter___reflection_invoke_6(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_TextWriter___reflection_invoke_6(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    ((void (*)(struct cxcore_System_IO_TextWriter*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextWriter*)__target))[9].function)((struct cxcore_System_IO_TextWriter*)__target);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_TextWriter___reflection_invoke_7(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_TextWriter___reflection_invoke_7(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    ((void (*)(struct cxcore_System_IO_TextWriter*, struct cxcore_System_String*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextWriter*)__target))[10].function)((struct cxcore_System_IO_TextWriter*)__target, (struct cxcore_System_String*)__arguments[0]);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_TextWriter___reflection_invoke_8(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_TextWriter___reflection_invoke_8(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 3 || (3 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    const cx_uint __cx_value_argument_1 = *((const cx_uint*)cx_unbox_value(__arguments[1], &cxcore_System_UInt___typeinfo));
+    const cx_uint __cx_value_argument_2 = *((const cx_uint*)cx_unbox_value(__arguments[2], &cxcore_System_UInt___typeinfo));
+    ((void (*)(struct cxcore_System_IO_TextWriter*, struct cxcore_System_Collections_Array*, cx_uint, cx_uint))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextWriter*)__target))[11].function)((struct cxcore_System_IO_TextWriter*)__target, (struct cxcore_System_Collections_Array*)__arguments[0], __cx_value_argument_1, __cx_value_argument_2);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_TextWriter___reflection_invoke_9(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_TextWriter___reflection_invoke_9(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    ((void (*)(struct cxcore_System_IO_TextWriter*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextWriter*)__target))[12].function)((struct cxcore_System_IO_TextWriter*)__target);
+    return CX_NULL;
+}
 static const cx_reflection_invoker cxcore_System_IO_TextWriter___reflection_invokers[] = {
     CX_NULL,
     CX_NULL,
     CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
+    cxcore_System_IO_TextWriter___reflection_invoke_3,
+    cxcore_System_IO_TextWriter___reflection_invoke_4,
+    cxcore_System_IO_TextWriter___reflection_invoke_5,
+    cxcore_System_IO_TextWriter___reflection_invoke_6,
+    cxcore_System_IO_TextWriter___reflection_invoke_7,
+    cxcore_System_IO_TextWriter___reflection_invoke_8,
+    cxcore_System_IO_TextWriter___reflection_invoke_9,
     CX_NULL,
     CX_NULL,
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_TextWriter___reflection_params_1[] = {
-    { 0, &cxcore_System_Char___typeinfo, "value", CX_NULL },
+    { 0u, &cxcore_System_Char___typeinfo, "value", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_TextWriter___reflection_params_1[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_TextWriter___reflection_params_4[] = {
-    { 0, &cxcore_System_String___typeinfo, "value", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "value", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_TextWriter___reflection_params_4[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_parameter cxcore_System_IO_TextWriter___reflection_params_6[] = {
-    { 0, &cxcore_System_String___typeinfo, "value", CX_NULL },
+static const struct cx_reflection_parameter cxcore_System_IO_TextWriter___reflection_params_5[] = {
+    { 0u, &cxcore_System_Collections_Array___typeinfo, "buffer", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "index", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "count", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_TextWriter___reflection_params_6[1];
+static struct cx_reflection_parameter cxcore_System_IO_TextWriter___reflection_params_5[3];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_parameter cxcore_System_IO_TextWriter___reflection_params_9[] = {
-    { 0, &cxcore_System_String___typeinfo, "value", CX_NULL },
+static const struct cx_reflection_parameter cxcore_System_IO_TextWriter___reflection_params_7[] = {
+    { 0u, &cxcore_System_String___typeinfo, "value", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_TextWriter___reflection_params_9[1];
+static struct cx_reflection_parameter cxcore_System_IO_TextWriter___reflection_params_7[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_TextWriter___reflection_params_8[] = {
+    { 0u, &cxcore_System_Collections_Array___typeinfo, "buffer", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "index", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "count", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_TextWriter___reflection_params_8[3];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_TextWriter___reflection_params_11[] = {
+    { 0u, &cxcore_System_String___typeinfo, "value", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_TextWriter___reflection_params_11[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_function cxcore_System_IO_TextWriter___reflection_functions[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TextWriter", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TextWriter", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_ABSTRACT, 4, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_TextWriter___reflection_params_1, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_ABSTRACT, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 6, &cxcore_System_Void___typeinfo, "Flush", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 7, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_TextWriter___reflection_params_4, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 8, &cxcore_System_Void___typeinfo, "WriteLine", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 9, &cxcore_System_Void___typeinfo, "WriteLine", cxcore_System_IO_TextWriter___reflection_params_6, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 10, &cxcore_System_Void___typeinfo, "Close", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "NewLine", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_SET, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NewLine", cxcore_System_IO_TextWriter___reflection_params_9, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 6, &cxcore_System_Void___typeinfo, "Flush", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 7, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_TextWriter___reflection_params_4, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 8, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_TextWriter___reflection_params_5, 3 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 9, &cxcore_System_Void___typeinfo, "WriteLine", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 10, &cxcore_System_Void___typeinfo, "WriteLine", cxcore_System_IO_TextWriter___reflection_params_7, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 11, &cxcore_System_Void___typeinfo, "WriteLine", cxcore_System_IO_TextWriter___reflection_params_8, 3 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 12, &cxcore_System_Void___typeinfo, "Close", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "NewLine", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_SET, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NewLine", cxcore_System_IO_TextWriter___reflection_params_11, 1 },
 };
 #else
-static struct cx_reflection_function cxcore_System_IO_TextWriter___reflection_functions[10];
+static struct cx_reflection_function cxcore_System_IO_TextWriter___reflection_functions[12];
 #endif
 static const struct cx_runtime_type_info cxcore_System_IO_TextWriter___runtime_type_info = {
-    .interfaces = CX_NULL,
-    .interfaceCount = 0,
+    .interfaces = (const struct cx_interface_impl*)cxcore_System_IO_TextWriter___interfaces,
+    .interfaceCount = 1,
     .fields = (const struct cx_reflection_field*)cxcore_System_IO_TextWriter___reflection_fields,
     .fieldCount = 1,
     .functions = (const struct cx_reflection_function*)cxcore_System_IO_TextWriter___reflection_functions,
-    .functionCount = 10,
+    .functionCount = 12,
     .createInstance = CX_NULL,
     .invokers = (const cx_reflection_invoker*)cxcore_System_IO_TextWriter___reflection_invokers,
 };
@@ -1493,7 +2449,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_TextWriter___typeinfo 
     .Size = sizeof(struct cxcore_System_IO_TextWriter),
     .Name = &__name_System_IO_TextWriter,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = &cxcore_System_Object___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Object___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_TextWriter___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1505,8 +2461,535 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_TextWriter___typeinfo 
     .Size = sizeof(struct cxcore_System_IO_TextWriter),
     .Name = &__name_System_IO_TextWriter,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_TextWriter___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_ArgumentException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_field cxcore_System_ArgumentException___reflection_fields[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE, (cx_uint)offsetof(struct cxcore_System_ArgumentException, _paramName), CX_NULL, "_paramName", (cx_uint)sizeof(((struct cxcore_System_ArgumentException*)0)->_paramName), CX_REFLECTION_NO_GENERIC_PARAMETER },
+};
+#else
+static struct cx_reflection_field cxcore_System_ArgumentException___reflection_fields[1];
+#endif
+static cx_ptr cxcore_System_ArgumentException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ArgumentException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ArgumentException *__instance = (struct cxcore_System_ArgumentException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentException));
+    cxcore_System_ArgumentException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_ArgumentException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ArgumentException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ArgumentException *__instance = (struct cxcore_System_ArgumentException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_ArgumentException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_ArgumentException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ArgumentException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ArgumentException *__instance = (struct cxcore_System_ArgumentException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_ArgumentException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_ArgumentException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ArgumentException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 3 || (3 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ArgumentException *__instance = (struct cxcore_System_ArgumentException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_2 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[2], CX_NULL));
+    cxcore_System_ArgumentException___constructor__4(__instance, __cx_value_argument_0, __cx_value_argument_1, __cx_value_argument_2);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_ArgumentException___reflection_invokers[] = {
+    cxcore_System_ArgumentException___reflection_invoke_0,
+    cxcore_System_ArgumentException___reflection_invoke_1,
+    cxcore_System_ArgumentException___reflection_invoke_2,
+    cxcore_System_ArgumentException___reflection_invoke_3,
+    CX_NULL,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_ArgumentException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_ArgumentException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_ArgumentException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "paramName", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_ArgumentException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_ArgumentException___reflection_params_3[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "paramName", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_ArgumentException___reflection_params_3[3];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_ArgumentException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentException", cxcore_System_ArgumentException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentException", cxcore_System_ArgumentException___reflection_params_2, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentException", cxcore_System_ArgumentException___reflection_params_3, 3 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "ParamName", CX_NULL, 0 },
+};
+#else
+static struct cx_reflection_function cxcore_System_ArgumentException___reflection_functions[5];
+#endif
+static cx_ptr cxcore_System_ArgumentException___reflection_create_instance(void) {
+    struct cxcore_System_ArgumentException *__instance = (struct cxcore_System_ArgumentException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentException));
+    cxcore_System_ArgumentException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_ArgumentException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_ArgumentException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = (const struct cx_reflection_field*)cxcore_System_ArgumentException___reflection_fields,
+    .fieldCount = 1,
+    .functions = (const struct cx_reflection_function*)cxcore_System_ArgumentException___reflection_functions,
+    .functionCount = 5,
+    .createInstance = cxcore_System_ArgumentException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_ArgumentException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_ArgumentException___typeinfo = {
+    .Hash = 0x538F577681D7360C,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_ArgumentException),
+    .Name = &__name_System_ArgumentException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Exception___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_ArgumentException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_ArgumentException___typeinfo = {
+    .Hash = 0x538F577681D7360C,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_ArgumentException),
+    .Name = &__name_System_ArgumentException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_ArgumentException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_ArithmeticException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_ArithmeticException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ArithmeticException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ArithmeticException *__instance = (struct cxcore_System_ArithmeticException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArithmeticException));
+    cxcore_System_ArithmeticException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_ArithmeticException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ArithmeticException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ArithmeticException *__instance = (struct cxcore_System_ArithmeticException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArithmeticException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_ArithmeticException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_ArithmeticException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ArithmeticException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ArithmeticException *__instance = (struct cxcore_System_ArithmeticException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArithmeticException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_ArithmeticException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_ArithmeticException___reflection_invokers[] = {
+    cxcore_System_ArithmeticException___reflection_invoke_0,
+    cxcore_System_ArithmeticException___reflection_invoke_1,
+    cxcore_System_ArithmeticException___reflection_invoke_2,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_ArithmeticException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_ArithmeticException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_ArithmeticException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_ArithmeticException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_ArithmeticException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArithmeticException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArithmeticException", cxcore_System_ArithmeticException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArithmeticException", cxcore_System_ArithmeticException___reflection_params_2, 2 },
+};
+#else
+static struct cx_reflection_function cxcore_System_ArithmeticException___reflection_functions[3];
+#endif
+static cx_ptr cxcore_System_ArithmeticException___reflection_create_instance(void) {
+    struct cxcore_System_ArithmeticException *__instance = (struct cxcore_System_ArithmeticException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArithmeticException));
+    cxcore_System_ArithmeticException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_ArithmeticException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_ArithmeticException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_ArithmeticException___reflection_functions,
+    .functionCount = 3,
+    .createInstance = cxcore_System_ArithmeticException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_ArithmeticException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_ArithmeticException___typeinfo = {
+    .Hash = 0x3EF55125268F145D,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_ArithmeticException),
+    .Name = &__name_System_ArithmeticException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Exception___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_ArithmeticException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_ArithmeticException___typeinfo = {
+    .Hash = 0x3EF55125268F145D,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_ArithmeticException),
+    .Name = &__name_System_ArithmeticException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_ArithmeticException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_Collections_KeyNotFoundException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_Collections_KeyNotFoundException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_Collections_KeyNotFoundException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_Collections_KeyNotFoundException *__instance = (struct cxcore_System_Collections_KeyNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Collections_KeyNotFoundException));
+    cxcore_System_Collections_KeyNotFoundException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_Collections_KeyNotFoundException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_Collections_KeyNotFoundException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_Collections_KeyNotFoundException *__instance = (struct cxcore_System_Collections_KeyNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Collections_KeyNotFoundException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_Collections_KeyNotFoundException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_Collections_KeyNotFoundException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_Collections_KeyNotFoundException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_Collections_KeyNotFoundException *__instance = (struct cxcore_System_Collections_KeyNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Collections_KeyNotFoundException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_Collections_KeyNotFoundException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_Collections_KeyNotFoundException___reflection_invokers[] = {
+    cxcore_System_Collections_KeyNotFoundException___reflection_invoke_0,
+    cxcore_System_Collections_KeyNotFoundException___reflection_invoke_1,
+    cxcore_System_Collections_KeyNotFoundException___reflection_invoke_2,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_Collections_KeyNotFoundException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_Collections_KeyNotFoundException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_Collections_KeyNotFoundException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_Collections_KeyNotFoundException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_Collections_KeyNotFoundException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "KeyNotFoundException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "KeyNotFoundException", cxcore_System_Collections_KeyNotFoundException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "KeyNotFoundException", cxcore_System_Collections_KeyNotFoundException___reflection_params_2, 2 },
+};
+#else
+static struct cx_reflection_function cxcore_System_Collections_KeyNotFoundException___reflection_functions[3];
+#endif
+static cx_ptr cxcore_System_Collections_KeyNotFoundException___reflection_create_instance(void) {
+    struct cxcore_System_Collections_KeyNotFoundException *__instance = (struct cxcore_System_Collections_KeyNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_Collections_KeyNotFoundException));
+    cxcore_System_Collections_KeyNotFoundException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_Collections_KeyNotFoundException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_Collections_KeyNotFoundException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_Collections_KeyNotFoundException___reflection_functions,
+    .functionCount = 3,
+    .createInstance = cxcore_System_Collections_KeyNotFoundException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_Collections_KeyNotFoundException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_Collections_KeyNotFoundException___typeinfo = {
+    .Hash = 0xCB4D0EC7698E605D,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_Collections_KeyNotFoundException),
+    .Name = &__name_System_Collections_KeyNotFoundException,
+    .Namespace = &__io_namespace_System_Collections,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Exception___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Collections_KeyNotFoundException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_Collections_KeyNotFoundException___typeinfo = {
+    .Hash = 0xCB4D0EC7698E605D,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_Collections_KeyNotFoundException),
+    .Name = &__name_System_Collections_KeyNotFoundException,
+    .Namespace = &__io_namespace_System_Collections,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_Collections_KeyNotFoundException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_FormatException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_FormatException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_FormatException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_FormatException *__instance = (struct cxcore_System_FormatException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_FormatException));
+    cxcore_System_FormatException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_FormatException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_FormatException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_FormatException *__instance = (struct cxcore_System_FormatException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_FormatException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_FormatException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_FormatException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_FormatException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_FormatException *__instance = (struct cxcore_System_FormatException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_FormatException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_FormatException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_FormatException___reflection_invokers[] = {
+    cxcore_System_FormatException___reflection_invoke_0,
+    cxcore_System_FormatException___reflection_invoke_1,
+    cxcore_System_FormatException___reflection_invoke_2,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_FormatException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_FormatException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_FormatException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_FormatException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_FormatException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FormatException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FormatException", cxcore_System_FormatException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FormatException", cxcore_System_FormatException___reflection_params_2, 2 },
+};
+#else
+static struct cx_reflection_function cxcore_System_FormatException___reflection_functions[3];
+#endif
+static cx_ptr cxcore_System_FormatException___reflection_create_instance(void) {
+    struct cxcore_System_FormatException *__instance = (struct cxcore_System_FormatException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_FormatException));
+    cxcore_System_FormatException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_FormatException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_FormatException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_FormatException___reflection_functions,
+    .functionCount = 3,
+    .createInstance = cxcore_System_FormatException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_FormatException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_FormatException___typeinfo = {
+    .Hash = 0xECBC23680AB8D64,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_FormatException),
+    .Name = &__name_System_FormatException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Exception___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_FormatException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_FormatException___typeinfo = {
+    .Hash = 0xECBC23680AB8D64,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_FormatException),
+    .Name = &__name_System_FormatException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_FormatException___runtime_type_info,
     .GenericArity = 0,
 };
 #endif
@@ -1644,7 +3127,7 @@ static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_11(cx_ptr __tar
         return CX_NULL;
     }
     (void)__arguments;
-    return (cx_ptr)cxcore_System_IO_DirectoryInfo_EnumerateFiles((struct cxcore_System_IO_DirectoryInfo*)__target);
+    return (cx_ptr)cxcore_System_IO_DirectoryInfo_GetFileSystemEntries((struct cxcore_System_IO_DirectoryInfo*)__target);
 }
 static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_12(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
 static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_12(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
@@ -1653,7 +3136,7 @@ static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_12(cx_ptr __tar
     {
         return CX_NULL;
     }
-    return (cx_ptr)cxcore_System_IO_DirectoryInfo_EnumerateFiles__2((struct cxcore_System_IO_DirectoryInfo*)__target, (struct cxcore_System_String*)__arguments[0]);
+    return (cx_ptr)cxcore_System_IO_DirectoryInfo_GetFileSystemEntries__2((struct cxcore_System_IO_DirectoryInfo*)__target, (struct cxcore_System_String*)__arguments[0]);
 }
 static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_13(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
 static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_13(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
@@ -1663,7 +3146,7 @@ static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_13(cx_ptr __tar
         return CX_NULL;
     }
     const cxcore_System_IO_SearchOption __cx_value_argument_1 = *((const cxcore_System_IO_SearchOption*)cx_unbox_value(__arguments[1], &cxcore_System_IO_SearchOption___typeinfo));
-    return (cx_ptr)cxcore_System_IO_DirectoryInfo_EnumerateFiles__3((struct cxcore_System_IO_DirectoryInfo*)__target, (struct cxcore_System_String*)__arguments[0], __cx_value_argument_1);
+    return (cx_ptr)cxcore_System_IO_DirectoryInfo_GetFileSystemEntries__3((struct cxcore_System_IO_DirectoryInfo*)__target, (struct cxcore_System_String*)__arguments[0], __cx_value_argument_1);
 }
 static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_14(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
 static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_14(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
@@ -1673,7 +3156,7 @@ static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_14(cx_ptr __tar
         return CX_NULL;
     }
     (void)__arguments;
-    return (cx_ptr)cxcore_System_IO_DirectoryInfo_EnumerateDirectories((struct cxcore_System_IO_DirectoryInfo*)__target);
+    return (cx_ptr)(cxcore_System_IO_DirectoryInfo_EnumerateFiles((struct cxcore_System_IO_DirectoryInfo*)__target)).instance;
 }
 static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_15(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
 static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_15(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
@@ -1682,7 +3165,7 @@ static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_15(cx_ptr __tar
     {
         return CX_NULL;
     }
-    return (cx_ptr)cxcore_System_IO_DirectoryInfo_EnumerateDirectories__2((struct cxcore_System_IO_DirectoryInfo*)__target, (struct cxcore_System_String*)__arguments[0]);
+    return (cx_ptr)(cxcore_System_IO_DirectoryInfo_EnumerateFiles__2((struct cxcore_System_IO_DirectoryInfo*)__target, (struct cxcore_System_String*)__arguments[0])).instance;
 }
 static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_16(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
 static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_16(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
@@ -1692,7 +3175,65 @@ static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_16(cx_ptr __tar
         return CX_NULL;
     }
     const cxcore_System_IO_SearchOption __cx_value_argument_1 = *((const cxcore_System_IO_SearchOption*)cx_unbox_value(__arguments[1], &cxcore_System_IO_SearchOption___typeinfo));
-    return (cx_ptr)cxcore_System_IO_DirectoryInfo_EnumerateDirectories__3((struct cxcore_System_IO_DirectoryInfo*)__target, (struct cxcore_System_String*)__arguments[0], __cx_value_argument_1);
+    return (cx_ptr)(cxcore_System_IO_DirectoryInfo_EnumerateFiles__3((struct cxcore_System_IO_DirectoryInfo*)__target, (struct cxcore_System_String*)__arguments[0], __cx_value_argument_1)).instance;
+}
+static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_17(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_17(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    return (cx_ptr)(cxcore_System_IO_DirectoryInfo_EnumerateDirectories((struct cxcore_System_IO_DirectoryInfo*)__target)).instance;
+}
+static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_18(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_18(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    return (cx_ptr)(cxcore_System_IO_DirectoryInfo_EnumerateDirectories__2((struct cxcore_System_IO_DirectoryInfo*)__target, (struct cxcore_System_String*)__arguments[0])).instance;
+}
+static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_19(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_19(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    const cxcore_System_IO_SearchOption __cx_value_argument_1 = *((const cxcore_System_IO_SearchOption*)cx_unbox_value(__arguments[1], &cxcore_System_IO_SearchOption___typeinfo));
+    return (cx_ptr)(cxcore_System_IO_DirectoryInfo_EnumerateDirectories__3((struct cxcore_System_IO_DirectoryInfo*)__target, (struct cxcore_System_String*)__arguments[0], __cx_value_argument_1)).instance;
+}
+static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_20(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_20(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    return (cx_ptr)(cxcore_System_IO_DirectoryInfo_EnumerateFileSystemEntries((struct cxcore_System_IO_DirectoryInfo*)__target)).instance;
+}
+static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_21(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_21(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    return (cx_ptr)(cxcore_System_IO_DirectoryInfo_EnumerateFileSystemEntries__2((struct cxcore_System_IO_DirectoryInfo*)__target, (struct cxcore_System_String*)__arguments[0])).instance;
+}
+static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_22(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DirectoryInfo___reflection_invoke_22(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    const cxcore_System_IO_SearchOption __cx_value_argument_1 = *((const cxcore_System_IO_SearchOption*)cx_unbox_value(__arguments[1], &cxcore_System_IO_SearchOption___typeinfo));
+    return (cx_ptr)(cxcore_System_IO_DirectoryInfo_EnumerateFileSystemEntries__3((struct cxcore_System_IO_DirectoryInfo*)__target, (struct cxcore_System_String*)__arguments[0], __cx_value_argument_1)).instance;
 }
 static const cx_reflection_invoker cxcore_System_IO_DirectoryInfo___reflection_invokers[] = {
     cxcore_System_IO_DirectoryInfo___reflection_invoke_0,
@@ -1712,88 +3253,124 @@ static const cx_reflection_invoker cxcore_System_IO_DirectoryInfo___reflection_i
     cxcore_System_IO_DirectoryInfo___reflection_invoke_14,
     cxcore_System_IO_DirectoryInfo___reflection_invoke_15,
     cxcore_System_IO_DirectoryInfo___reflection_invoke_16,
+    cxcore_System_IO_DirectoryInfo___reflection_invoke_17,
+    cxcore_System_IO_DirectoryInfo___reflection_invoke_18,
+    cxcore_System_IO_DirectoryInfo___reflection_invoke_19,
+    cxcore_System_IO_DirectoryInfo___reflection_invoke_20,
+    cxcore_System_IO_DirectoryInfo___reflection_invoke_21,
+    cxcore_System_IO_DirectoryInfo___reflection_invoke_22,
     CX_NULL,
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_0[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_0[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_3[] = {
-    { 0, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_3[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_4[] = {
-    { 0, &cxcore_System_String___typeinfo, "destination", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "destination", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_4[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_6[] = {
-    { 0, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_6[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_7[] = {
-    { 0, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
-    { 0, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+    { 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_7[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_9[] = {
-    { 0, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_9[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_10[] = {
-    { 0, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
-    { 0, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+    { 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_10[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_12[] = {
-    { 0, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_12[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_13[] = {
-    { 0, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
-    { 0, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+    { 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_13[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_15[] = {
-    { 0, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_15[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_16[] = {
-    { 0, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
-    { 0, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+    { 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_16[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_18[] = {
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_18[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_19[] = {
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+    { 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_19[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_21[] = {
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_21[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_22[] = {
+    { 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL },
+    { 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_DirectoryInfo___reflection_params_22[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_function cxcore_System_IO_DirectoryInfo___reflection_functions[] = {
@@ -1808,16 +3385,22 @@ static const struct cx_reflection_function cxcore_System_IO_DirectoryInfo___refl
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetDirectories", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetDirectories", cxcore_System_IO_DirectoryInfo___reflection_params_9, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetDirectories", cxcore_System_IO_DirectoryInfo___reflection_params_10, 2 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateFiles", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateFiles", cxcore_System_IO_DirectoryInfo___reflection_params_12, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateFiles", cxcore_System_IO_DirectoryInfo___reflection_params_13, 2 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateDirectories", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateDirectories", cxcore_System_IO_DirectoryInfo___reflection_params_15, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateDirectories", cxcore_System_IO_DirectoryInfo___reflection_params_16, 2 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_DirectoryInfo___typeinfo, "Parent", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFileSystemEntries", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFileSystemEntries", cxcore_System_IO_DirectoryInfo___reflection_params_12, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFileSystemEntries", cxcore_System_IO_DirectoryInfo___reflection_params_13, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFiles", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFiles", cxcore_System_IO_DirectoryInfo___reflection_params_15, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFiles", cxcore_System_IO_DirectoryInfo___reflection_params_16, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateDirectories", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateDirectories", cxcore_System_IO_DirectoryInfo___reflection_params_18, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateDirectories", cxcore_System_IO_DirectoryInfo___reflection_params_19, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFileSystemEntries", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFileSystemEntries", cxcore_System_IO_DirectoryInfo___reflection_params_21, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFileSystemEntries", cxcore_System_IO_DirectoryInfo___reflection_params_22, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "Parent", CX_NULL, 0 },
 };
 #else
-static struct cx_reflection_function cxcore_System_IO_DirectoryInfo___reflection_functions[18];
+static struct cx_reflection_function cxcore_System_IO_DirectoryInfo___reflection_functions[24];
 #endif
 static const struct cx_runtime_type_info cxcore_System_IO_DirectoryInfo___runtime_type_info = {
     .interfaces = CX_NULL,
@@ -1825,7 +3408,7 @@ static const struct cx_runtime_type_info cxcore_System_IO_DirectoryInfo___runtim
     .fields = CX_NULL,
     .fieldCount = 0,
     .functions = (const struct cx_reflection_function*)cxcore_System_IO_DirectoryInfo___reflection_functions,
-    .functionCount = 18,
+    .functionCount = 24,
     .createInstance = CX_NULL,
     .invokers = (const cx_reflection_invoker*)cxcore_System_IO_DirectoryInfo___reflection_invokers,
 };
@@ -1837,7 +3420,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_DirectoryInfo___typein
     .Size = sizeof(struct cxcore_System_IO_DirectoryInfo),
     .Name = &__name_System_IO_DirectoryInfo,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = &cxcore_System_IO_FileSystemInfo___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_IO_FileSystemInfo___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_DirectoryInfo___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1849,7 +3432,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_DirectoryInfo___typein
     .Size = sizeof(struct cxcore_System_IO_DirectoryInfo),
     .Name = &__name_System_IO_DirectoryInfo,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_DirectoryInfo___runtime_type_info,
     .GenericArity = 0,
 };
@@ -1932,29 +3515,29 @@ static const cx_reflection_invoker cxcore_System_IO_FileInfo___reflection_invoke
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_FileInfo___reflection_params_0[] = {
-    { 0, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_FileInfo___reflection_params_0[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_FileInfo___reflection_params_1[] = {
-    { 0, &cxcore_System_String___typeinfo, "destination", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "destination", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_FileInfo___reflection_params_1[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_FileInfo___reflection_params_2[] = {
-    { 0, &cxcore_System_String___typeinfo, "destination", CX_NULL },
-    { 0, &cxcore_System_Bool___typeinfo, "overwrite", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "destination", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "overwrite", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_FileInfo___reflection_params_2[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_FileInfo___reflection_params_3[] = {
-    { 0, &cxcore_System_String___typeinfo, "destination", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "destination", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_FileInfo___reflection_params_3[1];
@@ -1967,7 +3550,7 @@ static const struct cx_reflection_function cxcore_System_IO_FileInfo___reflectio
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "MoveTo", cxcore_System_IO_FileInfo___reflection_params_3, 1 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 4, &cxcore_System_Void___typeinfo, "Delete", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "Extension", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "Exists", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "Exists", CX_NULL, 0 },
     { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Long___typeinfo, "Length", CX_NULL, 0 },
 };
 #else
@@ -1991,7 +3574,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_FileInfo___typeinfo = 
     .Size = sizeof(struct cxcore_System_IO_FileInfo),
     .Name = &__name_System_IO_FileInfo,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = &cxcore_System_IO_FileSystemInfo___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_IO_FileSystemInfo___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_FileInfo___runtime_type_info,
     .GenericArity = 0,
 };
@@ -2003,8 +3586,334 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_FileInfo___typeinfo = 
     .Size = sizeof(struct cxcore_System_IO_FileInfo),
     .Name = &__name_System_IO_FileInfo,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_FileInfo___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_IO_IOException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_field cxcore_System_IO_IOException___reflection_fields[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE, (cx_uint)offsetof(struct cxcore_System_IO_IOException, _operation), CX_NULL, "_operation", (cx_uint)sizeof(((struct cxcore_System_IO_IOException*)0)->_operation), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE, (cx_uint)offsetof(struct cxcore_System_IO_IOException, _path), CX_NULL, "_path", (cx_uint)sizeof(((struct cxcore_System_IO_IOException*)0)->_path), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE, (cx_uint)offsetof(struct cxcore_System_IO_IOException, _nativeErrorDomain), CX_NULL, "_nativeErrorDomain", (cx_uint)sizeof(((struct cxcore_System_IO_IOException*)0)->_nativeErrorDomain), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_IOException, _nativeErrorCode), &cxcore_System_Int___typeinfo, "_nativeErrorCode", (cx_uint)sizeof(((struct cxcore_System_IO_IOException*)0)->_nativeErrorCode), CX_REFLECTION_NO_GENERIC_PARAMETER },
+};
+#else
+static struct cx_reflection_field cxcore_System_IO_IOException___reflection_fields[4];
+#endif
+static cx_ptr cxcore_System_IO_IOException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_IOException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_IOException *__instance = (struct cxcore_System_IO_IOException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_IOException));
+    cxcore_System_IO_IOException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_IOException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_IOException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_IOException *__instance = (struct cxcore_System_IO_IOException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_IOException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_IO_IOException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_IOException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_IOException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_IOException *__instance = (struct cxcore_System_IO_IOException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_IOException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_IO_IOException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_IOException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_IOException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 6 || (6 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_IOException *__instance = (struct cxcore_System_IO_IOException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_IOException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_2 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[2], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_3 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[3], CX_NULL));
+    const cx_int __cx_value_argument_4 = *((const cx_int*)cx_unbox_value(__arguments[4], &cxcore_System_Int___typeinfo));
+    const struct cxcore_System_Nullable __cx_value_argument_5 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[5], CX_NULL));
+    cxcore_System_IO_IOException___constructor__4(__instance, __cx_value_argument_0, __cx_value_argument_1, __cx_value_argument_2, __cx_value_argument_3, __cx_value_argument_4, __cx_value_argument_5);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_IOException___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_IOException___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 5 || (5 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_IOException *__instance = (struct cxcore_System_IO_IOException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_IOException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_2 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[2], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_3 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[3], CX_NULL));
+    const cx_int __cx_value_argument_4 = *((const cx_int*)cx_unbox_value(__arguments[4], &cxcore_System_Int___typeinfo));
+    cxcore_System_IO_IOException___constructor__5(__instance, __cx_value_argument_0, __cx_value_argument_1, __cx_value_argument_2, __cx_value_argument_3, __cx_value_argument_4);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_IO_IOException___reflection_invokers[] = {
+    cxcore_System_IO_IOException___reflection_invoke_0,
+    cxcore_System_IO_IOException___reflection_invoke_1,
+    cxcore_System_IO_IOException___reflection_invoke_2,
+    cxcore_System_IO_IOException___reflection_invoke_3,
+    cxcore_System_IO_IOException___reflection_invoke_4,
+    CX_NULL,
+    CX_NULL,
+    CX_NULL,
+    CX_NULL,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_IOException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_IOException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_IOException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_IOException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_IOException___reflection_params_3[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "operation", CX_NULL },
+    { 0u, CX_NULL, "path", CX_NULL },
+    { 0u, CX_NULL, "nativeErrorDomain", CX_NULL },
+    { 0u, &cxcore_System_Int___typeinfo, "nativeErrorCode", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_IOException___reflection_params_3[6];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_IOException___reflection_params_4[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "operation", CX_NULL },
+    { 0u, CX_NULL, "path", CX_NULL },
+    { 0u, CX_NULL, "nativeErrorDomain", CX_NULL },
+    { 0u, &cxcore_System_Int___typeinfo, "nativeErrorCode", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_IOException___reflection_params_4[5];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_IO_IOException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "IOException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "IOException", cxcore_System_IO_IOException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "IOException", cxcore_System_IO_IOException___reflection_params_2, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "IOException", cxcore_System_IO_IOException___reflection_params_3, 6 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "IOException", cxcore_System_IO_IOException___reflection_params_4, 5 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "Operation", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "Path", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "NativeErrorDomain", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Int___typeinfo, "NativeErrorCode", CX_NULL, 0 },
+};
+#else
+static struct cx_reflection_function cxcore_System_IO_IOException___reflection_functions[9];
+#endif
+static cx_ptr cxcore_System_IO_IOException___reflection_create_instance(void) {
+    struct cxcore_System_IO_IOException *__instance = (struct cxcore_System_IO_IOException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_IOException));
+    cxcore_System_IO_IOException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_IO_IOException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_IO_IOException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = (const struct cx_reflection_field*)cxcore_System_IO_IOException___reflection_fields,
+    .fieldCount = 4,
+    .functions = (const struct cx_reflection_function*)cxcore_System_IO_IOException___reflection_functions,
+    .functionCount = 9,
+    .createInstance = cxcore_System_IO_IOException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_IO_IOException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_IOException___typeinfo = {
+    .Hash = 0xB671EE9FB40D9F99,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_IO_IOException),
+    .Name = &__name_System_IO_IOException,
+    .Namespace = &__io_namespace_System_IO,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Exception___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_IOException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_IOException___typeinfo = {
+    .Hash = 0xB671EE9FB40D9F99,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_IO_IOException),
+    .Name = &__name_System_IO_IOException,
+    .Namespace = &__io_namespace_System_IO,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_IOException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_IO_InvalidDataException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_IO_InvalidDataException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_InvalidDataException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_InvalidDataException *__instance = (struct cxcore_System_IO_InvalidDataException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_InvalidDataException));
+    cxcore_System_IO_InvalidDataException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_InvalidDataException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_InvalidDataException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_InvalidDataException *__instance = (struct cxcore_System_IO_InvalidDataException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_InvalidDataException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_IO_InvalidDataException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_InvalidDataException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_InvalidDataException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_InvalidDataException *__instance = (struct cxcore_System_IO_InvalidDataException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_InvalidDataException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_IO_InvalidDataException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_IO_InvalidDataException___reflection_invokers[] = {
+    cxcore_System_IO_InvalidDataException___reflection_invoke_0,
+    cxcore_System_IO_InvalidDataException___reflection_invoke_1,
+    cxcore_System_IO_InvalidDataException___reflection_invoke_2,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_InvalidDataException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_InvalidDataException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_InvalidDataException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_InvalidDataException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_IO_InvalidDataException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvalidDataException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvalidDataException", cxcore_System_IO_InvalidDataException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvalidDataException", cxcore_System_IO_InvalidDataException___reflection_params_2, 2 },
+};
+#else
+static struct cx_reflection_function cxcore_System_IO_InvalidDataException___reflection_functions[3];
+#endif
+static cx_ptr cxcore_System_IO_InvalidDataException___reflection_create_instance(void) {
+    struct cxcore_System_IO_InvalidDataException *__instance = (struct cxcore_System_IO_InvalidDataException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_InvalidDataException));
+    cxcore_System_IO_InvalidDataException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_IO_InvalidDataException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_IO_InvalidDataException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_IO_InvalidDataException___reflection_functions,
+    .functionCount = 3,
+    .createInstance = cxcore_System_IO_InvalidDataException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_IO_InvalidDataException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_InvalidDataException___typeinfo = {
+    .Hash = 0x30411372DEF5CF30,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_IO_InvalidDataException),
+    .Name = &__name_System_IO_InvalidDataException,
+    .Namespace = &__io_namespace_System_IO,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Exception___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_InvalidDataException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_InvalidDataException___typeinfo = {
+    .Hash = 0x30411372DEF5CF30,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_IO_InvalidDataException),
+    .Name = &__name_System_IO_InvalidDataException,
+    .Namespace = &__io_namespace_System_IO,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_InvalidDataException___runtime_type_info,
     .GenericArity = 0,
 };
 #endif
@@ -2019,6 +3928,7 @@ CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
 CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
 CX_VTABLE_ENTRY(cxcore_System_IO_StreamReader_Read)
 CX_VTABLE_ENTRY(cxcore_System_IO_StreamReader_Dispose)
+CX_VTABLE_ENTRY(cxcore_System_IO_TextReader_Read__2)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextReader_ReadLine)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextReader_ReadToEnd)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextReader_Close)
@@ -2026,62 +3936,178 @@ CX_END_VTABLE_DEF;
 #if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
 #pragma warning(pop)
 #endif
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_INTERFACE_VTABLE_DEF(cxcore_System_IO_StreamReader___iface_System_IDisposable___vtable, cxcore_System_IO_StreamReader)
+CX_VTABLE_ENTRY(cxcore_System_IO_StreamReader___iface_System_IDisposable___vtable_slot_1)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_interface_impl cxcore_System_IO_StreamReader___interfaces[] = {
+    { &cxcore_System_IDisposable___typeinfo, cxcore_System_IO_StreamReader___iface_System_IDisposable___vtable },
+};
+#else
+static struct cx_interface_impl cxcore_System_IO_StreamReader___interfaces[1];
+#endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_IO_StreamReader___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _stream), &cxcore_System_IO_Stream___typeinfo, "_stream", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_stream) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _leaveOpen), &cxcore_System_Bool___typeinfo, "_leaveOpen", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_leaveOpen) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _buffer), &cxcore_System_Collections_Array___typeinfo, "_buffer", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_buffer) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _bufferOffset), &cxcore_System_UInt___typeinfo, "_bufferOffset", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_bufferOffset) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _bufferCount), &cxcore_System_UInt___typeinfo, "_bufferCount", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_bufferCount) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _bytePosition), &cxcore_System_UInt___typeinfo, "_bytePosition", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_bytePosition) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _initialized), &cxcore_System_Bool___typeinfo, "_initialized", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_initialized) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _hasPrefetched), &cxcore_System_Bool___typeinfo, "_hasPrefetched", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_hasPrefetched) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _prefetched), &cxcore_System_Int___typeinfo, "_prefetched", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_prefetched) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_disposed) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _stream), &cxcore_System_IO_Stream___typeinfo, "_stream", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_stream), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _leaveOpen), &cxcore_System_Bool___typeinfo, "_leaveOpen", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_leaveOpen), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _buffer), &cxcore_System_Collections_Array___typeinfo, "_buffer", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_buffer), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _bufferOffset), &cxcore_System_UInt___typeinfo, "_bufferOffset", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_bufferOffset), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _bufferCount), &cxcore_System_UInt___typeinfo, "_bufferCount", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_bufferCount), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _bytePosition), &cxcore_System_UInt___typeinfo, "_bytePosition", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_bytePosition), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _initialized), &cxcore_System_Bool___typeinfo, "_initialized", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_initialized), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _hasPrefetched), &cxcore_System_Bool___typeinfo, "_hasPrefetched", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_hasPrefetched), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _prefetched), &cxcore_System_Int___typeinfo, "_prefetched", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_prefetched), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_disposed), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_IO_StreamReader___reflection_fields[10];
 #endif
+static cx_ptr cxcore_System_IO_StreamReader___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StreamReader___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_StreamReader *__instance = (struct cxcore_System_IO_StreamReader*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_StreamReader));
+    cxcore_System_IO_StreamReader___constructor(__instance, (struct cxcore_System_IO_Stream*)__arguments[0]);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_StreamReader___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StreamReader___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_StreamReader *__instance = (struct cxcore_System_IO_StreamReader*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_StreamReader));
+    const cx_bool __cx_value_argument_1 = *((const cx_bool*)cx_unbox_value(__arguments[1], &cxcore_System_Bool___typeinfo));
+    cxcore_System_IO_StreamReader___constructor__2(__instance, (struct cxcore_System_IO_Stream*)__arguments[0], __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_StreamReader___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StreamReader___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    cxcore_System_IO_StreamReader_EnsureOpen((struct cxcore_System_IO_StreamReader*)__target);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_StreamReader___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StreamReader___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    cx_int __cx_value_return = cxcore_System_IO_StreamReader_ReadByteCore((struct cxcore_System_IO_StreamReader*)__target);
+    return cx_box_value(&__cx_value_return, (cx_uint)sizeof(__cx_value_return), &cxcore_System_Int___typeinfo);
+}
+static cx_ptr cxcore_System_IO_StreamReader___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StreamReader___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    cx_int __cx_value_return = cxcore_System_IO_StreamReader_DecodeScalar((struct cxcore_System_IO_StreamReader*)__target);
+    return cx_box_value(&__cx_value_return, (cx_uint)sizeof(__cx_value_return), &cxcore_System_Int___typeinfo);
+}
+static cx_ptr cxcore_System_IO_StreamReader___reflection_invoke_5(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StreamReader___reflection_invoke_5(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    cxcore_System_IO_StreamReader_InitializeDecoder((struct cxcore_System_IO_StreamReader*)__target);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_StreamReader___reflection_invoke_6(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StreamReader___reflection_invoke_6(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    cx_int __cx_value_return = ((cx_int (*)(struct cxcore_System_IO_TextReader*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextReader*)__target))[4].function)((struct cxcore_System_IO_TextReader*)__target);
+    return cx_box_value(&__cx_value_return, (cx_uint)sizeof(__cx_value_return), &cxcore_System_Int___typeinfo);
+}
+static cx_ptr cxcore_System_IO_StreamReader___reflection_invoke_7(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StreamReader___reflection_invoke_7(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    ((void (*)(struct cxcore_System_IO_TextReader*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextReader*)__target))[5].function)((struct cxcore_System_IO_TextReader*)__target);
+    return CX_NULL;
+}
 static const cx_reflection_invoker cxcore_System_IO_StreamReader___reflection_invokers[] = {
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
+    cxcore_System_IO_StreamReader___reflection_invoke_0,
+    cxcore_System_IO_StreamReader___reflection_invoke_1,
+    cxcore_System_IO_StreamReader___reflection_invoke_2,
+    cxcore_System_IO_StreamReader___reflection_invoke_3,
+    cxcore_System_IO_StreamReader___reflection_invoke_4,
+    cxcore_System_IO_StreamReader___reflection_invoke_5,
+    cxcore_System_IO_StreamReader___reflection_invoke_6,
+    cxcore_System_IO_StreamReader___reflection_invoke_7,
     CX_NULL,
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_StreamReader___reflection_params_0[] = {
-    { 0, &cxcore_System_IO_Stream___typeinfo, "stream", CX_NULL },
+    { 0u, &cxcore_System_IO_Stream___typeinfo, "stream", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_StreamReader___reflection_params_0[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_StreamReader___reflection_params_1[] = {
-    { 0, &cxcore_System_IO_Stream___typeinfo, "stream", CX_NULL },
-    { 0, &cxcore_System_Bool___typeinfo, "leaveOpen", CX_NULL },
+    { 0u, &cxcore_System_IO_Stream___typeinfo, "stream", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "leaveOpen", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_StreamReader___reflection_params_1[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_function cxcore_System_IO_StreamReader___reflection_functions[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StreamReader", cxcore_System_IO_StreamReader___reflection_params_0, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StreamReader", cxcore_System_IO_StreamReader___reflection_params_1, 2 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 4, &cxcore_System_Int___typeinfo, "Read", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_Stream___typeinfo, "BaseStream", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StreamReader", cxcore_System_IO_StreamReader___reflection_params_0, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StreamReader", cxcore_System_IO_StreamReader___reflection_params_1, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EnsureOpen", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Int___typeinfo, "ReadByteCore", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Int___typeinfo, "DecodeScalar", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InitializeDecoder", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 4, &cxcore_System_Int___typeinfo, "Read", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_Stream___typeinfo, "BaseStream", CX_NULL, 0 },
 };
 #else
-static struct cx_reflection_function cxcore_System_IO_StreamReader___reflection_functions[5];
+static struct cx_reflection_function cxcore_System_IO_StreamReader___reflection_functions[9];
 #endif
 static const struct cx_runtime_type_info cxcore_System_IO_StreamReader___runtime_type_info = {
-    .interfaces = CX_NULL,
-    .interfaceCount = 0,
+    .interfaces = (const struct cx_interface_impl*)cxcore_System_IO_StreamReader___interfaces,
+    .interfaceCount = 1,
     .fields = (const struct cx_reflection_field*)cxcore_System_IO_StreamReader___reflection_fields,
     .fieldCount = 10,
     .functions = (const struct cx_reflection_function*)cxcore_System_IO_StreamReader___reflection_functions,
-    .functionCount = 5,
+    .functionCount = 9,
     .createInstance = CX_NULL,
     .invokers = (const cx_reflection_invoker*)cxcore_System_IO_StreamReader___reflection_invokers,
 };
@@ -2093,7 +4119,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_StreamReader___typeinf
     .Size = sizeof(struct cxcore_System_IO_StreamReader),
     .Name = &__name_System_IO_StreamReader,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = &cxcore_System_IO_TextReader___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_IO_TextReader___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_StreamReader___runtime_type_info,
     .GenericArity = 0,
 };
@@ -2105,7 +4131,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_StreamReader___typeinf
     .Size = sizeof(struct cxcore_System_IO_StreamReader),
     .Name = &__name_System_IO_StreamReader,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_StreamReader___runtime_type_info,
     .GenericArity = 0,
 };
@@ -2123,73 +4149,196 @@ CX_VTABLE_ENTRY(cxcore_System_IO_StreamWriter_Write)
 CX_VTABLE_ENTRY(cxcore_System_IO_StreamWriter_Dispose)
 CX_VTABLE_ENTRY(cxcore_System_IO_StreamWriter_Flush)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextWriter_Write__2)
+CX_VTABLE_ENTRY(cxcore_System_IO_TextWriter_Write__3)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextWriter_WriteLine)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextWriter_WriteLine__2)
+CX_VTABLE_ENTRY(cxcore_System_IO_TextWriter_WriteLine__3)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextWriter_Close)
 CX_END_VTABLE_DEF;
 #if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
 #pragma warning(pop)
 #endif
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_INTERFACE_VTABLE_DEF(cxcore_System_IO_StreamWriter___iface_System_IDisposable___vtable, cxcore_System_IO_StreamWriter)
+CX_VTABLE_ENTRY(cxcore_System_IO_StreamWriter___iface_System_IDisposable___vtable_slot_1)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_interface_impl cxcore_System_IO_StreamWriter___interfaces[] = {
+    { &cxcore_System_IDisposable___typeinfo, cxcore_System_IO_StreamWriter___iface_System_IDisposable___vtable },
+};
+#else
+static struct cx_interface_impl cxcore_System_IO_StreamWriter___interfaces[1];
+#endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_IO_StreamWriter___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _stream), &cxcore_System_IO_Stream___typeinfo, "_stream", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_stream) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _leaveOpen), &cxcore_System_Bool___typeinfo, "_leaveOpen", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_leaveOpen) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _buffer), &cxcore_System_Collections_Array___typeinfo, "_buffer", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_buffer) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _bufferCount), &cxcore_System_UInt___typeinfo, "_bufferCount", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_bufferCount) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_disposed) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _stream), &cxcore_System_IO_Stream___typeinfo, "_stream", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_stream), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _leaveOpen), &cxcore_System_Bool___typeinfo, "_leaveOpen", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_leaveOpen), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _buffer), &cxcore_System_Collections_Array___typeinfo, "_buffer", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_buffer), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _bufferCount), &cxcore_System_UInt___typeinfo, "_bufferCount", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_bufferCount), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_disposed), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_IO_StreamWriter___reflection_fields[5];
 #endif
+static cx_ptr cxcore_System_IO_StreamWriter___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StreamWriter___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_StreamWriter *__instance = (struct cxcore_System_IO_StreamWriter*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_StreamWriter));
+    cxcore_System_IO_StreamWriter___constructor(__instance, (struct cxcore_System_IO_Stream*)__arguments[0]);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_StreamWriter___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StreamWriter___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_StreamWriter *__instance = (struct cxcore_System_IO_StreamWriter*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_StreamWriter));
+    const cx_bool __cx_value_argument_1 = *((const cx_bool*)cx_unbox_value(__arguments[1], &cxcore_System_Bool___typeinfo));
+    cxcore_System_IO_StreamWriter___constructor__2(__instance, (struct cxcore_System_IO_Stream*)__arguments[0], __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_StreamWriter___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StreamWriter___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    cxcore_System_IO_StreamWriter_EnsureOpen((struct cxcore_System_IO_StreamWriter*)__target);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_StreamWriter___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StreamWriter___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    cxcore_System_IO_StreamWriter_FlushBuffer((struct cxcore_System_IO_StreamWriter*)__target);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_StreamWriter___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StreamWriter___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    const cx_byte __cx_value_argument_0 = *((const cx_byte*)cx_unbox_value(__arguments[0], &cxcore_System_Byte___typeinfo));
+    cxcore_System_IO_StreamWriter_WriteByteCore((struct cxcore_System_IO_StreamWriter*)__target, __cx_value_argument_0);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_StreamWriter___reflection_invoke_5(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StreamWriter___reflection_invoke_5(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    const cx_char __cx_value_argument_0 = *((const cx_char*)cx_unbox_value(__arguments[0], &cxcore_System_Char___typeinfo));
+    ((void (*)(struct cxcore_System_IO_TextWriter*, cx_char))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextWriter*)__target))[4].function)((struct cxcore_System_IO_TextWriter*)__target, __cx_value_argument_0);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_StreamWriter___reflection_invoke_6(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StreamWriter___reflection_invoke_6(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    ((void (*)(struct cxcore_System_IO_TextWriter*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextWriter*)__target))[6].function)((struct cxcore_System_IO_TextWriter*)__target);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_StreamWriter___reflection_invoke_7(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StreamWriter___reflection_invoke_7(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    ((void (*)(struct cxcore_System_IO_TextWriter*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextWriter*)__target))[5].function)((struct cxcore_System_IO_TextWriter*)__target);
+    return CX_NULL;
+}
 static const cx_reflection_invoker cxcore_System_IO_StreamWriter___reflection_invokers[] = {
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
+    cxcore_System_IO_StreamWriter___reflection_invoke_0,
+    cxcore_System_IO_StreamWriter___reflection_invoke_1,
+    cxcore_System_IO_StreamWriter___reflection_invoke_2,
+    cxcore_System_IO_StreamWriter___reflection_invoke_3,
+    cxcore_System_IO_StreamWriter___reflection_invoke_4,
+    cxcore_System_IO_StreamWriter___reflection_invoke_5,
+    cxcore_System_IO_StreamWriter___reflection_invoke_6,
+    cxcore_System_IO_StreamWriter___reflection_invoke_7,
     CX_NULL,
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_StreamWriter___reflection_params_0[] = {
-    { 0, &cxcore_System_IO_Stream___typeinfo, "stream", CX_NULL },
+    { 0u, &cxcore_System_IO_Stream___typeinfo, "stream", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_StreamWriter___reflection_params_0[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_StreamWriter___reflection_params_1[] = {
-    { 0, &cxcore_System_IO_Stream___typeinfo, "stream", CX_NULL },
-    { 0, &cxcore_System_Bool___typeinfo, "leaveOpen", CX_NULL },
+    { 0u, &cxcore_System_IO_Stream___typeinfo, "stream", CX_NULL },
+    { 0u, &cxcore_System_Bool___typeinfo, "leaveOpen", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_StreamWriter___reflection_params_1[2];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_parameter cxcore_System_IO_StreamWriter___reflection_params_2[] = {
-    { 0, &cxcore_System_Char___typeinfo, "value", CX_NULL },
+static const struct cx_reflection_parameter cxcore_System_IO_StreamWriter___reflection_params_4[] = {
+    { 0u, &cxcore_System_Byte___typeinfo, "value", CX_NULL },
 };
 #else
-static struct cx_reflection_parameter cxcore_System_IO_StreamWriter___reflection_params_2[1];
+static struct cx_reflection_parameter cxcore_System_IO_StreamWriter___reflection_params_4[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_StreamWriter___reflection_params_5[] = {
+    { 0u, &cxcore_System_Char___typeinfo, "value", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_StreamWriter___reflection_params_5[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_function cxcore_System_IO_StreamWriter___reflection_functions[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StreamWriter", cxcore_System_IO_StreamWriter___reflection_params_0, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StreamWriter", cxcore_System_IO_StreamWriter___reflection_params_1, 2 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 4, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_StreamWriter___reflection_params_2, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 6, &cxcore_System_Void___typeinfo, "Flush", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_Stream___typeinfo, "BaseStream", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StreamWriter", cxcore_System_IO_StreamWriter___reflection_params_0, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StreamWriter", cxcore_System_IO_StreamWriter___reflection_params_1, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EnsureOpen", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FlushBuffer", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "WriteByteCore", cxcore_System_IO_StreamWriter___reflection_params_4, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 4, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_StreamWriter___reflection_params_5, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 6, &cxcore_System_Void___typeinfo, "Flush", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_Stream___typeinfo, "BaseStream", CX_NULL, 0 },
 };
 #else
-static struct cx_reflection_function cxcore_System_IO_StreamWriter___reflection_functions[6];
+static struct cx_reflection_function cxcore_System_IO_StreamWriter___reflection_functions[9];
 #endif
 static const struct cx_runtime_type_info cxcore_System_IO_StreamWriter___runtime_type_info = {
-    .interfaces = CX_NULL,
-    .interfaceCount = 0,
+    .interfaces = (const struct cx_interface_impl*)cxcore_System_IO_StreamWriter___interfaces,
+    .interfaceCount = 1,
     .fields = (const struct cx_reflection_field*)cxcore_System_IO_StreamWriter___reflection_fields,
     .fieldCount = 5,
     .functions = (const struct cx_reflection_function*)cxcore_System_IO_StreamWriter___reflection_functions,
-    .functionCount = 6,
+    .functionCount = 9,
     .createInstance = CX_NULL,
     .invokers = (const cx_reflection_invoker*)cxcore_System_IO_StreamWriter___reflection_invokers,
 };
@@ -2201,7 +4350,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_StreamWriter___typeinf
     .Size = sizeof(struct cxcore_System_IO_StreamWriter),
     .Name = &__name_System_IO_StreamWriter,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = &cxcore_System_IO_TextWriter___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_IO_TextWriter___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_StreamWriter___runtime_type_info,
     .GenericArity = 0,
 };
@@ -2213,7 +4362,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_StreamWriter___typeinf
     .Size = sizeof(struct cxcore_System_IO_StreamWriter),
     .Name = &__name_System_IO_StreamWriter,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_StreamWriter___runtime_type_info,
     .GenericArity = 0,
 };
@@ -2229,6 +4378,7 @@ CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
 CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
 CX_VTABLE_ENTRY(cxcore_System_IO_StringReader_Read)
 CX_VTABLE_ENTRY(cxcore_System_IO_StringReader_Dispose)
+CX_VTABLE_ENTRY(cxcore_System_IO_TextReader_Read__2)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextReader_ReadLine)
 CX_VTABLE_ENTRY(cxcore_System_IO_StringReader_ReadToEnd)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextReader_Close)
@@ -2236,45 +4386,119 @@ CX_END_VTABLE_DEF;
 #if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
 #pragma warning(pop)
 #endif
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_INTERFACE_VTABLE_DEF(cxcore_System_IO_StringReader___iface_System_IDisposable___vtable, cxcore_System_IO_StringReader)
+CX_VTABLE_ENTRY(cxcore_System_IO_StringReader___iface_System_IDisposable___vtable_slot_1)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_interface_impl cxcore_System_IO_StringReader___interfaces[] = {
+    { &cxcore_System_IDisposable___typeinfo, cxcore_System_IO_StringReader___iface_System_IDisposable___vtable },
+};
+#else
+static struct cx_interface_impl cxcore_System_IO_StringReader___interfaces[1];
+#endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_IO_StringReader___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringReader, _text), &cxcore_System_String___typeinfo, "_text", (cx_uint)sizeof(((struct cxcore_System_IO_StringReader*)0)->_text) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringReader, _position), &cxcore_System_UInt___typeinfo, "_position", (cx_uint)sizeof(((struct cxcore_System_IO_StringReader*)0)->_position) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringReader, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_StringReader*)0)->_disposed) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringReader, _text), &cxcore_System_String___typeinfo, "_text", (cx_uint)sizeof(((struct cxcore_System_IO_StringReader*)0)->_text), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringReader, _position), &cxcore_System_UInt___typeinfo, "_position", (cx_uint)sizeof(((struct cxcore_System_IO_StringReader*)0)->_position), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringReader, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_StringReader*)0)->_disposed), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_IO_StringReader___reflection_fields[3];
 #endif
+static cx_ptr cxcore_System_IO_StringReader___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StringReader___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_StringReader *__instance = (struct cxcore_System_IO_StringReader*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_StringReader));
+    cxcore_System_IO_StringReader___constructor(__instance, (struct cxcore_System_String*)__arguments[0]);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_StringReader___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StringReader___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    cxcore_System_IO_StringReader_EnsureOpen((struct cxcore_System_IO_StringReader*)__target);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_StringReader___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StringReader___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    cx_int __cx_value_return = ((cx_int (*)(struct cxcore_System_IO_TextReader*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextReader*)__target))[4].function)((struct cxcore_System_IO_TextReader*)__target);
+    return cx_box_value(&__cx_value_return, (cx_uint)sizeof(__cx_value_return), &cxcore_System_Int___typeinfo);
+}
+static cx_ptr cxcore_System_IO_StringReader___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StringReader___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    return (cx_ptr)((struct cxcore_System_String* (*)(struct cxcore_System_IO_TextReader*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextReader*)__target))[8].function)((struct cxcore_System_IO_TextReader*)__target);
+}
+static cx_ptr cxcore_System_IO_StringReader___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StringReader___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    ((void (*)(struct cxcore_System_IO_TextReader*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextReader*)__target))[5].function)((struct cxcore_System_IO_TextReader*)__target);
+    return CX_NULL;
+}
 static const cx_reflection_invoker cxcore_System_IO_StringReader___reflection_invokers[] = {
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
+    cxcore_System_IO_StringReader___reflection_invoke_0,
+    cxcore_System_IO_StringReader___reflection_invoke_1,
+    cxcore_System_IO_StringReader___reflection_invoke_2,
+    cxcore_System_IO_StringReader___reflection_invoke_3,
+    cxcore_System_IO_StringReader___reflection_invoke_4,
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_StringReader___reflection_params_0[] = {
-    { 0, &cxcore_System_String___typeinfo, "text", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "text", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_StringReader___reflection_params_0[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_function cxcore_System_IO_StringReader___reflection_functions[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StringReader", cxcore_System_IO_StringReader___reflection_params_0, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 4, &cxcore_System_Int___typeinfo, "Read", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 7, &cxcore_System_String___typeinfo, "ReadToEnd", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StringReader", cxcore_System_IO_StringReader___reflection_params_0, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EnsureOpen", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 4, &cxcore_System_Int___typeinfo, "Read", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 8, &cxcore_System_String___typeinfo, "ReadToEnd", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 },
 };
 #else
-static struct cx_reflection_function cxcore_System_IO_StringReader___reflection_functions[4];
+static struct cx_reflection_function cxcore_System_IO_StringReader___reflection_functions[5];
 #endif
 static const struct cx_runtime_type_info cxcore_System_IO_StringReader___runtime_type_info = {
-    .interfaces = CX_NULL,
-    .interfaceCount = 0,
+    .interfaces = (const struct cx_interface_impl*)cxcore_System_IO_StringReader___interfaces,
+    .interfaceCount = 1,
     .fields = (const struct cx_reflection_field*)cxcore_System_IO_StringReader___reflection_fields,
     .fieldCount = 3,
     .functions = (const struct cx_reflection_function*)cxcore_System_IO_StringReader___reflection_functions,
-    .functionCount = 4,
+    .functionCount = 5,
     .createInstance = CX_NULL,
     .invokers = (const cx_reflection_invoker*)cxcore_System_IO_StringReader___reflection_invokers,
 };
@@ -2286,7 +4510,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_StringReader___typeinf
     .Size = sizeof(struct cxcore_System_IO_StringReader),
     .Name = &__name_System_IO_StringReader,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = &cxcore_System_IO_TextReader___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_IO_TextReader___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_StringReader___runtime_type_info,
     .GenericArity = 0,
 };
@@ -2298,7 +4522,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_StringReader___typeinf
     .Size = sizeof(struct cxcore_System_IO_StringReader),
     .Name = &__name_System_IO_StringReader,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_StringReader___runtime_type_info,
     .GenericArity = 0,
 };
@@ -2316,63 +4540,174 @@ CX_VTABLE_ENTRY(cxcore_System_IO_StringWriter_Write)
 CX_VTABLE_ENTRY(cxcore_System_IO_StringWriter_Dispose)
 CX_VTABLE_ENTRY(cxcore_System_IO_StringWriter_Flush)
 CX_VTABLE_ENTRY(cxcore_System_IO_StringWriter_Write__2)
+CX_VTABLE_ENTRY(cxcore_System_IO_TextWriter_Write__3)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextWriter_WriteLine)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextWriter_WriteLine__2)
+CX_VTABLE_ENTRY(cxcore_System_IO_TextWriter_WriteLine__3)
 CX_VTABLE_ENTRY(cxcore_System_IO_TextWriter_Close)
 CX_END_VTABLE_DEF;
 #if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
 #pragma warning(pop)
 #endif
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_INTERFACE_VTABLE_DEF(cxcore_System_IO_StringWriter___iface_System_IDisposable___vtable, cxcore_System_IO_StringWriter)
+CX_VTABLE_ENTRY(cxcore_System_IO_StringWriter___iface_System_IDisposable___vtable_slot_1)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_interface_impl cxcore_System_IO_StringWriter___interfaces[] = {
+    { &cxcore_System_IDisposable___typeinfo, cxcore_System_IO_StringWriter___iface_System_IDisposable___vtable },
+};
+#else
+static struct cx_interface_impl cxcore_System_IO_StringWriter___interfaces[1];
+#endif
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_field cxcore_System_IO_StringWriter___reflection_fields[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringWriter, _builder), CX_NULL, "_builder", (cx_uint)sizeof(((struct cxcore_System_IO_StringWriter*)0)->_builder) },
-    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringWriter, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_StringWriter*)0)->_disposed) },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringWriter, _builder), &cxcore_System_StringBuilder___typeinfo, "_builder", (cx_uint)sizeof(((struct cxcore_System_IO_StringWriter*)0)->_builder), CX_REFLECTION_NO_GENERIC_PARAMETER },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringWriter, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_StringWriter*)0)->_disposed), CX_REFLECTION_NO_GENERIC_PARAMETER },
 };
 #else
 static struct cx_reflection_field cxcore_System_IO_StringWriter___reflection_fields[2];
 #endif
+static cx_ptr cxcore_System_IO_StringWriter___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StringWriter___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_StringWriter *__instance = (struct cxcore_System_IO_StringWriter*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_StringWriter));
+    cxcore_System_IO_StringWriter___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_StringWriter___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StringWriter___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_StringWriter *__instance = (struct cxcore_System_IO_StringWriter*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_StringWriter));
+    const cx_uint __cx_value_argument_0 = *((const cx_uint*)cx_unbox_value(__arguments[0], &cxcore_System_UInt___typeinfo));
+    cxcore_System_IO_StringWriter___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_StringWriter___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StringWriter___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    cxcore_System_IO_StringWriter_EnsureOpen((struct cxcore_System_IO_StringWriter*)__target);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_StringWriter___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StringWriter___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    const cx_char __cx_value_argument_0 = *((const cx_char*)cx_unbox_value(__arguments[0], &cxcore_System_Char___typeinfo));
+    ((void (*)(struct cxcore_System_IO_TextWriter*, cx_char))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextWriter*)__target))[4].function)((struct cxcore_System_IO_TextWriter*)__target, __cx_value_argument_0);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_StringWriter___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StringWriter___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    ((void (*)(struct cxcore_System_IO_TextWriter*, struct cxcore_System_String*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextWriter*)__target))[7].function)((struct cxcore_System_IO_TextWriter*)__target, (struct cxcore_System_String*)__arguments[0]);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_StringWriter___reflection_invoke_5(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StringWriter___reflection_invoke_5(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    ((void (*)(struct cxcore_System_IO_TextWriter*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextWriter*)__target))[6].function)((struct cxcore_System_IO_TextWriter*)__target);
+    return CX_NULL;
+}
+static cx_ptr cxcore_System_IO_StringWriter___reflection_invoke_6(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StringWriter___reflection_invoke_6(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    return (cx_ptr)cxcore_System_IO_StringWriter_ToString((struct cxcore_System_IO_StringWriter*)__target);
+}
+static cx_ptr cxcore_System_IO_StringWriter___reflection_invoke_7(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_StringWriter___reflection_invoke_7(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    ((void (*)(struct cxcore_System_IO_TextWriter*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_TextWriter*)__target))[5].function)((struct cxcore_System_IO_TextWriter*)__target);
+    return CX_NULL;
+}
 static const cx_reflection_invoker cxcore_System_IO_StringWriter___reflection_invokers[] = {
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
-    CX_NULL,
+    cxcore_System_IO_StringWriter___reflection_invoke_0,
+    cxcore_System_IO_StringWriter___reflection_invoke_1,
+    cxcore_System_IO_StringWriter___reflection_invoke_2,
+    cxcore_System_IO_StringWriter___reflection_invoke_3,
+    cxcore_System_IO_StringWriter___reflection_invoke_4,
+    cxcore_System_IO_StringWriter___reflection_invoke_5,
+    cxcore_System_IO_StringWriter___reflection_invoke_6,
+    cxcore_System_IO_StringWriter___reflection_invoke_7,
 };
 #if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_StringWriter___reflection_params_1[] = {
-    { 0, &cxcore_System_UInt___typeinfo, "capacity", CX_NULL },
+    { 0u, &cxcore_System_UInt___typeinfo, "capacity", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_StringWriter___reflection_params_1[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_parameter cxcore_System_IO_StringWriter___reflection_params_2[] = {
-    { 0, &cxcore_System_Char___typeinfo, "value", CX_NULL },
-};
-#else
-static struct cx_reflection_parameter cxcore_System_IO_StringWriter___reflection_params_2[1];
-#endif
-#if !defined(CX_DYNAMIC_MODULE)
 static const struct cx_reflection_parameter cxcore_System_IO_StringWriter___reflection_params_3[] = {
-    { 0, &cxcore_System_String___typeinfo, "value", CX_NULL },
+    { 0u, &cxcore_System_Char___typeinfo, "value", CX_NULL },
 };
 #else
 static struct cx_reflection_parameter cxcore_System_IO_StringWriter___reflection_params_3[1];
 #endif
 #if !defined(CX_DYNAMIC_MODULE)
-static const struct cx_reflection_function cxcore_System_IO_StringWriter___reflection_functions[] = {
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StringWriter", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StringWriter", cxcore_System_IO_StringWriter___reflection_params_1, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 4, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_StringWriter___reflection_params_2, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 7, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_StringWriter___reflection_params_3, 1 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "ToString", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 6, &cxcore_System_Void___typeinfo, "Flush", CX_NULL, 0 },
-    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 },
+static const struct cx_reflection_parameter cxcore_System_IO_StringWriter___reflection_params_4[] = {
+    { 0u, &cxcore_System_String___typeinfo, "value", CX_NULL },
 };
 #else
-static struct cx_reflection_function cxcore_System_IO_StringWriter___reflection_functions[7];
+static struct cx_reflection_parameter cxcore_System_IO_StringWriter___reflection_params_4[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_IO_StringWriter___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StringWriter", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StringWriter", cxcore_System_IO_StringWriter___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EnsureOpen", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 4, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_StringWriter___reflection_params_3, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 7, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_StringWriter___reflection_params_4, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 6, &cxcore_System_Void___typeinfo, "Flush", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "ToString", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 },
+};
+#else
+static struct cx_reflection_function cxcore_System_IO_StringWriter___reflection_functions[8];
 #endif
 static cx_ptr cxcore_System_IO_StringWriter___reflection_create_instance(void) {
     struct cxcore_System_IO_StringWriter *__instance = (struct cxcore_System_IO_StringWriter*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_StringWriter));
@@ -2381,12 +4716,12 @@ static cx_ptr cxcore_System_IO_StringWriter___reflection_create_instance(void) {
     return __instance;
 }
 static const struct cx_runtime_type_info cxcore_System_IO_StringWriter___runtime_type_info = {
-    .interfaces = CX_NULL,
-    .interfaceCount = 0,
+    .interfaces = (const struct cx_interface_impl*)cxcore_System_IO_StringWriter___interfaces,
+    .interfaceCount = 1,
     .fields = (const struct cx_reflection_field*)cxcore_System_IO_StringWriter___reflection_fields,
     .fieldCount = 2,
     .functions = (const struct cx_reflection_function*)cxcore_System_IO_StringWriter___reflection_functions,
-    .functionCount = 7,
+    .functionCount = 8,
     .createInstance = cxcore_System_IO_StringWriter___reflection_create_instance,
     .invokers = (const cx_reflection_invoker*)cxcore_System_IO_StringWriter___reflection_invokers,
 };
@@ -2398,7 +4733,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_StringWriter___typeinf
     .Size = sizeof(struct cxcore_System_IO_StringWriter),
     .Name = &__name_System_IO_StringWriter,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = &cxcore_System_IO_TextWriter___typeinfo },
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_IO_TextWriter___typeinfo },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_StringWriter___runtime_type_info,
     .GenericArity = 0,
 };
@@ -2410,8 +4745,2685 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_StringWriter___typeinf
     .Size = sizeof(struct cxcore_System_IO_StringWriter),
     .Name = &__name_System_IO_StringWriter,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
     .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_StringWriter___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_IndexOutOfRangeException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_IndexOutOfRangeException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IndexOutOfRangeException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IndexOutOfRangeException *__instance = (struct cxcore_System_IndexOutOfRangeException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IndexOutOfRangeException));
+    cxcore_System_IndexOutOfRangeException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IndexOutOfRangeException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IndexOutOfRangeException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IndexOutOfRangeException *__instance = (struct cxcore_System_IndexOutOfRangeException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IndexOutOfRangeException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_IndexOutOfRangeException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IndexOutOfRangeException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IndexOutOfRangeException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IndexOutOfRangeException *__instance = (struct cxcore_System_IndexOutOfRangeException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IndexOutOfRangeException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_IndexOutOfRangeException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_IndexOutOfRangeException___reflection_invokers[] = {
+    cxcore_System_IndexOutOfRangeException___reflection_invoke_0,
+    cxcore_System_IndexOutOfRangeException___reflection_invoke_1,
+    cxcore_System_IndexOutOfRangeException___reflection_invoke_2,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IndexOutOfRangeException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IndexOutOfRangeException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IndexOutOfRangeException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IndexOutOfRangeException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_IndexOutOfRangeException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "IndexOutOfRangeException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "IndexOutOfRangeException", cxcore_System_IndexOutOfRangeException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "IndexOutOfRangeException", cxcore_System_IndexOutOfRangeException___reflection_params_2, 2 },
+};
+#else
+static struct cx_reflection_function cxcore_System_IndexOutOfRangeException___reflection_functions[3];
+#endif
+static cx_ptr cxcore_System_IndexOutOfRangeException___reflection_create_instance(void) {
+    struct cxcore_System_IndexOutOfRangeException *__instance = (struct cxcore_System_IndexOutOfRangeException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IndexOutOfRangeException));
+    cxcore_System_IndexOutOfRangeException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_IndexOutOfRangeException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_IndexOutOfRangeException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_IndexOutOfRangeException___reflection_functions,
+    .functionCount = 3,
+    .createInstance = cxcore_System_IndexOutOfRangeException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_IndexOutOfRangeException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_IndexOutOfRangeException___typeinfo = {
+    .Hash = 0xC91C4CC49C41451D,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_IndexOutOfRangeException),
+    .Name = &__name_System_IndexOutOfRangeException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Exception___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IndexOutOfRangeException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_IndexOutOfRangeException___typeinfo = {
+    .Hash = 0xC91C4CC49C41451D,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_IndexOutOfRangeException),
+    .Name = &__name_System_IndexOutOfRangeException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IndexOutOfRangeException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_InvalidCastException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_InvalidCastException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_InvalidCastException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_InvalidCastException *__instance = (struct cxcore_System_InvalidCastException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_InvalidCastException));
+    cxcore_System_InvalidCastException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_InvalidCastException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_InvalidCastException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_InvalidCastException *__instance = (struct cxcore_System_InvalidCastException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_InvalidCastException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_InvalidCastException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_InvalidCastException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_InvalidCastException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_InvalidCastException *__instance = (struct cxcore_System_InvalidCastException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_InvalidCastException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_InvalidCastException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_InvalidCastException___reflection_invokers[] = {
+    cxcore_System_InvalidCastException___reflection_invoke_0,
+    cxcore_System_InvalidCastException___reflection_invoke_1,
+    cxcore_System_InvalidCastException___reflection_invoke_2,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_InvalidCastException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_InvalidCastException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_InvalidCastException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_InvalidCastException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_InvalidCastException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvalidCastException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvalidCastException", cxcore_System_InvalidCastException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvalidCastException", cxcore_System_InvalidCastException___reflection_params_2, 2 },
+};
+#else
+static struct cx_reflection_function cxcore_System_InvalidCastException___reflection_functions[3];
+#endif
+static cx_ptr cxcore_System_InvalidCastException___reflection_create_instance(void) {
+    struct cxcore_System_InvalidCastException *__instance = (struct cxcore_System_InvalidCastException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_InvalidCastException));
+    cxcore_System_InvalidCastException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_InvalidCastException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_InvalidCastException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_InvalidCastException___reflection_functions,
+    .functionCount = 3,
+    .createInstance = cxcore_System_InvalidCastException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_InvalidCastException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_InvalidCastException___typeinfo = {
+    .Hash = 0xD3F6DD68AF2904F6,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_InvalidCastException),
+    .Name = &__name_System_InvalidCastException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Exception___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_InvalidCastException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_InvalidCastException___typeinfo = {
+    .Hash = 0xD3F6DD68AF2904F6,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_InvalidCastException),
+    .Name = &__name_System_InvalidCastException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_InvalidCastException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_InvalidOperationException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_InvalidOperationException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_InvalidOperationException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_InvalidOperationException *__instance = (struct cxcore_System_InvalidOperationException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_InvalidOperationException));
+    cxcore_System_InvalidOperationException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_InvalidOperationException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_InvalidOperationException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_InvalidOperationException *__instance = (struct cxcore_System_InvalidOperationException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_InvalidOperationException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_InvalidOperationException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_InvalidOperationException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_InvalidOperationException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_InvalidOperationException *__instance = (struct cxcore_System_InvalidOperationException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_InvalidOperationException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_InvalidOperationException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_InvalidOperationException___reflection_invokers[] = {
+    cxcore_System_InvalidOperationException___reflection_invoke_0,
+    cxcore_System_InvalidOperationException___reflection_invoke_1,
+    cxcore_System_InvalidOperationException___reflection_invoke_2,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_InvalidOperationException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_InvalidOperationException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_InvalidOperationException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_InvalidOperationException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_InvalidOperationException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvalidOperationException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvalidOperationException", cxcore_System_InvalidOperationException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvalidOperationException", cxcore_System_InvalidOperationException___reflection_params_2, 2 },
+};
+#else
+static struct cx_reflection_function cxcore_System_InvalidOperationException___reflection_functions[3];
+#endif
+static cx_ptr cxcore_System_InvalidOperationException___reflection_create_instance(void) {
+    struct cxcore_System_InvalidOperationException *__instance = (struct cxcore_System_InvalidOperationException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_InvalidOperationException));
+    cxcore_System_InvalidOperationException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_InvalidOperationException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_InvalidOperationException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_InvalidOperationException___reflection_functions,
+    .functionCount = 3,
+    .createInstance = cxcore_System_InvalidOperationException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_InvalidOperationException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_InvalidOperationException___typeinfo = {
+    .Hash = 0xBADB1ABD6553513B,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_InvalidOperationException),
+    .Name = &__name_System_InvalidOperationException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Exception___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_InvalidOperationException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_InvalidOperationException___typeinfo = {
+    .Hash = 0xBADB1ABD6553513B,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_InvalidOperationException),
+    .Name = &__name_System_InvalidOperationException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_InvalidOperationException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_NotImplementedException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_NotImplementedException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_NotImplementedException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_NotImplementedException *__instance = (struct cxcore_System_NotImplementedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_NotImplementedException));
+    cxcore_System_NotImplementedException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_NotImplementedException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_NotImplementedException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_NotImplementedException *__instance = (struct cxcore_System_NotImplementedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_NotImplementedException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_NotImplementedException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_NotImplementedException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_NotImplementedException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_NotImplementedException *__instance = (struct cxcore_System_NotImplementedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_NotImplementedException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_NotImplementedException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_NotImplementedException___reflection_invokers[] = {
+    cxcore_System_NotImplementedException___reflection_invoke_0,
+    cxcore_System_NotImplementedException___reflection_invoke_1,
+    cxcore_System_NotImplementedException___reflection_invoke_2,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_NotImplementedException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_NotImplementedException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_NotImplementedException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_NotImplementedException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_NotImplementedException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NotImplementedException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NotImplementedException", cxcore_System_NotImplementedException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NotImplementedException", cxcore_System_NotImplementedException___reflection_params_2, 2 },
+};
+#else
+static struct cx_reflection_function cxcore_System_NotImplementedException___reflection_functions[3];
+#endif
+static cx_ptr cxcore_System_NotImplementedException___reflection_create_instance(void) {
+    struct cxcore_System_NotImplementedException *__instance = (struct cxcore_System_NotImplementedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_NotImplementedException));
+    cxcore_System_NotImplementedException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_NotImplementedException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_NotImplementedException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_NotImplementedException___reflection_functions,
+    .functionCount = 3,
+    .createInstance = cxcore_System_NotImplementedException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_NotImplementedException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_NotImplementedException___typeinfo = {
+    .Hash = 0x20959998BC317035,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_NotImplementedException),
+    .Name = &__name_System_NotImplementedException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Exception___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_NotImplementedException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_NotImplementedException___typeinfo = {
+    .Hash = 0x20959998BC317035,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_NotImplementedException),
+    .Name = &__name_System_NotImplementedException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_NotImplementedException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_NotSupportedException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_NotSupportedException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_NotSupportedException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_NotSupportedException *__instance = (struct cxcore_System_NotSupportedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_NotSupportedException));
+    cxcore_System_NotSupportedException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_NotSupportedException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_NotSupportedException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_NotSupportedException *__instance = (struct cxcore_System_NotSupportedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_NotSupportedException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_NotSupportedException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_NotSupportedException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_NotSupportedException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_NotSupportedException *__instance = (struct cxcore_System_NotSupportedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_NotSupportedException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_NotSupportedException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_NotSupportedException___reflection_invokers[] = {
+    cxcore_System_NotSupportedException___reflection_invoke_0,
+    cxcore_System_NotSupportedException___reflection_invoke_1,
+    cxcore_System_NotSupportedException___reflection_invoke_2,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_NotSupportedException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_NotSupportedException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_NotSupportedException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_NotSupportedException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_NotSupportedException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NotSupportedException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NotSupportedException", cxcore_System_NotSupportedException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NotSupportedException", cxcore_System_NotSupportedException___reflection_params_2, 2 },
+};
+#else
+static struct cx_reflection_function cxcore_System_NotSupportedException___reflection_functions[3];
+#endif
+static cx_ptr cxcore_System_NotSupportedException___reflection_create_instance(void) {
+    struct cxcore_System_NotSupportedException *__instance = (struct cxcore_System_NotSupportedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_NotSupportedException));
+    cxcore_System_NotSupportedException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_NotSupportedException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_NotSupportedException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_NotSupportedException___reflection_functions,
+    .functionCount = 3,
+    .createInstance = cxcore_System_NotSupportedException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_NotSupportedException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_NotSupportedException___typeinfo = {
+    .Hash = 0xA965C661F117D70F,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_NotSupportedException),
+    .Name = &__name_System_NotSupportedException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Exception___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_NotSupportedException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_NotSupportedException___typeinfo = {
+    .Hash = 0xA965C661F117D70F,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_NotSupportedException),
+    .Name = &__name_System_NotSupportedException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_NotSupportedException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_NullReferenceException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_NullReferenceException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_NullReferenceException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_NullReferenceException *__instance = (struct cxcore_System_NullReferenceException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_NullReferenceException));
+    cxcore_System_NullReferenceException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_NullReferenceException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_NullReferenceException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_NullReferenceException *__instance = (struct cxcore_System_NullReferenceException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_NullReferenceException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_NullReferenceException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_NullReferenceException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_NullReferenceException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_NullReferenceException *__instance = (struct cxcore_System_NullReferenceException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_NullReferenceException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_NullReferenceException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_NullReferenceException___reflection_invokers[] = {
+    cxcore_System_NullReferenceException___reflection_invoke_0,
+    cxcore_System_NullReferenceException___reflection_invoke_1,
+    cxcore_System_NullReferenceException___reflection_invoke_2,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_NullReferenceException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_NullReferenceException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_NullReferenceException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_NullReferenceException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_NullReferenceException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NullReferenceException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NullReferenceException", cxcore_System_NullReferenceException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NullReferenceException", cxcore_System_NullReferenceException___reflection_params_2, 2 },
+};
+#else
+static struct cx_reflection_function cxcore_System_NullReferenceException___reflection_functions[3];
+#endif
+static cx_ptr cxcore_System_NullReferenceException___reflection_create_instance(void) {
+    struct cxcore_System_NullReferenceException *__instance = (struct cxcore_System_NullReferenceException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_NullReferenceException));
+    cxcore_System_NullReferenceException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_NullReferenceException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_NullReferenceException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_NullReferenceException___reflection_functions,
+    .functionCount = 3,
+    .createInstance = cxcore_System_NullReferenceException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_NullReferenceException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_NullReferenceException___typeinfo = {
+    .Hash = 0xA5CFF449276969EB,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_NullReferenceException),
+    .Name = &__name_System_NullReferenceException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Exception___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_NullReferenceException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_NullReferenceException___typeinfo = {
+    .Hash = 0xA5CFF449276969EB,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_NullReferenceException),
+    .Name = &__name_System_NullReferenceException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_NullReferenceException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_OutOfMemoryException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_OutOfMemoryException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_OutOfMemoryException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_OutOfMemoryException *__instance = (struct cxcore_System_OutOfMemoryException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_OutOfMemoryException));
+    cxcore_System_OutOfMemoryException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_OutOfMemoryException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_OutOfMemoryException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_OutOfMemoryException *__instance = (struct cxcore_System_OutOfMemoryException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_OutOfMemoryException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_OutOfMemoryException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_OutOfMemoryException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_OutOfMemoryException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_OutOfMemoryException *__instance = (struct cxcore_System_OutOfMemoryException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_OutOfMemoryException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_OutOfMemoryException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_OutOfMemoryException___reflection_invokers[] = {
+    cxcore_System_OutOfMemoryException___reflection_invoke_0,
+    cxcore_System_OutOfMemoryException___reflection_invoke_1,
+    cxcore_System_OutOfMemoryException___reflection_invoke_2,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_OutOfMemoryException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_OutOfMemoryException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_OutOfMemoryException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_OutOfMemoryException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_OutOfMemoryException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OutOfMemoryException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OutOfMemoryException", cxcore_System_OutOfMemoryException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OutOfMemoryException", cxcore_System_OutOfMemoryException___reflection_params_2, 2 },
+};
+#else
+static struct cx_reflection_function cxcore_System_OutOfMemoryException___reflection_functions[3];
+#endif
+static cx_ptr cxcore_System_OutOfMemoryException___reflection_create_instance(void) {
+    struct cxcore_System_OutOfMemoryException *__instance = (struct cxcore_System_OutOfMemoryException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_OutOfMemoryException));
+    cxcore_System_OutOfMemoryException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_OutOfMemoryException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_OutOfMemoryException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_OutOfMemoryException___reflection_functions,
+    .functionCount = 3,
+    .createInstance = cxcore_System_OutOfMemoryException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_OutOfMemoryException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_OutOfMemoryException___typeinfo = {
+    .Hash = 0x9AEBAF3CDE5214BE,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_OutOfMemoryException),
+    .Name = &__name_System_OutOfMemoryException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Exception___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_OutOfMemoryException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_OutOfMemoryException___typeinfo = {
+    .Hash = 0x9AEBAF3CDE5214BE,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_OutOfMemoryException),
+    .Name = &__name_System_OutOfMemoryException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_OutOfMemoryException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_TimeoutException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_TimeoutException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_TimeoutException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_TimeoutException *__instance = (struct cxcore_System_TimeoutException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_TimeoutException));
+    cxcore_System_TimeoutException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_TimeoutException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_TimeoutException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_TimeoutException *__instance = (struct cxcore_System_TimeoutException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_TimeoutException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_TimeoutException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_TimeoutException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_TimeoutException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_TimeoutException *__instance = (struct cxcore_System_TimeoutException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_TimeoutException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_TimeoutException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_TimeoutException___reflection_invokers[] = {
+    cxcore_System_TimeoutException___reflection_invoke_0,
+    cxcore_System_TimeoutException___reflection_invoke_1,
+    cxcore_System_TimeoutException___reflection_invoke_2,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_TimeoutException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_TimeoutException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_TimeoutException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_TimeoutException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_TimeoutException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TimeoutException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TimeoutException", cxcore_System_TimeoutException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TimeoutException", cxcore_System_TimeoutException___reflection_params_2, 2 },
+};
+#else
+static struct cx_reflection_function cxcore_System_TimeoutException___reflection_functions[3];
+#endif
+static cx_ptr cxcore_System_TimeoutException___reflection_create_instance(void) {
+    struct cxcore_System_TimeoutException *__instance = (struct cxcore_System_TimeoutException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_TimeoutException));
+    cxcore_System_TimeoutException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_TimeoutException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_TimeoutException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_TimeoutException___reflection_functions,
+    .functionCount = 3,
+    .createInstance = cxcore_System_TimeoutException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_TimeoutException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_TimeoutException___typeinfo = {
+    .Hash = 0xA897B59240C08F7C,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_TimeoutException),
+    .Name = &__name_System_TimeoutException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Exception___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_TimeoutException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_TimeoutException___typeinfo = {
+    .Hash = 0xA897B59240C08F7C,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_TimeoutException),
+    .Name = &__name_System_TimeoutException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_TimeoutException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_UnauthorizedAccessException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_UnauthorizedAccessException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_UnauthorizedAccessException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_UnauthorizedAccessException *__instance = (struct cxcore_System_UnauthorizedAccessException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_UnauthorizedAccessException));
+    cxcore_System_UnauthorizedAccessException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_UnauthorizedAccessException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_UnauthorizedAccessException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_UnauthorizedAccessException *__instance = (struct cxcore_System_UnauthorizedAccessException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_UnauthorizedAccessException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_UnauthorizedAccessException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_UnauthorizedAccessException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_UnauthorizedAccessException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_UnauthorizedAccessException *__instance = (struct cxcore_System_UnauthorizedAccessException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_UnauthorizedAccessException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_UnauthorizedAccessException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_UnauthorizedAccessException___reflection_invokers[] = {
+    cxcore_System_UnauthorizedAccessException___reflection_invoke_0,
+    cxcore_System_UnauthorizedAccessException___reflection_invoke_1,
+    cxcore_System_UnauthorizedAccessException___reflection_invoke_2,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_UnauthorizedAccessException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_UnauthorizedAccessException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_UnauthorizedAccessException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_UnauthorizedAccessException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_UnauthorizedAccessException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "UnauthorizedAccessException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "UnauthorizedAccessException", cxcore_System_UnauthorizedAccessException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "UnauthorizedAccessException", cxcore_System_UnauthorizedAccessException___reflection_params_2, 2 },
+};
+#else
+static struct cx_reflection_function cxcore_System_UnauthorizedAccessException___reflection_functions[3];
+#endif
+static cx_ptr cxcore_System_UnauthorizedAccessException___reflection_create_instance(void) {
+    struct cxcore_System_UnauthorizedAccessException *__instance = (struct cxcore_System_UnauthorizedAccessException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_UnauthorizedAccessException));
+    cxcore_System_UnauthorizedAccessException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_UnauthorizedAccessException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_UnauthorizedAccessException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_UnauthorizedAccessException___reflection_functions,
+    .functionCount = 3,
+    .createInstance = cxcore_System_UnauthorizedAccessException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_UnauthorizedAccessException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_UnauthorizedAccessException___typeinfo = {
+    .Hash = 0xD406BE4B5EC67F8,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_UnauthorizedAccessException),
+    .Name = &__name_System_UnauthorizedAccessException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_Exception___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_UnauthorizedAccessException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_UnauthorizedAccessException___typeinfo = {
+    .Hash = 0xD406BE4B5EC67F8,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_UnauthorizedAccessException),
+    .Name = &__name_System_UnauthorizedAccessException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_UnauthorizedAccessException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_ArgumentNullException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_ArgumentNullException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ArgumentNullException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ArgumentNullException *__instance = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException));
+    cxcore_System_ArgumentNullException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_ArgumentNullException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ArgumentNullException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ArgumentNullException *__instance = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_ArgumentNullException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_ArgumentNullException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ArgumentNullException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ArgumentNullException *__instance = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_ArgumentNullException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_ArgumentNullException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ArgumentNullException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 3 || (3 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ArgumentNullException *__instance = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_2 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[2], CX_NULL));
+    cxcore_System_ArgumentNullException___constructor__4(__instance, __cx_value_argument_0, __cx_value_argument_1, __cx_value_argument_2);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_ArgumentNullException___reflection_invokers[] = {
+    cxcore_System_ArgumentNullException___reflection_invoke_0,
+    cxcore_System_ArgumentNullException___reflection_invoke_1,
+    cxcore_System_ArgumentNullException___reflection_invoke_2,
+    cxcore_System_ArgumentNullException___reflection_invoke_3,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_ArgumentNullException___reflection_params_1[] = {
+    { 0u, CX_NULL, "paramName", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_ArgumentNullException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_ArgumentNullException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "paramName", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_ArgumentNullException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_ArgumentNullException___reflection_params_3[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "paramName", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_ArgumentNullException___reflection_params_3[3];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_ArgumentNullException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentNullException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentNullException", cxcore_System_ArgumentNullException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentNullException", cxcore_System_ArgumentNullException___reflection_params_2, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentNullException", cxcore_System_ArgumentNullException___reflection_params_3, 3 },
+};
+#else
+static struct cx_reflection_function cxcore_System_ArgumentNullException___reflection_functions[4];
+#endif
+static cx_ptr cxcore_System_ArgumentNullException___reflection_create_instance(void) {
+    struct cxcore_System_ArgumentNullException *__instance = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException));
+    cxcore_System_ArgumentNullException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_ArgumentNullException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_ArgumentNullException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_ArgumentNullException___reflection_functions,
+    .functionCount = 4,
+    .createInstance = cxcore_System_ArgumentNullException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_ArgumentNullException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_ArgumentNullException___typeinfo = {
+    .Hash = 0xF1DDC5A676294368,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_ArgumentNullException),
+    .Name = &__name_System_ArgumentNullException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_ArgumentException___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_ArgumentNullException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_ArgumentNullException___typeinfo = {
+    .Hash = 0xF1DDC5A676294368,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_ArgumentNullException),
+    .Name = &__name_System_ArgumentNullException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_ArgumentNullException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_ArgumentOutOfRangeException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_field cxcore_System_ArgumentOutOfRangeException___reflection_fields[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE, (cx_uint)offsetof(struct cxcore_System_ArgumentOutOfRangeException, _actualValue), CX_NULL, "_actualValue", (cx_uint)sizeof(((struct cxcore_System_ArgumentOutOfRangeException*)0)->_actualValue), CX_REFLECTION_NO_GENERIC_PARAMETER },
+};
+#else
+static struct cx_reflection_field cxcore_System_ArgumentOutOfRangeException___reflection_fields[1];
+#endif
+static cx_ptr cxcore_System_ArgumentOutOfRangeException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ArgumentOutOfRangeException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ArgumentOutOfRangeException *__instance = (struct cxcore_System_ArgumentOutOfRangeException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentOutOfRangeException));
+    cxcore_System_ArgumentOutOfRangeException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_ArgumentOutOfRangeException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ArgumentOutOfRangeException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ArgumentOutOfRangeException *__instance = (struct cxcore_System_ArgumentOutOfRangeException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentOutOfRangeException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_ArgumentOutOfRangeException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_ArgumentOutOfRangeException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ArgumentOutOfRangeException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ArgumentOutOfRangeException *__instance = (struct cxcore_System_ArgumentOutOfRangeException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentOutOfRangeException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_ArgumentOutOfRangeException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_ArgumentOutOfRangeException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ArgumentOutOfRangeException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 3 || (3 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ArgumentOutOfRangeException *__instance = (struct cxcore_System_ArgumentOutOfRangeException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentOutOfRangeException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_2 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[2], CX_NULL));
+    cxcore_System_ArgumentOutOfRangeException___constructor__4(__instance, __cx_value_argument_0, __cx_value_argument_1, __cx_value_argument_2);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_ArgumentOutOfRangeException___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ArgumentOutOfRangeException___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 4 || (4 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ArgumentOutOfRangeException *__instance = (struct cxcore_System_ArgumentOutOfRangeException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentOutOfRangeException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_2 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[2], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_3 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[3], CX_NULL));
+    cxcore_System_ArgumentOutOfRangeException___constructor__5(__instance, __cx_value_argument_0, __cx_value_argument_1, __cx_value_argument_2, __cx_value_argument_3);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_ArgumentOutOfRangeException___reflection_invokers[] = {
+    cxcore_System_ArgumentOutOfRangeException___reflection_invoke_0,
+    cxcore_System_ArgumentOutOfRangeException___reflection_invoke_1,
+    cxcore_System_ArgumentOutOfRangeException___reflection_invoke_2,
+    cxcore_System_ArgumentOutOfRangeException___reflection_invoke_3,
+    cxcore_System_ArgumentOutOfRangeException___reflection_invoke_4,
+    CX_NULL,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_ArgumentOutOfRangeException___reflection_params_1[] = {
+    { 0u, CX_NULL, "paramName", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_ArgumentOutOfRangeException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_ArgumentOutOfRangeException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "paramName", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_ArgumentOutOfRangeException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_ArgumentOutOfRangeException___reflection_params_3[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "paramName", CX_NULL },
+    { 0u, CX_NULL, "actualValue", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_ArgumentOutOfRangeException___reflection_params_3[3];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_ArgumentOutOfRangeException___reflection_params_4[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "paramName", CX_NULL },
+    { 0u, CX_NULL, "actualValue", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_ArgumentOutOfRangeException___reflection_params_4[4];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_ArgumentOutOfRangeException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentOutOfRangeException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentOutOfRangeException", cxcore_System_ArgumentOutOfRangeException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentOutOfRangeException", cxcore_System_ArgumentOutOfRangeException___reflection_params_2, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentOutOfRangeException", cxcore_System_ArgumentOutOfRangeException___reflection_params_3, 3 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentOutOfRangeException", cxcore_System_ArgumentOutOfRangeException___reflection_params_4, 4 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "ActualValue", CX_NULL, 0 },
+};
+#else
+static struct cx_reflection_function cxcore_System_ArgumentOutOfRangeException___reflection_functions[6];
+#endif
+static cx_ptr cxcore_System_ArgumentOutOfRangeException___reflection_create_instance(void) {
+    struct cxcore_System_ArgumentOutOfRangeException *__instance = (struct cxcore_System_ArgumentOutOfRangeException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentOutOfRangeException));
+    cxcore_System_ArgumentOutOfRangeException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_ArgumentOutOfRangeException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_ArgumentOutOfRangeException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = (const struct cx_reflection_field*)cxcore_System_ArgumentOutOfRangeException___reflection_fields,
+    .fieldCount = 1,
+    .functions = (const struct cx_reflection_function*)cxcore_System_ArgumentOutOfRangeException___reflection_functions,
+    .functionCount = 6,
+    .createInstance = cxcore_System_ArgumentOutOfRangeException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_ArgumentOutOfRangeException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_ArgumentOutOfRangeException___typeinfo = {
+    .Hash = 0x7BF81D4A52FBB5E7,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_ArgumentOutOfRangeException),
+    .Name = &__name_System_ArgumentOutOfRangeException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_ArgumentException___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_ArgumentOutOfRangeException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_ArgumentOutOfRangeException___typeinfo = {
+    .Hash = 0x7BF81D4A52FBB5E7,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_ArgumentOutOfRangeException),
+    .Name = &__name_System_ArgumentOutOfRangeException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_ArgumentOutOfRangeException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_DivideByZeroException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_DivideByZeroException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_DivideByZeroException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_DivideByZeroException *__instance = (struct cxcore_System_DivideByZeroException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_DivideByZeroException));
+    cxcore_System_DivideByZeroException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_DivideByZeroException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_DivideByZeroException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_DivideByZeroException *__instance = (struct cxcore_System_DivideByZeroException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_DivideByZeroException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_DivideByZeroException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_DivideByZeroException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_DivideByZeroException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_DivideByZeroException *__instance = (struct cxcore_System_DivideByZeroException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_DivideByZeroException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_DivideByZeroException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_DivideByZeroException___reflection_invokers[] = {
+    cxcore_System_DivideByZeroException___reflection_invoke_0,
+    cxcore_System_DivideByZeroException___reflection_invoke_1,
+    cxcore_System_DivideByZeroException___reflection_invoke_2,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_DivideByZeroException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_DivideByZeroException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_DivideByZeroException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_DivideByZeroException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_DivideByZeroException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DivideByZeroException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DivideByZeroException", cxcore_System_DivideByZeroException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DivideByZeroException", cxcore_System_DivideByZeroException___reflection_params_2, 2 },
+};
+#else
+static struct cx_reflection_function cxcore_System_DivideByZeroException___reflection_functions[3];
+#endif
+static cx_ptr cxcore_System_DivideByZeroException___reflection_create_instance(void) {
+    struct cxcore_System_DivideByZeroException *__instance = (struct cxcore_System_DivideByZeroException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_DivideByZeroException));
+    cxcore_System_DivideByZeroException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_DivideByZeroException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_DivideByZeroException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_DivideByZeroException___reflection_functions,
+    .functionCount = 3,
+    .createInstance = cxcore_System_DivideByZeroException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_DivideByZeroException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_DivideByZeroException___typeinfo = {
+    .Hash = 0xF3492DA0FBD808DE,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_DivideByZeroException),
+    .Name = &__name_System_DivideByZeroException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_ArithmeticException___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_DivideByZeroException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_DivideByZeroException___typeinfo = {
+    .Hash = 0xF3492DA0FBD808DE,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_DivideByZeroException),
+    .Name = &__name_System_DivideByZeroException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_DivideByZeroException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_IO_DirectoryNotFoundException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_IO_DirectoryNotFoundException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DirectoryNotFoundException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_DirectoryNotFoundException *__instance = (struct cxcore_System_IO_DirectoryNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_DirectoryNotFoundException));
+    cxcore_System_IO_DirectoryNotFoundException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_DirectoryNotFoundException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DirectoryNotFoundException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_DirectoryNotFoundException *__instance = (struct cxcore_System_IO_DirectoryNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_DirectoryNotFoundException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_IO_DirectoryNotFoundException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_DirectoryNotFoundException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DirectoryNotFoundException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_DirectoryNotFoundException *__instance = (struct cxcore_System_IO_DirectoryNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_DirectoryNotFoundException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_IO_DirectoryNotFoundException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_DirectoryNotFoundException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DirectoryNotFoundException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_DirectoryNotFoundException *__instance = (struct cxcore_System_IO_DirectoryNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_DirectoryNotFoundException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_IO_DirectoryNotFoundException___constructor__4(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_DirectoryNotFoundException___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DirectoryNotFoundException___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 5 || (5 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_DirectoryNotFoundException *__instance = (struct cxcore_System_IO_DirectoryNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_DirectoryNotFoundException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_2 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[2], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_3 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[3], CX_NULL));
+    const cx_int __cx_value_argument_4 = *((const cx_int*)cx_unbox_value(__arguments[4], &cxcore_System_Int___typeinfo));
+    cxcore_System_IO_DirectoryNotFoundException___constructor__5(__instance, __cx_value_argument_0, __cx_value_argument_1, __cx_value_argument_2, __cx_value_argument_3, __cx_value_argument_4);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_IO_DirectoryNotFoundException___reflection_invokers[] = {
+    cxcore_System_IO_DirectoryNotFoundException___reflection_invoke_0,
+    cxcore_System_IO_DirectoryNotFoundException___reflection_invoke_1,
+    cxcore_System_IO_DirectoryNotFoundException___reflection_invoke_2,
+    cxcore_System_IO_DirectoryNotFoundException___reflection_invoke_3,
+    cxcore_System_IO_DirectoryNotFoundException___reflection_invoke_4,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_DirectoryNotFoundException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_DirectoryNotFoundException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_DirectoryNotFoundException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_DirectoryNotFoundException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_DirectoryNotFoundException___reflection_params_3[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "path", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_DirectoryNotFoundException___reflection_params_3[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_DirectoryNotFoundException___reflection_params_4[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "path", CX_NULL },
+    { 0u, CX_NULL, "operation", CX_NULL },
+    { 0u, CX_NULL, "nativeErrorDomain", CX_NULL },
+    { 0u, &cxcore_System_Int___typeinfo, "nativeErrorCode", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_DirectoryNotFoundException___reflection_params_4[5];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_IO_DirectoryNotFoundException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DirectoryNotFoundException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DirectoryNotFoundException", cxcore_System_IO_DirectoryNotFoundException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DirectoryNotFoundException", cxcore_System_IO_DirectoryNotFoundException___reflection_params_2, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DirectoryNotFoundException", cxcore_System_IO_DirectoryNotFoundException___reflection_params_3, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DirectoryNotFoundException", cxcore_System_IO_DirectoryNotFoundException___reflection_params_4, 5 },
+};
+#else
+static struct cx_reflection_function cxcore_System_IO_DirectoryNotFoundException___reflection_functions[5];
+#endif
+static cx_ptr cxcore_System_IO_DirectoryNotFoundException___reflection_create_instance(void) {
+    struct cxcore_System_IO_DirectoryNotFoundException *__instance = (struct cxcore_System_IO_DirectoryNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_DirectoryNotFoundException));
+    cxcore_System_IO_DirectoryNotFoundException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_IO_DirectoryNotFoundException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_IO_DirectoryNotFoundException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_IO_DirectoryNotFoundException___reflection_functions,
+    .functionCount = 5,
+    .createInstance = cxcore_System_IO_DirectoryNotFoundException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_IO_DirectoryNotFoundException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_DirectoryNotFoundException___typeinfo = {
+    .Hash = 0x964FDE000957FB1B,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_IO_DirectoryNotFoundException),
+    .Name = &__name_System_IO_DirectoryNotFoundException,
+    .Namespace = &__io_namespace_System_IO,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_IO_IOException___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_DirectoryNotFoundException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_DirectoryNotFoundException___typeinfo = {
+    .Hash = 0x964FDE000957FB1B,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_IO_DirectoryNotFoundException),
+    .Name = &__name_System_IO_DirectoryNotFoundException,
+    .Namespace = &__io_namespace_System_IO,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_DirectoryNotFoundException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_IO_DriveNotFoundException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_IO_DriveNotFoundException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DriveNotFoundException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_DriveNotFoundException *__instance = (struct cxcore_System_IO_DriveNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_DriveNotFoundException));
+    cxcore_System_IO_DriveNotFoundException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_DriveNotFoundException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DriveNotFoundException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_DriveNotFoundException *__instance = (struct cxcore_System_IO_DriveNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_DriveNotFoundException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_IO_DriveNotFoundException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_DriveNotFoundException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DriveNotFoundException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_DriveNotFoundException *__instance = (struct cxcore_System_IO_DriveNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_DriveNotFoundException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_IO_DriveNotFoundException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_DriveNotFoundException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_DriveNotFoundException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_DriveNotFoundException *__instance = (struct cxcore_System_IO_DriveNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_DriveNotFoundException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_IO_DriveNotFoundException___constructor__4(__instance, __cx_value_argument_0, (const struct cxcore_System_String*)__arguments[1]);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_IO_DriveNotFoundException___reflection_invokers[] = {
+    cxcore_System_IO_DriveNotFoundException___reflection_invoke_0,
+    cxcore_System_IO_DriveNotFoundException___reflection_invoke_1,
+    cxcore_System_IO_DriveNotFoundException___reflection_invoke_2,
+    cxcore_System_IO_DriveNotFoundException___reflection_invoke_3,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_DriveNotFoundException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_DriveNotFoundException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_DriveNotFoundException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_DriveNotFoundException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_DriveNotFoundException___reflection_params_3[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_DriveNotFoundException___reflection_params_3[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_IO_DriveNotFoundException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DriveNotFoundException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DriveNotFoundException", cxcore_System_IO_DriveNotFoundException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DriveNotFoundException", cxcore_System_IO_DriveNotFoundException___reflection_params_2, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DriveNotFoundException", cxcore_System_IO_DriveNotFoundException___reflection_params_3, 2 },
+};
+#else
+static struct cx_reflection_function cxcore_System_IO_DriveNotFoundException___reflection_functions[4];
+#endif
+static cx_ptr cxcore_System_IO_DriveNotFoundException___reflection_create_instance(void) {
+    struct cxcore_System_IO_DriveNotFoundException *__instance = (struct cxcore_System_IO_DriveNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_DriveNotFoundException));
+    cxcore_System_IO_DriveNotFoundException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_IO_DriveNotFoundException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_IO_DriveNotFoundException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_IO_DriveNotFoundException___reflection_functions,
+    .functionCount = 4,
+    .createInstance = cxcore_System_IO_DriveNotFoundException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_IO_DriveNotFoundException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_DriveNotFoundException___typeinfo = {
+    .Hash = 0x10F4E9651A9AA4AE,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_IO_DriveNotFoundException),
+    .Name = &__name_System_IO_DriveNotFoundException,
+    .Namespace = &__io_namespace_System_IO,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_IO_IOException___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_DriveNotFoundException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_DriveNotFoundException___typeinfo = {
+    .Hash = 0x10F4E9651A9AA4AE,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_IO_DriveNotFoundException),
+    .Name = &__name_System_IO_DriveNotFoundException,
+    .Namespace = &__io_namespace_System_IO,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_DriveNotFoundException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_IO_EndOfStreamException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_IO_EndOfStreamException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_EndOfStreamException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_EndOfStreamException *__instance = (struct cxcore_System_IO_EndOfStreamException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_EndOfStreamException));
+    cxcore_System_IO_EndOfStreamException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_EndOfStreamException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_EndOfStreamException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_EndOfStreamException *__instance = (struct cxcore_System_IO_EndOfStreamException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_EndOfStreamException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_IO_EndOfStreamException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_EndOfStreamException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_EndOfStreamException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_EndOfStreamException *__instance = (struct cxcore_System_IO_EndOfStreamException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_EndOfStreamException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_IO_EndOfStreamException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_IO_EndOfStreamException___reflection_invokers[] = {
+    cxcore_System_IO_EndOfStreamException___reflection_invoke_0,
+    cxcore_System_IO_EndOfStreamException___reflection_invoke_1,
+    cxcore_System_IO_EndOfStreamException___reflection_invoke_2,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_EndOfStreamException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_EndOfStreamException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_EndOfStreamException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_EndOfStreamException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_IO_EndOfStreamException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EndOfStreamException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EndOfStreamException", cxcore_System_IO_EndOfStreamException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EndOfStreamException", cxcore_System_IO_EndOfStreamException___reflection_params_2, 2 },
+};
+#else
+static struct cx_reflection_function cxcore_System_IO_EndOfStreamException___reflection_functions[3];
+#endif
+static cx_ptr cxcore_System_IO_EndOfStreamException___reflection_create_instance(void) {
+    struct cxcore_System_IO_EndOfStreamException *__instance = (struct cxcore_System_IO_EndOfStreamException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_EndOfStreamException));
+    cxcore_System_IO_EndOfStreamException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_IO_EndOfStreamException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_IO_EndOfStreamException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_IO_EndOfStreamException___reflection_functions,
+    .functionCount = 3,
+    .createInstance = cxcore_System_IO_EndOfStreamException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_IO_EndOfStreamException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_EndOfStreamException___typeinfo = {
+    .Hash = 0xB9573C72AB780C8F,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_IO_EndOfStreamException),
+    .Name = &__name_System_IO_EndOfStreamException,
+    .Namespace = &__io_namespace_System_IO,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_IO_IOException___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_EndOfStreamException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_EndOfStreamException___typeinfo = {
+    .Hash = 0xB9573C72AB780C8F,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_IO_EndOfStreamException),
+    .Name = &__name_System_IO_EndOfStreamException,
+    .Namespace = &__io_namespace_System_IO,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_EndOfStreamException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_IO_FileNotFoundException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_field cxcore_System_IO_FileNotFoundException___reflection_fields[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE, (cx_uint)offsetof(struct cxcore_System_IO_FileNotFoundException, _fileName), CX_NULL, "_fileName", (cx_uint)sizeof(((struct cxcore_System_IO_FileNotFoundException*)0)->_fileName), CX_REFLECTION_NO_GENERIC_PARAMETER },
+};
+#else
+static struct cx_reflection_field cxcore_System_IO_FileNotFoundException___reflection_fields[1];
+#endif
+static cx_ptr cxcore_System_IO_FileNotFoundException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_FileNotFoundException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_FileNotFoundException *__instance = (struct cxcore_System_IO_FileNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_FileNotFoundException));
+    cxcore_System_IO_FileNotFoundException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_FileNotFoundException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_FileNotFoundException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_FileNotFoundException *__instance = (struct cxcore_System_IO_FileNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_FileNotFoundException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_IO_FileNotFoundException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_FileNotFoundException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_FileNotFoundException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_FileNotFoundException *__instance = (struct cxcore_System_IO_FileNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_FileNotFoundException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_IO_FileNotFoundException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_FileNotFoundException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_FileNotFoundException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_FileNotFoundException *__instance = (struct cxcore_System_IO_FileNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_FileNotFoundException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_IO_FileNotFoundException___constructor__4(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_FileNotFoundException___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_FileNotFoundException___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 3 || (3 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_FileNotFoundException *__instance = (struct cxcore_System_IO_FileNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_FileNotFoundException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_2 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[2], CX_NULL));
+    cxcore_System_IO_FileNotFoundException___constructor__5(__instance, __cx_value_argument_0, __cx_value_argument_1, __cx_value_argument_2);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_FileNotFoundException___reflection_invoke_5(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_FileNotFoundException___reflection_invoke_5(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 5 || (5 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_FileNotFoundException *__instance = (struct cxcore_System_IO_FileNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_FileNotFoundException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_2 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[2], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_3 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[3], CX_NULL));
+    const cx_int __cx_value_argument_4 = *((const cx_int*)cx_unbox_value(__arguments[4], &cxcore_System_Int___typeinfo));
+    cxcore_System_IO_FileNotFoundException___constructor__6(__instance, __cx_value_argument_0, __cx_value_argument_1, __cx_value_argument_2, __cx_value_argument_3, __cx_value_argument_4);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_IO_FileNotFoundException___reflection_invokers[] = {
+    cxcore_System_IO_FileNotFoundException___reflection_invoke_0,
+    cxcore_System_IO_FileNotFoundException___reflection_invoke_1,
+    cxcore_System_IO_FileNotFoundException___reflection_invoke_2,
+    cxcore_System_IO_FileNotFoundException___reflection_invoke_3,
+    cxcore_System_IO_FileNotFoundException___reflection_invoke_4,
+    cxcore_System_IO_FileNotFoundException___reflection_invoke_5,
+    CX_NULL,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_FileNotFoundException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_FileNotFoundException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_FileNotFoundException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_FileNotFoundException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_FileNotFoundException___reflection_params_3[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "fileName", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_FileNotFoundException___reflection_params_3[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_FileNotFoundException___reflection_params_4[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "fileName", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_FileNotFoundException___reflection_params_4[3];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_FileNotFoundException___reflection_params_5[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "fileName", CX_NULL },
+    { 0u, CX_NULL, "operation", CX_NULL },
+    { 0u, CX_NULL, "nativeErrorDomain", CX_NULL },
+    { 0u, &cxcore_System_Int___typeinfo, "nativeErrorCode", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_FileNotFoundException___reflection_params_5[5];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_IO_FileNotFoundException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FileNotFoundException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FileNotFoundException", cxcore_System_IO_FileNotFoundException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FileNotFoundException", cxcore_System_IO_FileNotFoundException___reflection_params_2, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FileNotFoundException", cxcore_System_IO_FileNotFoundException___reflection_params_3, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FileNotFoundException", cxcore_System_IO_FileNotFoundException___reflection_params_4, 3 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FileNotFoundException", cxcore_System_IO_FileNotFoundException___reflection_params_5, 5 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "FileName", CX_NULL, 0 },
+};
+#else
+static struct cx_reflection_function cxcore_System_IO_FileNotFoundException___reflection_functions[7];
+#endif
+static cx_ptr cxcore_System_IO_FileNotFoundException___reflection_create_instance(void) {
+    struct cxcore_System_IO_FileNotFoundException *__instance = (struct cxcore_System_IO_FileNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_FileNotFoundException));
+    cxcore_System_IO_FileNotFoundException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_IO_FileNotFoundException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_IO_FileNotFoundException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = (const struct cx_reflection_field*)cxcore_System_IO_FileNotFoundException___reflection_fields,
+    .fieldCount = 1,
+    .functions = (const struct cx_reflection_function*)cxcore_System_IO_FileNotFoundException___reflection_functions,
+    .functionCount = 7,
+    .createInstance = cxcore_System_IO_FileNotFoundException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_IO_FileNotFoundException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_FileNotFoundException___typeinfo = {
+    .Hash = 0xA8B66593929CA982,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_IO_FileNotFoundException),
+    .Name = &__name_System_IO_FileNotFoundException,
+    .Namespace = &__io_namespace_System_IO,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_IO_IOException___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_FileNotFoundException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_FileNotFoundException___typeinfo = {
+    .Hash = 0xA8B66593929CA982,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_IO_FileNotFoundException),
+    .Name = &__name_System_IO_FileNotFoundException,
+    .Namespace = &__io_namespace_System_IO,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_FileNotFoundException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_IO_PathTooLongException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_IO_PathTooLongException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_PathTooLongException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_PathTooLongException *__instance = (struct cxcore_System_IO_PathTooLongException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_PathTooLongException));
+    cxcore_System_IO_PathTooLongException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_PathTooLongException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_PathTooLongException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_PathTooLongException *__instance = (struct cxcore_System_IO_PathTooLongException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_PathTooLongException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_IO_PathTooLongException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_PathTooLongException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_PathTooLongException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_PathTooLongException *__instance = (struct cxcore_System_IO_PathTooLongException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_PathTooLongException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_IO_PathTooLongException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_PathTooLongException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_PathTooLongException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_PathTooLongException *__instance = (struct cxcore_System_IO_PathTooLongException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_PathTooLongException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_IO_PathTooLongException___constructor__4(__instance, __cx_value_argument_0, (const struct cxcore_System_String*)__arguments[1]);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_IO_PathTooLongException___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_IO_PathTooLongException___reflection_invoke_4(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 5 || (5 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_IO_PathTooLongException *__instance = (struct cxcore_System_IO_PathTooLongException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_PathTooLongException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const cx_int __cx_value_argument_4 = *((const cx_int*)cx_unbox_value(__arguments[4], &cxcore_System_Int___typeinfo));
+    cxcore_System_IO_PathTooLongException___constructor__5(__instance, __cx_value_argument_0, (const struct cxcore_System_String*)__arguments[1], (const struct cxcore_System_String*)__arguments[2], (const struct cxcore_System_String*)__arguments[3], __cx_value_argument_4);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_IO_PathTooLongException___reflection_invokers[] = {
+    cxcore_System_IO_PathTooLongException___reflection_invoke_0,
+    cxcore_System_IO_PathTooLongException___reflection_invoke_1,
+    cxcore_System_IO_PathTooLongException___reflection_invoke_2,
+    cxcore_System_IO_PathTooLongException___reflection_invoke_3,
+    cxcore_System_IO_PathTooLongException___reflection_invoke_4,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_PathTooLongException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_PathTooLongException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_PathTooLongException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_PathTooLongException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_PathTooLongException___reflection_params_3[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_PathTooLongException___reflection_params_3[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_IO_PathTooLongException___reflection_params_4[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "path", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "operation", CX_NULL },
+    { 0u, &cxcore_System_String___typeinfo, "nativeErrorDomain", CX_NULL },
+    { 0u, &cxcore_System_Int___typeinfo, "nativeErrorCode", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_IO_PathTooLongException___reflection_params_4[5];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_IO_PathTooLongException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "PathTooLongException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "PathTooLongException", cxcore_System_IO_PathTooLongException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "PathTooLongException", cxcore_System_IO_PathTooLongException___reflection_params_2, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "PathTooLongException", cxcore_System_IO_PathTooLongException___reflection_params_3, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "PathTooLongException", cxcore_System_IO_PathTooLongException___reflection_params_4, 5 },
+};
+#else
+static struct cx_reflection_function cxcore_System_IO_PathTooLongException___reflection_functions[5];
+#endif
+static cx_ptr cxcore_System_IO_PathTooLongException___reflection_create_instance(void) {
+    struct cxcore_System_IO_PathTooLongException *__instance = (struct cxcore_System_IO_PathTooLongException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_PathTooLongException));
+    cxcore_System_IO_PathTooLongException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_IO_PathTooLongException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_IO_PathTooLongException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_IO_PathTooLongException___reflection_functions,
+    .functionCount = 5,
+    .createInstance = cxcore_System_IO_PathTooLongException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_IO_PathTooLongException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_PathTooLongException___typeinfo = {
+    .Hash = 0x74126F8EBBFFBC68,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_IO_PathTooLongException),
+    .Name = &__name_System_IO_PathTooLongException,
+    .Namespace = &__io_namespace_System_IO,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_IO_IOException___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_PathTooLongException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_PathTooLongException___typeinfo = {
+    .Hash = 0x74126F8EBBFFBC68,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_IO_PathTooLongException),
+    .Name = &__name_System_IO_PathTooLongException,
+    .Namespace = &__io_namespace_System_IO,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_IO_PathTooLongException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_ObjectDisposedException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_field cxcore_System_ObjectDisposedException___reflection_fields[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE, (cx_uint)offsetof(struct cxcore_System_ObjectDisposedException, _objectName), CX_NULL, "_objectName", (cx_uint)sizeof(((struct cxcore_System_ObjectDisposedException*)0)->_objectName), CX_REFLECTION_NO_GENERIC_PARAMETER },
+};
+#else
+static struct cx_reflection_field cxcore_System_ObjectDisposedException___reflection_fields[1];
+#endif
+static cx_ptr cxcore_System_ObjectDisposedException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ObjectDisposedException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ObjectDisposedException *__instance = (struct cxcore_System_ObjectDisposedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ObjectDisposedException));
+    cxcore_System_ObjectDisposedException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_ObjectDisposedException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ObjectDisposedException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ObjectDisposedException *__instance = (struct cxcore_System_ObjectDisposedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ObjectDisposedException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_ObjectDisposedException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_ObjectDisposedException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ObjectDisposedException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ObjectDisposedException *__instance = (struct cxcore_System_ObjectDisposedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ObjectDisposedException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_ObjectDisposedException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_ObjectDisposedException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_ObjectDisposedException___reflection_invoke_3(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 3 || (3 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_ObjectDisposedException *__instance = (struct cxcore_System_ObjectDisposedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ObjectDisposedException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_2 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[2], CX_NULL));
+    cxcore_System_ObjectDisposedException___constructor__4(__instance, __cx_value_argument_0, __cx_value_argument_1, __cx_value_argument_2);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_ObjectDisposedException___reflection_invokers[] = {
+    cxcore_System_ObjectDisposedException___reflection_invoke_0,
+    cxcore_System_ObjectDisposedException___reflection_invoke_1,
+    cxcore_System_ObjectDisposedException___reflection_invoke_2,
+    cxcore_System_ObjectDisposedException___reflection_invoke_3,
+    CX_NULL,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_ObjectDisposedException___reflection_params_1[] = {
+    { 0u, CX_NULL, "objectName", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_ObjectDisposedException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_ObjectDisposedException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "objectName", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_ObjectDisposedException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_ObjectDisposedException___reflection_params_3[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "objectName", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_ObjectDisposedException___reflection_params_3[3];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_ObjectDisposedException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ObjectDisposedException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ObjectDisposedException", cxcore_System_ObjectDisposedException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ObjectDisposedException", cxcore_System_ObjectDisposedException___reflection_params_2, 2 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ObjectDisposedException", cxcore_System_ObjectDisposedException___reflection_params_3, 3 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "ObjectName", CX_NULL, 0 },
+};
+#else
+static struct cx_reflection_function cxcore_System_ObjectDisposedException___reflection_functions[5];
+#endif
+static cx_ptr cxcore_System_ObjectDisposedException___reflection_create_instance(void) {
+    struct cxcore_System_ObjectDisposedException *__instance = (struct cxcore_System_ObjectDisposedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ObjectDisposedException));
+    cxcore_System_ObjectDisposedException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_ObjectDisposedException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_ObjectDisposedException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = (const struct cx_reflection_field*)cxcore_System_ObjectDisposedException___reflection_fields,
+    .fieldCount = 1,
+    .functions = (const struct cx_reflection_function*)cxcore_System_ObjectDisposedException___reflection_functions,
+    .functionCount = 5,
+    .createInstance = cxcore_System_ObjectDisposedException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_ObjectDisposedException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_ObjectDisposedException___typeinfo = {
+    .Hash = 0x10D8C8501519ED82,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_ObjectDisposedException),
+    .Name = &__name_System_ObjectDisposedException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_InvalidOperationException___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_ObjectDisposedException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_ObjectDisposedException___typeinfo = {
+    .Hash = 0x10D8C8501519ED82,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_ObjectDisposedException),
+    .Name = &__name_System_ObjectDisposedException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_ObjectDisposedException___runtime_type_info,
+    .GenericArity = 0,
+};
+#endif
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_BEGIN_VTABLE_DEF(cxcore_System_OverflowException)
+CX_VTABLE_ENTRY(cxcore_System_Object_ToString)
+CX_VTABLE_ENTRY(cxcore_System_Object_Equals)
+CX_VTABLE_ENTRY(cxcore_System_Object_GetHashCode)
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+static cx_ptr cxcore_System_OverflowException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_OverflowException___reflection_invoke_0(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 0 || (0 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    (void)__arguments;
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_OverflowException *__instance = (struct cxcore_System_OverflowException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_OverflowException));
+    cxcore_System_OverflowException___constructor(__instance);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_OverflowException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_OverflowException___reflection_invoke_1(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 1 || (1 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_OverflowException *__instance = (struct cxcore_System_OverflowException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_OverflowException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    cxcore_System_OverflowException___constructor__2(__instance, __cx_value_argument_0);
+    return (cx_ptr)__instance;
+}
+static cx_ptr cxcore_System_OverflowException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount) CX_MAYBE_UNUSED;
+static cx_ptr cxcore_System_OverflowException___reflection_invoke_2(cx_ptr __target, const cx_ptr *__arguments, cx_uint __argumentCount)
+{
+    if (__argumentCount != 2 || (2 != 0 && __arguments == CX_NULL))
+    {
+        return CX_NULL;
+    }
+    if (__target != CX_NULL) return CX_NULL;
+    struct cxcore_System_OverflowException *__instance = (struct cxcore_System_OverflowException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_OverflowException));
+    const struct cxcore_System_Nullable __cx_value_argument_0 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[0], CX_NULL));
+    const struct cxcore_System_Nullable __cx_value_argument_1 = *((const struct cxcore_System_Nullable*)cx_unbox_value(__arguments[1], CX_NULL));
+    cxcore_System_OverflowException___constructor__3(__instance, __cx_value_argument_0, __cx_value_argument_1);
+    return (cx_ptr)__instance;
+}
+static const cx_reflection_invoker cxcore_System_OverflowException___reflection_invokers[] = {
+    cxcore_System_OverflowException___reflection_invoke_0,
+    cxcore_System_OverflowException___reflection_invoke_1,
+    cxcore_System_OverflowException___reflection_invoke_2,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_OverflowException___reflection_params_1[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_OverflowException___reflection_params_1[1];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_parameter cxcore_System_OverflowException___reflection_params_2[] = {
+    { 0u, CX_NULL, "message", CX_NULL },
+    { 0u, CX_NULL, "innerException", CX_NULL },
+};
+#else
+static struct cx_reflection_parameter cxcore_System_OverflowException___reflection_params_2[2];
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cxcore_System_OverflowException___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OverflowException", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OverflowException", cxcore_System_OverflowException___reflection_params_1, 1 },
+    { CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OverflowException", cxcore_System_OverflowException___reflection_params_2, 2 },
+};
+#else
+static struct cx_reflection_function cxcore_System_OverflowException___reflection_functions[3];
+#endif
+static cx_ptr cxcore_System_OverflowException___reflection_create_instance(void) {
+    struct cxcore_System_OverflowException *__instance = (struct cxcore_System_OverflowException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_OverflowException));
+    cxcore_System_OverflowException___constructor(__instance);
+    CX_INIT_VTABLE(__instance, cxcore_System_OverflowException);
+    return __instance;
+}
+static const struct cx_runtime_type_info cxcore_System_OverflowException___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cxcore_System_OverflowException___reflection_functions,
+    .functionCount = 3,
+    .createInstance = cxcore_System_OverflowException___reflection_create_instance,
+    .invokers = (const cx_reflection_invoker*)cxcore_System_OverflowException___reflection_invokers,
+};
+#if !defined(CX_DYNAMIC_MODULE)
+struct cxcore_System_Reflection_TypeInfo cxcore_System_OverflowException___typeinfo = {
+    .Hash = 0x2333C6CB6E6BB09E,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_OverflowException),
+    .Name = &__name_System_OverflowException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 1u, ._obj = &cxcore_System_ArithmeticException___typeinfo },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_OverflowException___runtime_type_info,
+    .GenericArity = 0,
+};
+#else
+struct cxcore_System_Reflection_TypeInfo cxcore_System_OverflowException___typeinfo = {
+    .Hash = 0x2333C6CB6E6BB09E,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_CLASS,
+    .Size = sizeof(struct cxcore_System_OverflowException),
+    .Name = &__name_System_OverflowException,
+    .Namespace = &__io_namespace_System,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cxcore_System_OverflowException___runtime_type_info,
     .GenericArity = 0,
 };
 #endif
@@ -2423,7 +7435,7 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_FileAttributes___typei
     .Size = sizeof(cxcore_System_IO_FileAttributes),
     .Name = &__name_System_IO_FileAttributes,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
 };
 
 struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_SearchOption___typeinfo = {
@@ -2433,8 +7445,153 @@ struct cxcore_System_Reflection_TypeInfo cxcore_System_IO_SearchOption___typeinf
     .Size = sizeof(cxcore_System_IO_SearchOption),
     .Name = &__name_System_IO_SearchOption,
     .Namespace = &__io_namespace_System_IO,
-    .BaseType = { ._obj = CX_NULL },
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
 };
+static struct cxcore_System_Reflection_TypeInfo cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___generic_params_data[1];
+#if !defined(CX_DYNAMIC_MODULE)
+static struct cxcore_System_Collections_Array cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___generic_params = { .__base = { .__vtable = cxcore_System_Collections_Array___vtable, ._box = CX_NULL }, ._length = 1u, ._data = (cx_ptr)cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___generic_params_data };
+#else
+static struct cxcore_System_Collections_Array cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___generic_params;
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, CX_NULL, "GetEnumerator", CX_NULL, 0 },
+};
+#else
+static struct cx_reflection_function cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___reflection_functions[1];
+#endif
+static const struct cx_runtime_type_info cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___reflection_functions,
+    .functionCount = 1,
+    .createInstance = CX_NULL,
+    .invokers = CX_NULL,
+};
+CX_GENERIC_DATA CX_STRING_DEF(cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___name, "IEnumerable");
+CX_GENERIC_DATA CX_STRING_DEF(cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___io_namespace, "System.Collections");
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_GENERIC_DATA CX_BEGIN_VTABLE_DEF(cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b)
+{ .function = (cx_vtable_function)0 },
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+CX_GENERIC_DATA struct cxcore_System_Reflection_TypeInfo CX_TYPEINFO_NAME(cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b) = {
+    .Hash = 0xB838D25C92D77D11ULL,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_GENERIC | CX_REFLECTION_FLAG_TYPE_GENERIC | CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_INTERFACE,
+    .Size = 0,
+    .Name = &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___name,
+    .Namespace = &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___io_namespace,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___runtime_type_info,
+    .GenericArity = 1,
+};
+#else
+CX_GENERIC_DATA struct cxcore_System_Reflection_TypeInfo CX_TYPEINFO_NAME(cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b) = {
+    .Hash = 0xB838D25C92D77D11ULL,
+    .Flags = CX_REFLECTION_FLAG_GENERIC | CX_REFLECTION_FLAG_TYPE_GENERIC | CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_INTERFACE,
+    .Size = 0,
+    .Name = &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___name,
+    .Namespace = &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___io_namespace,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___runtime_type_info,
+    .GenericArity = 1,
+};
+#endif
+static struct cxcore_System_Reflection_TypeInfo cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___generic_params_data[1];
+#if !defined(CX_DYNAMIC_MODULE)
+static struct cxcore_System_Collections_Array cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___generic_params = { .__base = { .__vtable = cxcore_System_Collections_Array___vtable, ._box = CX_NULL }, ._length = 1u, ._data = (cx_ptr)cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___generic_params_data };
+#else
+static struct cxcore_System_Collections_Array cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___generic_params;
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+static const struct cx_reflection_function cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___reflection_functions[] = {
+    { CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_FUNCTION_NO_ESCAPE, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "MoveNext", CX_NULL, 0 },
+    { CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "Current", CX_NULL, 0 },
+};
+#else
+static struct cx_reflection_function cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___reflection_functions[2];
+#endif
+static const struct cx_runtime_type_info cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___runtime_type_info = {
+    .interfaces = CX_NULL,
+    .interfaceCount = 0,
+    .fields = CX_NULL,
+    .fieldCount = 0,
+    .functions = (const struct cx_reflection_function*)cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___reflection_functions,
+    .functionCount = 2,
+    .createInstance = CX_NULL,
+    .invokers = CX_NULL,
+};
+CX_GENERIC_DATA CX_STRING_DEF(cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___name, "IEnumerator");
+CX_GENERIC_DATA CX_STRING_DEF(cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___io_namespace, "System.Collections");
+
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(push)
+#pragma warning(disable:4232) /* vtable imports are called, not identity-compared */
+#endif
+CX_GENERIC_DATA CX_BEGIN_VTABLE_DEF(cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0)
+{ .function = (cx_vtable_function)0 },
+{ .function = (cx_vtable_function)0 },
+CX_END_VTABLE_DEF;
+#if defined(_MSC_VER) && defined(CX_DYNAMIC_MODULE)
+#pragma warning(pop)
+#endif
+#if !defined(CX_DYNAMIC_MODULE)
+CX_GENERIC_DATA struct cxcore_System_Reflection_TypeInfo CX_TYPEINFO_NAME(cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0) = {
+    .Hash = 0x67C2B2E2592965DBULL,
+    ._module = (cx_ptr)&CXCORE___module_info,
+    .Flags = CX_REFLECTION_FLAG_GENERIC | CX_REFLECTION_FLAG_TYPE_GENERIC | CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_INTERFACE,
+    .Size = 0,
+    .Name = &cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___name,
+    .Namespace = &cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___io_namespace,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___runtime_type_info,
+    .GenericArity = 1,
+};
+#else
+CX_GENERIC_DATA struct cxcore_System_Reflection_TypeInfo CX_TYPEINFO_NAME(cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0) = {
+    .Hash = 0x67C2B2E2592965DBULL,
+    .Flags = CX_REFLECTION_FLAG_GENERIC | CX_REFLECTION_FLAG_TYPE_GENERIC | CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_TYPE_INTERFACE,
+    .Size = 0,
+    .Name = &cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___name,
+    .Namespace = &cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___io_namespace,
+    .BaseType = { ._hasValue = 0u, ._obj = CX_NULL },
+    .RuntimeTypeInfo = (cx_ptr)&cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___runtime_type_info,
+    .GenericArity = 1,
+};
+#endif
+
+static struct cxcore_System_Collections_Array* __cx_array_create_56(cx_uint length, CX_FN_9CEE2C7DD9EC429B initializer)
+{
+    struct cxcore_System_Collections_Array* values = cx_array_with_type(cx_array_new((cx_uint)(length), (cx_uint)sizeof(cx_byte)), "cx_generic_9c4b0dcf5365274a639812f507806a7475845f1a6e6b8c085532c41d4210ef4b");
+    for (cx_uint index = 0; index < length; ++index)
+    {
+        cx_byte *__cx_slot = (cx_byte*)cx_array_at((cx_ptr)values, index, (cx_uint)sizeof(cx_byte));
+        (*__cx_slot) = __cx_delegate_invoke_CX_FN_9CEE2C7DD9EC429B(initializer, index);
+    }
+    return values;
+}
+
+static struct cxcore_System_Collections_Array* __cx_array_create_60(cx_uint length, CX_FN_9CEE2C7DD9EC429B initializer)
+{
+    struct cxcore_System_Collections_Array* values = cx_array_with_type(cx_array_new((cx_uint)(length), (cx_uint)sizeof(cx_byte)), "cx_generic_9c4b0dcf5365274a639812f507806a7475845f1a6e6b8c085532c41d4210ef4b");
+    for (cx_uint index = 0; index < length; ++index)
+    {
+        cx_byte *__cx_slot = (cx_byte*)cx_array_at((cx_ptr)values, index, (cx_uint)sizeof(cx_byte));
+        (*__cx_slot) = __cx_delegate_invoke_CX_FN_9CEE2C7DD9EC429B(initializer, index);
+    }
+    return values;
+}
+
 static struct cx_runtime_once __cx_io_module_once_CXCORE;
 void CX_API __cx_io_init_CXCORE(void)
 {
@@ -2446,16 +7603,32 @@ void CX_API __cx_io_init_CXCORE(void)
     if (setjmp(__cx_module_exception_frame.environment) == 0)
     {
         #if defined(CX_DYNAMIC_MODULE)
+        __name_System_ArgumentException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_ArgumentNullException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_ArgumentOutOfRangeException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_ArithmeticException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_Collections_IEnumerable.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_Collections_IEnumerator.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_Collections_KeyNotFoundException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_DivideByZeroException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_FormatException.__base.__vtable = cxcore_System_String___vtable;
         __name_System_IO_Directory.__base.__vtable = cxcore_System_String___vtable;
         __name_System_IO_DirectoryEntriesEnumerable.__base.__vtable = cxcore_System_String___vtable;
         __name_System_IO_DirectoryEntriesEnumerator.__base.__vtable = cxcore_System_String___vtable;
         __name_System_IO_DirectoryEnumerator.__base.__vtable = cxcore_System_String___vtable;
         __name_System_IO_DirectoryInfo.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_IO_DirectoryNotFoundException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_IO_DriveNotFoundException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_IO_EndOfStreamException.__base.__vtable = cxcore_System_String___vtable;
         __name_System_IO_File.__base.__vtable = cxcore_System_String___vtable;
         __name_System_IO_FileAttributes.__base.__vtable = cxcore_System_String___vtable;
         __name_System_IO_FileInfo.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_IO_FileNotFoundException.__base.__vtable = cxcore_System_String___vtable;
         __name_System_IO_FileSystemInfo.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_IO_IOException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_IO_InvalidDataException.__base.__vtable = cxcore_System_String___vtable;
         __name_System_IO_Path.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_IO_PathTooLongException.__base.__vtable = cxcore_System_String___vtable;
         __name_System_IO_SearchOption.__base.__vtable = cxcore_System_String___vtable;
         __name_System_IO_Stream.__base.__vtable = cxcore_System_String___vtable;
         __name_System_IO_StreamReader.__base.__vtable = cxcore_System_String___vtable;
@@ -2464,117 +7637,195 @@ void CX_API __cx_io_init_CXCORE(void)
         __name_System_IO_StringWriter.__base.__vtable = cxcore_System_String___vtable;
         __name_System_IO_TextReader.__base.__vtable = cxcore_System_String___vtable;
         __name_System_IO_TextWriter.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_IndexOutOfRangeException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_InvalidCastException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_InvalidOperationException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_NotImplementedException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_NotSupportedException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_NullReferenceException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_ObjectDisposedException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_OutOfMemoryException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_OverflowException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_TimeoutException.__base.__vtable = cxcore_System_String___vtable;
+        __name_System_UnauthorizedAccessException.__base.__vtable = cxcore_System_String___vtable;
+        __io_namespace_System.__base.__vtable = cxcore_System_String___vtable;
+        __io_namespace_System_Collections.__base.__vtable = cxcore_System_String___vtable;
         __io_namespace_System_IO.__base.__vtable = cxcore_System_String___vtable;
-        cxcore_System_IO_Directory___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore___string_00E0166CD767704E.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_0C62031E6286BCD2.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_12862A9C68E649FE.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_12AE32CB1EC02D01.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_1E1D0F251D3A76FA.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_214DE6C28355691C.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_21B2C7447A189475.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_2A7AA0EB25BD20B5.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_2A8424626ECE14FB.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_33D64FE1DC4C5FC1.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_403B8C7CFEC849D8.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_45BF550F40B4D1CA.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_45F3D1CF190808AA.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_4C8CDD04D415743B.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_522A218DA628B7B1.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_6370F156F0C0525E.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_6CAF65D39F8A45E3.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_70DA53F10A852390.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_7119FF4585BC386A.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_7225F438547E1E33.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_77039C802F3616E5.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_7BB7E3E3222B2DE7.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_7F55C7ECAB3B91F1.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_8A76C15ACAFA28C8.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_8C84653FCBDF66D7.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_A09AF8F60E95B9CB.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_A0B7821A11DB5319.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_A45140973209F588.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_A844ED87C43272DA.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_AF586845D6EE7204.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_B00F6C20B7593BB7.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_B2F222D11BEF1AAD.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_B31F053B08010F6A.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_BF48B7609ED5103D.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_C69B926EDF0761B9.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_C8125312E8FB54DA.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_CC3EC73CD71163B2.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_D02D6B5EB3BD085A.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_D070C7ECB482689E.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_D3D9917729AE64EF.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_DD865ED40EBEF19B.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_DF1468C0DF1C7FEA.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_E5A2DA128CBE55A7.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_EAC5CD94F7362F9A.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_ED725292F5F32D61.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_EF9C79C5832E99B3.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_EFABC936F4D00D46.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_F381B5201F1307A9.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_F70F37F148304768.__base.__vtable = cxcore_System_String___vtable;
+        cxcore___string_FDE730C12916645B.__base.__vtable = cxcore_System_String___vtable;
+        cxcore_System_Collections_IEnumerable___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_CONST_CALL, 1, CX_NULL, "GetEnumerator", CX_NULL, 0 };
+        cxcore_System_Collections_IEnumerator___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_FUNCTION_NO_ESCAPE, 3, &cxcore_System_Bool___typeinfo, "MoveNext", CX_NULL, 0 };
+        cxcore_System_Collections_IEnumerator___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "Current", CX_NULL, 0 };
+        cxcore_System_IO_Directory___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
         cxcore_System_IO_Directory___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "Exists", cxcore_System_IO_Directory___reflection_params_0, 1 };
-        cxcore_System_IO_Directory___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
         cxcore_System_IO_Directory___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_DirectoryInfo___typeinfo, "CreateDirectory", cxcore_System_IO_Directory___reflection_params_1, 1 };
-        cxcore_System_IO_Directory___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
         cxcore_System_IO_Directory___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Delete", cxcore_System_IO_Directory___reflection_params_2, 1 };
-        cxcore_System_IO_Directory___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_3[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL };
         cxcore_System_IO_Directory___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Delete", cxcore_System_IO_Directory___reflection_params_3, 2 };
-        cxcore_System_IO_Directory___reflection_params_4[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "source", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_4[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "destination", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "source", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_4[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "destination", CX_NULL };
         cxcore_System_IO_Directory___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Move", cxcore_System_IO_Directory___reflection_params_4, 2 };
         cxcore_System_IO_Directory___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "GetCurrentDirectory", CX_NULL, 0 };
-        cxcore_System_IO_Directory___reflection_params_6[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_6[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
         cxcore_System_IO_Directory___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetCurrentDirectory", cxcore_System_IO_Directory___reflection_params_6, 1 };
-        cxcore_System_IO_Directory___reflection_params_7[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_DirectoryInfo___typeinfo, "GetParent", cxcore_System_IO_Directory___reflection_params_7, 1 };
-        cxcore_System_IO_Directory___reflection_params_8[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFiles", cxcore_System_IO_Directory___reflection_params_8, 1 };
-        cxcore_System_IO_Directory___reflection_params_9[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_9[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFiles", cxcore_System_IO_Directory___reflection_params_9, 2 };
-        cxcore_System_IO_Directory___reflection_params_10[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_10[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_10[2] = (struct cx_reflection_parameter){ 0, &cxcore_System_IO_SearchOption___typeinfo, "option", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[10] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFiles", cxcore_System_IO_Directory___reflection_params_10, 3 };
-        cxcore_System_IO_Directory___reflection_params_11[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetDirectories", cxcore_System_IO_Directory___reflection_params_11, 1 };
-        cxcore_System_IO_Directory___reflection_params_12[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_12[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[12] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetDirectories", cxcore_System_IO_Directory___reflection_params_12, 2 };
-        cxcore_System_IO_Directory___reflection_params_13[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_13[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_13[2] = (struct cx_reflection_parameter){ 0, &cxcore_System_IO_SearchOption___typeinfo, "option", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[13] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetDirectories", cxcore_System_IO_Directory___reflection_params_13, 3 };
-        cxcore_System_IO_Directory___reflection_params_14[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[14] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFileSystemEntries", cxcore_System_IO_Directory___reflection_params_14, 1 };
-        cxcore_System_IO_Directory___reflection_params_15[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_15[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[15] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFileSystemEntries", cxcore_System_IO_Directory___reflection_params_15, 2 };
-        cxcore_System_IO_Directory___reflection_params_16[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_16[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_16[2] = (struct cx_reflection_parameter){ 0, &cxcore_System_IO_SearchOption___typeinfo, "option", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[16] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFileSystemEntries", cxcore_System_IO_Directory___reflection_params_16, 3 };
-        cxcore_System_IO_Directory___reflection_params_17[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[17] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateFiles", cxcore_System_IO_Directory___reflection_params_17, 1 };
-        cxcore_System_IO_Directory___reflection_params_18[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_18[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[18] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateFiles", cxcore_System_IO_Directory___reflection_params_18, 2 };
-        cxcore_System_IO_Directory___reflection_params_19[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_19[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_19[2] = (struct cx_reflection_parameter){ 0, &cxcore_System_IO_SearchOption___typeinfo, "option", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[19] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateFiles", cxcore_System_IO_Directory___reflection_params_19, 3 };
-        cxcore_System_IO_Directory___reflection_params_20[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[20] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateDirectories", cxcore_System_IO_Directory___reflection_params_20, 1 };
-        cxcore_System_IO_Directory___reflection_params_21[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_21[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[21] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateDirectories", cxcore_System_IO_Directory___reflection_params_21, 2 };
-        cxcore_System_IO_Directory___reflection_params_22[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_22[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_22[2] = (struct cx_reflection_parameter){ 0, &cxcore_System_IO_SearchOption___typeinfo, "option", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[22] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateDirectories", cxcore_System_IO_Directory___reflection_params_22, 3 };
-        cxcore_System_IO_Directory___reflection_params_23[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[23] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateFileSystemEntries", cxcore_System_IO_Directory___reflection_params_23, 1 };
-        cxcore_System_IO_Directory___reflection_params_24[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_24[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[24] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateFileSystemEntries", cxcore_System_IO_Directory___reflection_params_24, 2 };
-        cxcore_System_IO_Directory___reflection_params_25[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_25[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
-        cxcore_System_IO_Directory___reflection_params_25[2] = (struct cx_reflection_parameter){ 0, &cxcore_System_IO_SearchOption___typeinfo, "option", CX_NULL };
-        cxcore_System_IO_Directory___reflection_functions[25] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateFileSystemEntries", cxcore_System_IO_Directory___reflection_params_25, 3 };
-        cxcore_System_IO_File___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_7[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_SearchOption___typeinfo, "option", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsRecursive", cxcore_System_IO_Directory___reflection_params_7, 1 };
+        cxcore_System_IO_Directory___reflection_params_8[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_8[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_8[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Int___typeinfo, "kind", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_8[3] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_SearchOption___typeinfo, "option", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "Enumerate", cxcore_System_IO_Directory___reflection_params_8, 4 };
+        cxcore_System_IO_Directory___reflection_params_9[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_9[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_9[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Int___typeinfo, "kind", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_9[3] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_SearchOption___typeinfo, "option", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetEntriesNative", cxcore_System_IO_Directory___reflection_params_9, 4 };
+        cxcore_System_IO_Directory___reflection_params_10[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[10] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFiles", cxcore_System_IO_Directory___reflection_params_10, 1 };
+        cxcore_System_IO_Directory___reflection_params_11[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_11[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFiles", cxcore_System_IO_Directory___reflection_params_11, 2 };
+        cxcore_System_IO_Directory___reflection_params_12[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_12[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_12[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[12] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFiles", cxcore_System_IO_Directory___reflection_params_12, 3 };
+        cxcore_System_IO_Directory___reflection_params_13[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[13] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateDirectories", cxcore_System_IO_Directory___reflection_params_13, 1 };
+        cxcore_System_IO_Directory___reflection_params_14[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_14[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[14] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateDirectories", cxcore_System_IO_Directory___reflection_params_14, 2 };
+        cxcore_System_IO_Directory___reflection_params_15[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_15[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_15[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[15] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateDirectories", cxcore_System_IO_Directory___reflection_params_15, 3 };
+        cxcore_System_IO_Directory___reflection_params_16[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[16] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFileSystemEntries", cxcore_System_IO_Directory___reflection_params_16, 1 };
+        cxcore_System_IO_Directory___reflection_params_17[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_17[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[17] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFileSystemEntries", cxcore_System_IO_Directory___reflection_params_17, 2 };
+        cxcore_System_IO_Directory___reflection_params_18[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_18[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_18[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[18] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFileSystemEntries", cxcore_System_IO_Directory___reflection_params_18, 3 };
+        cxcore_System_IO_Directory___reflection_params_19[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[19] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFiles", cxcore_System_IO_Directory___reflection_params_19, 1 };
+        cxcore_System_IO_Directory___reflection_params_20[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_20[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[20] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFiles", cxcore_System_IO_Directory___reflection_params_20, 2 };
+        cxcore_System_IO_Directory___reflection_params_21[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_21[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_21[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[21] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFiles", cxcore_System_IO_Directory___reflection_params_21, 3 };
+        cxcore_System_IO_Directory___reflection_params_22[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[22] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetDirectories", cxcore_System_IO_Directory___reflection_params_22, 1 };
+        cxcore_System_IO_Directory___reflection_params_23[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_23[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[23] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetDirectories", cxcore_System_IO_Directory___reflection_params_23, 2 };
+        cxcore_System_IO_Directory___reflection_params_24[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_24[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_24[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[24] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetDirectories", cxcore_System_IO_Directory___reflection_params_24, 3 };
+        cxcore_System_IO_Directory___reflection_params_25[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[25] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFileSystemEntries", cxcore_System_IO_Directory___reflection_params_25, 1 };
+        cxcore_System_IO_Directory___reflection_params_26[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_26[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[26] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFileSystemEntries", cxcore_System_IO_Directory___reflection_params_26, 2 };
+        cxcore_System_IO_Directory___reflection_params_27[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_27[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_Directory___reflection_params_27[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[27] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFileSystemEntries", cxcore_System_IO_Directory___reflection_params_27, 3 };
+        cxcore_System_IO_Directory___reflection_params_28[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Directory___reflection_functions[28] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, CX_NULL, "GetParent", cxcore_System_IO_Directory___reflection_params_28, 1 };
+        cxcore_System_IO_File___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
         cxcore_System_IO_File___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "Exists", cxcore_System_IO_File___reflection_params_0, 1 };
-        cxcore_System_IO_File___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_File___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
         cxcore_System_IO_File___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Delete", cxcore_System_IO_File___reflection_params_1, 1 };
-        cxcore_System_IO_File___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "source", CX_NULL };
-        cxcore_System_IO_File___reflection_params_2[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "destination", CX_NULL };
+        cxcore_System_IO_File___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "source", CX_NULL };
+        cxcore_System_IO_File___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "destination", CX_NULL };
         cxcore_System_IO_File___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Copy", cxcore_System_IO_File___reflection_params_2, 2 };
-        cxcore_System_IO_File___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "source", CX_NULL };
-        cxcore_System_IO_File___reflection_params_3[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "destination", CX_NULL };
-        cxcore_System_IO_File___reflection_params_3[2] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "overwrite", CX_NULL };
+        cxcore_System_IO_File___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "source", CX_NULL };
+        cxcore_System_IO_File___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "destination", CX_NULL };
+        cxcore_System_IO_File___reflection_params_3[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "overwrite", CX_NULL };
         cxcore_System_IO_File___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Copy", cxcore_System_IO_File___reflection_params_3, 3 };
-        cxcore_System_IO_File___reflection_params_4[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "source", CX_NULL };
-        cxcore_System_IO_File___reflection_params_4[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "destination", CX_NULL };
+        cxcore_System_IO_File___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "source", CX_NULL };
+        cxcore_System_IO_File___reflection_params_4[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "destination", CX_NULL };
         cxcore_System_IO_File___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Move", cxcore_System_IO_File___reflection_params_4, 2 };
-        cxcore_System_IO_Path___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path1", CX_NULL };
-        cxcore_System_IO_Path___reflection_params_0[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path2", CX_NULL };
+        cxcore_System_IO_Path___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path1", CX_NULL };
+        cxcore_System_IO_Path___reflection_params_0[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path2", CX_NULL };
         cxcore_System_IO_Path___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "Combine", cxcore_System_IO_Path___reflection_params_0, 2 };
-        cxcore_System_IO_Path___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path1", CX_NULL };
-        cxcore_System_IO_Path___reflection_params_1[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path2", CX_NULL };
+        cxcore_System_IO_Path___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path1", CX_NULL };
+        cxcore_System_IO_Path___reflection_params_1[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path2", CX_NULL };
         cxcore_System_IO_Path___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "Join", cxcore_System_IO_Path___reflection_params_1, 2 };
-        cxcore_System_IO_Path___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Path___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
         cxcore_System_IO_Path___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "GetFullPath", cxcore_System_IO_Path___reflection_params_2, 1 };
-        cxcore_System_IO_Path___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Path___reflection_params_3[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "basePath", CX_NULL };
+        cxcore_System_IO_Path___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Path___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "basePath", CX_NULL };
         cxcore_System_IO_Path___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "GetFullPath", cxcore_System_IO_Path___reflection_params_3, 2 };
-        cxcore_System_IO_Path___reflection_params_4[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Path___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
         cxcore_System_IO_Path___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsPathRooted", cxcore_System_IO_Path___reflection_params_4, 1 };
-        cxcore_System_IO_Path___reflection_params_5[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Path___reflection_params_5[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
         cxcore_System_IO_Path___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsPathFullyQualified", cxcore_System_IO_Path___reflection_params_5, 1 };
-        cxcore_System_IO_Path___reflection_params_6[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Path___reflection_params_6[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
         cxcore_System_IO_Path___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "GetFileName", cxcore_System_IO_Path___reflection_params_6, 1 };
-        cxcore_System_IO_Path___reflection_params_7[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Path___reflection_params_7[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
         cxcore_System_IO_Path___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "GetFileNameWithoutExtension", cxcore_System_IO_Path___reflection_params_7, 1 };
-        cxcore_System_IO_Path___reflection_params_8[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Path___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "GetDirectoryName", cxcore_System_IO_Path___reflection_params_8, 1 };
-        cxcore_System_IO_Path___reflection_params_9[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Path___reflection_params_8[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Path___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "GetDirectoryName", cxcore_System_IO_Path___reflection_params_8, 1 };
+        cxcore_System_IO_Path___reflection_params_9[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
         cxcore_System_IO_Path___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "GetExtension", cxcore_System_IO_Path___reflection_params_9, 1 };
-        cxcore_System_IO_Path___reflection_params_10[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_Path___reflection_params_10[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "newExtension", CX_NULL };
+        cxcore_System_IO_Path___reflection_params_10[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_Path___reflection_params_10[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "newExtension", CX_NULL };
         cxcore_System_IO_Path___reflection_functions[10] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "ChangeExtension", cxcore_System_IO_Path___reflection_params_10, 2 };
         cxcore_System_IO_Path___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "GetTempPath", CX_NULL, 0 };
         cxcore_System_IO_Path___reflection_functions[12] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "GetTempFileName", CX_NULL, 0 };
@@ -2582,54 +7833,78 @@ void CX_API __cx_io_init_CXCORE(void)
         cxcore_System_IO_Path___reflection_functions[14] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Char___typeinfo, "AltDirectorySeparatorChar", CX_NULL, 0 };
         cxcore_System_IO_Path___reflection_functions[15] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Char___typeinfo, "PathSeparator", CX_NULL, 0 };
         cxcore_System_IO_Path___reflection_functions[16] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Char___typeinfo, "VolumeSeparatorChar", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_IO_DirectoryEntriesEnumerable___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
-        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerable, _path), &cxcore_System_String___typeinfo, "_path", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerable*)0)->_path) };
-        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerable, _pattern), &cxcore_System_String___typeinfo, "_pattern", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerable*)0)->_pattern) };
-        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerable, _kind), &cxcore_System_Int___typeinfo, "_kind", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerable*)0)->_kind) };
-        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerable, _recursive), &cxcore_System_Bool___typeinfo, "_recursive", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerable*)0)->_recursive) };
-        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_0[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
-        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_0[2] = (struct cx_reflection_parameter){ 0, &cxcore_System_Int___typeinfo, "kind", CX_NULL };
-        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_0[3] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL };
-        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DirectoryEntriesEnumerable", cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_0, 4 };
-        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, CX_NULL, "GetEnumerator", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_IO_DirectoryEntriesEnumerator___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
-        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _directories), CX_NULL, "_directories", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_directories) };
-        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _rootPath), &cxcore_System_String___typeinfo, "_rootPath", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_rootPath) };
-        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _pattern), &cxcore_System_String___typeinfo, "_pattern", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_pattern) };
-        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _kind), &cxcore_System_Int___typeinfo, "_kind", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_kind) };
-        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _recursive), &cxcore_System_Bool___typeinfo, "_recursive", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_recursive) };
-        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[5] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _started), &cxcore_System_Bool___typeinfo, "_started", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_started) };
-        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[6] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _finished), &cxcore_System_Bool___typeinfo, "_finished", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_finished) };
-        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[7] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_disposed) };
-        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[8] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _current), &cxcore_System_String___typeinfo, "_current", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_current) };
-        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_0[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
-        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_0[2] = (struct cx_reflection_parameter){ 0, &cxcore_System_Int___typeinfo, "kind", CX_NULL };
-        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_0[3] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_DirectoryEntriesEnumerable___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
+        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerable, _path), &cxcore_System_String___typeinfo, "_path", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerable*)0)->_path), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerable, _pattern), &cxcore_System_String___typeinfo, "_pattern", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerable*)0)->_pattern), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerable, _kind), &cxcore_System_Int___typeinfo, "_kind", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerable*)0)->_kind), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerable, _recursive), &cxcore_System_Bool___typeinfo, "_recursive", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerable*)0)->_recursive), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "HasOnlyFileNameCharacters", cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_0, 1 };
+        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_1[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_1[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Int___typeinfo, "kind", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_1[3] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DirectoryEntriesEnumerable", cxcore_System_IO_DirectoryEntriesEnumerable___reflection_params_1, 4 };
+        cxcore_System_IO_DirectoryEntriesEnumerable___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, &cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___typeinfo, "GetEnumerator", CX_NULL, 0 };
+        cxcore_System_IO_DirectoryEntriesEnumerable___interfaces[0] = (struct cx_interface_impl){ &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, cxcore_System_IO_DirectoryEntriesEnumerable___iface_System_Collections_IEnumerable___vtable };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_DirectoryEntriesEnumerator___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _handle), CX_NULL, "_handle", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_handle), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _rootPath), &cxcore_System_String___typeinfo, "_rootPath", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_rootPath), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _pattern), &cxcore_System_String___typeinfo, "_pattern", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_pattern), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _kind), &cxcore_System_Int___typeinfo, "_kind", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_kind), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _recursive), &cxcore_System_Bool___typeinfo, "_recursive", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_recursive), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[5] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _finished), &cxcore_System_Bool___typeinfo, "_finished", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_finished), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[6] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_disposed), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_fields[7] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEntriesEnumerator, _current), &cxcore_System_String___typeinfo, "_current", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEntriesEnumerator*)0)->_current), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_0[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_0[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Int___typeinfo, "kind", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_0[3] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL };
         cxcore_System_IO_DirectoryEntriesEnumerator___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DirectoryEntriesEnumerator", cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_0, 4 };
-        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCaseSensitiveNative", CX_NULL, 0 };
-        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "MoveNext", CX_NULL, 0 };
-        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 };
-        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "Current", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_IO_DirectoryEnumerator___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
-        cxcore_System_IO_DirectoryEnumerator___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _handle), CX_NULL, "_handle", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_handle) };
-        cxcore_System_IO_DirectoryEnumerator___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _path), &cxcore_System_String___typeinfo, "_path", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_path) };
-        cxcore_System_IO_DirectoryEnumerator___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _currentName), &cxcore_System_String___typeinfo, "_currentName", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_currentName) };
-        cxcore_System_IO_DirectoryEnumerator___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _currentIsDirectory), &cxcore_System_Bool___typeinfo, "_currentIsDirectory", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_currentIsDirectory) };
-        cxcore_System_IO_DirectoryEnumerator___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _currentIsLink), &cxcore_System_Bool___typeinfo, "_currentIsLink", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_currentIsLink) };
-        cxcore_System_IO_DirectoryEnumerator___reflection_fields[5] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _finished), &cxcore_System_Bool___typeinfo, "_finished", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_finished) };
-        cxcore_System_IO_DirectoryEnumerator___reflection_fields[6] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_disposed) };
-        cxcore_System_IO_DirectoryEnumerator___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_1[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_1[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Int___typeinfo, "kind", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_1[3] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "OpenNative", cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_1, 4 };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "handle", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "rootPath", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_2[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_2[3] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Int___typeinfo, "kind", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_2[4] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_2[5] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_DirectoryEntriesEnumerator___typeinfo, "owner", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "MoveNextNative", cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_2, 6 };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "handle", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "CloseNative", cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_3, 1 };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsCaseSensitiveNative", CX_NULL, 0 };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_5[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Char___typeinfo, "value", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Char___typeinfo, "FoldAscii", cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_5, 1 };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_6[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "value", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_6[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "pattern", CX_NULL };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "MatchesPattern", cxcore_System_IO_DirectoryEntriesEnumerator___reflection_params_6, 2 };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "MoveNext", CX_NULL, 0 };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 };
+        cxcore_System_IO_DirectoryEntriesEnumerator___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "Current", CX_NULL, 0 };
+        cxcore_System_IO_DirectoryEntriesEnumerator___interfaces[0] = (struct cx_interface_impl){ &cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___typeinfo, cxcore_System_IO_DirectoryEntriesEnumerator___iface_System_Collections_IEnumerator___vtable };
+        cxcore_System_IO_DirectoryEntriesEnumerator___interfaces[1] = (struct cx_interface_impl){ &cxcore_System_IDisposable___typeinfo, cxcore_System_IO_DirectoryEntriesEnumerator___iface_System_IDisposable___vtable };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_DirectoryEnumerator___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
+        cxcore_System_IO_DirectoryEnumerator___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_POINTER, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _handle), CX_NULL, "_handle", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_handle), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEnumerator___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _path), &cxcore_System_String___typeinfo, "_path", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_path), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEnumerator___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _currentName), &cxcore_System_String___typeinfo, "_currentName", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_currentName), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEnumerator___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _currentIsDirectory), &cxcore_System_Bool___typeinfo, "_currentIsDirectory", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_currentIsDirectory), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEnumerator___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _currentIsLink), &cxcore_System_Bool___typeinfo, "_currentIsLink", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_currentIsLink), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEnumerator___reflection_fields[5] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _hasCurrent), &cxcore_System_Bool___typeinfo, "_hasCurrent", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_hasCurrent), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEnumerator___reflection_fields[6] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _finished), &cxcore_System_Bool___typeinfo, "_finished", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_finished), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEnumerator___reflection_fields[7] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_DirectoryEnumerator, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_DirectoryEnumerator*)0)->_disposed), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_DirectoryEnumerator___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
         cxcore_System_IO_DirectoryEnumerator___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DirectoryEnumerator", cxcore_System_IO_DirectoryEnumerator___reflection_params_0, 1 };
-        cxcore_System_IO_DirectoryEnumerator___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_DirectoryEnumerator___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
         cxcore_System_IO_DirectoryEnumerator___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, CX_NULL, "OpenNative", cxcore_System_IO_DirectoryEnumerator___reflection_params_1, 1 };
-        cxcore_System_IO_DirectoryEnumerator___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "handle", CX_NULL };
-        cxcore_System_IO_DirectoryEnumerator___reflection_params_2[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_DirectoryEnumerator___reflection_params_2[2] = (struct cx_reflection_parameter){ 0, &cxcore_System_IO_DirectoryEnumerator___typeinfo, "owner", CX_NULL };
+        cxcore_System_IO_DirectoryEnumerator___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "handle", CX_NULL };
+        cxcore_System_IO_DirectoryEnumerator___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_DirectoryEnumerator___reflection_params_2[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_DirectoryEnumerator___typeinfo, "owner", CX_NULL };
         cxcore_System_IO_DirectoryEnumerator___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "MoveNextNative", cxcore_System_IO_DirectoryEnumerator___reflection_params_2, 3 };
-        cxcore_System_IO_DirectoryEnumerator___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "handle", CX_NULL };
-        cxcore_System_IO_DirectoryEnumerator___reflection_params_3[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_DirectoryEnumerator___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "handle", CX_NULL };
+        cxcore_System_IO_DirectoryEnumerator___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
         cxcore_System_IO_DirectoryEnumerator___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "CloseNative", cxcore_System_IO_DirectoryEnumerator___reflection_params_3, 2 };
         cxcore_System_IO_DirectoryEnumerator___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "MoveNext", CX_NULL, 0 };
         cxcore_System_IO_DirectoryEnumerator___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 };
@@ -2637,65 +7912,66 @@ void CX_API __cx_io_init_CXCORE(void)
         cxcore_System_IO_DirectoryEnumerator___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "CurrentName", CX_NULL, 0 };
         cxcore_System_IO_DirectoryEnumerator___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "CurrentIsDirectory", CX_NULL, 0 };
         cxcore_System_IO_DirectoryEnumerator___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "CurrentIsLink", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_IO_FileSystemInfo___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
-        cxcore_System_IO_FileSystemInfo___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PROTECTED, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _fullName), &cxcore_System_String___typeinfo, "_fullName", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_fullName) };
-        cxcore_System_IO_FileSystemInfo___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _directoryKind), &cxcore_System_Bool___typeinfo, "_directoryKind", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_directoryKind) };
-        cxcore_System_IO_FileSystemInfo___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _initialized), &cxcore_System_Bool___typeinfo, "_initialized", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_initialized) };
-        cxcore_System_IO_FileSystemInfo___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PROTECTED, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _exists), &cxcore_System_Bool___typeinfo, "_exists", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_exists) };
-        cxcore_System_IO_FileSystemInfo___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _isReadOnly), &cxcore_System_Bool___typeinfo, "_isReadOnly", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_isReadOnly) };
-        cxcore_System_IO_FileSystemInfo___reflection_fields[5] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _attributes), &cxcore_System_IO_FileAttributes___typeinfo, "_attributes", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_attributes) };
-        cxcore_System_IO_FileSystemInfo___reflection_fields[6] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PROTECTED, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _length), &cxcore_System_Long___typeinfo, "_length", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_length) };
-        cxcore_System_IO_FileSystemInfo___reflection_fields[7] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _creationTimeUtc), CX_NULL, "_creationTimeUtc", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_creationTimeUtc) };
-        cxcore_System_IO_FileSystemInfo___reflection_fields[8] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _lastAccessTimeUtc), CX_NULL, "_lastAccessTimeUtc", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_lastAccessTimeUtc) };
-        cxcore_System_IO_FileSystemInfo___reflection_fields[9] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _lastWriteTimeUtc), CX_NULL, "_lastWriteTimeUtc", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_lastWriteTimeUtc) };
-        cxcore_System_IO_FileSystemInfo___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_FileSystemInfo___reflection_params_0[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "directoryKind", CX_NULL };
-        cxcore_System_IO_FileSystemInfo___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PROTECTED | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FileSystemInfo", cxcore_System_IO_FileSystemInfo___reflection_params_0, 2 };
-        cxcore_System_IO_FileSystemInfo___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_FileSystemInfo___reflection_params_1[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_IO_FileSystemInfo___typeinfo, "owner", CX_NULL };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_FileSystemInfo___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
+        cxcore_System_IO_FileSystemInfo___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PROTECTED, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _fullName), &cxcore_System_String___typeinfo, "_fullName", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_fullName), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_FileSystemInfo___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _directoryKind), &cxcore_System_Bool___typeinfo, "_directoryKind", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_directoryKind), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_FileSystemInfo___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _initialized), &cxcore_System_Bool___typeinfo, "_initialized", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_initialized), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_FileSystemInfo___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PROTECTED, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _exists), &cxcore_System_Bool___typeinfo, "_exists", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_exists), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_FileSystemInfo___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _isReadOnly), &cxcore_System_Bool___typeinfo, "_isReadOnly", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_isReadOnly), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_FileSystemInfo___reflection_fields[5] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _attributes), &cxcore_System_IO_FileAttributes___typeinfo, "_attributes", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_attributes), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_FileSystemInfo___reflection_fields[6] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PROTECTED, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _length), &cxcore_System_Long___typeinfo, "_length", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_length), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_FileSystemInfo___reflection_fields[7] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _creationTimeUtc), &cxcore_System_DateTime___typeinfo, "_creationTimeUtc", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_creationTimeUtc), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_FileSystemInfo___reflection_fields[8] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _lastAccessTimeUtc), &cxcore_System_DateTime___typeinfo, "_lastAccessTimeUtc", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_lastAccessTimeUtc), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_FileSystemInfo___reflection_fields[9] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_FileSystemInfo, _lastWriteTimeUtc), &cxcore_System_DateTime___typeinfo, "_lastWriteTimeUtc", (cx_uint)sizeof(((struct cxcore_System_IO_FileSystemInfo*)0)->_lastWriteTimeUtc), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_FileSystemInfo___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_FileSystemInfo___reflection_params_0[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "directoryKind", CX_NULL };
+        cxcore_System_IO_FileSystemInfo___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PROTECTED | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FileSystemInfo", cxcore_System_IO_FileSystemInfo___reflection_params_0, 2 };
+        cxcore_System_IO_FileSystemInfo___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_FileSystemInfo___reflection_params_1[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_FileSystemInfo___typeinfo, "owner", CX_NULL };
         cxcore_System_IO_FileSystemInfo___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "RefreshNative", cxcore_System_IO_FileSystemInfo___reflection_params_1, 2 };
-        cxcore_System_IO_FileSystemInfo___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_FileSystemInfo___reflection_params_2[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "directoryKind", CX_NULL };
-        cxcore_System_IO_FileSystemInfo___reflection_params_2[2] = (struct cx_reflection_parameter){ 0, &cxcore_System_Int___typeinfo, "timeKind", CX_NULL };
-        cxcore_System_IO_FileSystemInfo___reflection_params_2[3] = (struct cx_reflection_parameter){ 0, &cxcore_System_Long___typeinfo, "milliseconds", CX_NULL };
+        cxcore_System_IO_FileSystemInfo___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_FileSystemInfo___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "directoryKind", CX_NULL };
+        cxcore_System_IO_FileSystemInfo___reflection_params_2[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Int___typeinfo, "timeKind", CX_NULL };
+        cxcore_System_IO_FileSystemInfo___reflection_params_2[3] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Long___typeinfo, "milliseconds", CX_NULL };
         cxcore_System_IO_FileSystemInfo___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetTimestampNative", cxcore_System_IO_FileSystemInfo___reflection_params_2, 4 };
-        cxcore_System_IO_FileSystemInfo___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_FileSystemInfo___reflection_params_3[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "directoryKind", CX_NULL };
-        cxcore_System_IO_FileSystemInfo___reflection_params_3[2] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "readOnly", CX_NULL };
+        cxcore_System_IO_FileSystemInfo___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_FileSystemInfo___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "directoryKind", CX_NULL };
+        cxcore_System_IO_FileSystemInfo___reflection_params_3[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "readOnly", CX_NULL };
         cxcore_System_IO_FileSystemInfo___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_STATIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetReadOnlyNative", cxcore_System_IO_FileSystemInfo___reflection_params_3, 3 };
-        cxcore_System_IO_FileSystemInfo___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PROTECTED | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EnsureInitialized", CX_NULL, 0 };
-        cxcore_System_IO_FileSystemInfo___reflection_params_5[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
-        cxcore_System_IO_FileSystemInfo___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PROTECTED | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetFullName", cxcore_System_IO_FileSystemInfo___reflection_params_5, 1 };
-        cxcore_System_IO_FileSystemInfo___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Refresh", CX_NULL, 0 };
-        cxcore_System_IO_FileSystemInfo___reflection_params_7[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "value", CX_NULL };
-        cxcore_System_IO_FileSystemInfo___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetReadOnly", cxcore_System_IO_FileSystemInfo___reflection_params_7, 1 };
-        cxcore_System_IO_FileSystemInfo___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_ABSTRACT, 4, &cxcore_System_Void___typeinfo, "Delete", CX_NULL, 0 };
-        cxcore_System_IO_FileSystemInfo___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "FullName", CX_NULL, 0 };
-        cxcore_System_IO_FileSystemInfo___reflection_functions[10] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "Name", CX_NULL, 0 };
-        cxcore_System_IO_FileSystemInfo___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "Exists", CX_NULL, 0 };
-        cxcore_System_IO_FileSystemInfo___reflection_functions[12] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_FileAttributes___typeinfo, "Attributes", CX_NULL, 0 };
-        cxcore_System_IO_FileSystemInfo___reflection_functions[13] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsReadOnly", CX_NULL, 0 };
-        cxcore_System_IO_FileSystemInfo___reflection_functions[14] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "CreationTimeUtc", CX_NULL, 0 };
-        cxcore_System_IO_FileSystemInfo___reflection_functions[15] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "LastAccessTimeUtc", CX_NULL, 0 };
-        cxcore_System_IO_FileSystemInfo___reflection_params_16[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "value", CX_NULL };
-        cxcore_System_IO_FileSystemInfo___reflection_functions[16] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_SET, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "LastAccessTimeUtc", cxcore_System_IO_FileSystemInfo___reflection_params_16, 1 };
-        cxcore_System_IO_FileSystemInfo___reflection_functions[17] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "LastWriteTimeUtc", CX_NULL, 0 };
-        cxcore_System_IO_FileSystemInfo___reflection_params_18[0] = (struct cx_reflection_parameter){ 0, CX_NULL, "value", CX_NULL };
-        cxcore_System_IO_FileSystemInfo___reflection_functions[18] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_SET, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "LastWriteTimeUtc", cxcore_System_IO_FileSystemInfo___reflection_params_18, 1 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_IO_Stream___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
+        cxcore_System_IO_FileSystemInfo___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PROTECTED, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EnsureInitialized", CX_NULL, 0 };
+        cxcore_System_IO_FileSystemInfo___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EnsureExists", CX_NULL, 0 };
+        cxcore_System_IO_FileSystemInfo___reflection_params_6[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_FileSystemInfo___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PROTECTED, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetFullName", cxcore_System_IO_FileSystemInfo___reflection_params_6, 1 };
+        cxcore_System_IO_FileSystemInfo___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Refresh", CX_NULL, 0 };
+        cxcore_System_IO_FileSystemInfo___reflection_params_8[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "value", CX_NULL };
+        cxcore_System_IO_FileSystemInfo___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "SetReadOnly", cxcore_System_IO_FileSystemInfo___reflection_params_8, 1 };
+        cxcore_System_IO_FileSystemInfo___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_ABSTRACT, 4, &cxcore_System_Void___typeinfo, "Delete", CX_NULL, 0 };
+        cxcore_System_IO_FileSystemInfo___reflection_functions[10] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "FullName", CX_NULL, 0 };
+        cxcore_System_IO_FileSystemInfo___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "Name", CX_NULL, 0 };
+        cxcore_System_IO_FileSystemInfo___reflection_functions[12] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "Exists", CX_NULL, 0 };
+        cxcore_System_IO_FileSystemInfo___reflection_functions[13] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_FileAttributes___typeinfo, "Attributes", CX_NULL, 0 };
+        cxcore_System_IO_FileSystemInfo___reflection_functions[14] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "IsReadOnly", CX_NULL, 0 };
+        cxcore_System_IO_FileSystemInfo___reflection_functions[15] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_DateTime___typeinfo, "CreationTimeUtc", CX_NULL, 0 };
+        cxcore_System_IO_FileSystemInfo___reflection_functions[16] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_DateTime___typeinfo, "LastAccessTimeUtc", CX_NULL, 0 };
+        cxcore_System_IO_FileSystemInfo___reflection_params_17[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_DateTime___typeinfo, "value", CX_NULL };
+        cxcore_System_IO_FileSystemInfo___reflection_functions[17] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_SET, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "LastAccessTimeUtc", cxcore_System_IO_FileSystemInfo___reflection_params_17, 1 };
+        cxcore_System_IO_FileSystemInfo___reflection_functions[18] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_DateTime___typeinfo, "LastWriteTimeUtc", CX_NULL, 0 };
+        cxcore_System_IO_FileSystemInfo___reflection_params_19[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_DateTime___typeinfo, "value", CX_NULL };
+        cxcore_System_IO_FileSystemInfo___reflection_functions[19] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_SET, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "LastWriteTimeUtc", cxcore_System_IO_FileSystemInfo___reflection_params_19, 1 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_Stream___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
         cxcore_System_IO_Stream___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_ABSTRACT, 4, &cxcore_System_Void___typeinfo, "Flush", CX_NULL, 0 };
-        cxcore_System_IO_Stream___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Collections_Array___typeinfo, "buffer", CX_NULL };
-        cxcore_System_IO_Stream___reflection_params_1[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "offset", CX_NULL };
-        cxcore_System_IO_Stream___reflection_params_1[2] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "count", CX_NULL };
+        cxcore_System_IO_Stream___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Collections_Array___typeinfo, "buffer", CX_NULL };
+        cxcore_System_IO_Stream___reflection_params_1[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "offset", CX_NULL };
+        cxcore_System_IO_Stream___reflection_params_1[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "count", CX_NULL };
         cxcore_System_IO_Stream___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_ABSTRACT, 5, &cxcore_System_Int___typeinfo, "Read", cxcore_System_IO_Stream___reflection_params_1, 3 };
-        cxcore_System_IO_Stream___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Collections_Array___typeinfo, "buffer", CX_NULL };
-        cxcore_System_IO_Stream___reflection_params_2[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "offset", CX_NULL };
-        cxcore_System_IO_Stream___reflection_params_2[2] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "count", CX_NULL };
+        cxcore_System_IO_Stream___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Collections_Array___typeinfo, "buffer", CX_NULL };
+        cxcore_System_IO_Stream___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "offset", CX_NULL };
+        cxcore_System_IO_Stream___reflection_params_2[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "count", CX_NULL };
         cxcore_System_IO_Stream___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_ABSTRACT, 6, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_Stream___reflection_params_2, 3 };
-        cxcore_System_IO_Stream___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Long___typeinfo, "offset", CX_NULL };
-        cxcore_System_IO_Stream___reflection_params_3[1] = (struct cx_reflection_parameter){ 0, CX_NULL, "origin", CX_NULL };
+        cxcore_System_IO_Stream___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Long___typeinfo, "offset", CX_NULL };
+        cxcore_System_IO_Stream___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "origin", CX_NULL };
         cxcore_System_IO_Stream___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_ABSTRACT, 7, &cxcore_System_Long___typeinfo, "Seek", cxcore_System_IO_Stream___reflection_params_3, 2 };
-        cxcore_System_IO_Stream___reflection_params_4[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Long___typeinfo, "value", CX_NULL };
+        cxcore_System_IO_Stream___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Long___typeinfo, "value", CX_NULL };
         cxcore_System_IO_Stream___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_ABSTRACT, 8, &cxcore_System_Void___typeinfo, "SetLength", cxcore_System_IO_Stream___reflection_params_4, 1 };
         cxcore_System_IO_Stream___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_ABSTRACT, 9, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 };
         cxcore_System_IO_Stream___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PROTECTED | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Stream", CX_NULL, 0 };
@@ -2704,139 +7980,464 @@ void CX_API __cx_io_init_CXCORE(void)
         cxcore_System_IO_Stream___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, 12, &cxcore_System_Bool___typeinfo, "CanSeek", CX_NULL, 0 };
         cxcore_System_IO_Stream___reflection_functions[10] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, 13, &cxcore_System_Long___typeinfo, "Length", CX_NULL, 0 };
         cxcore_System_IO_Stream___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, 14, &cxcore_System_Long___typeinfo, "Position", CX_NULL, 0 };
-        cxcore_System_IO_Stream___reflection_params_12[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Long___typeinfo, "value", CX_NULL };
+        cxcore_System_IO_Stream___reflection_params_12[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Long___typeinfo, "value", CX_NULL };
         cxcore_System_IO_Stream___reflection_functions[12] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_SET, 15, &cxcore_System_Void___typeinfo, "Position", cxcore_System_IO_Stream___reflection_params_12, 1 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_IO_TextReader___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
-        cxcore_System_IO_TextReader___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_TextReader, _hasPendingCharacter), &cxcore_System_Bool___typeinfo, "_hasPendingCharacter", (cx_uint)sizeof(((struct cxcore_System_IO_TextReader*)0)->_hasPendingCharacter) };
-        cxcore_System_IO_TextReader___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_TextReader, _pendingCharacter), &cxcore_System_Int___typeinfo, "_pendingCharacter", (cx_uint)sizeof(((struct cxcore_System_IO_TextReader*)0)->_pendingCharacter) };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_TextReader___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
+        cxcore_System_IO_TextReader___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_TextReader, _hasPendingCharacter), &cxcore_System_Bool___typeinfo, "_hasPendingCharacter", (cx_uint)sizeof(((struct cxcore_System_IO_TextReader*)0)->_hasPendingCharacter), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_TextReader___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_TextReader, _pendingCharacter), &cxcore_System_Int___typeinfo, "_pendingCharacter", (cx_uint)sizeof(((struct cxcore_System_IO_TextReader*)0)->_pendingCharacter), CX_REFLECTION_NO_GENERIC_PARAMETER };
         cxcore_System_IO_TextReader___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_ABSTRACT, 4, &cxcore_System_Int___typeinfo, "Read", CX_NULL, 0 };
         cxcore_System_IO_TextReader___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_ABSTRACT, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 };
-        cxcore_System_IO_TextReader___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 6, &cxcore_System_String___typeinfo, "ReadLine", CX_NULL, 0 };
-        cxcore_System_IO_TextReader___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 7, &cxcore_System_String___typeinfo, "ReadToEnd", CX_NULL, 0 };
-        cxcore_System_IO_TextReader___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 8, &cxcore_System_Void___typeinfo, "Close", CX_NULL, 0 };
-        cxcore_System_IO_TextReader___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PROTECTED | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TextReader", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_IO_TextWriter___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_Object___typeinfo);
-        cxcore_System_IO_TextWriter___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_TextWriter, _newLine), &cxcore_System_String___typeinfo, "_newLine", (cx_uint)sizeof(((struct cxcore_System_IO_TextWriter*)0)->_newLine) };
-        cxcore_System_IO_TextWriter___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TextWriter", CX_NULL, 0 };
-        cxcore_System_IO_TextWriter___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Char___typeinfo, "value", CX_NULL };
+        cxcore_System_IO_TextReader___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Collections_Array___typeinfo, "buffer", CX_NULL };
+        cxcore_System_IO_TextReader___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        cxcore_System_IO_TextReader___reflection_params_2[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "count", CX_NULL };
+        cxcore_System_IO_TextReader___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 6, &cxcore_System_Int___typeinfo, "Read", cxcore_System_IO_TextReader___reflection_params_2, 3 };
+        cxcore_System_IO_TextReader___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Int___typeinfo, "ReadCore", CX_NULL, 0 };
+        cxcore_System_IO_TextReader___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 7, CX_NULL, "ReadLine", CX_NULL, 0 };
+        cxcore_System_IO_TextReader___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 8, &cxcore_System_String___typeinfo, "ReadToEnd", CX_NULL, 0 };
+        cxcore_System_IO_TextReader___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 9, &cxcore_System_Void___typeinfo, "Close", CX_NULL, 0 };
+        cxcore_System_IO_TextReader___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PROTECTED | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TextReader", CX_NULL, 0 };
+        cxcore_System_IO_TextReader___interfaces[0] = (struct cx_interface_impl){ &cxcore_System_IDisposable___typeinfo, cxcore_System_IO_TextReader___iface_System_IDisposable___vtable };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_TextWriter___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Object___typeinfo }));
+        cxcore_System_IO_TextWriter___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_TextWriter, _newLine), &cxcore_System_String___typeinfo, "_newLine", (cx_uint)sizeof(((struct cxcore_System_IO_TextWriter*)0)->_newLine), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_TextWriter___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TextWriter", CX_NULL, 0 };
+        cxcore_System_IO_TextWriter___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Char___typeinfo, "value", CX_NULL };
         cxcore_System_IO_TextWriter___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_ABSTRACT, 4, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_TextWriter___reflection_params_1, 1 };
         cxcore_System_IO_TextWriter___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_ABSTRACT, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 };
-        cxcore_System_IO_TextWriter___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 6, &cxcore_System_Void___typeinfo, "Flush", CX_NULL, 0 };
-        cxcore_System_IO_TextWriter___reflection_params_4[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "value", CX_NULL };
-        cxcore_System_IO_TextWriter___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 7, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_TextWriter___reflection_params_4, 1 };
-        cxcore_System_IO_TextWriter___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 8, &cxcore_System_Void___typeinfo, "WriteLine", CX_NULL, 0 };
-        cxcore_System_IO_TextWriter___reflection_params_6[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "value", CX_NULL };
-        cxcore_System_IO_TextWriter___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 9, &cxcore_System_Void___typeinfo, "WriteLine", cxcore_System_IO_TextWriter___reflection_params_6, 1 };
-        cxcore_System_IO_TextWriter___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 10, &cxcore_System_Void___typeinfo, "Close", CX_NULL, 0 };
-        cxcore_System_IO_TextWriter___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "NewLine", CX_NULL, 0 };
-        cxcore_System_IO_TextWriter___reflection_params_9[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "value", CX_NULL };
-        cxcore_System_IO_TextWriter___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_SET, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NewLine", cxcore_System_IO_TextWriter___reflection_params_9, 1 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_IO_DirectoryInfo___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_IO_FileSystemInfo___typeinfo);
-        cxcore_System_IO_DirectoryInfo___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_TextWriter___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 6, &cxcore_System_Void___typeinfo, "Flush", CX_NULL, 0 };
+        cxcore_System_IO_TextWriter___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "value", CX_NULL };
+        cxcore_System_IO_TextWriter___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 7, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_TextWriter___reflection_params_4, 1 };
+        cxcore_System_IO_TextWriter___reflection_params_5[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Collections_Array___typeinfo, "buffer", CX_NULL };
+        cxcore_System_IO_TextWriter___reflection_params_5[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        cxcore_System_IO_TextWriter___reflection_params_5[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "count", CX_NULL };
+        cxcore_System_IO_TextWriter___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 8, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_TextWriter___reflection_params_5, 3 };
+        cxcore_System_IO_TextWriter___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 9, &cxcore_System_Void___typeinfo, "WriteLine", CX_NULL, 0 };
+        cxcore_System_IO_TextWriter___reflection_params_7[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "value", CX_NULL };
+        cxcore_System_IO_TextWriter___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 10, &cxcore_System_Void___typeinfo, "WriteLine", cxcore_System_IO_TextWriter___reflection_params_7, 1 };
+        cxcore_System_IO_TextWriter___reflection_params_8[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Collections_Array___typeinfo, "buffer", CX_NULL };
+        cxcore_System_IO_TextWriter___reflection_params_8[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        cxcore_System_IO_TextWriter___reflection_params_8[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "count", CX_NULL };
+        cxcore_System_IO_TextWriter___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 11, &cxcore_System_Void___typeinfo, "WriteLine", cxcore_System_IO_TextWriter___reflection_params_8, 3 };
+        cxcore_System_IO_TextWriter___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 12, &cxcore_System_Void___typeinfo, "Close", CX_NULL, 0 };
+        cxcore_System_IO_TextWriter___reflection_functions[10] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "NewLine", CX_NULL, 0 };
+        cxcore_System_IO_TextWriter___reflection_params_11[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "value", CX_NULL };
+        cxcore_System_IO_TextWriter___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_SET, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NewLine", cxcore_System_IO_TextWriter___reflection_params_11, 1 };
+        cxcore_System_IO_TextWriter___interfaces[0] = (struct cx_interface_impl){ &cxcore_System_IDisposable___typeinfo, cxcore_System_IO_TextWriter___iface_System_IDisposable___vtable };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_ArgumentException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Exception___typeinfo }));
+        cxcore_System_ArgumentException___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE, (cx_uint)offsetof(struct cxcore_System_ArgumentException, _paramName), CX_NULL, "_paramName", (cx_uint)sizeof(((struct cxcore_System_ArgumentException*)0)->_paramName), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_ArgumentException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentException", CX_NULL, 0 };
+        cxcore_System_ArgumentException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_ArgumentException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentException", cxcore_System_ArgumentException___reflection_params_1, 1 };
+        cxcore_System_ArgumentException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_ArgumentException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "paramName", CX_NULL };
+        cxcore_System_ArgumentException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentException", cxcore_System_ArgumentException___reflection_params_2, 2 };
+        cxcore_System_ArgumentException___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_ArgumentException___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "paramName", CX_NULL };
+        cxcore_System_ArgumentException___reflection_params_3[2] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_ArgumentException___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentException", cxcore_System_ArgumentException___reflection_params_3, 3 };
+        cxcore_System_ArgumentException___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "ParamName", CX_NULL, 0 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_ArithmeticException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Exception___typeinfo }));
+        cxcore_System_ArithmeticException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArithmeticException", CX_NULL, 0 };
+        cxcore_System_ArithmeticException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_ArithmeticException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArithmeticException", cxcore_System_ArithmeticException___reflection_params_1, 1 };
+        cxcore_System_ArithmeticException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_ArithmeticException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_ArithmeticException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArithmeticException", cxcore_System_ArithmeticException___reflection_params_2, 2 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_Collections_KeyNotFoundException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Exception___typeinfo }));
+        cxcore_System_Collections_KeyNotFoundException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "KeyNotFoundException", CX_NULL, 0 };
+        cxcore_System_Collections_KeyNotFoundException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_Collections_KeyNotFoundException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "KeyNotFoundException", cxcore_System_Collections_KeyNotFoundException___reflection_params_1, 1 };
+        cxcore_System_Collections_KeyNotFoundException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_Collections_KeyNotFoundException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_Collections_KeyNotFoundException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "KeyNotFoundException", cxcore_System_Collections_KeyNotFoundException___reflection_params_2, 2 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_FormatException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Exception___typeinfo }));
+        cxcore_System_FormatException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FormatException", CX_NULL, 0 };
+        cxcore_System_FormatException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_FormatException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FormatException", cxcore_System_FormatException___reflection_params_1, 1 };
+        cxcore_System_FormatException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_FormatException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_FormatException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FormatException", cxcore_System_FormatException___reflection_params_2, 2 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_DirectoryInfo___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_IO_FileSystemInfo___typeinfo }));
+        cxcore_System_IO_DirectoryInfo___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
         cxcore_System_IO_DirectoryInfo___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DirectoryInfo", cxcore_System_IO_DirectoryInfo___reflection_params_0, 1 };
         cxcore_System_IO_DirectoryInfo___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_DirectoryInfo___typeinfo, "Create", CX_NULL, 0 };
         cxcore_System_IO_DirectoryInfo___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 4, &cxcore_System_Void___typeinfo, "Delete", CX_NULL, 0 };
-        cxcore_System_IO_DirectoryInfo___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "recursive", CX_NULL };
         cxcore_System_IO_DirectoryInfo___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "Delete", cxcore_System_IO_DirectoryInfo___reflection_params_3, 1 };
-        cxcore_System_IO_DirectoryInfo___reflection_params_4[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "destination", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "destination", CX_NULL };
         cxcore_System_IO_DirectoryInfo___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "MoveTo", cxcore_System_IO_DirectoryInfo___reflection_params_4, 1 };
         cxcore_System_IO_DirectoryInfo___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFiles", CX_NULL, 0 };
-        cxcore_System_IO_DirectoryInfo___reflection_params_6[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_params_6[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
         cxcore_System_IO_DirectoryInfo___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFiles", cxcore_System_IO_DirectoryInfo___reflection_params_6, 1 };
-        cxcore_System_IO_DirectoryInfo___reflection_params_7[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
-        cxcore_System_IO_DirectoryInfo___reflection_params_7[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_params_7[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_params_7[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL };
         cxcore_System_IO_DirectoryInfo___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFiles", cxcore_System_IO_DirectoryInfo___reflection_params_7, 2 };
         cxcore_System_IO_DirectoryInfo___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetDirectories", CX_NULL, 0 };
-        cxcore_System_IO_DirectoryInfo___reflection_params_9[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_params_9[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
         cxcore_System_IO_DirectoryInfo___reflection_functions[9] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetDirectories", cxcore_System_IO_DirectoryInfo___reflection_params_9, 1 };
-        cxcore_System_IO_DirectoryInfo___reflection_params_10[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
-        cxcore_System_IO_DirectoryInfo___reflection_params_10[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_params_10[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_params_10[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL };
         cxcore_System_IO_DirectoryInfo___reflection_functions[10] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetDirectories", cxcore_System_IO_DirectoryInfo___reflection_params_10, 2 };
-        cxcore_System_IO_DirectoryInfo___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateFiles", CX_NULL, 0 };
-        cxcore_System_IO_DirectoryInfo___reflection_params_12[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
-        cxcore_System_IO_DirectoryInfo___reflection_functions[12] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateFiles", cxcore_System_IO_DirectoryInfo___reflection_params_12, 1 };
-        cxcore_System_IO_DirectoryInfo___reflection_params_13[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
-        cxcore_System_IO_DirectoryInfo___reflection_params_13[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL };
-        cxcore_System_IO_DirectoryInfo___reflection_functions[13] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateFiles", cxcore_System_IO_DirectoryInfo___reflection_params_13, 2 };
-        cxcore_System_IO_DirectoryInfo___reflection_functions[14] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateDirectories", CX_NULL, 0 };
-        cxcore_System_IO_DirectoryInfo___reflection_params_15[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
-        cxcore_System_IO_DirectoryInfo___reflection_functions[15] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateDirectories", cxcore_System_IO_DirectoryInfo___reflection_params_15, 1 };
-        cxcore_System_IO_DirectoryInfo___reflection_params_16[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
-        cxcore_System_IO_DirectoryInfo___reflection_params_16[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL };
-        cxcore_System_IO_DirectoryInfo___reflection_functions[16] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, CX_NULL, "EnumerateDirectories", cxcore_System_IO_DirectoryInfo___reflection_params_16, 2 };
-        cxcore_System_IO_DirectoryInfo___reflection_functions[17] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_DirectoryInfo___typeinfo, "Parent", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_IO_FileInfo___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_IO_FileSystemInfo___typeinfo);
-        cxcore_System_IO_FileInfo___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_functions[11] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFileSystemEntries", CX_NULL, 0 };
+        cxcore_System_IO_DirectoryInfo___reflection_params_12[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_functions[12] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFileSystemEntries", cxcore_System_IO_DirectoryInfo___reflection_params_12, 1 };
+        cxcore_System_IO_DirectoryInfo___reflection_params_13[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_params_13[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_functions[13] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Collections_Array___typeinfo, "GetFileSystemEntries", cxcore_System_IO_DirectoryInfo___reflection_params_13, 2 };
+        cxcore_System_IO_DirectoryInfo___reflection_functions[14] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFiles", CX_NULL, 0 };
+        cxcore_System_IO_DirectoryInfo___reflection_params_15[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_functions[15] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFiles", cxcore_System_IO_DirectoryInfo___reflection_params_15, 1 };
+        cxcore_System_IO_DirectoryInfo___reflection_params_16[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_params_16[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_functions[16] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFiles", cxcore_System_IO_DirectoryInfo___reflection_params_16, 2 };
+        cxcore_System_IO_DirectoryInfo___reflection_functions[17] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateDirectories", CX_NULL, 0 };
+        cxcore_System_IO_DirectoryInfo___reflection_params_18[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_functions[18] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateDirectories", cxcore_System_IO_DirectoryInfo___reflection_params_18, 1 };
+        cxcore_System_IO_DirectoryInfo___reflection_params_19[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_params_19[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_functions[19] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateDirectories", cxcore_System_IO_DirectoryInfo___reflection_params_19, 2 };
+        cxcore_System_IO_DirectoryInfo___reflection_functions[20] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFileSystemEntries", CX_NULL, 0 };
+        cxcore_System_IO_DirectoryInfo___reflection_params_21[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_functions[21] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFileSystemEntries", cxcore_System_IO_DirectoryInfo___reflection_params_21, 1 };
+        cxcore_System_IO_DirectoryInfo___reflection_params_22[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "searchPattern", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_params_22[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_SearchOption___typeinfo, "searchOption", CX_NULL };
+        cxcore_System_IO_DirectoryInfo___reflection_functions[22] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo, "EnumerateFileSystemEntries", cxcore_System_IO_DirectoryInfo___reflection_params_22, 2 };
+        cxcore_System_IO_DirectoryInfo___reflection_functions[23] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "Parent", CX_NULL, 0 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_FileInfo___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_IO_FileSystemInfo___typeinfo }));
+        cxcore_System_IO_FileInfo___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
         cxcore_System_IO_FileInfo___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FileInfo", cxcore_System_IO_FileInfo___reflection_params_0, 1 };
-        cxcore_System_IO_FileInfo___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "destination", CX_NULL };
+        cxcore_System_IO_FileInfo___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "destination", CX_NULL };
         cxcore_System_IO_FileInfo___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_FileInfo___typeinfo, "CopyTo", cxcore_System_IO_FileInfo___reflection_params_1, 1 };
-        cxcore_System_IO_FileInfo___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "destination", CX_NULL };
-        cxcore_System_IO_FileInfo___reflection_params_2[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "overwrite", CX_NULL };
+        cxcore_System_IO_FileInfo___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "destination", CX_NULL };
+        cxcore_System_IO_FileInfo___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "overwrite", CX_NULL };
         cxcore_System_IO_FileInfo___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_FileInfo___typeinfo, "CopyTo", cxcore_System_IO_FileInfo___reflection_params_2, 2 };
-        cxcore_System_IO_FileInfo___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "destination", CX_NULL };
+        cxcore_System_IO_FileInfo___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "destination", CX_NULL };
         cxcore_System_IO_FileInfo___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "MoveTo", cxcore_System_IO_FileInfo___reflection_params_3, 1 };
         cxcore_System_IO_FileInfo___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 4, &cxcore_System_Void___typeinfo, "Delete", CX_NULL, 0 };
         cxcore_System_IO_FileInfo___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "Extension", CX_NULL, 0 };
-        cxcore_System_IO_FileInfo___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "Exists", CX_NULL, 0 };
+        cxcore_System_IO_FileInfo___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "Exists", CX_NULL, 0 };
         cxcore_System_IO_FileInfo___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Long___typeinfo, "Length", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_IO_StreamReader___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_IO_TextReader___typeinfo);
-        cxcore_System_IO_StreamReader___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _stream), &cxcore_System_IO_Stream___typeinfo, "_stream", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_stream) };
-        cxcore_System_IO_StreamReader___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _leaveOpen), &cxcore_System_Bool___typeinfo, "_leaveOpen", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_leaveOpen) };
-        cxcore_System_IO_StreamReader___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _buffer), &cxcore_System_Collections_Array___typeinfo, "_buffer", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_buffer) };
-        cxcore_System_IO_StreamReader___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _bufferOffset), &cxcore_System_UInt___typeinfo, "_bufferOffset", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_bufferOffset) };
-        cxcore_System_IO_StreamReader___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _bufferCount), &cxcore_System_UInt___typeinfo, "_bufferCount", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_bufferCount) };
-        cxcore_System_IO_StreamReader___reflection_fields[5] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _bytePosition), &cxcore_System_UInt___typeinfo, "_bytePosition", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_bytePosition) };
-        cxcore_System_IO_StreamReader___reflection_fields[6] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _initialized), &cxcore_System_Bool___typeinfo, "_initialized", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_initialized) };
-        cxcore_System_IO_StreamReader___reflection_fields[7] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _hasPrefetched), &cxcore_System_Bool___typeinfo, "_hasPrefetched", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_hasPrefetched) };
-        cxcore_System_IO_StreamReader___reflection_fields[8] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _prefetched), &cxcore_System_Int___typeinfo, "_prefetched", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_prefetched) };
-        cxcore_System_IO_StreamReader___reflection_fields[9] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_disposed) };
-        cxcore_System_IO_StreamReader___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_IO_Stream___typeinfo, "stream", CX_NULL };
-        cxcore_System_IO_StreamReader___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StreamReader", cxcore_System_IO_StreamReader___reflection_params_0, 1 };
-        cxcore_System_IO_StreamReader___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_IO_Stream___typeinfo, "stream", CX_NULL };
-        cxcore_System_IO_StreamReader___reflection_params_1[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "leaveOpen", CX_NULL };
-        cxcore_System_IO_StreamReader___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StreamReader", cxcore_System_IO_StreamReader___reflection_params_1, 2 };
-        cxcore_System_IO_StreamReader___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 4, &cxcore_System_Int___typeinfo, "Read", CX_NULL, 0 };
-        cxcore_System_IO_StreamReader___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 };
-        cxcore_System_IO_StreamReader___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_Stream___typeinfo, "BaseStream", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_IO_StreamWriter___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_IO_TextWriter___typeinfo);
-        cxcore_System_IO_StreamWriter___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _stream), &cxcore_System_IO_Stream___typeinfo, "_stream", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_stream) };
-        cxcore_System_IO_StreamWriter___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _leaveOpen), &cxcore_System_Bool___typeinfo, "_leaveOpen", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_leaveOpen) };
-        cxcore_System_IO_StreamWriter___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _buffer), &cxcore_System_Collections_Array___typeinfo, "_buffer", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_buffer) };
-        cxcore_System_IO_StreamWriter___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _bufferCount), &cxcore_System_UInt___typeinfo, "_bufferCount", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_bufferCount) };
-        cxcore_System_IO_StreamWriter___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_disposed) };
-        cxcore_System_IO_StreamWriter___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_IO_Stream___typeinfo, "stream", CX_NULL };
-        cxcore_System_IO_StreamWriter___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StreamWriter", cxcore_System_IO_StreamWriter___reflection_params_0, 1 };
-        cxcore_System_IO_StreamWriter___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_IO_Stream___typeinfo, "stream", CX_NULL };
-        cxcore_System_IO_StreamWriter___reflection_params_1[1] = (struct cx_reflection_parameter){ 0, &cxcore_System_Bool___typeinfo, "leaveOpen", CX_NULL };
-        cxcore_System_IO_StreamWriter___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StreamWriter", cxcore_System_IO_StreamWriter___reflection_params_1, 2 };
-        cxcore_System_IO_StreamWriter___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Char___typeinfo, "value", CX_NULL };
-        cxcore_System_IO_StreamWriter___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 4, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_StreamWriter___reflection_params_2, 1 };
-        cxcore_System_IO_StreamWriter___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 6, &cxcore_System_Void___typeinfo, "Flush", CX_NULL, 0 };
-        cxcore_System_IO_StreamWriter___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 };
-        cxcore_System_IO_StreamWriter___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_Stream___typeinfo, "BaseStream", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_IO_StringReader___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_IO_TextReader___typeinfo);
-        cxcore_System_IO_StringReader___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringReader, _text), &cxcore_System_String___typeinfo, "_text", (cx_uint)sizeof(((struct cxcore_System_IO_StringReader*)0)->_text) };
-        cxcore_System_IO_StringReader___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringReader, _position), &cxcore_System_UInt___typeinfo, "_position", (cx_uint)sizeof(((struct cxcore_System_IO_StringReader*)0)->_position) };
-        cxcore_System_IO_StringReader___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringReader, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_StringReader*)0)->_disposed) };
-        cxcore_System_IO_StringReader___reflection_params_0[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "text", CX_NULL };
-        cxcore_System_IO_StringReader___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StringReader", cxcore_System_IO_StringReader___reflection_params_0, 1 };
-        cxcore_System_IO_StringReader___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 4, &cxcore_System_Int___typeinfo, "Read", CX_NULL, 0 };
-        cxcore_System_IO_StringReader___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 7, &cxcore_System_String___typeinfo, "ReadToEnd", CX_NULL, 0 };
-        cxcore_System_IO_StringReader___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 };
-        cx_gc_store_reference((cx_ptr*)&cxcore_System_IO_StringWriter___typeinfo.BaseType._obj, (cx_ptr)&cxcore_System_IO_TextWriter___typeinfo);
-        cxcore_System_IO_StringWriter___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringWriter, _builder), CX_NULL, "_builder", (cx_uint)sizeof(((struct cxcore_System_IO_StringWriter*)0)->_builder) };
-        cxcore_System_IO_StringWriter___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringWriter, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_StringWriter*)0)->_disposed) };
-        cxcore_System_IO_StringWriter___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StringWriter", CX_NULL, 0 };
-        cxcore_System_IO_StringWriter___reflection_params_1[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "capacity", CX_NULL };
-        cxcore_System_IO_StringWriter___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StringWriter", cxcore_System_IO_StringWriter___reflection_params_1, 1 };
-        cxcore_System_IO_StringWriter___reflection_params_2[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_Char___typeinfo, "value", CX_NULL };
-        cxcore_System_IO_StringWriter___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 4, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_StringWriter___reflection_params_2, 1 };
-        cxcore_System_IO_StringWriter___reflection_params_3[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_String___typeinfo, "value", CX_NULL };
-        cxcore_System_IO_StringWriter___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 7, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_StringWriter___reflection_params_3, 1 };
-        cxcore_System_IO_StringWriter___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_EXTERN, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "ToString", CX_NULL, 0 };
-        cxcore_System_IO_StringWriter___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 6, &cxcore_System_Void___typeinfo, "Flush", CX_NULL, 0 };
-        cxcore_System_IO_StringWriter___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL | CX_REFLECTION_FLAG_EXTERN, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_IOException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Exception___typeinfo }));
+        cxcore_System_IO_IOException___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE, (cx_uint)offsetof(struct cxcore_System_IO_IOException, _operation), CX_NULL, "_operation", (cx_uint)sizeof(((struct cxcore_System_IO_IOException*)0)->_operation), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_IOException___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE, (cx_uint)offsetof(struct cxcore_System_IO_IOException, _path), CX_NULL, "_path", (cx_uint)sizeof(((struct cxcore_System_IO_IOException*)0)->_path), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_IOException___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE, (cx_uint)offsetof(struct cxcore_System_IO_IOException, _nativeErrorDomain), CX_NULL, "_nativeErrorDomain", (cx_uint)sizeof(((struct cxcore_System_IO_IOException*)0)->_nativeErrorDomain), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_IOException___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_IOException, _nativeErrorCode), &cxcore_System_Int___typeinfo, "_nativeErrorCode", (cx_uint)sizeof(((struct cxcore_System_IO_IOException*)0)->_nativeErrorCode), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_IOException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "IOException", CX_NULL, 0 };
+        cxcore_System_IO_IOException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_IOException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "IOException", cxcore_System_IO_IOException___reflection_params_1, 1 };
+        cxcore_System_IO_IOException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_IOException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_IO_IOException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "IOException", cxcore_System_IO_IOException___reflection_params_2, 2 };
+        cxcore_System_IO_IOException___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_IOException___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "operation", CX_NULL };
+        cxcore_System_IO_IOException___reflection_params_3[2] = (struct cx_reflection_parameter){ 0u, CX_NULL, "path", CX_NULL };
+        cxcore_System_IO_IOException___reflection_params_3[3] = (struct cx_reflection_parameter){ 0u, CX_NULL, "nativeErrorDomain", CX_NULL };
+        cxcore_System_IO_IOException___reflection_params_3[4] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Int___typeinfo, "nativeErrorCode", CX_NULL };
+        cxcore_System_IO_IOException___reflection_params_3[5] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_IO_IOException___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "IOException", cxcore_System_IO_IOException___reflection_params_3, 6 };
+        cxcore_System_IO_IOException___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_IOException___reflection_params_4[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "operation", CX_NULL };
+        cxcore_System_IO_IOException___reflection_params_4[2] = (struct cx_reflection_parameter){ 0u, CX_NULL, "path", CX_NULL };
+        cxcore_System_IO_IOException___reflection_params_4[3] = (struct cx_reflection_parameter){ 0u, CX_NULL, "nativeErrorDomain", CX_NULL };
+        cxcore_System_IO_IOException___reflection_params_4[4] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Int___typeinfo, "nativeErrorCode", CX_NULL };
+        cxcore_System_IO_IOException___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "IOException", cxcore_System_IO_IOException___reflection_params_4, 5 };
+        cxcore_System_IO_IOException___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "Operation", CX_NULL, 0 };
+        cxcore_System_IO_IOException___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "Path", CX_NULL, 0 };
+        cxcore_System_IO_IOException___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "NativeErrorDomain", CX_NULL, 0 };
+        cxcore_System_IO_IOException___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_Int___typeinfo, "NativeErrorCode", CX_NULL, 0 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_InvalidDataException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Exception___typeinfo }));
+        cxcore_System_IO_InvalidDataException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvalidDataException", CX_NULL, 0 };
+        cxcore_System_IO_InvalidDataException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_InvalidDataException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvalidDataException", cxcore_System_IO_InvalidDataException___reflection_params_1, 1 };
+        cxcore_System_IO_InvalidDataException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_InvalidDataException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_IO_InvalidDataException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvalidDataException", cxcore_System_IO_InvalidDataException___reflection_params_2, 2 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_StreamReader___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_IO_TextReader___typeinfo }));
+        cxcore_System_IO_StreamReader___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _stream), &cxcore_System_IO_Stream___typeinfo, "_stream", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_stream), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StreamReader___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _leaveOpen), &cxcore_System_Bool___typeinfo, "_leaveOpen", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_leaveOpen), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StreamReader___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _buffer), &cxcore_System_Collections_Array___typeinfo, "_buffer", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_buffer), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StreamReader___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _bufferOffset), &cxcore_System_UInt___typeinfo, "_bufferOffset", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_bufferOffset), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StreamReader___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _bufferCount), &cxcore_System_UInt___typeinfo, "_bufferCount", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_bufferCount), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StreamReader___reflection_fields[5] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _bytePosition), &cxcore_System_UInt___typeinfo, "_bytePosition", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_bytePosition), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StreamReader___reflection_fields[6] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _initialized), &cxcore_System_Bool___typeinfo, "_initialized", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_initialized), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StreamReader___reflection_fields[7] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _hasPrefetched), &cxcore_System_Bool___typeinfo, "_hasPrefetched", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_hasPrefetched), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StreamReader___reflection_fields[8] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _prefetched), &cxcore_System_Int___typeinfo, "_prefetched", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_prefetched), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StreamReader___reflection_fields[9] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamReader, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_StreamReader*)0)->_disposed), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StreamReader___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_Stream___typeinfo, "stream", CX_NULL };
+        cxcore_System_IO_StreamReader___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StreamReader", cxcore_System_IO_StreamReader___reflection_params_0, 1 };
+        cxcore_System_IO_StreamReader___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_Stream___typeinfo, "stream", CX_NULL };
+        cxcore_System_IO_StreamReader___reflection_params_1[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "leaveOpen", CX_NULL };
+        cxcore_System_IO_StreamReader___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StreamReader", cxcore_System_IO_StreamReader___reflection_params_1, 2 };
+        cxcore_System_IO_StreamReader___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EnsureOpen", CX_NULL, 0 };
+        cxcore_System_IO_StreamReader___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Int___typeinfo, "ReadByteCore", CX_NULL, 0 };
+        cxcore_System_IO_StreamReader___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Int___typeinfo, "DecodeScalar", CX_NULL, 0 };
+        cxcore_System_IO_StreamReader___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InitializeDecoder", CX_NULL, 0 };
+        cxcore_System_IO_StreamReader___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 4, &cxcore_System_Int___typeinfo, "Read", CX_NULL, 0 };
+        cxcore_System_IO_StreamReader___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 };
+        cxcore_System_IO_StreamReader___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_Stream___typeinfo, "BaseStream", CX_NULL, 0 };
+        cxcore_System_IO_StreamReader___interfaces[0] = (struct cx_interface_impl){ &cxcore_System_IDisposable___typeinfo, cxcore_System_IO_StreamReader___iface_System_IDisposable___vtable };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_StreamWriter___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_IO_TextWriter___typeinfo }));
+        cxcore_System_IO_StreamWriter___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _stream), &cxcore_System_IO_Stream___typeinfo, "_stream", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_stream), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StreamWriter___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _leaveOpen), &cxcore_System_Bool___typeinfo, "_leaveOpen", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_leaveOpen), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StreamWriter___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _buffer), &cxcore_System_Collections_Array___typeinfo, "_buffer", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_buffer), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StreamWriter___reflection_fields[3] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _bufferCount), &cxcore_System_UInt___typeinfo, "_bufferCount", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_bufferCount), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StreamWriter___reflection_fields[4] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StreamWriter, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_StreamWriter*)0)->_disposed), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StreamWriter___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_Stream___typeinfo, "stream", CX_NULL };
+        cxcore_System_IO_StreamWriter___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StreamWriter", cxcore_System_IO_StreamWriter___reflection_params_0, 1 };
+        cxcore_System_IO_StreamWriter___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_IO_Stream___typeinfo, "stream", CX_NULL };
+        cxcore_System_IO_StreamWriter___reflection_params_1[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Bool___typeinfo, "leaveOpen", CX_NULL };
+        cxcore_System_IO_StreamWriter___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StreamWriter", cxcore_System_IO_StreamWriter___reflection_params_1, 2 };
+        cxcore_System_IO_StreamWriter___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EnsureOpen", CX_NULL, 0 };
+        cxcore_System_IO_StreamWriter___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FlushBuffer", CX_NULL, 0 };
+        cxcore_System_IO_StreamWriter___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Byte___typeinfo, "value", CX_NULL };
+        cxcore_System_IO_StreamWriter___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "WriteByteCore", cxcore_System_IO_StreamWriter___reflection_params_4, 1 };
+        cxcore_System_IO_StreamWriter___reflection_params_5[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Char___typeinfo, "value", CX_NULL };
+        cxcore_System_IO_StreamWriter___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 4, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_StreamWriter___reflection_params_5, 1 };
+        cxcore_System_IO_StreamWriter___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 6, &cxcore_System_Void___typeinfo, "Flush", CX_NULL, 0 };
+        cxcore_System_IO_StreamWriter___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 };
+        cxcore_System_IO_StreamWriter___reflection_functions[8] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_IO_Stream___typeinfo, "BaseStream", CX_NULL, 0 };
+        cxcore_System_IO_StreamWriter___interfaces[0] = (struct cx_interface_impl){ &cxcore_System_IDisposable___typeinfo, cxcore_System_IO_StreamWriter___iface_System_IDisposable___vtable };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_StringReader___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_IO_TextReader___typeinfo }));
+        cxcore_System_IO_StringReader___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringReader, _text), &cxcore_System_String___typeinfo, "_text", (cx_uint)sizeof(((struct cxcore_System_IO_StringReader*)0)->_text), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StringReader___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringReader, _position), &cxcore_System_UInt___typeinfo, "_position", (cx_uint)sizeof(((struct cxcore_System_IO_StringReader*)0)->_position), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StringReader___reflection_fields[2] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringReader, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_StringReader*)0)->_disposed), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StringReader___reflection_params_0[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "text", CX_NULL };
+        cxcore_System_IO_StringReader___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StringReader", cxcore_System_IO_StringReader___reflection_params_0, 1 };
+        cxcore_System_IO_StringReader___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EnsureOpen", CX_NULL, 0 };
+        cxcore_System_IO_StringReader___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 4, &cxcore_System_Int___typeinfo, "Read", CX_NULL, 0 };
+        cxcore_System_IO_StringReader___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 8, &cxcore_System_String___typeinfo, "ReadToEnd", CX_NULL, 0 };
+        cxcore_System_IO_StringReader___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 };
+        cxcore_System_IO_StringReader___interfaces[0] = (struct cx_interface_impl){ &cxcore_System_IDisposable___typeinfo, cxcore_System_IO_StringReader___iface_System_IDisposable___vtable };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_StringWriter___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_IO_TextWriter___typeinfo }));
+        cxcore_System_IO_StringWriter___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringWriter, _builder), &cxcore_System_StringBuilder___typeinfo, "_builder", (cx_uint)sizeof(((struct cxcore_System_IO_StringWriter*)0)->_builder), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StringWriter___reflection_fields[1] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, (cx_uint)offsetof(struct cxcore_System_IO_StringWriter, _disposed), &cxcore_System_Bool___typeinfo, "_disposed", (cx_uint)sizeof(((struct cxcore_System_IO_StringWriter*)0)->_disposed), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_StringWriter___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StringWriter", CX_NULL, 0 };
+        cxcore_System_IO_StringWriter___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_UInt___typeinfo, "capacity", CX_NULL };
+        cxcore_System_IO_StringWriter___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "StringWriter", cxcore_System_IO_StringWriter___reflection_params_1, 1 };
+        cxcore_System_IO_StringWriter___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EnsureOpen", CX_NULL, 0 };
+        cxcore_System_IO_StringWriter___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Char___typeinfo, "value", CX_NULL };
+        cxcore_System_IO_StringWriter___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 4, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_StringWriter___reflection_params_3, 1 };
+        cxcore_System_IO_StringWriter___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "value", CX_NULL };
+        cxcore_System_IO_StringWriter___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 7, &cxcore_System_Void___typeinfo, "Write", cxcore_System_IO_StringWriter___reflection_params_4, 1 };
+        cxcore_System_IO_StringWriter___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 6, &cxcore_System_Void___typeinfo, "Flush", CX_NULL, 0 };
+        cxcore_System_IO_StringWriter___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "ToString", CX_NULL, 0 };
+        cxcore_System_IO_StringWriter___reflection_functions[7] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_VIRTUAL, 5, &cxcore_System_Void___typeinfo, "Dispose", CX_NULL, 0 };
+        cxcore_System_IO_StringWriter___interfaces[0] = (struct cx_interface_impl){ &cxcore_System_IDisposable___typeinfo, cxcore_System_IO_StringWriter___iface_System_IDisposable___vtable };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IndexOutOfRangeException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Exception___typeinfo }));
+        cxcore_System_IndexOutOfRangeException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "IndexOutOfRangeException", CX_NULL, 0 };
+        cxcore_System_IndexOutOfRangeException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IndexOutOfRangeException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "IndexOutOfRangeException", cxcore_System_IndexOutOfRangeException___reflection_params_1, 1 };
+        cxcore_System_IndexOutOfRangeException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IndexOutOfRangeException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_IndexOutOfRangeException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "IndexOutOfRangeException", cxcore_System_IndexOutOfRangeException___reflection_params_2, 2 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_InvalidCastException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Exception___typeinfo }));
+        cxcore_System_InvalidCastException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvalidCastException", CX_NULL, 0 };
+        cxcore_System_InvalidCastException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_InvalidCastException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvalidCastException", cxcore_System_InvalidCastException___reflection_params_1, 1 };
+        cxcore_System_InvalidCastException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_InvalidCastException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_InvalidCastException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvalidCastException", cxcore_System_InvalidCastException___reflection_params_2, 2 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_InvalidOperationException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Exception___typeinfo }));
+        cxcore_System_InvalidOperationException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvalidOperationException", CX_NULL, 0 };
+        cxcore_System_InvalidOperationException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_InvalidOperationException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvalidOperationException", cxcore_System_InvalidOperationException___reflection_params_1, 1 };
+        cxcore_System_InvalidOperationException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_InvalidOperationException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_InvalidOperationException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "InvalidOperationException", cxcore_System_InvalidOperationException___reflection_params_2, 2 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_NotImplementedException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Exception___typeinfo }));
+        cxcore_System_NotImplementedException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NotImplementedException", CX_NULL, 0 };
+        cxcore_System_NotImplementedException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_NotImplementedException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NotImplementedException", cxcore_System_NotImplementedException___reflection_params_1, 1 };
+        cxcore_System_NotImplementedException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_NotImplementedException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_NotImplementedException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NotImplementedException", cxcore_System_NotImplementedException___reflection_params_2, 2 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_NotSupportedException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Exception___typeinfo }));
+        cxcore_System_NotSupportedException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NotSupportedException", CX_NULL, 0 };
+        cxcore_System_NotSupportedException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_NotSupportedException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NotSupportedException", cxcore_System_NotSupportedException___reflection_params_1, 1 };
+        cxcore_System_NotSupportedException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_NotSupportedException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_NotSupportedException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NotSupportedException", cxcore_System_NotSupportedException___reflection_params_2, 2 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_NullReferenceException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Exception___typeinfo }));
+        cxcore_System_NullReferenceException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NullReferenceException", CX_NULL, 0 };
+        cxcore_System_NullReferenceException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_NullReferenceException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NullReferenceException", cxcore_System_NullReferenceException___reflection_params_1, 1 };
+        cxcore_System_NullReferenceException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_NullReferenceException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_NullReferenceException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "NullReferenceException", cxcore_System_NullReferenceException___reflection_params_2, 2 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_OutOfMemoryException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Exception___typeinfo }));
+        cxcore_System_OutOfMemoryException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OutOfMemoryException", CX_NULL, 0 };
+        cxcore_System_OutOfMemoryException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_OutOfMemoryException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OutOfMemoryException", cxcore_System_OutOfMemoryException___reflection_params_1, 1 };
+        cxcore_System_OutOfMemoryException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_OutOfMemoryException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_OutOfMemoryException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OutOfMemoryException", cxcore_System_OutOfMemoryException___reflection_params_2, 2 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_TimeoutException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Exception___typeinfo }));
+        cxcore_System_TimeoutException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TimeoutException", CX_NULL, 0 };
+        cxcore_System_TimeoutException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_TimeoutException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TimeoutException", cxcore_System_TimeoutException___reflection_params_1, 1 };
+        cxcore_System_TimeoutException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_TimeoutException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_TimeoutException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "TimeoutException", cxcore_System_TimeoutException___reflection_params_2, 2 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_UnauthorizedAccessException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_Exception___typeinfo }));
+        cxcore_System_UnauthorizedAccessException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "UnauthorizedAccessException", CX_NULL, 0 };
+        cxcore_System_UnauthorizedAccessException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_UnauthorizedAccessException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "UnauthorizedAccessException", cxcore_System_UnauthorizedAccessException___reflection_params_1, 1 };
+        cxcore_System_UnauthorizedAccessException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_UnauthorizedAccessException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_UnauthorizedAccessException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "UnauthorizedAccessException", cxcore_System_UnauthorizedAccessException___reflection_params_2, 2 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_ArgumentNullException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_ArgumentException___typeinfo }));
+        cxcore_System_ArgumentNullException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentNullException", CX_NULL, 0 };
+        cxcore_System_ArgumentNullException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "paramName", CX_NULL };
+        cxcore_System_ArgumentNullException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentNullException", cxcore_System_ArgumentNullException___reflection_params_1, 1 };
+        cxcore_System_ArgumentNullException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_ArgumentNullException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "paramName", CX_NULL };
+        cxcore_System_ArgumentNullException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentNullException", cxcore_System_ArgumentNullException___reflection_params_2, 2 };
+        cxcore_System_ArgumentNullException___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_ArgumentNullException___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "paramName", CX_NULL };
+        cxcore_System_ArgumentNullException___reflection_params_3[2] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_ArgumentNullException___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentNullException", cxcore_System_ArgumentNullException___reflection_params_3, 3 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_ArgumentOutOfRangeException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_ArgumentException___typeinfo }));
+        cxcore_System_ArgumentOutOfRangeException___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE, (cx_uint)offsetof(struct cxcore_System_ArgumentOutOfRangeException, _actualValue), CX_NULL, "_actualValue", (cx_uint)sizeof(((struct cxcore_System_ArgumentOutOfRangeException*)0)->_actualValue), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_ArgumentOutOfRangeException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentOutOfRangeException", CX_NULL, 0 };
+        cxcore_System_ArgumentOutOfRangeException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "paramName", CX_NULL };
+        cxcore_System_ArgumentOutOfRangeException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentOutOfRangeException", cxcore_System_ArgumentOutOfRangeException___reflection_params_1, 1 };
+        cxcore_System_ArgumentOutOfRangeException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_ArgumentOutOfRangeException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "paramName", CX_NULL };
+        cxcore_System_ArgumentOutOfRangeException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentOutOfRangeException", cxcore_System_ArgumentOutOfRangeException___reflection_params_2, 2 };
+        cxcore_System_ArgumentOutOfRangeException___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_ArgumentOutOfRangeException___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "paramName", CX_NULL };
+        cxcore_System_ArgumentOutOfRangeException___reflection_params_3[2] = (struct cx_reflection_parameter){ 0u, CX_NULL, "actualValue", CX_NULL };
+        cxcore_System_ArgumentOutOfRangeException___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentOutOfRangeException", cxcore_System_ArgumentOutOfRangeException___reflection_params_3, 3 };
+        cxcore_System_ArgumentOutOfRangeException___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_ArgumentOutOfRangeException___reflection_params_4[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "paramName", CX_NULL };
+        cxcore_System_ArgumentOutOfRangeException___reflection_params_4[2] = (struct cx_reflection_parameter){ 0u, CX_NULL, "actualValue", CX_NULL };
+        cxcore_System_ArgumentOutOfRangeException___reflection_params_4[3] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_ArgumentOutOfRangeException___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ArgumentOutOfRangeException", cxcore_System_ArgumentOutOfRangeException___reflection_params_4, 4 };
+        cxcore_System_ArgumentOutOfRangeException___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "ActualValue", CX_NULL, 0 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_DivideByZeroException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_ArithmeticException___typeinfo }));
+        cxcore_System_DivideByZeroException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DivideByZeroException", CX_NULL, 0 };
+        cxcore_System_DivideByZeroException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_DivideByZeroException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DivideByZeroException", cxcore_System_DivideByZeroException___reflection_params_1, 1 };
+        cxcore_System_DivideByZeroException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_DivideByZeroException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_DivideByZeroException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DivideByZeroException", cxcore_System_DivideByZeroException___reflection_params_2, 2 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_DirectoryNotFoundException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_IO_IOException___typeinfo }));
+        cxcore_System_IO_DirectoryNotFoundException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DirectoryNotFoundException", CX_NULL, 0 };
+        cxcore_System_IO_DirectoryNotFoundException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_DirectoryNotFoundException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DirectoryNotFoundException", cxcore_System_IO_DirectoryNotFoundException___reflection_params_1, 1 };
+        cxcore_System_IO_DirectoryNotFoundException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_DirectoryNotFoundException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_IO_DirectoryNotFoundException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DirectoryNotFoundException", cxcore_System_IO_DirectoryNotFoundException___reflection_params_2, 2 };
+        cxcore_System_IO_DirectoryNotFoundException___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_DirectoryNotFoundException___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "path", CX_NULL };
+        cxcore_System_IO_DirectoryNotFoundException___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DirectoryNotFoundException", cxcore_System_IO_DirectoryNotFoundException___reflection_params_3, 2 };
+        cxcore_System_IO_DirectoryNotFoundException___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_DirectoryNotFoundException___reflection_params_4[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "path", CX_NULL };
+        cxcore_System_IO_DirectoryNotFoundException___reflection_params_4[2] = (struct cx_reflection_parameter){ 0u, CX_NULL, "operation", CX_NULL };
+        cxcore_System_IO_DirectoryNotFoundException___reflection_params_4[3] = (struct cx_reflection_parameter){ 0u, CX_NULL, "nativeErrorDomain", CX_NULL };
+        cxcore_System_IO_DirectoryNotFoundException___reflection_params_4[4] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Int___typeinfo, "nativeErrorCode", CX_NULL };
+        cxcore_System_IO_DirectoryNotFoundException___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DirectoryNotFoundException", cxcore_System_IO_DirectoryNotFoundException___reflection_params_4, 5 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_DriveNotFoundException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_IO_IOException___typeinfo }));
+        cxcore_System_IO_DriveNotFoundException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DriveNotFoundException", CX_NULL, 0 };
+        cxcore_System_IO_DriveNotFoundException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_DriveNotFoundException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DriveNotFoundException", cxcore_System_IO_DriveNotFoundException___reflection_params_1, 1 };
+        cxcore_System_IO_DriveNotFoundException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_DriveNotFoundException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_IO_DriveNotFoundException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DriveNotFoundException", cxcore_System_IO_DriveNotFoundException___reflection_params_2, 2 };
+        cxcore_System_IO_DriveNotFoundException___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_DriveNotFoundException___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_DriveNotFoundException___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "DriveNotFoundException", cxcore_System_IO_DriveNotFoundException___reflection_params_3, 2 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_EndOfStreamException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_IO_IOException___typeinfo }));
+        cxcore_System_IO_EndOfStreamException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EndOfStreamException", CX_NULL, 0 };
+        cxcore_System_IO_EndOfStreamException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_EndOfStreamException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EndOfStreamException", cxcore_System_IO_EndOfStreamException___reflection_params_1, 1 };
+        cxcore_System_IO_EndOfStreamException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_EndOfStreamException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_IO_EndOfStreamException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "EndOfStreamException", cxcore_System_IO_EndOfStreamException___reflection_params_2, 2 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_FileNotFoundException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_IO_IOException___typeinfo }));
+        cxcore_System_IO_FileNotFoundException___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE, (cx_uint)offsetof(struct cxcore_System_IO_FileNotFoundException, _fileName), CX_NULL, "_fileName", (cx_uint)sizeof(((struct cxcore_System_IO_FileNotFoundException*)0)->_fileName), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_IO_FileNotFoundException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FileNotFoundException", CX_NULL, 0 };
+        cxcore_System_IO_FileNotFoundException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_FileNotFoundException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FileNotFoundException", cxcore_System_IO_FileNotFoundException___reflection_params_1, 1 };
+        cxcore_System_IO_FileNotFoundException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_FileNotFoundException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_IO_FileNotFoundException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FileNotFoundException", cxcore_System_IO_FileNotFoundException___reflection_params_2, 2 };
+        cxcore_System_IO_FileNotFoundException___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_FileNotFoundException___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "fileName", CX_NULL };
+        cxcore_System_IO_FileNotFoundException___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FileNotFoundException", cxcore_System_IO_FileNotFoundException___reflection_params_3, 2 };
+        cxcore_System_IO_FileNotFoundException___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_FileNotFoundException___reflection_params_4[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "fileName", CX_NULL };
+        cxcore_System_IO_FileNotFoundException___reflection_params_4[2] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_IO_FileNotFoundException___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FileNotFoundException", cxcore_System_IO_FileNotFoundException___reflection_params_4, 3 };
+        cxcore_System_IO_FileNotFoundException___reflection_params_5[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_FileNotFoundException___reflection_params_5[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "fileName", CX_NULL };
+        cxcore_System_IO_FileNotFoundException___reflection_params_5[2] = (struct cx_reflection_parameter){ 0u, CX_NULL, "operation", CX_NULL };
+        cxcore_System_IO_FileNotFoundException___reflection_params_5[3] = (struct cx_reflection_parameter){ 0u, CX_NULL, "nativeErrorDomain", CX_NULL };
+        cxcore_System_IO_FileNotFoundException___reflection_params_5[4] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Int___typeinfo, "nativeErrorCode", CX_NULL };
+        cxcore_System_IO_FileNotFoundException___reflection_functions[5] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "FileNotFoundException", cxcore_System_IO_FileNotFoundException___reflection_params_5, 5 };
+        cxcore_System_IO_FileNotFoundException___reflection_functions[6] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "FileName", CX_NULL, 0 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_IO_PathTooLongException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_IO_IOException___typeinfo }));
+        cxcore_System_IO_PathTooLongException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "PathTooLongException", CX_NULL, 0 };
+        cxcore_System_IO_PathTooLongException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_PathTooLongException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "PathTooLongException", cxcore_System_IO_PathTooLongException___reflection_params_1, 1 };
+        cxcore_System_IO_PathTooLongException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_PathTooLongException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_IO_PathTooLongException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "PathTooLongException", cxcore_System_IO_PathTooLongException___reflection_params_2, 2 };
+        cxcore_System_IO_PathTooLongException___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_PathTooLongException___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_PathTooLongException___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "PathTooLongException", cxcore_System_IO_PathTooLongException___reflection_params_3, 2 };
+        cxcore_System_IO_PathTooLongException___reflection_params_4[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_IO_PathTooLongException___reflection_params_4[1] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "path", CX_NULL };
+        cxcore_System_IO_PathTooLongException___reflection_params_4[2] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "operation", CX_NULL };
+        cxcore_System_IO_PathTooLongException___reflection_params_4[3] = (struct cx_reflection_parameter){ 0u, &cxcore_System_String___typeinfo, "nativeErrorDomain", CX_NULL };
+        cxcore_System_IO_PathTooLongException___reflection_params_4[4] = (struct cx_reflection_parameter){ 0u, &cxcore_System_Int___typeinfo, "nativeErrorCode", CX_NULL };
+        cxcore_System_IO_PathTooLongException___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "PathTooLongException", cxcore_System_IO_PathTooLongException___reflection_params_4, 5 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_ObjectDisposedException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_InvalidOperationException___typeinfo }));
+        cxcore_System_ObjectDisposedException___reflection_fields[0] = (struct cx_reflection_field){ CX_REFLECTION_FLAG_VISIBILITY_PRIVATE | CX_REFLECTION_FLAG_FIELD_NULLABLE, (cx_uint)offsetof(struct cxcore_System_ObjectDisposedException, _objectName), CX_NULL, "_objectName", (cx_uint)sizeof(((struct cxcore_System_ObjectDisposedException*)0)->_objectName), CX_REFLECTION_NO_GENERIC_PARAMETER };
+        cxcore_System_ObjectDisposedException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ObjectDisposedException", CX_NULL, 0 };
+        cxcore_System_ObjectDisposedException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "objectName", CX_NULL };
+        cxcore_System_ObjectDisposedException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ObjectDisposedException", cxcore_System_ObjectDisposedException___reflection_params_1, 1 };
+        cxcore_System_ObjectDisposedException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_ObjectDisposedException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "objectName", CX_NULL };
+        cxcore_System_ObjectDisposedException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ObjectDisposedException", cxcore_System_ObjectDisposedException___reflection_params_2, 2 };
+        cxcore_System_ObjectDisposedException___reflection_params_3[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_ObjectDisposedException___reflection_params_3[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "objectName", CX_NULL };
+        cxcore_System_ObjectDisposedException___reflection_params_3[2] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_ObjectDisposedException___reflection_functions[3] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "ObjectDisposedException", cxcore_System_ObjectDisposedException___reflection_params_3, 3 };
+        cxcore_System_ObjectDisposedException___reflection_functions[4] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, CX_NULL, "ObjectName", CX_NULL, 0 };
+        (void)cx_nullable_assign((cx_ptr)&cxcore_System_OverflowException___typeinfo.BaseType, &((struct cxcore_System_Nullable){ ._hasValue = 1u, ._obj = (cx_ptr)&cxcore_System_ArithmeticException___typeinfo }));
+        cxcore_System_OverflowException___reflection_functions[0] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OverflowException", CX_NULL, 0 };
+        cxcore_System_OverflowException___reflection_params_1[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_OverflowException___reflection_functions[1] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OverflowException", cxcore_System_OverflowException___reflection_params_1, 1 };
+        cxcore_System_OverflowException___reflection_params_2[0] = (struct cx_reflection_parameter){ 0u, CX_NULL, "message", CX_NULL };
+        cxcore_System_OverflowException___reflection_params_2[1] = (struct cx_reflection_parameter){ 0u, CX_NULL, "innerException", CX_NULL };
+        cxcore_System_OverflowException___reflection_functions[2] = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_PUBLIC | CX_REFLECTION_FLAG_FUNCTION_CONSTRUCTOR, CX_REFLECTION_NO_SLOT, &cxcore_System_Void___typeinfo, "OverflowException", cxcore_System_OverflowException___reflection_params_2, 2 };
+        cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___name.__base.__vtable = cxcore_System_String___vtable;
+        cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___io_namespace.__base.__vtable = cxcore_System_String___vtable;
+        CX_TYPEINFO_NAME(cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b)._module = (cx_ptr)&CXCORE___module_info;
+        cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___reflection_functions[0] = (struct cx_reflection_function){CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_CONST_CALL, CX_REFLECTION_NO_SLOT, &cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___typeinfo, "GetEnumerator", CX_NULL, 0 };
+        cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___name.__base.__vtable = cxcore_System_String___vtable;
+        cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___io_namespace.__base.__vtable = cxcore_System_String___vtable;
+        CX_TYPEINFO_NAME(cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0)._module = (cx_ptr)&CXCORE___module_info;
+        cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___reflection_functions[0] = (struct cx_reflection_function){CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_FUNCTION_NO_ESCAPE, CX_REFLECTION_NO_SLOT, &cxcore_System_Bool___typeinfo, "MoveNext", CX_NULL, 0 };
+        cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___reflection_functions[1] = (struct cx_reflection_function){CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_CONST_CALL | CX_REFLECTION_FLAG_FUNCTION_PROPERTY_GET, CX_REFLECTION_NO_SLOT, &cxcore_System_String___typeinfo, "Current", CX_NULL, 0 };
         #endif
+        #if defined(CX_DYNAMIC_MODULE)
+        cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___generic_params.__base.__vtable = cxcore_System_Collections_Array___vtable;
+        cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___generic_params.__base._box = CX_NULL;
+        cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___generic_params._length = 1u;
+        cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___generic_params._data = (cx_ptr)cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___generic_params_data;
+        #endif
+        cx_reflection_copy_type_info(&cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___generic_params_data[0], &cxcore_System_String___typeinfo);
+        cx_gc_store_reference((cx_ptr*)&CX_TYPEINFO_NAME(cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b).GenericParams, (cx_ptr)&cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___generic_params);
+        #if defined(CX_DYNAMIC_MODULE)
+        cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___generic_params.__base.__vtable = cxcore_System_Collections_Array___vtable;
+        cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___generic_params.__base._box = CX_NULL;
+        cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___generic_params._length = 1u;
+        cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___generic_params._data = (cx_ptr)cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___generic_params_data;
+        #endif
+        cx_reflection_copy_type_info(&cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___generic_params_data[0], &cxcore_System_String___typeinfo);
+        cx_gc_store_reference((cx_ptr*)&CX_TYPEINFO_NAME(cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0).GenericParams, (cx_ptr)&cx_generic_934c8e4df445ff17b2b94fa8fdb06b8791db99c9773d9c576b4b71759c7acaa0___generic_params);
         cx_exception_pop(&__cx_module_exception_frame);
         cx_runtime_once_complete(&__cx_io_module_once_CXCORE);
     }
@@ -2852,411 +8453,2286 @@ void CX_API __cx_io_init_CXCORE(void)
 // Functions
 //
 
-#line 7 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryEntriesEnumerable.cx"
+static cx_byte cxcore___cx_lambda_142824EAAE_26_35(void *__cx_environment, cx_uint index);
+static cx_byte cxcore___cx_lambda_47D27ADF16_21_35(void *__cx_environment, cx_uint index);
+static struct cx_reflection_parameter __cx_function_reflection_FAAAE6E03AB9E44D_params[1];
+static struct cx_reflection_function __cx_function_reflection_FAAAE6E03AB9E44D;
+static struct cx_runtime_once __cx_function_reflection_FAAAE6E03AB9E44D_lock;
+static const struct cx_reflection_function *__cx_function_reflection_FAAAE6E03AB9E44D_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_FAAAE6E03AB9E44D_lock)) {
+        __cx_function_reflection_FAAAE6E03AB9E44D_params[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        __cx_function_reflection_FAAAE6E03AB9E44D = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Byte___typeinfo, "__cx_lambda_142824EAAE_26_35", __cx_function_reflection_FAAAE6E03AB9E44D_params, 1 };
+        cx_runtime_once_complete(&__cx_function_reflection_FAAAE6E03AB9E44D_lock);
+    }
+    return &__cx_function_reflection_FAAAE6E03AB9E44D;
+}
+static struct cx_reflection_parameter __cx_function_reflection_1A995C11048AF786_params[1];
+static struct cx_reflection_function __cx_function_reflection_1A995C11048AF786;
+static struct cx_runtime_once __cx_function_reflection_1A995C11048AF786_lock;
+static const struct cx_reflection_function *__cx_function_reflection_1A995C11048AF786_get(void) {
+    if (cx_runtime_once_begin(&__cx_function_reflection_1A995C11048AF786_lock)) {
+        __cx_function_reflection_1A995C11048AF786_params[0] = (struct cx_reflection_parameter){ 0, &cxcore_System_UInt___typeinfo, "index", CX_NULL };
+        __cx_function_reflection_1A995C11048AF786 = (struct cx_reflection_function){ CX_REFLECTION_FLAG_VISIBILITY_HIDDEN | CX_REFLECTION_FLAG_STATIC, CX_REFLECTION_NO_SLOT, &cxcore_System_Byte___typeinfo, "__cx_lambda_47D27ADF16_21_35", __cx_function_reflection_1A995C11048AF786_params, 1 };
+        cx_runtime_once_complete(&__cx_function_reflection_1A995C11048AF786_lock);
+    }
+    return &__cx_function_reflection_1A995C11048AF786;
+}
+
+#ifndef CX_FUNCTION_HELPERS_CX_FN_9CEE2C7DD9EC429B
+#define CX_FUNCTION_HELPERS_CX_FN_9CEE2C7DD9EC429B
+#ifndef CX_FUNCTION_NODE_CX_FN_9CEE2C7DD9EC429B
+#define CX_FUNCTION_NODE_CX_FN_9CEE2C7DD9EC429B
+struct CX_FN_9CEE2C7DD9EC429B_invocation { CX_FN_9CEE2C7DD9EC429B value; struct CX_FN_9CEE2C7DD9EC429B_invocation *next; };
+#endif
+static inline CX_FN_9CEE2C7DD9EC429B __cx_delegate_store_CX_FN_9CEE2C7DD9EC429B(CX_FN_9CEE2C7DD9EC429B *destination, CX_FN_9CEE2C7DD9EC429B value) {
+    destination->__function = value.__function;
+    cx_gc_store_reference((cx_ptr*)&destination->__environment, (cx_ptr)value.__environment);
+    cx_gc_store_reference((cx_ptr*)&destination->__target, value.__target);
+    destination->__method = value.__method;
+    cx_gc_store_reference((cx_ptr*)&destination->__invocation_list, (cx_ptr)value.__invocation_list);
+    return value;
+}
+static inline cx_bool __cx_delegate_is_null_CX_FN_9CEE2C7DD9EC429B(CX_FN_9CEE2C7DD9EC429B value) {
+    return value.__function == NULL && value.__invocation_list == NULL ? CX_TRUE : CX_FALSE;
+}
+static inline CX_FN_9CEE2C7DD9EC429B __cx_delegate_require_nonnull_CX_FN_9CEE2C7DD9EC429B(CX_FN_9CEE2C7DD9EC429B value) {
+    if (__cx_delegate_is_null_CX_FN_9CEE2C7DD9EC429B(value)) (void)cx_interop_require_nonnull_result(CX_NULL);
+    return value;
+}
+static inline cx_uint __cx_delegate_count_CX_FN_9CEE2C7DD9EC429B(CX_FN_9CEE2C7DD9EC429B value) {
+    cx_uint count = 0;
+    if (value.__invocation_list != NULL) for (struct CX_FN_9CEE2C7DD9EC429B_invocation *item = value.__invocation_list; item != NULL; item = item->next) ++count;
+    else if (value.__function != NULL) count = 1;
+    return count;
+}
+static inline CX_FN_9CEE2C7DD9EC429B __cx_delegate_item_CX_FN_9CEE2C7DD9EC429B(CX_FN_9CEE2C7DD9EC429B value, cx_uint index) {
+    if (value.__invocation_list != NULL) { for (struct CX_FN_9CEE2C7DD9EC429B_invocation *item = value.__invocation_list; item != NULL; item = item->next) { if (index == 0) return item->value; --index; } }
+    else if (index == 0 && value.__function != NULL) return value;
+    return (CX_FN_9CEE2C7DD9EC429B){ 0 };
+}
+static inline cx_ptr __cx_delegate_get_target_CX_FN_9CEE2C7DD9EC429B(CX_FN_9CEE2C7DD9EC429B value) {
+    if (value.__invocation_list != NULL) { struct CX_FN_9CEE2C7DD9EC429B_invocation *item = value.__invocation_list; while (item->next != NULL) item = item->next; return item->value.__target; }
+    return value.__target;
+}
+static inline struct cxcore_System_Reflection_FunctionInfo __cx_delegate_get_method_CX_FN_9CEE2C7DD9EC429B(CX_FN_9CEE2C7DD9EC429B value) {
+    if (value.__invocation_list != NULL) { struct CX_FN_9CEE2C7DD9EC429B_invocation *item = value.__invocation_list; while (item->next != NULL) item = item->next; return cx_reflection_get_function_info(item->value.__method); }
+    return cx_reflection_get_function_info(value.__method);
+}
+static inline struct cxcore_System_Collections_Array* __cx_delegate_get_invocation_list_CX_FN_9CEE2C7DD9EC429B(CX_FN_9CEE2C7DD9EC429B value) {
+    cx_uint count = __cx_delegate_count_CX_FN_9CEE2C7DD9EC429B(value);
+    const void *__cx_owner = value.__invocation_list != NULL ? (const void*)value.__invocation_list : (value.__environment != NULL ? (const void*)value.__environment : (const void*)value.__target);
+    struct cxcore_System_Collections_Array *result = (__cx_owner == NULL ? cx_array_with_type(cx_array_new((cx_uint)(count), (cx_uint)sizeof(CX_FN_9CEE2C7DD9EC429B)), "cx_generic_5694e28c15cc86ccaa305a8abfc314329592f1de4359a6a4b0e86ade355a0a10") : cx_array_with_type(cx_array_new_for_owner((cx_ptr)(__cx_owner), (cx_uint)(count), (cx_uint)sizeof(CX_FN_9CEE2C7DD9EC429B)), "cx_generic_5694e28c15cc86ccaa305a8abfc314329592f1de4359a6a4b0e86ade355a0a10"));
+    for (cx_uint index = 0; index < count; ++index)
+    {
+        CX_FN_9CEE2C7DD9EC429B __cx_item = __cx_delegate_item_CX_FN_9CEE2C7DD9EC429B(value, index);
+        CX_FN_9CEE2C7DD9EC429B *__cx_slot = (CX_FN_9CEE2C7DD9EC429B*)cx_array_at(result, index, (cx_uint)sizeof(CX_FN_9CEE2C7DD9EC429B));
+        __cx_slot->__function = __cx_item.__function;
+        cx_gc_store_reference((cx_ptr*)&__cx_slot->__environment, (cx_ptr)__cx_item.__environment);
+        cx_gc_store_reference((cx_ptr*)&__cx_slot->__target, __cx_item.__target);
+        __cx_slot->__method = __cx_item.__method;
+        cx_gc_store_reference((cx_ptr*)&__cx_slot->__invocation_list, (cx_ptr)__cx_item.__invocation_list);
+    }
+    return result;
+}
+static inline void __cx_delegate_append_CX_FN_9CEE2C7DD9EC429B(CX_FN_9CEE2C7DD9EC429B value, struct CX_FN_9CEE2C7DD9EC429B_invocation **head, struct CX_FN_9CEE2C7DD9EC429B_invocation **tail) {
+    struct CX_FN_9CEE2C7DD9EC429B_invocation *source = value.__invocation_list;
+    cx_uint count = source == NULL ? (value.__function == NULL ? 0 : 1) : __cx_delegate_count_CX_FN_9CEE2C7DD9EC429B(value);
+    for (cx_uint index = 0; index < count; ++index)
+    {
+        CX_FN_9CEE2C7DD9EC429B entry = source == NULL ? value : source->value;
+        if (source != NULL) source = source->next;
+        entry.__invocation_list = NULL;
+        struct CX_FN_9CEE2C7DD9EC429B_invocation *copy = (struct CX_FN_9CEE2C7DD9EC429B_invocation*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct CX_FN_9CEE2C7DD9EC429B_invocation));
+        copy->value.__function = entry.__function;
+        cx_gc_store_reference((cx_ptr*)&copy->value.__environment, (cx_ptr)entry.__environment);
+        cx_gc_store_reference((cx_ptr*)&copy->value.__target, entry.__target);
+        copy->value.__method = entry.__method;
+        cx_gc_store_reference((cx_ptr*)&copy->value.__invocation_list, (cx_ptr)entry.__invocation_list);
+        cx_gc_store_reference((cx_ptr*)&copy->next, CX_NULL);
+        if (*tail == NULL) *head = copy; else cx_gc_store_reference((cx_ptr*)&(*tail)->next, (cx_ptr)copy);
+        *tail = copy;
+    }
+}
+static inline void __cx_delegate_append_value_CX_FN_9CEE2C7DD9EC429B(CX_FN_9CEE2C7DD9EC429B value, struct CX_FN_9CEE2C7DD9EC429B_invocation **head, struct CX_FN_9CEE2C7DD9EC429B_invocation **tail) {
+    value.__invocation_list = NULL;
+    if (value.__function == NULL) return;
+    struct CX_FN_9CEE2C7DD9EC429B_invocation *copy = (struct CX_FN_9CEE2C7DD9EC429B_invocation*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct CX_FN_9CEE2C7DD9EC429B_invocation));
+    copy->value.__function = value.__function;
+    cx_gc_store_reference((cx_ptr*)&copy->value.__environment, (cx_ptr)value.__environment);
+    cx_gc_store_reference((cx_ptr*)&copy->value.__target, value.__target);
+    copy->value.__method = value.__method;
+    cx_gc_store_reference((cx_ptr*)&copy->value.__invocation_list, (cx_ptr)value.__invocation_list);
+    cx_gc_store_reference((cx_ptr*)&copy->next, CX_NULL);
+    if (*tail == NULL) *head = copy; else cx_gc_store_reference((cx_ptr*)&(*tail)->next, (cx_ptr)copy);
+    *tail = copy;
+}
+static inline CX_FN_9CEE2C7DD9EC429B __cx_delegate_combine_CX_FN_9CEE2C7DD9EC429B(CX_FN_9CEE2C7DD9EC429B left, CX_FN_9CEE2C7DD9EC429B right) {
+    struct CX_FN_9CEE2C7DD9EC429B_invocation *head = NULL, *tail = NULL;
+    __cx_delegate_append_CX_FN_9CEE2C7DD9EC429B(left, &head, &tail);
+    __cx_delegate_append_CX_FN_9CEE2C7DD9EC429B(right, &head, &tail);
+    if (head == NULL) return (CX_FN_9CEE2C7DD9EC429B){ 0 };
+    if (head == tail) return head->value;
+    CX_FN_9CEE2C7DD9EC429B result = { 0 };
+    cx_gc_store_reference((cx_ptr*)&result.__invocation_list, (cx_ptr)head);
+    return result;
+}
+static inline CX_FN_9CEE2C7DD9EC429B __cx_delegate_remove_CX_FN_9CEE2C7DD9EC429B(CX_FN_9CEE2C7DD9EC429B source, CX_FN_9CEE2C7DD9EC429B value) {
+    cx_uint sourceCount = __cx_delegate_count_CX_FN_9CEE2C7DD9EC429B(source), valueCount = __cx_delegate_count_CX_FN_9CEE2C7DD9EC429B(value);
+    if (valueCount == 0 || valueCount > sourceCount) return source;
+    cx_uint removeAt = sourceCount;
+    for (cx_uint start = 0; start <= sourceCount - valueCount; ++start)
+    {
+        cx_bool matches = CX_TRUE;
+        for (cx_uint offset = 0; offset < valueCount; ++offset)
+        {
+            CX_FN_9CEE2C7DD9EC429B sourceItem = __cx_delegate_item_CX_FN_9CEE2C7DD9EC429B(source, start + offset);
+            CX_FN_9CEE2C7DD9EC429B valueItem = __cx_delegate_item_CX_FN_9CEE2C7DD9EC429B(value, offset);
+            if (sourceItem.__function != valueItem.__function || sourceItem.__environment != valueItem.__environment) matches = CX_FALSE;
+        }
+        if (matches) removeAt = start;
+    }
+    if (removeAt == sourceCount) return source;
+    struct CX_FN_9CEE2C7DD9EC429B_invocation *head = NULL, *tail = NULL;
+    for (cx_uint index = 0; index < sourceCount; ++index)
+    {
+        if (index >= removeAt && index < removeAt + valueCount) continue;
+        __cx_delegate_append_value_CX_FN_9CEE2C7DD9EC429B(__cx_delegate_item_CX_FN_9CEE2C7DD9EC429B(source, index), &head, &tail);
+    }
+    if (head == NULL) return (CX_FN_9CEE2C7DD9EC429B){ 0 };
+    if (head == tail) return head->value;
+    CX_FN_9CEE2C7DD9EC429B result = { 0 };
+    cx_gc_store_reference((cx_ptr*)&result.__invocation_list, (cx_ptr)head);
+    return result;
+}
+static inline cx_bool __cx_delegate_equal_CX_FN_9CEE2C7DD9EC429B(CX_FN_9CEE2C7DD9EC429B left, CX_FN_9CEE2C7DD9EC429B right) {
+    cx_uint count = __cx_delegate_count_CX_FN_9CEE2C7DD9EC429B(left);
+    if (count != __cx_delegate_count_CX_FN_9CEE2C7DD9EC429B(right)) return CX_FALSE;
+    for (cx_uint index = 0; index < count; ++index)
+    {
+        CX_FN_9CEE2C7DD9EC429B leftItem = __cx_delegate_item_CX_FN_9CEE2C7DD9EC429B(left, index);
+        CX_FN_9CEE2C7DD9EC429B rightItem = __cx_delegate_item_CX_FN_9CEE2C7DD9EC429B(right, index);
+        if (leftItem.__function != rightItem.__function || leftItem.__environment != rightItem.__environment) return CX_FALSE;
+    }
+    return CX_TRUE;
+}
+static inline cx_byte __cx_delegate_invoke_CX_FN_9CEE2C7DD9EC429B(
+    CX_FN_9CEE2C7DD9EC429B value,
+cx_uint __cx_arg_0
+) {
+    if (__cx_delegate_is_null_CX_FN_9CEE2C7DD9EC429B(value)) abort();
+    cx_byte result = { 0 };
+    if (value.__invocation_list != NULL) for (struct CX_FN_9CEE2C7DD9EC429B_invocation *item = value.__invocation_list; item != NULL; item = item->next) result = item->value.__function(item->value.__environment, __cx_arg_0);
+    else result = value.__function(value.__environment, __cx_arg_0);
+    return result;
+}
+static inline cx_ptr __cx_delegate_dynamic_invoke_CX_FN_9CEE2C7DD9EC429B(CX_FN_9CEE2C7DD9EC429B value, struct cxcore_System_Collections_Array* arguments) {
+    if (__cx_delegate_is_null_CX_FN_9CEE2C7DD9EC429B(value)) return CX_NULL;
+    if ((arguments == CX_NULL ? 0u : cxcore_System_Collections_Array_Length___const_get(arguments)) != 1u) return CX_NULL;
+    cx_ptr __cx_boxed_argument_0 = *(cx_ptr*)cx_array_at(arguments, 0u, (cx_uint)sizeof(cx_ptr));
+    if (__cx_boxed_argument_0 == CX_NULL || cx_boxed_value_type(__cx_boxed_argument_0) == CX_NULL || !cx_type_is(cx_boxed_value_type(__cx_boxed_argument_0), &cxcore_System_UInt___typeinfo)) return CX_NULL;
+    cx_uint __cx_argument_0 = *((const cx_uint*)cx_unbox_value(__cx_boxed_argument_0, &cxcore_System_UInt___typeinfo));
+    cx_byte result = __cx_delegate_invoke_CX_FN_9CEE2C7DD9EC429B(value, __cx_argument_0);
+    return cx_box_value(&result, (cx_uint)sizeof(result), &cxcore_System_Byte___typeinfo);
+}
+#endif /* CX_FUNCTION_HELPERS_CX_FN_9CEE2C7DD9EC429B */
+
+
+
+#line 26 "cxcore/src/System/IO/StreamReader.cx"
+static cx_byte cxcore___cx_lambda_142824EAAE_26_35(void *__cx_environment, cx_uint index) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_byte __cx_return_value;
+    (void)&__cx_return_value;
+    (void)__cx_environment;
+    return ((cx_byte){ 0 });
+}
+
+#line 21 "cxcore/src/System/IO/StreamWriter.cx"
+static cx_byte cxcore___cx_lambda_47D27ADF16_21_35(void *__cx_environment, cx_uint index) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_byte __cx_return_value;
+    (void)&__cx_return_value;
+    (void)__cx_environment;
+    return ((cx_byte){ 0 });
+}
+
+#line 14 "cxcore/src/System/IO/Directory.cx"
+cx_bool cxcore_System_IO_Directory_IsRecursive(cxcore_System_IO_SearchOption option) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_bool __cx_return_value;
+    (void)&__cx_return_value;
+    #line 15 "cxcore/src/System/IO/Directory.cx"
+    if ((option == cxcore_System_IO_SearchOption_TopDirectoryOnly))
+    #line 15 "cxcore/src/System/IO/Directory.cx"
+    {
+        #line 16 "cxcore/src/System/IO/Directory.cx"
+        return CX_FALSE;
+    }
+    #line 18 "cxcore/src/System/IO/Directory.cx"
+    if ((option == cxcore_System_IO_SearchOption_AllDirectories))
+    #line 18 "cxcore/src/System/IO/Directory.cx"
+    {
+        #line 19 "cxcore/src/System/IO/Directory.cx"
+        return CX_TRUE;
+    }
+    #line 21 "cxcore/src/System/IO/Directory.cx"
+    struct cxcore_System_ArgumentOutOfRangeException* __cx_new_0;
+    CX_THROW((cxcore_System_ArgumentOutOfRangeException___constructor__2(__cx_new_0 = (struct cxcore_System_ArgumentOutOfRangeException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentOutOfRangeException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_12862A9C68E649FE)) }), __cx_new_0));
+}
+
+#line 24 "cxcore/src/System/IO/Directory.cx"
+struct cx_iface_ref cxcore_System_IO_Directory_Enumerate(struct cxcore_System_String* path, struct cxcore_System_String* pattern, cx_int kind, cxcore_System_IO_SearchOption option) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_interop_require_nonnull_argument(pattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cx_iface_ref __cx_return_value;
+    (void)&__cx_return_value;
+    #line 26 "cxcore/src/System/IO/Directory.cx"
+    struct cxcore_System_IO_DirectoryEntriesEnumerable* __cx_new_0;
+    struct cxcore_System_IO_DirectoryEntriesEnumerable* enumerable;
+    ((struct cxcore_System_IO_DirectoryEntriesEnumerable*)cx_gc_store_reference((cx_ptr*)&(enumerable), (cx_ptr)((cxcore_System_IO_DirectoryEntriesEnumerable___constructor(__cx_new_0 = (struct cxcore_System_IO_DirectoryEntriesEnumerable*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_DirectoryEntriesEnumerable)), path, pattern, kind, cxcore_System_IO_Directory_IsRecursive(option)), __cx_new_0))));
+    #line 28 "cxcore/src/System/IO/Directory.cx"
+    return cx_checked_cast_object_to_interface((cx_ptr)(enumerable), &cx_generic_fe081efb2db384a7fed2587711741d43a3f476b8db82d557b253e7a6bb97740b___typeinfo);
+}
+
+#line 33 "cxcore/src/System/IO/Directory.cx"
+struct cx_iface_ref cxcore_System_IO_Directory_EnumerateFiles(struct cxcore_System_String* path) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cx_iface_ref __cx_return_value;
+    (void)&__cx_return_value;
+    #line 34 "cxcore/src/System/IO/Directory.cx"
+    return cxcore_System_IO_Directory_Enumerate(path, &cxcore___string_ED725292F5F32D61, 1, cxcore_System_IO_SearchOption_TopDirectoryOnly);
+}
+
+#line 37 "cxcore/src/System/IO/Directory.cx"
+struct cx_iface_ref cxcore_System_IO_Directory_EnumerateFiles__2(struct cxcore_System_String* path, struct cxcore_System_String* searchPattern) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cx_iface_ref __cx_return_value;
+    (void)&__cx_return_value;
+    #line 39 "cxcore/src/System/IO/Directory.cx"
+    return cxcore_System_IO_Directory_Enumerate(path, searchPattern, 1, cxcore_System_IO_SearchOption_TopDirectoryOnly);
+}
+
+#line 42 "cxcore/src/System/IO/Directory.cx"
+struct cx_iface_ref cxcore_System_IO_Directory_EnumerateFiles__3(struct cxcore_System_String* path, struct cxcore_System_String* searchPattern, cxcore_System_IO_SearchOption searchOption) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cx_iface_ref __cx_return_value;
+    (void)&__cx_return_value;
+    #line 44 "cxcore/src/System/IO/Directory.cx"
+    return cxcore_System_IO_Directory_Enumerate(path, searchPattern, 1, searchOption);
+}
+
+#line 47 "cxcore/src/System/IO/Directory.cx"
+struct cx_iface_ref cxcore_System_IO_Directory_EnumerateDirectories(struct cxcore_System_String* path) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cx_iface_ref __cx_return_value;
+    (void)&__cx_return_value;
+    #line 48 "cxcore/src/System/IO/Directory.cx"
+    return cxcore_System_IO_Directory_Enumerate(path, &cxcore___string_ED725292F5F32D61, 2, cxcore_System_IO_SearchOption_TopDirectoryOnly);
+}
+
+#line 51 "cxcore/src/System/IO/Directory.cx"
+struct cx_iface_ref cxcore_System_IO_Directory_EnumerateDirectories__2(struct cxcore_System_String* path, struct cxcore_System_String* searchPattern) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cx_iface_ref __cx_return_value;
+    (void)&__cx_return_value;
+    #line 53 "cxcore/src/System/IO/Directory.cx"
+    return cxcore_System_IO_Directory_Enumerate(path, searchPattern, 2, cxcore_System_IO_SearchOption_TopDirectoryOnly);
+}
+
+#line 56 "cxcore/src/System/IO/Directory.cx"
+struct cx_iface_ref cxcore_System_IO_Directory_EnumerateDirectories__3(struct cxcore_System_String* path, struct cxcore_System_String* searchPattern, cxcore_System_IO_SearchOption searchOption) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cx_iface_ref __cx_return_value;
+    (void)&__cx_return_value;
+    #line 58 "cxcore/src/System/IO/Directory.cx"
+    return cxcore_System_IO_Directory_Enumerate(path, searchPattern, 2, searchOption);
+}
+
+#line 61 "cxcore/src/System/IO/Directory.cx"
+struct cx_iface_ref cxcore_System_IO_Directory_EnumerateFileSystemEntries(struct cxcore_System_String* path) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cx_iface_ref __cx_return_value;
+    (void)&__cx_return_value;
+    #line 62 "cxcore/src/System/IO/Directory.cx"
+    return cxcore_System_IO_Directory_Enumerate(path, &cxcore___string_ED725292F5F32D61, 0, cxcore_System_IO_SearchOption_TopDirectoryOnly);
+}
+
+#line 65 "cxcore/src/System/IO/Directory.cx"
+struct cx_iface_ref cxcore_System_IO_Directory_EnumerateFileSystemEntries__2(struct cxcore_System_String* path, struct cxcore_System_String* searchPattern) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cx_iface_ref __cx_return_value;
+    (void)&__cx_return_value;
+    #line 67 "cxcore/src/System/IO/Directory.cx"
+    return cxcore_System_IO_Directory_Enumerate(path, searchPattern, 0, cxcore_System_IO_SearchOption_TopDirectoryOnly);
+}
+
+#line 70 "cxcore/src/System/IO/Directory.cx"
+struct cx_iface_ref cxcore_System_IO_Directory_EnumerateFileSystemEntries__3(struct cxcore_System_String* path, struct cxcore_System_String* searchPattern, cxcore_System_IO_SearchOption searchOption) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cx_iface_ref __cx_return_value;
+    (void)&__cx_return_value;
+    #line 72 "cxcore/src/System/IO/Directory.cx"
+    return cxcore_System_IO_Directory_Enumerate(path, searchPattern, 0, searchOption);
+}
+
+#line 75 "cxcore/src/System/IO/Directory.cx"
+struct cxcore_System_Collections_Array* cxcore_System_IO_Directory_GetFiles(struct cxcore_System_String* path) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Collections_Array* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 76 "cxcore/src/System/IO/Directory.cx"
+    return (struct cxcore_System_Collections_Array*)(((struct cxcore_System_Collections_Array*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_IO_Directory_GetEntriesNative(path, &cxcore___string_ED725292F5F32D61, 1, cxcore_System_IO_SearchOption_TopDirectoryOnly)))));
+}
+
+#line 79 "cxcore/src/System/IO/Directory.cx"
+struct cxcore_System_Collections_Array* cxcore_System_IO_Directory_GetFiles__2(struct cxcore_System_String* path, struct cxcore_System_String* searchPattern) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Collections_Array* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 80 "cxcore/src/System/IO/Directory.cx"
+    return (struct cxcore_System_Collections_Array*)(((struct cxcore_System_Collections_Array*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_IO_Directory_GetEntriesNative(path, searchPattern, 1, cxcore_System_IO_SearchOption_TopDirectoryOnly)))));
+}
+
+#line 83 "cxcore/src/System/IO/Directory.cx"
+struct cxcore_System_Collections_Array* cxcore_System_IO_Directory_GetFiles__3(struct cxcore_System_String* path, struct cxcore_System_String* searchPattern, cxcore_System_IO_SearchOption searchOption) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Collections_Array* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 85 "cxcore/src/System/IO/Directory.cx"
+    return (struct cxcore_System_Collections_Array*)(((struct cxcore_System_Collections_Array*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_IO_Directory_GetEntriesNative(path, searchPattern, 1, searchOption)))));
+}
+
+#line 88 "cxcore/src/System/IO/Directory.cx"
+struct cxcore_System_Collections_Array* cxcore_System_IO_Directory_GetDirectories(struct cxcore_System_String* path) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Collections_Array* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 89 "cxcore/src/System/IO/Directory.cx"
+    return (struct cxcore_System_Collections_Array*)(((struct cxcore_System_Collections_Array*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_IO_Directory_GetEntriesNative(path, &cxcore___string_ED725292F5F32D61, 2, cxcore_System_IO_SearchOption_TopDirectoryOnly)))));
+}
+
+#line 92 "cxcore/src/System/IO/Directory.cx"
+struct cxcore_System_Collections_Array* cxcore_System_IO_Directory_GetDirectories__2(struct cxcore_System_String* path, struct cxcore_System_String* searchPattern) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Collections_Array* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 93 "cxcore/src/System/IO/Directory.cx"
+    return (struct cxcore_System_Collections_Array*)(((struct cxcore_System_Collections_Array*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_IO_Directory_GetEntriesNative(path, searchPattern, 2, cxcore_System_IO_SearchOption_TopDirectoryOnly)))));
+}
+
+#line 96 "cxcore/src/System/IO/Directory.cx"
+struct cxcore_System_Collections_Array* cxcore_System_IO_Directory_GetDirectories__3(struct cxcore_System_String* path, struct cxcore_System_String* searchPattern, cxcore_System_IO_SearchOption searchOption) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Collections_Array* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 98 "cxcore/src/System/IO/Directory.cx"
+    return (struct cxcore_System_Collections_Array*)(((struct cxcore_System_Collections_Array*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_IO_Directory_GetEntriesNative(path, searchPattern, 2, searchOption)))));
+}
+
+#line 101 "cxcore/src/System/IO/Directory.cx"
+struct cxcore_System_Collections_Array* cxcore_System_IO_Directory_GetFileSystemEntries(struct cxcore_System_String* path) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Collections_Array* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 102 "cxcore/src/System/IO/Directory.cx"
+    return (struct cxcore_System_Collections_Array*)(((struct cxcore_System_Collections_Array*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_IO_Directory_GetEntriesNative(path, &cxcore___string_ED725292F5F32D61, 0, cxcore_System_IO_SearchOption_TopDirectoryOnly)))));
+}
+
+#line 105 "cxcore/src/System/IO/Directory.cx"
+struct cxcore_System_Collections_Array* cxcore_System_IO_Directory_GetFileSystemEntries__2(struct cxcore_System_String* path, struct cxcore_System_String* searchPattern) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Collections_Array* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 106 "cxcore/src/System/IO/Directory.cx"
+    return (struct cxcore_System_Collections_Array*)(((struct cxcore_System_Collections_Array*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_IO_Directory_GetEntriesNative(path, searchPattern, 0, cxcore_System_IO_SearchOption_TopDirectoryOnly)))));
+}
+
+#line 109 "cxcore/src/System/IO/Directory.cx"
+struct cxcore_System_Collections_Array* cxcore_System_IO_Directory_GetFileSystemEntries__3(struct cxcore_System_String* path, struct cxcore_System_String* searchPattern, cxcore_System_IO_SearchOption searchOption) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Collections_Array* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 111 "cxcore/src/System/IO/Directory.cx"
+    return (struct cxcore_System_Collections_Array*)(((struct cxcore_System_Collections_Array*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_IO_Directory_GetEntriesNative(path, searchPattern, 0, searchOption)))));
+}
+
+#line 114 "cxcore/src/System/IO/Directory.cx"
+struct cxcore_System_Nullable cxcore_System_IO_Directory_GetParent(struct cxcore_System_String* path) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_return_value;
+    (void)&__cx_return_value;
+    #line 115 "cxcore/src/System/IO/Directory.cx"
+    struct cxcore_System_String* fullPath;
+    ((struct cxcore_System_String*)cx_gc_store_reference((cx_ptr*)&(fullPath), (cx_ptr)(((struct cxcore_System_String*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_IO_Path_GetFullPath(path)))))));
+    #line 116 "cxcore/src/System/IO/Directory.cx"
+    struct cxcore_System_Nullable parent;
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(parent), (const void*)&((struct cxcore_System_Nullable[]){ cxcore_System_IO_Path_GetDirectoryName(fullPath) })[0])));
+    #line 117 "cxcore/src/System/IO/Directory.cx"
+    if ((!cx_nullable_has_value_checked_inline(&((struct cxcore_System_Nullable[]){ parent })[0])))
+    #line 117 "cxcore/src/System/IO/Directory.cx"
+    {
+        #line 118 "cxcore/src/System/IO/Directory.cx"
+        return ((struct cxcore_System_Nullable){ 0 });
+    }
+    #line 120 "cxcore/src/System/IO/Directory.cx"
+    struct cxcore_System_IO_DirectoryInfo* __cx_new_0;
+    return cx_nullable_wrap_payload((cx_ptr)((cxcore_System_IO_DirectoryInfo___constructor(__cx_new_0 = (struct cxcore_System_IO_DirectoryInfo*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_DirectoryInfo)), ((struct cxcore_System_String*)((((struct cxcore_System_Nullable[]){ parent })[0]._obj)))), __cx_new_0)));
+}
+
+#line 11 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+cx_bool cxcore_System_IO_DirectoryEntriesEnumerable_HasOnlyFileNameCharacters(struct cxcore_System_String* pattern) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(pattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_bool __cx_return_value;
+    (void)&__cx_return_value;
+    #line 12 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+    for (cx_uint index = 0u; (index < cxcore_System_String_Length___const_get(pattern)); index += 1u)
+    {
+        cx_gc_safepoint();
+        #line 12 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+        {
+            #line 13 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+            if (((cxcore_System_String_Item___const_get(pattern, index) == '/') || (cxcore_System_String_Item___const_get(pattern, index) == '\\')))
+            #line 13 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+            {
+                #line 14 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+                return CX_FALSE;
+            }
+        }
+    }
+    #line 17 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+    return CX_TRUE;
+}
+
+#line 20 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
 void cxcore_System_IO_DirectoryEntriesEnumerable___constructor(struct cxcore_System_IO_DirectoryEntriesEnumerable* __this, struct cxcore_System_String* path, struct cxcore_System_String* pattern, cx_int kind, cx_bool recursive) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_interop_require_nonnull_argument(pattern != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_Object___constructor(&__this->__base);
     CX_INIT_VTABLE(__this, cxcore_System_IO_DirectoryEntriesEnumerable);
+    #line 21 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+    if ((path == CX_NULL))
+    #line 21 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+    {
+        #line 22 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+        struct cxcore_System_ArgumentNullException* __cx_new_0;
+        CX_THROW((cxcore_System_ArgumentNullException___constructor__2(__cx_new_0 = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_D070C7ECB482689E)) }), __cx_new_0));
+    }
+    #line 24 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+    if ((pattern == CX_NULL))
+    #line 24 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+    {
+        #line 25 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+        struct cxcore_System_ArgumentNullException* __cx_new_1;
+        CX_THROW((cxcore_System_ArgumentNullException___constructor__2(__cx_new_1 = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_F381B5201F1307A9)) }), __cx_new_1));
+    }
+    #line 27 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+    if (((cxcore_System_String_Length___const_get(pattern) == 0u) || (!cxcore_System_IO_DirectoryEntriesEnumerable_HasOnlyFileNameCharacters(pattern))))
+    #line 27 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+    {
+        #line 28 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+        struct cxcore_System_ArgumentException* __cx_new_2;
+        CX_THROW((cxcore_System_ArgumentException___constructor__3(__cx_new_2 = (struct cxcore_System_ArgumentException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_D02D6B5EB3BD085A)) }, (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_F381B5201F1307A9)) }), __cx_new_2));
+    }
+    #line 32 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+    if (((kind < 0) || (kind > 2)))
+    #line 32 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+    {
+        #line 33 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+        struct cxcore_System_ArgumentOutOfRangeException* __cx_new_3;
+        CX_THROW((cxcore_System_ArgumentOutOfRangeException___constructor__2(__cx_new_3 = (struct cxcore_System_ArgumentOutOfRangeException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentOutOfRangeException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_403B8C7CFEC849D8)) }), __cx_new_3));
+    }
+    #line 35 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+    ((struct cxcore_System_String*)cx_gc_store_reference((cx_ptr*)&(__this->_path), (cx_ptr)(path)));
+    #line 36 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+    ((struct cxcore_System_String*)cx_gc_store_reference((cx_ptr*)&(__this->_pattern), (cx_ptr)(pattern)));
+    #line 37 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+    __this->_kind = kind;
+    #line 38 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+    __this->_recursive = recursive;
 }
 
-#line 12 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryEntriesEnumerator.cx"
+#line 41 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+struct cx_iface_ref cxcore_System_IO_DirectoryEntriesEnumerable_GetEnumerator(const struct cxcore_System_IO_DirectoryEntriesEnumerable* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cx_iface_ref __cx_return_value;
+    (void)&__cx_return_value;
+    #line 42 "cxcore/src/System/IO/DirectoryEntriesEnumerable.cx"
+    struct cxcore_System_IO_DirectoryEntriesEnumerator* __cx_new_0;
+    return (struct cx_iface_ref){ cxcore_System_IO_DirectoryEntriesEnumerator___iface_System_Collections_IEnumerator___vtable, (cx_ptr)((cxcore_System_IO_DirectoryEntriesEnumerator___constructor(__cx_new_0 = (struct cxcore_System_IO_DirectoryEntriesEnumerator*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_DirectoryEntriesEnumerator)), __this->_path, __this->_pattern, __this->_kind, __this->_recursive), __cx_new_0)), CX_NULL };
+}
+
+#line 11 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
 void cxcore_System_IO_DirectoryEntriesEnumerator___constructor(struct cxcore_System_IO_DirectoryEntriesEnumerator* __this, struct cxcore_System_String* path, struct cxcore_System_String* pattern, cx_int kind, cx_bool recursive) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_interop_require_nonnull_argument(pattern != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_Object___constructor(&__this->__base);
     CX_INIT_VTABLE(__this, cxcore_System_IO_DirectoryEntriesEnumerator);
+    #line 12 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&(__this->_handle), (cx_ptr)(cxcore_System_IO_DirectoryEntriesEnumerator_OpenNative(path, pattern, kind, recursive))));
+    #line 13 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    ((struct cxcore_System_String*)cx_gc_store_reference((cx_ptr*)&(__this->_rootPath), (cx_ptr)(path)));
+    #line 14 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    ((struct cxcore_System_String*)cx_gc_store_reference((cx_ptr*)&(__this->_pattern), (cx_ptr)(pattern)));
+    #line 15 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    __this->_kind = kind;
+    #line 16 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    __this->_recursive = recursive;
+    #line 17 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    __this->_finished = CX_FALSE;
+    #line 18 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    __this->_disposed = CX_FALSE;
+    #line 19 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    ((struct cxcore_System_String*)cx_gc_store_reference((cx_ptr*)&(__this->_current), (cx_ptr)(&cxcore___string_12AE32CB1EC02D01)));
+}
+
+#line 25 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+cx_char cxcore_System_IO_DirectoryEntriesEnumerator_FoldAscii(cx_char value) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_char __cx_return_value;
+    (void)&__cx_return_value;
+    #line 26 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    if (((value >= 'a') && (value <= 'z')))
+    {
+        #line 26 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+        return ((value - 'a') + 'A');
+    }
+    #line 27 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    return value;
+}
+
+#line 29 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+cx_bool cxcore_System_IO_DirectoryEntriesEnumerator_MatchesPattern(struct cxcore_System_String* value, struct cxcore_System_String* pattern) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(value != CX_NULL);
+    cx_interop_require_nonnull_argument(pattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_bool __cx_return_value;
+    (void)&__cx_return_value;
+    #line 30 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    cx_uint valueIndex = 0u;
+    #line 31 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    cx_uint patternIndex = 0u;
+    #line 32 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    cx_uint starIndex = 0xFFFFFFFFu;
+    #line 33 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    cx_uint retryValueIndex = 0u;
+    #line 34 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    cx_bool caseSensitive = cxcore_System_IO_DirectoryEntriesEnumerator_IsCaseSensitiveNative();
+    #line 35 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    while ((valueIndex < cxcore_System_String_Length___const_get(value)))
+    {
+        cx_gc_safepoint();
+        #line 35 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+        {
+            #line 36 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+            cx_char valueCharacter = cxcore_System_String_Item___const_get(value, valueIndex);
+            #line 37 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+            cx_char patternCharacter = ((patternIndex < cxcore_System_String_Length___const_get(pattern)) ? cxcore_System_String_Item___const_get(pattern, patternIndex) : '\0');
+            #line 39 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+            if ((!caseSensitive))
+            #line 39 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+            {
+                #line 40 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                valueCharacter = cxcore_System_IO_DirectoryEntriesEnumerator_FoldAscii(valueCharacter);
+                #line 41 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                patternCharacter = cxcore_System_IO_DirectoryEntriesEnumerator_FoldAscii(patternCharacter);
+            }
+            #line 43 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+            if (((patternIndex < cxcore_System_String_Length___const_get(pattern)) && ((cxcore_System_String_Item___const_get(pattern, patternIndex) == '?') || (patternCharacter == valueCharacter))))
+            #line 44 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+            {
+                #line 45 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                patternIndex += 1u;
+                #line 46 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                valueIndex += 1u;
+            }
+            else
+            {
+                #line 47 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                if (((patternIndex < cxcore_System_String_Length___const_get(pattern)) && (cxcore_System_String_Item___const_get(pattern, patternIndex) == '*')))
+                #line 47 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                {
+                    #line 48 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                    starIndex = patternIndex;
+                    #line 49 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                    patternIndex += 1u;
+                    #line 50 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                    retryValueIndex = valueIndex;
+                }
+                else
+                {
+                    #line 51 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                    if ((starIndex != 0xFFFFFFFFu))
+                    #line 51 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                    {
+                        #line 52 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                        patternIndex = (starIndex + 1u);
+                        #line 53 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                        retryValueIndex += 1u;
+                        #line 54 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                        valueIndex = retryValueIndex;
+                    }
+                    else
+                    #line 55 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                    {
+                        #line 56 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                        return CX_FALSE;
+                    }
+                }
+            }
+        }
+    }
+    #line 59 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    while (((patternIndex < cxcore_System_String_Length___const_get(pattern)) && (cxcore_System_String_Item___const_get(pattern, patternIndex) == '*')))
+    {
+        cx_gc_safepoint();
+        #line 59 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+        {
+            #line 60 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+            patternIndex += 1u;
+        }
+    }
+    #line 62 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    return (patternIndex == cxcore_System_String_Length___const_get(pattern));
 }
 
 struct cxcore_System_String* cxcore_System_IO_DirectoryEntriesEnumerator_Current___const_get(const struct cxcore_System_IO_DirectoryEntriesEnumerator* __this) {
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_String* __cx_return_value;
     (void)&__cx_return_value;
-    return __this->__cx_auto_property_Current;
+    #line 64 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    return __this->_current;
 }
 
-#line 15 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryEntriesEnumerator.cx"
+#line 65 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
 cx_bool cxcore_System_IO_DirectoryEntriesEnumerator_MoveNext(struct cxcore_System_IO_DirectoryEntriesEnumerator* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
     (void)&__cx_return_value;
-    #line 15 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryEntriesEnumerator.cx"
-    return CX_FALSE;
+    #line 66 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    if (__this->_finished)
+    {
+        #line 66 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+        return CX_FALSE;
+    }
+    #line 67 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    if (__this->_disposed)
+    {
+        #line 67 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+        struct cxcore_System_ObjectDisposedException* __cx_new_0;
+        CX_THROW((cxcore_System_ObjectDisposedException___constructor__2(__cx_new_0 = (struct cxcore_System_ObjectDisposedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ObjectDisposedException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_C8125312E8FB54DA)) }), __cx_new_0));
+    }
+    #line 68 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    {
+        struct cx_exception_frame __cx_exception_frame_2;
+        cx_exception_push(&__cx_exception_frame_2);
+        if (setjmp(__cx_exception_frame_2.environment) == 0)
+        {
+            #line 68 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+            {
+                #line 69 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                while (cxcore_System_IO_DirectoryEntriesEnumerator_MoveNextNative(__this->_handle, __this->_rootPath, __this->_pattern, __this->_kind, __this->_recursive, __this))
+                {
+                    cx_gc_safepoint();
+                    #line 69 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                    {
+                        #line 70 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                        if (cxcore_System_IO_DirectoryEntriesEnumerator_MatchesPattern(((struct cxcore_System_String*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_IO_Path_GetFileName(__this->_current)))), __this->_pattern))
+                        {
+                            #line 70 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                            __cx_return_value = CX_TRUE;
+                            if (cx_exception_pending()) cx_exception_clear();
+                            __cx_transfer = 4;
+                            cx_exception_pop(&__cx_exception_frame_2);
+                            if (__cx_transfer == 4) return __cx_return_value;
+                        }
+                    }
+                }
+                #line 72 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                __this->_finished = CX_TRUE;
+                #line 73 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                cxcore_System_IO_DirectoryEntriesEnumerator_Dispose(__this);
+                #line 74 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                __cx_return_value = CX_FALSE;
+                if (cx_exception_pending()) cx_exception_clear();
+                __cx_transfer = 5;
+                cx_exception_pop(&__cx_exception_frame_2);
+                if (__cx_transfer == 5) return __cx_return_value;
+            }
+            cx_exception_pop(&__cx_exception_frame_2);
+        }
+        else
+        {
+            cx_exception_pop(&__cx_exception_frame_2);
+            if (cx_exception_pending() && cxcore_System_Exception_Matches(cx_exception_current(), cxcore_System_Exception___typeinfo))
+            {
+                struct cx_exception __cx_catch_exception_6 = {0};
+                cx_exception_suspend(&__cx_catch_exception_6);
+                #line 75 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                {
+                    #line 76 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                    cxcore_System_IO_DirectoryEntriesEnumerator_Dispose(__this);
+                    #line 77 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+                    cx_exception_restore_if_clear(&__cx_catch_exception_6);
+                    CX_RETHROW();
+                }
+                cx_exception_clear();
+            }
+            if (cx_exception_pending())
+            {
+                CX_RETHROW();
+            }
+        }
+    }
+    return __cx_return_value;
 }
 
-#line 16 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryEntriesEnumerator.cx"
+#line 80 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
 void cxcore_System_IO_DirectoryEntriesEnumerator_Dispose(struct cxcore_System_IO_DirectoryEntriesEnumerator* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
+    #line 81 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    if (__this->_disposed)
+    {
+        #line 81 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+        return;
+    }
+    #line 82 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    __this->_disposed = CX_TRUE;
+    #line 83 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    if ((__this->_handle != CX_NULL))
+    #line 83 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+    {
+        #line 84 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+        cx_ptr handle;
+        ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&(handle), (cx_ptr)(__this->_handle)));
+        #line 85 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+        ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&(__this->_handle), (cx_ptr)(CX_NULL)));
+        #line 86 "cxcore/src/System/IO/DirectoryEntriesEnumerator.cx"
+        cxcore_System_IO_DirectoryEntriesEnumerator_CloseNative(handle);
+    }
 }
 
-#line 10 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryEnumerator.cx"
+#line 13 "cxcore/src/System/IO/DirectoryEnumerator.cx"
 void cxcore_System_IO_DirectoryEnumerator___constructor(struct cxcore_System_IO_DirectoryEnumerator* __this, struct cxcore_System_String* path) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(path != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_Object___constructor(&__this->__base);
     CX_INIT_VTABLE(__this, cxcore_System_IO_DirectoryEnumerator);
+    #line 14 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    ((struct cxcore_System_String*)cx_gc_store_reference((cx_ptr*)&(__this->_path), (cx_ptr)(path)));
+    #line 15 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&(__this->_handle), (cx_ptr)(cxcore_System_IO_DirectoryEnumerator_OpenNative(path))));
+    #line 16 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    ((struct cxcore_System_String*)cx_gc_store_reference((cx_ptr*)&(__this->_currentName), (cx_ptr)(&cxcore___string_12AE32CB1EC02D01)));
+    #line 17 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    __this->_currentIsDirectory = CX_FALSE;
+    #line 18 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    __this->_currentIsLink = CX_FALSE;
+    #line 19 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    __this->_hasCurrent = CX_FALSE;
+    #line 20 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    __this->_finished = CX_FALSE;
+    #line 21 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    __this->_disposed = CX_FALSE;
 }
 
 struct cxcore_System_String* cxcore_System_IO_DirectoryEnumerator_PathValue___const_get(const struct cxcore_System_IO_DirectoryEnumerator* __this) {
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_String* __cx_return_value;
     (void)&__cx_return_value;
-    return __this->__cx_auto_property_PathValue;
+    #line 29 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    return __this->_path;
 }
 
 struct cxcore_System_String* cxcore_System_IO_DirectoryEnumerator_CurrentName___const_get(const struct cxcore_System_IO_DirectoryEnumerator* __this) {
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_String* __cx_return_value;
     (void)&__cx_return_value;
-    return __this->__cx_auto_property_CurrentName;
+    #line 32 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    if ((!__this->_hasCurrent))
+    #line 32 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    {
+        #line 33 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+        struct cxcore_System_InvalidOperationException* __cx_new_0;
+        CX_THROW((cxcore_System_InvalidOperationException___constructor(__cx_new_0 = (struct cxcore_System_InvalidOperationException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_InvalidOperationException))), __cx_new_0));
+    }
+    #line 35 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    return __this->_currentName;
 }
 
 cx_bool cxcore_System_IO_DirectoryEnumerator_CurrentIsDirectory___const_get(const struct cxcore_System_IO_DirectoryEnumerator* __this) {
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
     (void)&__cx_return_value;
-    return __this->__cx_auto_property_CurrentIsDirectory;
+    #line 40 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    if ((!__this->_hasCurrent))
+    #line 40 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    {
+        #line 41 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+        struct cxcore_System_InvalidOperationException* __cx_new_0;
+        CX_THROW((cxcore_System_InvalidOperationException___constructor(__cx_new_0 = (struct cxcore_System_InvalidOperationException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_InvalidOperationException))), __cx_new_0));
+    }
+    #line 43 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    return __this->_currentIsDirectory;
 }
 
 cx_bool cxcore_System_IO_DirectoryEnumerator_CurrentIsLink___const_get(const struct cxcore_System_IO_DirectoryEnumerator* __this) {
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
     (void)&__cx_return_value;
-    return __this->__cx_auto_property_CurrentIsLink;
+    #line 48 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    if ((!__this->_hasCurrent))
+    #line 48 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    {
+        #line 49 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+        struct cxcore_System_InvalidOperationException* __cx_new_0;
+        CX_THROW((cxcore_System_InvalidOperationException___constructor(__cx_new_0 = (struct cxcore_System_InvalidOperationException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_InvalidOperationException))), __cx_new_0));
+    }
+    #line 51 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    return __this->_currentIsLink;
 }
 
-#line 18 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryEnumerator.cx"
+#line 55 "cxcore/src/System/IO/DirectoryEnumerator.cx"
 cx_bool cxcore_System_IO_DirectoryEnumerator_MoveNext(struct cxcore_System_IO_DirectoryEnumerator* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
     (void)&__cx_return_value;
-    #line 18 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryEnumerator.cx"
+    #line 56 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    if (__this->_finished)
+    #line 56 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    {
+        #line 57 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+        return CX_FALSE;
+    }
+    #line 59 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    if (__this->_disposed)
+    #line 59 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    {
+        #line 60 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+        struct cxcore_System_ObjectDisposedException* __cx_new_0;
+        CX_THROW((cxcore_System_ObjectDisposedException___constructor__2(__cx_new_0 = (struct cxcore_System_ObjectDisposedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ObjectDisposedException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_A09AF8F60E95B9CB)) }), __cx_new_0));
+    }
+    #line 62 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    __this->_hasCurrent = CX_FALSE;
+    #line 63 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    ((struct cxcore_System_String*)cx_gc_store_reference((cx_ptr*)&(__this->_currentName), (cx_ptr)(&cxcore___string_12AE32CB1EC02D01)));
+    #line 64 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    __this->_currentIsDirectory = CX_FALSE;
+    #line 65 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    __this->_currentIsLink = CX_FALSE;
+    #line 66 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    if (cxcore_System_IO_DirectoryEnumerator_MoveNextNative(__this->_handle, __this->_path, __this))
+    #line 66 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    {
+        #line 67 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+        __this->_hasCurrent = CX_TRUE;
+        #line 68 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+        return CX_TRUE;
+    }
+    #line 70 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    __this->_finished = CX_TRUE;
+    #line 71 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    cxcore_System_IO_DirectoryEnumerator_Dispose(__this);
+    #line 72 "cxcore/src/System/IO/DirectoryEnumerator.cx"
     return CX_FALSE;
 }
 
-#line 19 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryEnumerator.cx"
+#line 75 "cxcore/src/System/IO/DirectoryEnumerator.cx"
 void cxcore_System_IO_DirectoryEnumerator_Dispose(struct cxcore_System_IO_DirectoryEnumerator* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
+    #line 76 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    if (__this->_disposed)
+    #line 76 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    {
+        #line 77 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+        return;
+    }
+    #line 79 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    __this->_disposed = CX_TRUE;
+    #line 80 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    __this->_hasCurrent = CX_FALSE;
+    #line 81 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    ((struct cxcore_System_String*)cx_gc_store_reference((cx_ptr*)&(__this->_currentName), (cx_ptr)(&cxcore___string_12AE32CB1EC02D01)));
+    #line 82 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    __this->_currentIsDirectory = CX_FALSE;
+    #line 83 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    __this->_currentIsLink = CX_FALSE;
+    #line 84 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    if ((__this->_handle != CX_NULL))
+    #line 84 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+    {
+        #line 85 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+        cx_ptr handle;
+        ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&(handle), (cx_ptr)(__this->_handle)));
+        #line 86 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+        ((cx_ptr)cx_gc_store_native_pointer((cx_ptr*)&(__this->_handle), (cx_ptr)(CX_NULL)));
+        #line 87 "cxcore/src/System/IO/DirectoryEnumerator.cx"
+        cxcore_System_IO_DirectoryEnumerator_CloseNative(handle, __this->_path);
+    }
+}
+
+#line 15 "cxcore/src/System/IO/FileSystemInfo.cx"
+void cxcore_System_IO_FileSystemInfo___constructor(struct cxcore_System_IO_FileSystemInfo* __this, struct cxcore_System_String* path, cx_bool directoryKind) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_Object___constructor(&__this->__base);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_FileSystemInfo);
+    #line 16 "cxcore/src/System/IO/FileSystemInfo.cx"
+    if ((path == CX_NULL))
+    #line 16 "cxcore/src/System/IO/FileSystemInfo.cx"
+    {
+        #line 17 "cxcore/src/System/IO/FileSystemInfo.cx"
+        struct cxcore_System_ArgumentNullException* __cx_new_0;
+        CX_THROW((cxcore_System_ArgumentNullException___constructor__2(__cx_new_0 = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_D070C7ECB482689E)) }), __cx_new_0));
+    }
+    #line 19 "cxcore/src/System/IO/FileSystemInfo.cx"
+    ((struct cxcore_System_String*)cx_gc_store_reference((cx_ptr*)&(__this->_fullName), (cx_ptr)(((struct cxcore_System_String*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_IO_Path_GetFullPath(path)))))));
+    #line 20 "cxcore/src/System/IO/FileSystemInfo.cx"
+    __this->_directoryKind = directoryKind;
+    #line 21 "cxcore/src/System/IO/FileSystemInfo.cx"
+    __this->_initialized = CX_FALSE;
+    #line 22 "cxcore/src/System/IO/FileSystemInfo.cx"
+    __this->_exists = CX_FALSE;
+    #line 23 "cxcore/src/System/IO/FileSystemInfo.cx"
+    __this->_length = 0;
+    #line 24 "cxcore/src/System/IO/FileSystemInfo.cx"
+    struct cxcore_System_DateTime __cx_new_1;
+    (*(struct cxcore_System_DateTime*)cx_gc_copy_value((cx_ptr)&(__this->_creationTimeUtc), (cx_ptr)&((struct cxcore_System_DateTime[]){ (memset(&__cx_new_1, 0, sizeof(__cx_new_1)), cxcore_System_DateTime___constructor(&__cx_new_1, 0L, ((cx_short)(0))), __cx_new_1) })[0], &cxcore_System_DateTime___typeinfo));
+    #line 25 "cxcore/src/System/IO/FileSystemInfo.cx"
+    struct cxcore_System_DateTime __cx_new_2;
+    (*(struct cxcore_System_DateTime*)cx_gc_copy_value((cx_ptr)&(__this->_lastAccessTimeUtc), (cx_ptr)&((struct cxcore_System_DateTime[]){ (memset(&__cx_new_2, 0, sizeof(__cx_new_2)), cxcore_System_DateTime___constructor(&__cx_new_2, 0L, ((cx_short)(0))), __cx_new_2) })[0], &cxcore_System_DateTime___typeinfo));
+    #line 26 "cxcore/src/System/IO/FileSystemInfo.cx"
+    struct cxcore_System_DateTime __cx_new_3;
+    (*(struct cxcore_System_DateTime*)cx_gc_copy_value((cx_ptr)&(__this->_lastWriteTimeUtc), (cx_ptr)&((struct cxcore_System_DateTime[]){ (memset(&__cx_new_3, 0, sizeof(__cx_new_3)), cxcore_System_DateTime___constructor(&__cx_new_3, 0L, ((cx_short)(0))), __cx_new_3) })[0], &cxcore_System_DateTime___typeinfo));
+}
+
+#line 35 "cxcore/src/System/IO/FileSystemInfo.cx"
+void cxcore_System_IO_FileSystemInfo_EnsureInitialized(struct cxcore_System_IO_FileSystemInfo* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 36 "cxcore/src/System/IO/FileSystemInfo.cx"
+    if ((!__this->_initialized))
+    #line 36 "cxcore/src/System/IO/FileSystemInfo.cx"
+    {
+        #line 37 "cxcore/src/System/IO/FileSystemInfo.cx"
+        cxcore_System_IO_FileSystemInfo_Refresh(__this);
+    }
+}
+
+#line 41 "cxcore/src/System/IO/FileSystemInfo.cx"
+void cxcore_System_IO_FileSystemInfo_EnsureExists(struct cxcore_System_IO_FileSystemInfo* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 42 "cxcore/src/System/IO/FileSystemInfo.cx"
+    cxcore_System_IO_FileSystemInfo_EnsureInitialized(__this);
+    #line 43 "cxcore/src/System/IO/FileSystemInfo.cx"
+    if ((!__this->_exists))
+    #line 43 "cxcore/src/System/IO/FileSystemInfo.cx"
+    {
+        #line 44 "cxcore/src/System/IO/FileSystemInfo.cx"
+        if (__this->_directoryKind)
+        #line 44 "cxcore/src/System/IO/FileSystemInfo.cx"
+        {
+            #line 45 "cxcore/src/System/IO/FileSystemInfo.cx"
+            struct cxcore_System_IO_DirectoryNotFoundException* __cx_new_0;
+            CX_THROW((cxcore_System_IO_DirectoryNotFoundException___constructor__4(__cx_new_0 = (struct cxcore_System_IO_DirectoryNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_DirectoryNotFoundException)), ((struct cxcore_System_Nullable){ 0 }), cx_nullable_wrap_payload((cx_ptr)(__this->_fullName))), __cx_new_0));
+        }
+        #line 47 "cxcore/src/System/IO/FileSystemInfo.cx"
+        struct cxcore_System_IO_FileNotFoundException* __cx_new_1;
+        CX_THROW((cxcore_System_IO_FileNotFoundException___constructor__4(__cx_new_1 = (struct cxcore_System_IO_FileNotFoundException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_FileNotFoundException)), ((struct cxcore_System_Nullable){ 0 }), cx_nullable_wrap_payload((cx_ptr)(__this->_fullName))), __cx_new_1));
+    }
+}
+
+#line 51 "cxcore/src/System/IO/FileSystemInfo.cx"
+void cxcore_System_IO_FileSystemInfo_SetFullName(struct cxcore_System_IO_FileSystemInfo* __this, struct cxcore_System_String* path) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 52 "cxcore/src/System/IO/FileSystemInfo.cx"
+    ((struct cxcore_System_String*)cx_gc_store_reference((cx_ptr*)&(__this->_fullName), (cx_ptr)(((struct cxcore_System_String*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_IO_Path_GetFullPath(path)))))));
+    #line 53 "cxcore/src/System/IO/FileSystemInfo.cx"
+    __this->_initialized = CX_FALSE;
+}
+
+struct cxcore_System_String* cxcore_System_IO_FileSystemInfo_FullName___const_get(const struct cxcore_System_IO_FileSystemInfo* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_String* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 56 "cxcore/src/System/IO/FileSystemInfo.cx"
+    return __this->_fullName;
+}
+
+struct cxcore_System_String* cxcore_System_IO_FileSystemInfo_Name___const_get(const struct cxcore_System_IO_FileSystemInfo* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_String* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 57 "cxcore/src/System/IO/FileSystemInfo.cx"
+    return ((struct cxcore_System_String*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_IO_Path_GetFileName(__this->_fullName))));
+}
+
+cx_bool cxcore_System_IO_FileSystemInfo_Exists___get(struct cxcore_System_IO_FileSystemInfo* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_bool __cx_return_value;
+    (void)&__cx_return_value;
+    #line 60 "cxcore/src/System/IO/FileSystemInfo.cx"
+    cxcore_System_IO_FileSystemInfo_EnsureInitialized(__this);
+    #line 61 "cxcore/src/System/IO/FileSystemInfo.cx"
+    return __this->_exists;
+}
+
+cxcore_System_IO_FileAttributes cxcore_System_IO_FileSystemInfo_Attributes___get(struct cxcore_System_IO_FileSystemInfo* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_IO_FileAttributes __cx_return_value;
+    (void)&__cx_return_value;
+    #line 66 "cxcore/src/System/IO/FileSystemInfo.cx"
+    cxcore_System_IO_FileSystemInfo_EnsureExists(__this);
+    #line 67 "cxcore/src/System/IO/FileSystemInfo.cx"
+    return __this->_attributes;
+}
+
+cx_bool cxcore_System_IO_FileSystemInfo_IsReadOnly___get(struct cxcore_System_IO_FileSystemInfo* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_bool __cx_return_value;
+    (void)&__cx_return_value;
+    #line 72 "cxcore/src/System/IO/FileSystemInfo.cx"
+    cxcore_System_IO_FileSystemInfo_EnsureExists(__this);
+    #line 73 "cxcore/src/System/IO/FileSystemInfo.cx"
+    return __this->_isReadOnly;
+}
+
+struct cxcore_System_DateTime cxcore_System_IO_FileSystemInfo_CreationTimeUtc___get(struct cxcore_System_IO_FileSystemInfo* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_DateTime __cx_return_value;
+    (void)&__cx_return_value;
+    #line 78 "cxcore/src/System/IO/FileSystemInfo.cx"
+    cxcore_System_IO_FileSystemInfo_EnsureExists(__this);
+    #line 79 "cxcore/src/System/IO/FileSystemInfo.cx"
+    return __this->_creationTimeUtc;
+}
+
+struct cxcore_System_DateTime cxcore_System_IO_FileSystemInfo_LastAccessTimeUtc___get(struct cxcore_System_IO_FileSystemInfo* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_DateTime __cx_return_value;
+    (void)&__cx_return_value;
+    #line 84 "cxcore/src/System/IO/FileSystemInfo.cx"
+    cxcore_System_IO_FileSystemInfo_EnsureExists(__this);
+    #line 85 "cxcore/src/System/IO/FileSystemInfo.cx"
+    return __this->_lastAccessTimeUtc;
+}
+
+void cxcore_System_IO_FileSystemInfo_LastAccessTimeUtc___set(struct cxcore_System_IO_FileSystemInfo* __this, struct cxcore_System_DateTime value) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 88 "cxcore/src/System/IO/FileSystemInfo.cx"
+    cxcore_System_IO_FileSystemInfo_EnsureExists(__this);
+    #line 89 "cxcore/src/System/IO/FileSystemInfo.cx"
+    struct cxcore_System_DateTime timestamp;
+    (*(struct cxcore_System_DateTime*)cx_gc_copy_value((cx_ptr)&(timestamp), (cx_ptr)&((struct cxcore_System_DateTime[]){ value })[0], &cxcore_System_DateTime___typeinfo));
+    #line 90 "cxcore/src/System/IO/FileSystemInfo.cx"
+    cxcore_System_IO_FileSystemInfo_SetTimestampNative(__this->_fullName, __this->_directoryKind, 0, cxcore_System_DateTime_Milliseconds___const_get(&(timestamp)));
+    #line 91 "cxcore/src/System/IO/FileSystemInfo.cx"
+    cxcore_System_IO_FileSystemInfo_Refresh(__this);
+}
+
+struct cxcore_System_DateTime cxcore_System_IO_FileSystemInfo_LastWriteTimeUtc___get(struct cxcore_System_IO_FileSystemInfo* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_DateTime __cx_return_value;
+    (void)&__cx_return_value;
+    #line 96 "cxcore/src/System/IO/FileSystemInfo.cx"
+    cxcore_System_IO_FileSystemInfo_EnsureExists(__this);
+    #line 97 "cxcore/src/System/IO/FileSystemInfo.cx"
+    return __this->_lastWriteTimeUtc;
+}
+
+void cxcore_System_IO_FileSystemInfo_LastWriteTimeUtc___set(struct cxcore_System_IO_FileSystemInfo* __this, struct cxcore_System_DateTime value) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 100 "cxcore/src/System/IO/FileSystemInfo.cx"
+    cxcore_System_IO_FileSystemInfo_EnsureExists(__this);
+    #line 101 "cxcore/src/System/IO/FileSystemInfo.cx"
+    struct cxcore_System_DateTime timestamp;
+    (*(struct cxcore_System_DateTime*)cx_gc_copy_value((cx_ptr)&(timestamp), (cx_ptr)&((struct cxcore_System_DateTime[]){ value })[0], &cxcore_System_DateTime___typeinfo));
+    #line 102 "cxcore/src/System/IO/FileSystemInfo.cx"
+    cxcore_System_IO_FileSystemInfo_SetTimestampNative(__this->_fullName, __this->_directoryKind, 1, cxcore_System_DateTime_Milliseconds___const_get(&(timestamp)));
+    #line 103 "cxcore/src/System/IO/FileSystemInfo.cx"
+    cxcore_System_IO_FileSystemInfo_Refresh(__this);
+}
+
+#line 107 "cxcore/src/System/IO/FileSystemInfo.cx"
+void cxcore_System_IO_FileSystemInfo_Refresh(struct cxcore_System_IO_FileSystemInfo* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 108 "cxcore/src/System/IO/FileSystemInfo.cx"
+    cxcore_System_IO_FileSystemInfo_RefreshNative(__this->_fullName, __this);
+    #line 109 "cxcore/src/System/IO/FileSystemInfo.cx"
+    __this->_initialized = CX_TRUE;
+}
+
+#line 112 "cxcore/src/System/IO/FileSystemInfo.cx"
+void cxcore_System_IO_FileSystemInfo_SetReadOnly(struct cxcore_System_IO_FileSystemInfo* __this, cx_bool value) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 113 "cxcore/src/System/IO/FileSystemInfo.cx"
+    cxcore_System_IO_FileSystemInfo_EnsureExists(__this);
+    #line 114 "cxcore/src/System/IO/FileSystemInfo.cx"
+    cxcore_System_IO_FileSystemInfo_SetReadOnlyNative(__this->_fullName, __this->_directoryKind, value);
+    #line 115 "cxcore/src/System/IO/FileSystemInfo.cx"
+    cxcore_System_IO_FileSystemInfo_Refresh(__this);
 }
 
 cx_bool cxcore_System_IO_Stream_CanRead___get(struct cxcore_System_IO_Stream* __this) {
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
     (void)&__cx_return_value;
-    #line 3 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\Stream.cx"
+    #line 3 "cxcore/src/System/IO/Stream.cx"
     return CX_FALSE;
 }
 
 cx_bool cxcore_System_IO_Stream_CanWrite___get(struct cxcore_System_IO_Stream* __this) {
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
     (void)&__cx_return_value;
-    #line 4 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\Stream.cx"
+    #line 4 "cxcore/src/System/IO/Stream.cx"
     return CX_FALSE;
 }
 
 cx_bool cxcore_System_IO_Stream_CanSeek___get(struct cxcore_System_IO_Stream* __this) {
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
     (void)&__cx_return_value;
-    #line 5 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\Stream.cx"
+    #line 5 "cxcore/src/System/IO/Stream.cx"
     return CX_FALSE;
 }
 
 cx_long cxcore_System_IO_Stream_Length___get(struct cxcore_System_IO_Stream* __this) {
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_long __cx_return_value;
     (void)&__cx_return_value;
-    #line 6 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\Stream.cx"
+    #line 6 "cxcore/src/System/IO/Stream.cx"
     return 0;
 }
 
 cx_long cxcore_System_IO_Stream_Position___get(struct cxcore_System_IO_Stream* __this) {
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_long __cx_return_value;
     (void)&__cx_return_value;
-    #line 7 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\Stream.cx"
+    #line 7 "cxcore/src/System/IO/Stream.cx"
     return 0;
 }
 
 void cxcore_System_IO_Stream_Position___set(struct cxcore_System_IO_Stream* __this, cx_long value) {
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
 }
 
-#line 2 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\Stream.cx"
+#line 2 "cxcore/src/System/IO/Stream.cx"
 void cxcore_System_IO_Stream___constructor(struct cxcore_System_IO_Stream* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_Object___constructor(&__this->__base);
     CX_INIT_VTABLE(__this, cxcore_System_IO_Stream);
 }
 
-#line 2 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\TextReader.cx"
+#line 10 "cxcore/src/System/IO/TextReader.cx"
+cx_int cxcore_System_IO_TextReader_Read__2(struct cxcore_System_IO_TextReader* __this, struct cxcore_System_Collections_Array* buffer, cx_uint index, cx_uint count) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(buffer != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_int __cx_return_value;
+    (void)&__cx_return_value;
+    #line 11 "cxcore/src/System/IO/TextReader.cx"
+    if ((buffer == CX_NULL))
+    #line 11 "cxcore/src/System/IO/TextReader.cx"
+    {
+        #line 12 "cxcore/src/System/IO/TextReader.cx"
+        struct cxcore_System_ArgumentNullException* __cx_new_0;
+        CX_THROW((cxcore_System_ArgumentNullException___constructor__2(__cx_new_0 = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_A45140973209F588)) }), __cx_new_0));
+    }
+    #line 14 "cxcore/src/System/IO/TextReader.cx"
+    if ((index > cxcore_System_Collections_Array_Length___const_get(buffer)))
+    #line 14 "cxcore/src/System/IO/TextReader.cx"
+    {
+        #line 15 "cxcore/src/System/IO/TextReader.cx"
+        struct cxcore_System_ArgumentOutOfRangeException* __cx_new_1;
+        CX_THROW((cxcore_System_ArgumentOutOfRangeException___constructor__2(__cx_new_1 = (struct cxcore_System_ArgumentOutOfRangeException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentOutOfRangeException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_8A76C15ACAFA28C8)) }), __cx_new_1));
+    }
+    #line 17 "cxcore/src/System/IO/TextReader.cx"
+    if ((count > (cxcore_System_Collections_Array_Length___const_get(buffer) - index)))
+    #line 17 "cxcore/src/System/IO/TextReader.cx"
+    {
+        #line 18 "cxcore/src/System/IO/TextReader.cx"
+        struct cxcore_System_ArgumentOutOfRangeException* __cx_new_2;
+        CX_THROW((cxcore_System_ArgumentOutOfRangeException___constructor__2(__cx_new_2 = (struct cxcore_System_ArgumentOutOfRangeException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentOutOfRangeException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_CC3EC73CD71163B2)) }), __cx_new_2));
+    }
+    #line 20 "cxcore/src/System/IO/TextReader.cx"
+    cx_uint readLimit = count;
+    #line 21 "cxcore/src/System/IO/TextReader.cx"
+    if ((readLimit > 0x7FFFFFFFu))
+    #line 21 "cxcore/src/System/IO/TextReader.cx"
+    {
+        #line 22 "cxcore/src/System/IO/TextReader.cx"
+        readLimit = 0x7FFFFFFFu;
+    }
+    #line 24 "cxcore/src/System/IO/TextReader.cx"
+    cx_uint readCount = 0u;
+    #line 25 "cxcore/src/System/IO/TextReader.cx"
+    while ((readCount < readLimit))
+    {
+        cx_gc_safepoint();
+        #line 25 "cxcore/src/System/IO/TextReader.cx"
+        {
+            #line 26 "cxcore/src/System/IO/TextReader.cx"
+            cx_int value = cxcore_System_IO_TextReader_ReadCore(__this);
+            #line 27 "cxcore/src/System/IO/TextReader.cx"
+            if ((value < 0))
+            #line 27 "cxcore/src/System/IO/TextReader.cx"
+            {
+                #line 28 "cxcore/src/System/IO/TextReader.cx"
+                break;
+            }
+            #line 30 "cxcore/src/System/IO/TextReader.cx"
+            (*(cx_char*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(buffer)), (cx_uint)((index + readCount)), (cx_uint)sizeof(cx_char), __FILE__, __LINE__)) = ((cx_char)(value));
+            #line 31 "cxcore/src/System/IO/TextReader.cx"
+            readCount += 1u;
+        }
+    }
+    #line 33 "cxcore/src/System/IO/TextReader.cx"
+    return ((cx_int)(readCount));
+}
+
+#line 36 "cxcore/src/System/IO/TextReader.cx"
+cx_int cxcore_System_IO_TextReader_ReadCore(struct cxcore_System_IO_TextReader* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_int __cx_return_value;
+    (void)&__cx_return_value;
+    #line 37 "cxcore/src/System/IO/TextReader.cx"
+    if (__this->_hasPendingCharacter)
+    #line 37 "cxcore/src/System/IO/TextReader.cx"
+    {
+        #line 38 "cxcore/src/System/IO/TextReader.cx"
+        __this->_hasPendingCharacter = CX_FALSE;
+        #line 39 "cxcore/src/System/IO/TextReader.cx"
+        return __this->_pendingCharacter;
+    }
+    #line 41 "cxcore/src/System/IO/TextReader.cx"
+    return ((cx_int (*)(struct cxcore_System_IO_TextReader*))((union cx_vtable_entry*)CX_GET_VTABLE(__this))[4].function)(__this);
+}
+
+#line 44 "cxcore/src/System/IO/TextReader.cx"
+struct cxcore_System_Nullable cxcore_System_IO_TextReader_ReadLine(struct cxcore_System_IO_TextReader* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_return_value;
+    (void)&__cx_return_value;
+    #line 45 "cxcore/src/System/IO/TextReader.cx"
+    struct cxcore_System_StringBuilder* __cx_new_0;
+    struct cxcore_System_StringBuilder* result;
+    ((struct cxcore_System_StringBuilder*)cx_gc_store_reference((cx_ptr*)&(result), (cx_ptr)((cxcore_System_StringBuilder___constructor(__cx_new_0 = (struct cxcore_System_StringBuilder*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_StringBuilder))), __cx_new_0))));
+    #line 46 "cxcore/src/System/IO/TextReader.cx"
+    cx_bool readAny = CX_FALSE;
+    #line 47 "cxcore/src/System/IO/TextReader.cx"
+    cx_int value = cxcore_System_IO_TextReader_ReadCore(__this);
+    #line 48 "cxcore/src/System/IO/TextReader.cx"
+    while ((value >= 0))
+    {
+        cx_gc_safepoint();
+        #line 48 "cxcore/src/System/IO/TextReader.cx"
+        {
+            #line 49 "cxcore/src/System/IO/TextReader.cx"
+            readAny = CX_TRUE;
+            #line 50 "cxcore/src/System/IO/TextReader.cx"
+            if ((value == 0x0A))
+            #line 50 "cxcore/src/System/IO/TextReader.cx"
+            {
+                #line 51 "cxcore/src/System/IO/TextReader.cx"
+                return cx_nullable_wrap_payload((cx_ptr)(((struct cxcore_System_String*)cx_interop_require_nonnull_result((cx_ptr)(((struct cxcore_System_String* (*)(const struct cxcore_System_Object*))((union cx_vtable_entry*)CX_GET_VTABLE(result))[1].function)((const struct cxcore_System_Object*)(result)))))));
+            }
+            #line 53 "cxcore/src/System/IO/TextReader.cx"
+            if ((value == 0x0D))
+            #line 53 "cxcore/src/System/IO/TextReader.cx"
+            {
+                #line 54 "cxcore/src/System/IO/TextReader.cx"
+                cx_int next = cxcore_System_IO_TextReader_ReadCore(__this);
+                #line 55 "cxcore/src/System/IO/TextReader.cx"
+                if (((next >= 0) && (next != 0x0A)))
+                #line 55 "cxcore/src/System/IO/TextReader.cx"
+                {
+                    #line 56 "cxcore/src/System/IO/TextReader.cx"
+                    __this->_pendingCharacter = next;
+                    #line 57 "cxcore/src/System/IO/TextReader.cx"
+                    __this->_hasPendingCharacter = CX_TRUE;
+                }
+                #line 59 "cxcore/src/System/IO/TextReader.cx"
+                return cx_nullable_wrap_payload((cx_ptr)(((struct cxcore_System_String*)cx_interop_require_nonnull_result((cx_ptr)(((struct cxcore_System_String* (*)(const struct cxcore_System_Object*))((union cx_vtable_entry*)CX_GET_VTABLE(result))[1].function)((const struct cxcore_System_Object*)(result)))))));
+            }
+            #line 61 "cxcore/src/System/IO/TextReader.cx"
+            ((struct cxcore_System_StringBuilder*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_StringBuilder_Append__2(result, ((cx_char)(value))))));
+            #line 62 "cxcore/src/System/IO/TextReader.cx"
+            value = cxcore_System_IO_TextReader_ReadCore(__this);
+        }
+    }
+    #line 64 "cxcore/src/System/IO/TextReader.cx"
+    if ((!readAny))
+    #line 64 "cxcore/src/System/IO/TextReader.cx"
+    {
+        #line 65 "cxcore/src/System/IO/TextReader.cx"
+        return ((struct cxcore_System_Nullable){ 0 });
+    }
+    #line 67 "cxcore/src/System/IO/TextReader.cx"
+    return cx_nullable_wrap_payload((cx_ptr)(((struct cxcore_System_String*)cx_interop_require_nonnull_result((cx_ptr)(((struct cxcore_System_String* (*)(const struct cxcore_System_Object*))((union cx_vtable_entry*)CX_GET_VTABLE(result))[1].function)((const struct cxcore_System_Object*)(result)))))));
+}
+
+#line 70 "cxcore/src/System/IO/TextReader.cx"
+struct cxcore_System_String* cxcore_System_IO_TextReader_ReadToEnd(struct cxcore_System_IO_TextReader* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_String* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 71 "cxcore/src/System/IO/TextReader.cx"
+    struct cxcore_System_StringBuilder* __cx_new_0;
+    struct cxcore_System_StringBuilder* result;
+    ((struct cxcore_System_StringBuilder*)cx_gc_store_reference((cx_ptr*)&(result), (cx_ptr)((cxcore_System_StringBuilder___constructor(__cx_new_0 = (struct cxcore_System_StringBuilder*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_StringBuilder))), __cx_new_0))));
+    #line 72 "cxcore/src/System/IO/TextReader.cx"
+    cx_int value = cxcore_System_IO_TextReader_ReadCore(__this);
+    #line 73 "cxcore/src/System/IO/TextReader.cx"
+    while ((value >= 0))
+    {
+        cx_gc_safepoint();
+        #line 73 "cxcore/src/System/IO/TextReader.cx"
+        {
+            #line 74 "cxcore/src/System/IO/TextReader.cx"
+            ((struct cxcore_System_StringBuilder*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_StringBuilder_Append__2(result, ((cx_char)(value))))));
+            #line 75 "cxcore/src/System/IO/TextReader.cx"
+            value = cxcore_System_IO_TextReader_ReadCore(__this);
+        }
+    }
+    #line 77 "cxcore/src/System/IO/TextReader.cx"
+    return ((struct cxcore_System_String*)cx_interop_require_nonnull_result((cx_ptr)(((struct cxcore_System_String* (*)(const struct cxcore_System_Object*))((union cx_vtable_entry*)CX_GET_VTABLE(result))[1].function)((const struct cxcore_System_Object*)(result)))));
+}
+
+#line 80 "cxcore/src/System/IO/TextReader.cx"
+void cxcore_System_IO_TextReader_Close(struct cxcore_System_IO_TextReader* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 81 "cxcore/src/System/IO/TextReader.cx"
+    ((void (*)(struct cxcore_System_IO_TextReader*))((union cx_vtable_entry*)CX_GET_VTABLE(__this))[5].function)(__this);
+}
+
+#line 3 "cxcore/src/System/IO/TextReader.cx"
 void cxcore_System_IO_TextReader___constructor(struct cxcore_System_IO_TextReader* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_Object___constructor(&__this->__base);
     CX_INIT_VTABLE(__this, cxcore_System_IO_TextReader);
 }
 
-#line 4 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+struct cxcore_System_String* cxcore_System_IO_TextWriter_NewLine___const_get(const struct cxcore_System_IO_TextWriter* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_String* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 7 "cxcore/src/System/IO/TextWriter.cx"
+    return __this->_newLine;
+}
+
+void cxcore_System_IO_TextWriter_NewLine___set(struct cxcore_System_IO_TextWriter* __this, struct cxcore_System_String* value) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(value != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 9 "cxcore/src/System/IO/TextWriter.cx"
+    if ((value == CX_NULL))
+    #line 9 "cxcore/src/System/IO/TextWriter.cx"
+    {
+        #line 10 "cxcore/src/System/IO/TextWriter.cx"
+        struct cxcore_System_ArgumentNullException* __cx_new_0;
+        CX_THROW((cxcore_System_ArgumentNullException___constructor__2(__cx_new_0 = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_A0B7821A11DB5319)) }), __cx_new_0));
+    }
+    #line 12 "cxcore/src/System/IO/TextWriter.cx"
+    ((struct cxcore_System_String*)cx_gc_store_reference((cx_ptr*)&(__this->_newLine), (cx_ptr)(value)));
+}
+
+#line 16 "cxcore/src/System/IO/TextWriter.cx"
+void cxcore_System_IO_TextWriter___constructor(struct cxcore_System_IO_TextWriter* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_Object___constructor(&__this->__base);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_TextWriter);
+    #line 17 "cxcore/src/System/IO/TextWriter.cx"
+    ((struct cxcore_System_String*)cx_gc_store_reference((cx_ptr*)&(__this->_newLine), (cx_ptr)((struct cxcore_System_String*)(cxcore_System_Environment_NewLine___const_get()))));
+}
+
+#line 23 "cxcore/src/System/IO/TextWriter.cx"
+void cxcore_System_IO_TextWriter_Flush(struct cxcore_System_IO_TextWriter* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+}
+
+#line 25 "cxcore/src/System/IO/TextWriter.cx"
+void cxcore_System_IO_TextWriter_Write__2(struct cxcore_System_IO_TextWriter* __this, struct cxcore_System_String* value) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(value != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 26 "cxcore/src/System/IO/TextWriter.cx"
+    if ((value == CX_NULL))
+    #line 26 "cxcore/src/System/IO/TextWriter.cx"
+    {
+        #line 27 "cxcore/src/System/IO/TextWriter.cx"
+        struct cxcore_System_ArgumentNullException* __cx_new_0;
+        CX_THROW((cxcore_System_ArgumentNullException___constructor__2(__cx_new_0 = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_A0B7821A11DB5319)) }), __cx_new_0));
+    }
+    #line 29 "cxcore/src/System/IO/TextWriter.cx"
+    for (cx_uint index = 0u; (index < cxcore_System_String_Length___const_get(value)); index += 1u)
+    {
+        cx_gc_safepoint();
+        #line 29 "cxcore/src/System/IO/TextWriter.cx"
+        {
+            #line 30 "cxcore/src/System/IO/TextWriter.cx"
+            ((void (*)(struct cxcore_System_IO_TextWriter*, cx_char))((union cx_vtable_entry*)CX_GET_VTABLE(__this))[4].function)(__this, cxcore_System_String_Item___const_get(value, index));
+        }
+    }
+}
+
+#line 34 "cxcore/src/System/IO/TextWriter.cx"
+void cxcore_System_IO_TextWriter_Write__3(struct cxcore_System_IO_TextWriter* __this, struct cxcore_System_Collections_Array* buffer, cx_uint index, cx_uint count) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(buffer != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 35 "cxcore/src/System/IO/TextWriter.cx"
+    if ((buffer == CX_NULL))
+    #line 35 "cxcore/src/System/IO/TextWriter.cx"
+    {
+        #line 36 "cxcore/src/System/IO/TextWriter.cx"
+        struct cxcore_System_ArgumentNullException* __cx_new_0;
+        CX_THROW((cxcore_System_ArgumentNullException___constructor__2(__cx_new_0 = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_A45140973209F588)) }), __cx_new_0));
+    }
+    #line 38 "cxcore/src/System/IO/TextWriter.cx"
+    if ((index > cxcore_System_Collections_Array_Length___const_get(buffer)))
+    #line 38 "cxcore/src/System/IO/TextWriter.cx"
+    {
+        #line 39 "cxcore/src/System/IO/TextWriter.cx"
+        struct cxcore_System_ArgumentOutOfRangeException* __cx_new_1;
+        CX_THROW((cxcore_System_ArgumentOutOfRangeException___constructor__2(__cx_new_1 = (struct cxcore_System_ArgumentOutOfRangeException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentOutOfRangeException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_8A76C15ACAFA28C8)) }), __cx_new_1));
+    }
+    #line 41 "cxcore/src/System/IO/TextWriter.cx"
+    if ((count > (cxcore_System_Collections_Array_Length___const_get(buffer) - index)))
+    #line 41 "cxcore/src/System/IO/TextWriter.cx"
+    {
+        #line 42 "cxcore/src/System/IO/TextWriter.cx"
+        struct cxcore_System_ArgumentOutOfRangeException* __cx_new_2;
+        CX_THROW((cxcore_System_ArgumentOutOfRangeException___constructor__2(__cx_new_2 = (struct cxcore_System_ArgumentOutOfRangeException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentOutOfRangeException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_CC3EC73CD71163B2)) }), __cx_new_2));
+    }
+    #line 44 "cxcore/src/System/IO/TextWriter.cx"
+    cx_uint end = (index + count);
+    #line 45 "cxcore/src/System/IO/TextWriter.cx"
+    while ((index < end))
+    {
+        cx_gc_safepoint();
+        #line 45 "cxcore/src/System/IO/TextWriter.cx"
+        {
+            #line 46 "cxcore/src/System/IO/TextWriter.cx"
+            ((void (*)(struct cxcore_System_IO_TextWriter*, cx_char))((union cx_vtable_entry*)CX_GET_VTABLE(__this))[4].function)(__this, (*(cx_char*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(buffer)), (cx_uint)(index), (cx_uint)sizeof(cx_char), __FILE__, __LINE__)));
+            #line 47 "cxcore/src/System/IO/TextWriter.cx"
+            index += 1u;
+        }
+    }
+}
+
+#line 51 "cxcore/src/System/IO/TextWriter.cx"
+void cxcore_System_IO_TextWriter_WriteLine(struct cxcore_System_IO_TextWriter* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 52 "cxcore/src/System/IO/TextWriter.cx"
+    ((void (*)(struct cxcore_System_IO_TextWriter*, struct cxcore_System_String*))((union cx_vtable_entry*)CX_GET_VTABLE(__this))[7].function)(__this, cxcore_System_IO_TextWriter_NewLine___const_get(__this));
+}
+
+#line 55 "cxcore/src/System/IO/TextWriter.cx"
+void cxcore_System_IO_TextWriter_WriteLine__2(struct cxcore_System_IO_TextWriter* __this, struct cxcore_System_String* value) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(value != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 56 "cxcore/src/System/IO/TextWriter.cx"
+    ((void (*)(struct cxcore_System_IO_TextWriter*, struct cxcore_System_String*))((union cx_vtable_entry*)CX_GET_VTABLE(__this))[7].function)(__this, value);
+    #line 57 "cxcore/src/System/IO/TextWriter.cx"
+    ((void (*)(struct cxcore_System_IO_TextWriter*))((union cx_vtable_entry*)CX_GET_VTABLE(__this))[9].function)(__this);
+}
+
+#line 60 "cxcore/src/System/IO/TextWriter.cx"
+void cxcore_System_IO_TextWriter_WriteLine__3(struct cxcore_System_IO_TextWriter* __this, struct cxcore_System_Collections_Array* buffer, cx_uint index, cx_uint count) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(buffer != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 61 "cxcore/src/System/IO/TextWriter.cx"
+    ((void (*)(struct cxcore_System_IO_TextWriter*, struct cxcore_System_Collections_Array*, cx_uint, cx_uint))((union cx_vtable_entry*)CX_GET_VTABLE(__this))[8].function)(__this, buffer, index, count);
+    #line 62 "cxcore/src/System/IO/TextWriter.cx"
+    ((void (*)(struct cxcore_System_IO_TextWriter*))((union cx_vtable_entry*)CX_GET_VTABLE(__this))[9].function)(__this);
+}
+
+#line 65 "cxcore/src/System/IO/TextWriter.cx"
+void cxcore_System_IO_TextWriter_Close(struct cxcore_System_IO_TextWriter* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 66 "cxcore/src/System/IO/TextWriter.cx"
+    ((void (*)(struct cxcore_System_IO_TextWriter*))((union cx_vtable_entry*)CX_GET_VTABLE(__this))[5].function)(__this);
+}
+
+struct cxcore_System_Nullable cxcore_System_ArgumentException_ParamName___const_get(const struct cxcore_System_ArgumentException* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_return_value;
+    (void)&__cx_return_value;
+    #line 5 "cxcore/src/System/ArgumentException.cx"
+    return __this->_paramName;
+}
+
+#line 7 "cxcore/src/System/ArgumentException.cx"
+void cxcore_System_ArgumentException___constructor(struct cxcore_System_ArgumentException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_ArgumentException___constructor__3(__this, ((struct cxcore_System_Nullable){ 0 }), ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 9 "cxcore/src/System/ArgumentException.cx"
+void cxcore_System_ArgumentException___constructor__2(struct cxcore_System_ArgumentException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_ArgumentException___constructor__3(__this, message, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 11 "cxcore/src/System/ArgumentException.cx"
+void cxcore_System_ArgumentException___constructor__3(struct cxcore_System_ArgumentException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable paramName) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_Exception___constructor(&__this->__base, message);
+    CX_INIT_VTABLE(__this, cxcore_System_ArgumentException);
+    #line 12 "cxcore/src/System/ArgumentException.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_paramName), (const void*)&((struct cxcore_System_Nullable[]){ paramName })[0])));
+}
+
+#line 15 "cxcore/src/System/ArgumentException.cx"
+void cxcore_System_ArgumentException___constructor__4(struct cxcore_System_ArgumentException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable paramName, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_Exception___constructor__2(&__this->__base, message, innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_ArgumentException);
+    #line 17 "cxcore/src/System/ArgumentException.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_paramName), (const void*)&((struct cxcore_System_Nullable[]){ paramName })[0])));
+}
+
+#line 3 "cxcore/src/System/ArithmeticException.cx"
+void cxcore_System_ArithmeticException___constructor(struct cxcore_System_ArithmeticException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_ArithmeticException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "cxcore/src/System/ArithmeticException.cx"
+void cxcore_System_ArithmeticException___constructor__2(struct cxcore_System_ArithmeticException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_5;
+    cxcore_System_Exception___constructor(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_5 = message), (__cx_coalesce_left_5._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_5._obj : &cxcore___string_45F3D1CF190808AA)))));
+    CX_INIT_VTABLE(__this, cxcore_System_ArithmeticException);
+}
+
+#line 6 "cxcore/src/System/ArithmeticException.cx"
+void cxcore_System_ArithmeticException___constructor__3(struct cxcore_System_ArithmeticException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_6;
+    cxcore_System_Exception___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_6 = message), (__cx_coalesce_left_6._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_6._obj : &cxcore___string_45F3D1CF190808AA)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_ArithmeticException);
+}
+
+#line 4 "cxcore/src/System/Collections/KeyNotFoundException.cx"
+void cxcore_System_Collections_KeyNotFoundException___constructor(struct cxcore_System_Collections_KeyNotFoundException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_Collections_KeyNotFoundException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 5 "cxcore/src/System/Collections/KeyNotFoundException.cx"
+void cxcore_System_Collections_KeyNotFoundException___constructor__2(struct cxcore_System_Collections_KeyNotFoundException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_35;
+    cxcore_System_Exception___constructor(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_35 = message), (__cx_coalesce_left_35._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_35._obj : &cxcore___string_7BB7E3E3222B2DE7)))));
+    CX_INIT_VTABLE(__this, cxcore_System_Collections_KeyNotFoundException);
+}
+
+#line 7 "cxcore/src/System/Collections/KeyNotFoundException.cx"
+void cxcore_System_Collections_KeyNotFoundException___constructor__3(struct cxcore_System_Collections_KeyNotFoundException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_36;
+    cxcore_System_Exception___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_36 = message), (__cx_coalesce_left_36._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_36._obj : &cxcore___string_7BB7E3E3222B2DE7)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_Collections_KeyNotFoundException);
+}
+
+#line 3 "cxcore/src/System/FormatException.cx"
+void cxcore_System_FormatException___constructor(struct cxcore_System_FormatException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_FormatException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "cxcore/src/System/FormatException.cx"
+void cxcore_System_FormatException___constructor__2(struct cxcore_System_FormatException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_22;
+    cxcore_System_Exception___constructor(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_22 = message), (__cx_coalesce_left_22._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_22._obj : &cxcore___string_0C62031E6286BCD2)))));
+    CX_INIT_VTABLE(__this, cxcore_System_FormatException);
+}
+
+#line 6 "cxcore/src/System/FormatException.cx"
+void cxcore_System_FormatException___constructor__3(struct cxcore_System_FormatException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_23;
+    cxcore_System_Exception___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_23 = message), (__cx_coalesce_left_23._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_23._obj : &cxcore___string_0C62031E6286BCD2)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_FormatException);
+}
+
+#line 4 "cxcore/src/System/IO/DirectoryInfo.cx"
 void cxcore_System_IO_DirectoryInfo___constructor(struct cxcore_System_IO_DirectoryInfo* __this, struct cxcore_System_String* path) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(path != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_IO_FileSystemInfo___constructor(&__this->__base, path, CX_TRUE);
     CX_INIT_VTABLE(__this, cxcore_System_IO_DirectoryInfo);
 }
 
-struct cxcore_System_IO_DirectoryInfo* cxcore_System_IO_DirectoryInfo_Parent___const_get(const struct cxcore_System_IO_DirectoryInfo* __this) {
+struct cxcore_System_Nullable cxcore_System_IO_DirectoryInfo_Parent___const_get(const struct cxcore_System_IO_DirectoryInfo* __this) {
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    struct cxcore_System_IO_DirectoryInfo* __cx_return_value;
+    struct cxcore_System_Nullable __cx_return_value;
     (void)&__cx_return_value;
-    #line 5 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
-    return cxcore_System_IO_Directory_GetParent((__this)->__base._fullName);
+    #line 5 "cxcore/src/System/IO/DirectoryInfo.cx"
+    return ((struct cxcore_System_Nullable){ 0 });
 }
 
-#line 7 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+#line 7 "cxcore/src/System/IO/DirectoryInfo.cx"
 struct cxcore_System_IO_DirectoryInfo* cxcore_System_IO_DirectoryInfo_Create(struct cxcore_System_IO_DirectoryInfo* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_IO_DirectoryInfo* __cx_return_value;
     (void)&__cx_return_value;
-    #line 8 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
-    return cxcore_System_IO_Directory_CreateDirectory((__this)->__base._fullName);
+    #line 8 "cxcore/src/System/IO/DirectoryInfo.cx"
+    return ((struct cxcore_System_IO_DirectoryInfo*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_IO_Directory_CreateDirectory((__this)->__base._fullName))));
 }
 
-#line 11 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+#line 11 "cxcore/src/System/IO/DirectoryInfo.cx"
 void cxcore_System_IO_DirectoryInfo_Delete(struct cxcore_System_IO_DirectoryInfo* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 12 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+    #line 12 "cxcore/src/System/IO/DirectoryInfo.cx"
     cxcore_System_IO_Directory_Delete((__this)->__base._fullName);
-    #line 13 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+    #line 13 "cxcore/src/System/IO/DirectoryInfo.cx"
     cxcore_System_IO_FileSystemInfo_Refresh(&((__this)->__base));
 }
 
-#line 16 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+#line 16 "cxcore/src/System/IO/DirectoryInfo.cx"
 void cxcore_System_IO_DirectoryInfo_Delete__2(struct cxcore_System_IO_DirectoryInfo* __this, cx_bool recursive) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 17 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+    #line 17 "cxcore/src/System/IO/DirectoryInfo.cx"
     cxcore_System_IO_Directory_Delete__2((__this)->__base._fullName, recursive);
 }
 
-#line 20 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+#line 20 "cxcore/src/System/IO/DirectoryInfo.cx"
 void cxcore_System_IO_DirectoryInfo_MoveTo(struct cxcore_System_IO_DirectoryInfo* __this, struct cxcore_System_String* destination) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(destination != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 21 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+    #line 21 "cxcore/src/System/IO/DirectoryInfo.cx"
     cxcore_System_IO_Directory_Move((__this)->__base._fullName, destination);
-    #line 22 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+    #line 22 "cxcore/src/System/IO/DirectoryInfo.cx"
     cxcore_System_IO_FileSystemInfo_SetFullName(&((__this)->__base), destination);
 }
 
-#line 25 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+#line 25 "cxcore/src/System/IO/DirectoryInfo.cx"
 struct cxcore_System_Collections_Array* cxcore_System_IO_DirectoryInfo_GetFiles(struct cxcore_System_IO_DirectoryInfo* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_Collections_Array* __cx_return_value;
     (void)&__cx_return_value;
-    #line 25 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
-    return cxcore_System_IO_Directory_GetFiles((__this)->__base._fullName);
+    #line 25 "cxcore/src/System/IO/DirectoryInfo.cx"
+    return (struct cxcore_System_Collections_Array*)(cxcore_System_IO_Directory_GetFiles((__this)->__base._fullName));
 }
 
-#line 26 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+#line 26 "cxcore/src/System/IO/DirectoryInfo.cx"
 struct cxcore_System_Collections_Array* cxcore_System_IO_DirectoryInfo_GetFiles__2(struct cxcore_System_IO_DirectoryInfo* __this, struct cxcore_System_String* searchPattern) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_Collections_Array* __cx_return_value;
     (void)&__cx_return_value;
-    #line 27 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
-    return cxcore_System_IO_Directory_GetFiles__2((__this)->__base._fullName, searchPattern);
+    #line 27 "cxcore/src/System/IO/DirectoryInfo.cx"
+    return (struct cxcore_System_Collections_Array*)(cxcore_System_IO_Directory_GetFiles__2((__this)->__base._fullName, searchPattern));
 }
 
-#line 29 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+#line 29 "cxcore/src/System/IO/DirectoryInfo.cx"
 struct cxcore_System_Collections_Array* cxcore_System_IO_DirectoryInfo_GetFiles__3(struct cxcore_System_IO_DirectoryInfo* __this, struct cxcore_System_String* searchPattern, cxcore_System_IO_SearchOption searchOption) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_Collections_Array* __cx_return_value;
     (void)&__cx_return_value;
-    #line 30 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
-    return cxcore_System_IO_Directory_GetFiles__3((__this)->__base._fullName, searchPattern, searchOption);
+    #line 30 "cxcore/src/System/IO/DirectoryInfo.cx"
+    return (struct cxcore_System_Collections_Array*)(cxcore_System_IO_Directory_GetFiles__3((__this)->__base._fullName, searchPattern, searchOption));
 }
 
-#line 32 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+#line 32 "cxcore/src/System/IO/DirectoryInfo.cx"
 struct cxcore_System_Collections_Array* cxcore_System_IO_DirectoryInfo_GetDirectories(struct cxcore_System_IO_DirectoryInfo* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_Collections_Array* __cx_return_value;
     (void)&__cx_return_value;
-    #line 33 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
-    return cxcore_System_IO_Directory_GetDirectories((__this)->__base._fullName);
+    #line 33 "cxcore/src/System/IO/DirectoryInfo.cx"
+    return (struct cxcore_System_Collections_Array*)(cxcore_System_IO_Directory_GetDirectories((__this)->__base._fullName));
 }
 
-#line 35 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+#line 35 "cxcore/src/System/IO/DirectoryInfo.cx"
 struct cxcore_System_Collections_Array* cxcore_System_IO_DirectoryInfo_GetDirectories__2(struct cxcore_System_IO_DirectoryInfo* __this, struct cxcore_System_String* searchPattern) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_Collections_Array* __cx_return_value;
     (void)&__cx_return_value;
-    #line 36 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
-    return cxcore_System_IO_Directory_GetDirectories__2((__this)->__base._fullName, searchPattern);
+    #line 36 "cxcore/src/System/IO/DirectoryInfo.cx"
+    return (struct cxcore_System_Collections_Array*)(cxcore_System_IO_Directory_GetDirectories__2((__this)->__base._fullName, searchPattern));
 }
 
-#line 38 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+#line 38 "cxcore/src/System/IO/DirectoryInfo.cx"
 struct cxcore_System_Collections_Array* cxcore_System_IO_DirectoryInfo_GetDirectories__3(struct cxcore_System_IO_DirectoryInfo* __this, struct cxcore_System_String* searchPattern, cxcore_System_IO_SearchOption searchOption) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_Collections_Array* __cx_return_value;
     (void)&__cx_return_value;
-    #line 39 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
-    return cxcore_System_IO_Directory_GetDirectories__3((__this)->__base._fullName, searchPattern, searchOption);
+    #line 39 "cxcore/src/System/IO/DirectoryInfo.cx"
+    return (struct cxcore_System_Collections_Array*)(cxcore_System_IO_Directory_GetDirectories__3((__this)->__base._fullName, searchPattern, searchOption));
 }
 
-#line 41 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
-void* cxcore_System_IO_DirectoryInfo_EnumerateFiles(struct cxcore_System_IO_DirectoryInfo* __this) {
+#line 41 "cxcore/src/System/IO/DirectoryInfo.cx"
+struct cxcore_System_Collections_Array* cxcore_System_IO_DirectoryInfo_GetFileSystemEntries(struct cxcore_System_IO_DirectoryInfo* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    void* __cx_return_value;
+    struct cxcore_System_Collections_Array* __cx_return_value;
     (void)&__cx_return_value;
-    #line 42 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+    #line 42 "cxcore/src/System/IO/DirectoryInfo.cx"
+    return (struct cxcore_System_Collections_Array*)(cxcore_System_IO_Directory_GetFileSystemEntries((__this)->__base._fullName));
+}
+
+#line 44 "cxcore/src/System/IO/DirectoryInfo.cx"
+struct cxcore_System_Collections_Array* cxcore_System_IO_DirectoryInfo_GetFileSystemEntries__2(struct cxcore_System_IO_DirectoryInfo* __this, struct cxcore_System_String* searchPattern) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Collections_Array* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 45 "cxcore/src/System/IO/DirectoryInfo.cx"
+    return (struct cxcore_System_Collections_Array*)(cxcore_System_IO_Directory_GetFileSystemEntries__2((__this)->__base._fullName, searchPattern));
+}
+
+#line 47 "cxcore/src/System/IO/DirectoryInfo.cx"
+struct cxcore_System_Collections_Array* cxcore_System_IO_DirectoryInfo_GetFileSystemEntries__3(struct cxcore_System_IO_DirectoryInfo* __this, struct cxcore_System_String* searchPattern, cxcore_System_IO_SearchOption searchOption) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Collections_Array* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 49 "cxcore/src/System/IO/DirectoryInfo.cx"
+    return (struct cxcore_System_Collections_Array*)(cxcore_System_IO_Directory_GetFileSystemEntries__3((__this)->__base._fullName, searchPattern, searchOption));
+}
+
+#line 52 "cxcore/src/System/IO/DirectoryInfo.cx"
+struct cx_iface_ref cxcore_System_IO_DirectoryInfo_EnumerateFiles(struct cxcore_System_IO_DirectoryInfo* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cx_iface_ref __cx_return_value;
+    (void)&__cx_return_value;
+    #line 53 "cxcore/src/System/IO/DirectoryInfo.cx"
     return cxcore_System_IO_Directory_EnumerateFiles((__this)->__base._fullName);
 }
 
-#line 44 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
-void* cxcore_System_IO_DirectoryInfo_EnumerateFiles__2(struct cxcore_System_IO_DirectoryInfo* __this, struct cxcore_System_String* searchPattern) {
+#line 55 "cxcore/src/System/IO/DirectoryInfo.cx"
+struct cx_iface_ref cxcore_System_IO_DirectoryInfo_EnumerateFiles__2(struct cxcore_System_IO_DirectoryInfo* __this, struct cxcore_System_String* searchPattern) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    void* __cx_return_value;
+    struct cx_iface_ref __cx_return_value;
     (void)&__cx_return_value;
-    #line 45 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+    #line 56 "cxcore/src/System/IO/DirectoryInfo.cx"
     return cxcore_System_IO_Directory_EnumerateFiles__2((__this)->__base._fullName, searchPattern);
 }
 
-#line 47 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
-void* cxcore_System_IO_DirectoryInfo_EnumerateFiles__3(struct cxcore_System_IO_DirectoryInfo* __this, struct cxcore_System_String* searchPattern, cxcore_System_IO_SearchOption searchOption) {
+#line 58 "cxcore/src/System/IO/DirectoryInfo.cx"
+struct cx_iface_ref cxcore_System_IO_DirectoryInfo_EnumerateFiles__3(struct cxcore_System_IO_DirectoryInfo* __this, struct cxcore_System_String* searchPattern, cxcore_System_IO_SearchOption searchOption) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    void* __cx_return_value;
+    struct cx_iface_ref __cx_return_value;
     (void)&__cx_return_value;
-    #line 49 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+    #line 60 "cxcore/src/System/IO/DirectoryInfo.cx"
     return cxcore_System_IO_Directory_EnumerateFiles__3((__this)->__base._fullName, searchPattern, searchOption);
 }
 
-#line 51 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
-void* cxcore_System_IO_DirectoryInfo_EnumerateDirectories(struct cxcore_System_IO_DirectoryInfo* __this) {
+#line 62 "cxcore/src/System/IO/DirectoryInfo.cx"
+struct cx_iface_ref cxcore_System_IO_DirectoryInfo_EnumerateDirectories(struct cxcore_System_IO_DirectoryInfo* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    void* __cx_return_value;
+    struct cx_iface_ref __cx_return_value;
     (void)&__cx_return_value;
-    #line 52 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+    #line 63 "cxcore/src/System/IO/DirectoryInfo.cx"
     return cxcore_System_IO_Directory_EnumerateDirectories((__this)->__base._fullName);
 }
 
-#line 54 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
-void* cxcore_System_IO_DirectoryInfo_EnumerateDirectories__2(struct cxcore_System_IO_DirectoryInfo* __this, struct cxcore_System_String* searchPattern) {
+#line 65 "cxcore/src/System/IO/DirectoryInfo.cx"
+struct cx_iface_ref cxcore_System_IO_DirectoryInfo_EnumerateDirectories__2(struct cxcore_System_IO_DirectoryInfo* __this, struct cxcore_System_String* searchPattern) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    void* __cx_return_value;
+    struct cx_iface_ref __cx_return_value;
     (void)&__cx_return_value;
-    #line 55 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+    #line 66 "cxcore/src/System/IO/DirectoryInfo.cx"
     return cxcore_System_IO_Directory_EnumerateDirectories__2((__this)->__base._fullName, searchPattern);
 }
 
-#line 57 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
-void* cxcore_System_IO_DirectoryInfo_EnumerateDirectories__3(struct cxcore_System_IO_DirectoryInfo* __this, struct cxcore_System_String* searchPattern, cxcore_System_IO_SearchOption searchOption) {
+#line 68 "cxcore/src/System/IO/DirectoryInfo.cx"
+struct cx_iface_ref cxcore_System_IO_DirectoryInfo_EnumerateDirectories__3(struct cxcore_System_IO_DirectoryInfo* __this, struct cxcore_System_String* searchPattern, cxcore_System_IO_SearchOption searchOption) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    void* __cx_return_value;
+    struct cx_iface_ref __cx_return_value;
     (void)&__cx_return_value;
-    #line 59 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\DirectoryInfo.cx"
+    #line 70 "cxcore/src/System/IO/DirectoryInfo.cx"
     return cxcore_System_IO_Directory_EnumerateDirectories__3((__this)->__base._fullName, searchPattern, searchOption);
 }
 
-#line 4 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\FileInfo.cx"
+#line 72 "cxcore/src/System/IO/DirectoryInfo.cx"
+struct cx_iface_ref cxcore_System_IO_DirectoryInfo_EnumerateFileSystemEntries(struct cxcore_System_IO_DirectoryInfo* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cx_iface_ref __cx_return_value;
+    (void)&__cx_return_value;
+    #line 73 "cxcore/src/System/IO/DirectoryInfo.cx"
+    return cxcore_System_IO_Directory_EnumerateFileSystemEntries((__this)->__base._fullName);
+}
+
+#line 75 "cxcore/src/System/IO/DirectoryInfo.cx"
+struct cx_iface_ref cxcore_System_IO_DirectoryInfo_EnumerateFileSystemEntries__2(struct cxcore_System_IO_DirectoryInfo* __this, struct cxcore_System_String* searchPattern) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cx_iface_ref __cx_return_value;
+    (void)&__cx_return_value;
+    #line 77 "cxcore/src/System/IO/DirectoryInfo.cx"
+    return cxcore_System_IO_Directory_EnumerateFileSystemEntries__2((__this)->__base._fullName, searchPattern);
+}
+
+#line 79 "cxcore/src/System/IO/DirectoryInfo.cx"
+struct cx_iface_ref cxcore_System_IO_DirectoryInfo_EnumerateFileSystemEntries__3(struct cxcore_System_IO_DirectoryInfo* __this, struct cxcore_System_String* searchPattern, cxcore_System_IO_SearchOption searchOption) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(searchPattern != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cx_iface_ref __cx_return_value;
+    (void)&__cx_return_value;
+    #line 81 "cxcore/src/System/IO/DirectoryInfo.cx"
+    return cxcore_System_IO_Directory_EnumerateFileSystemEntries__3((__this)->__base._fullName, searchPattern, searchOption);
+}
+
+#line 4 "cxcore/src/System/IO/FileInfo.cx"
 void cxcore_System_IO_FileInfo___constructor(struct cxcore_System_IO_FileInfo* __this, struct cxcore_System_String* path) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(path != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cxcore_System_IO_FileSystemInfo___constructor(&__this->__base, path, CX_FALSE);
@@ -3265,75 +10741,1882 @@ void cxcore_System_IO_FileInfo___constructor(struct cxcore_System_IO_FileInfo* _
 
 struct cxcore_System_String* cxcore_System_IO_FileInfo_Extension___const_get(const struct cxcore_System_IO_FileInfo* __this) {
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_String* __cx_return_value;
     (void)&__cx_return_value;
-    #line 5 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\FileInfo.cx"
-    return cxcore_System_IO_Path_GetExtension((__this)->__base._fullName);
+    #line 5 "cxcore/src/System/IO/FileInfo.cx"
+    return ((struct cxcore_System_String*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_IO_Path_GetExtension((__this)->__base._fullName))));
 }
 
-cx_bool cxcore_System_IO_FileInfo_Exists___const_get(const struct cxcore_System_IO_FileInfo* __this) {
+cx_bool cxcore_System_IO_FileInfo_Exists___get(struct cxcore_System_IO_FileInfo* __this) {
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     cx_bool __cx_return_value;
     (void)&__cx_return_value;
-    #line 6 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\FileInfo.cx"
-    return cxcore_System_IO_File_Exists((__this)->__base._fullName);
+    #line 8 "cxcore/src/System/IO/FileInfo.cx"
+    cxcore_System_IO_FileSystemInfo_EnsureInitialized(&((__this)->__base));
+    #line 9 "cxcore/src/System/IO/FileInfo.cx"
+    return (__this)->__base._exists;
 }
 
-#line 17 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\FileInfo.cx"
+#line 28 "cxcore/src/System/IO/FileInfo.cx"
 struct cxcore_System_IO_FileInfo* cxcore_System_IO_FileInfo_CopyTo(struct cxcore_System_IO_FileInfo* __this, struct cxcore_System_String* destination) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(destination != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_IO_FileInfo* __cx_return_value;
     (void)&__cx_return_value;
-    #line 18 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\FileInfo.cx"
+    #line 29 "cxcore/src/System/IO/FileInfo.cx"
     cxcore_System_IO_File_Copy((__this)->__base._fullName, destination);
-    #line 19 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\FileInfo.cx"
+    #line 30 "cxcore/src/System/IO/FileInfo.cx"
     struct cxcore_System_IO_FileInfo* __cx_new_0;
     return (cxcore_System_IO_FileInfo___constructor(__cx_new_0 = (struct cxcore_System_IO_FileInfo*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_FileInfo)), destination), __cx_new_0);
 }
 
-#line 22 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\FileInfo.cx"
+#line 33 "cxcore/src/System/IO/FileInfo.cx"
 struct cxcore_System_IO_FileInfo* cxcore_System_IO_FileInfo_CopyTo__2(struct cxcore_System_IO_FileInfo* __this, struct cxcore_System_String* destination, cx_bool overwrite) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(destination != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
     struct cxcore_System_IO_FileInfo* __cx_return_value;
     (void)&__cx_return_value;
-    #line 23 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\FileInfo.cx"
+    #line 34 "cxcore/src/System/IO/FileInfo.cx"
     cxcore_System_IO_File_Copy__2((__this)->__base._fullName, destination, overwrite);
-    #line 24 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\FileInfo.cx"
+    #line 35 "cxcore/src/System/IO/FileInfo.cx"
     struct cxcore_System_IO_FileInfo* __cx_new_0;
     return (cxcore_System_IO_FileInfo___constructor(__cx_new_0 = (struct cxcore_System_IO_FileInfo*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_IO_FileInfo)), destination), __cx_new_0);
 }
 
-#line 27 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\FileInfo.cx"
+#line 38 "cxcore/src/System/IO/FileInfo.cx"
 void cxcore_System_IO_FileInfo_MoveTo(struct cxcore_System_IO_FileInfo* __this, struct cxcore_System_String* destination) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(destination != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 28 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\FileInfo.cx"
+    #line 39 "cxcore/src/System/IO/FileInfo.cx"
     cxcore_System_IO_File_Move((__this)->__base._fullName, destination);
-    #line 29 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\FileInfo.cx"
+    #line 40 "cxcore/src/System/IO/FileInfo.cx"
     cxcore_System_IO_FileSystemInfo_SetFullName(&((__this)->__base), destination);
 }
 
-#line 32 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\FileInfo.cx"
+#line 43 "cxcore/src/System/IO/FileInfo.cx"
 void cxcore_System_IO_FileInfo_Delete(struct cxcore_System_IO_FileInfo* __this) {
     __cx_register_static_roots_CXCORE();
     __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
     cx_int __cx_transfer = 0;
     (void)&__cx_transfer;
-    #line 33 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\FileInfo.cx"
+    #line 44 "cxcore/src/System/IO/FileInfo.cx"
     cxcore_System_IO_File_Delete((__this)->__base._fullName);
-    #line 34 "C:\\workspace\\cx-pl\\.build\\io-metadata-44e0c493ecb4465d86a6ed31f347290e\\sources\\FileInfo.cx"
+    #line 45 "cxcore/src/System/IO/FileInfo.cx"
     cxcore_System_IO_FileSystemInfo_Refresh(&((__this)->__base));
+}
+
+struct cxcore_System_Nullable cxcore_System_IO_IOException_Operation___const_get(const struct cxcore_System_IO_IOException* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_return_value;
+    (void)&__cx_return_value;
+    #line 8 "cxcore/src/System/IO/IOException.cx"
+    return __this->_operation;
+}
+
+struct cxcore_System_Nullable cxcore_System_IO_IOException_Path___const_get(const struct cxcore_System_IO_IOException* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_return_value;
+    (void)&__cx_return_value;
+    #line 9 "cxcore/src/System/IO/IOException.cx"
+    return __this->_path;
+}
+
+struct cxcore_System_Nullable cxcore_System_IO_IOException_NativeErrorDomain___const_get(const struct cxcore_System_IO_IOException* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_return_value;
+    (void)&__cx_return_value;
+    #line 10 "cxcore/src/System/IO/IOException.cx"
+    return __this->_nativeErrorDomain;
+}
+
+cx_int cxcore_System_IO_IOException_NativeErrorCode___const_get(const struct cxcore_System_IO_IOException* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_int __cx_return_value;
+    (void)&__cx_return_value;
+    #line 11 "cxcore/src/System/IO/IOException.cx"
+    return __this->_nativeErrorCode;
+}
+
+#line 13 "cxcore/src/System/IO/IOException.cx"
+void cxcore_System_IO_IOException___constructor(struct cxcore_System_IO_IOException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_IO_IOException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 14 "cxcore/src/System/IO/IOException.cx"
+void cxcore_System_IO_IOException___constructor__2(struct cxcore_System_IO_IOException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_24;
+    cxcore_System_Exception___constructor(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_24 = message), (__cx_coalesce_left_24._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_24._obj : &cxcore___string_A844ED87C43272DA)))));
+    CX_INIT_VTABLE(__this, cxcore_System_IO_IOException);
+}
+
+#line 16 "cxcore/src/System/IO/IOException.cx"
+void cxcore_System_IO_IOException___constructor__3(struct cxcore_System_IO_IOException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_25;
+    cxcore_System_Exception___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_25 = message), (__cx_coalesce_left_25._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_25._obj : &cxcore___string_A844ED87C43272DA)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_IOException);
+}
+
+#line 19 "cxcore/src/System/IO/IOException.cx"
+void cxcore_System_IO_IOException___constructor__4(struct cxcore_System_IO_IOException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable operation, const struct cxcore_System_Nullable path, const struct cxcore_System_Nullable nativeErrorDomain, cx_int nativeErrorCode, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_26;
+    cxcore_System_Exception___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_26 = message), (__cx_coalesce_left_26._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_26._obj : &cxcore___string_A844ED87C43272DA)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_IOException);
+    #line 23 "cxcore/src/System/IO/IOException.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_operation), (const void*)&((struct cxcore_System_Nullable[]){ operation })[0])));
+    #line 24 "cxcore/src/System/IO/IOException.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_path), (const void*)&((struct cxcore_System_Nullable[]){ path })[0])));
+    #line 25 "cxcore/src/System/IO/IOException.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_nativeErrorDomain), (const void*)&((struct cxcore_System_Nullable[]){ nativeErrorDomain })[0])));
+    #line 26 "cxcore/src/System/IO/IOException.cx"
+    __this->_nativeErrorCode = nativeErrorCode;
+}
+
+#line 29 "cxcore/src/System/IO/IOException.cx"
+void cxcore_System_IO_IOException___constructor__5(struct cxcore_System_IO_IOException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable operation, const struct cxcore_System_Nullable path, const struct cxcore_System_Nullable nativeErrorDomain, cx_int nativeErrorCode) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_IO_IOException___constructor__4(__this, message, operation, path, nativeErrorDomain, nativeErrorCode, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 3 "cxcore/src/System/IO/InvalidDataException.cx"
+void cxcore_System_IO_InvalidDataException___constructor(struct cxcore_System_IO_InvalidDataException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_IO_InvalidDataException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "cxcore/src/System/IO/InvalidDataException.cx"
+void cxcore_System_IO_InvalidDataException___constructor__2(struct cxcore_System_IO_InvalidDataException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_31;
+    cxcore_System_Exception___constructor(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_31 = message), (__cx_coalesce_left_31._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_31._obj : &cxcore___string_EAC5CD94F7362F9A)))));
+    CX_INIT_VTABLE(__this, cxcore_System_IO_InvalidDataException);
+}
+
+#line 6 "cxcore/src/System/IO/InvalidDataException.cx"
+void cxcore_System_IO_InvalidDataException___constructor__3(struct cxcore_System_IO_InvalidDataException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_32;
+    cxcore_System_Exception___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_32 = message), (__cx_coalesce_left_32._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_32._obj : &cxcore___string_EAC5CD94F7362F9A)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_InvalidDataException);
+}
+
+#line 15 "cxcore/src/System/IO/StreamReader.cx"
+void cxcore_System_IO_StreamReader___constructor(struct cxcore_System_IO_StreamReader* __this, struct cxcore_System_IO_Stream* stream) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(stream != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_IO_StreamReader___constructor__2(__this, stream, CX_FALSE);
+}
+
+#line 17 "cxcore/src/System/IO/StreamReader.cx"
+void cxcore_System_IO_StreamReader___constructor__2(struct cxcore_System_IO_StreamReader* __this, struct cxcore_System_IO_Stream* stream, cx_bool leaveOpen) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(stream != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_IO_TextReader___constructor(&__this->__base);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_StreamReader);
+    #line 18 "cxcore/src/System/IO/StreamReader.cx"
+    if ((stream == CX_NULL))
+    #line 18 "cxcore/src/System/IO/StreamReader.cx"
+    {
+        #line 19 "cxcore/src/System/IO/StreamReader.cx"
+        struct cxcore_System_ArgumentNullException* __cx_new_0;
+        CX_THROW((cxcore_System_ArgumentNullException___constructor__2(__cx_new_0 = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_8C84653FCBDF66D7)) }), __cx_new_0));
+    }
+    #line 21 "cxcore/src/System/IO/StreamReader.cx"
+    if ((!((cx_bool (*)(struct cxcore_System_IO_Stream*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_Stream*)(stream)))[10].function)((struct cxcore_System_IO_Stream*)(stream))))
+    #line 21 "cxcore/src/System/IO/StreamReader.cx"
+    {
+        #line 22 "cxcore/src/System/IO/StreamReader.cx"
+        struct cxcore_System_ArgumentException* __cx_new_1;
+        CX_THROW((cxcore_System_ArgumentException___constructor__3(__cx_new_1 = (struct cxcore_System_ArgumentException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_45BF550F40B4D1CA)) }, (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_8C84653FCBDF66D7)) }), __cx_new_1));
+    }
+    #line 24 "cxcore/src/System/IO/StreamReader.cx"
+    ((struct cxcore_System_IO_Stream*)cx_gc_store_reference((cx_ptr*)&(__this->_stream), (cx_ptr)(stream)));
+    #line 25 "cxcore/src/System/IO/StreamReader.cx"
+    __this->_leaveOpen = leaveOpen;
+    #line 26 "cxcore/src/System/IO/StreamReader.cx"
+    cx_uint __cx_array_length_54;
+    CX_FN_9CEE2C7DD9EC429B __cx_array_initializer_55;
+    void *__cx_lambda_environment_53;
+    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(__this->_buffer), (cx_ptr)(((__cx_array_length_54 = (cx_uint)(4096u)), (__cx_array_initializer_55 = (__cx_lambda_environment_53 = NULL, ((CX_FN_9CEE2C7DD9EC429B){ .__function = &cxcore___cx_lambda_142824EAAE_26_35, .__environment = __cx_lambda_environment_53, .__target = CX_NULL, .__method = __cx_function_reflection_FAAAE6E03AB9E44D_get() }))), __cx_array_create_56(__cx_array_length_54, __cx_array_initializer_55)))));
+    #line 27 "cxcore/src/System/IO/StreamReader.cx"
+    __this->_bufferOffset = 0u;
+    #line 28 "cxcore/src/System/IO/StreamReader.cx"
+    __this->_bufferCount = 0u;
+    #line 29 "cxcore/src/System/IO/StreamReader.cx"
+    __this->_bytePosition = 0u;
+    #line 30 "cxcore/src/System/IO/StreamReader.cx"
+    __this->_initialized = CX_FALSE;
+    #line 31 "cxcore/src/System/IO/StreamReader.cx"
+    __this->_hasPrefetched = CX_FALSE;
+    #line 32 "cxcore/src/System/IO/StreamReader.cx"
+    __this->_prefetched = (-1);
+    #line 33 "cxcore/src/System/IO/StreamReader.cx"
+    __this->_disposed = CX_FALSE;
+}
+
+struct cxcore_System_IO_Stream* cxcore_System_IO_StreamReader_BaseStream___const_get(const struct cxcore_System_IO_StreamReader* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_IO_Stream* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 36 "cxcore/src/System/IO/StreamReader.cx"
+    return __this->_stream;
+}
+
+#line 38 "cxcore/src/System/IO/StreamReader.cx"
+void cxcore_System_IO_StreamReader_EnsureOpen(struct cxcore_System_IO_StreamReader* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 39 "cxcore/src/System/IO/StreamReader.cx"
+    if (__this->_disposed)
+    #line 39 "cxcore/src/System/IO/StreamReader.cx"
+    {
+        #line 40 "cxcore/src/System/IO/StreamReader.cx"
+        struct cxcore_System_ObjectDisposedException* __cx_new_0;
+        CX_THROW((cxcore_System_ObjectDisposedException___constructor__2(__cx_new_0 = (struct cxcore_System_ObjectDisposedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ObjectDisposedException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_B2F222D11BEF1AAD)) }), __cx_new_0));
+    }
+}
+
+#line 44 "cxcore/src/System/IO/StreamReader.cx"
+cx_int cxcore_System_IO_StreamReader_ReadByteCore(struct cxcore_System_IO_StreamReader* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_int __cx_return_value;
+    (void)&__cx_return_value;
+    #line 45 "cxcore/src/System/IO/StreamReader.cx"
+    if ((__this->_bufferOffset >= __this->_bufferCount))
+    #line 45 "cxcore/src/System/IO/StreamReader.cx"
+    {
+        #line 46 "cxcore/src/System/IO/StreamReader.cx"
+        __this->_bufferCount = ((cx_uint)(((cx_int (*)(struct cxcore_System_IO_Stream*, struct cxcore_System_Collections_Array*, cx_uint, cx_uint))((union cx_vtable_entry*)CX_GET_VTABLE(__this->_stream))[5].function)(__this->_stream, __this->_buffer, 0u, cxcore_System_Collections_Array_Length___const_get(__this->_buffer))));
+        #line 47 "cxcore/src/System/IO/StreamReader.cx"
+        __this->_bufferOffset = 0u;
+        #line 48 "cxcore/src/System/IO/StreamReader.cx"
+        if ((__this->_bufferCount == 0u))
+        #line 48 "cxcore/src/System/IO/StreamReader.cx"
+        {
+            #line 49 "cxcore/src/System/IO/StreamReader.cx"
+            return (-1);
+        }
+    }
+    #line 52 "cxcore/src/System/IO/StreamReader.cx"
+    cx_int value = ((cx_int)((*(cx_byte*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(__this->_buffer)), (cx_uint)(__this->_bufferOffset), (cx_uint)sizeof(cx_byte), __FILE__, __LINE__))));
+    #line 53 "cxcore/src/System/IO/StreamReader.cx"
+    __this->_bufferOffset += 1u;
+    #line 54 "cxcore/src/System/IO/StreamReader.cx"
+    __this->_bytePosition += 1u;
+    #line 55 "cxcore/src/System/IO/StreamReader.cx"
+    return value;
+}
+
+#line 58 "cxcore/src/System/IO/StreamReader.cx"
+cx_int cxcore_System_IO_StreamReader_DecodeScalar(struct cxcore_System_IO_StreamReader* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_int __cx_return_value;
+    (void)&__cx_return_value;
+    #line 59 "cxcore/src/System/IO/StreamReader.cx"
+    cx_uint start = __this->_bytePosition;
+    #line 60 "cxcore/src/System/IO/StreamReader.cx"
+    cx_int first = cxcore_System_IO_StreamReader_ReadByteCore(__this);
+    #line 61 "cxcore/src/System/IO/StreamReader.cx"
+    if ((first < 0))
+    #line 61 "cxcore/src/System/IO/StreamReader.cx"
+    {
+        #line 62 "cxcore/src/System/IO/StreamReader.cx"
+        return (-1);
+    }
+    #line 64 "cxcore/src/System/IO/StreamReader.cx"
+    if ((first < 0x80))
+    #line 64 "cxcore/src/System/IO/StreamReader.cx"
+    {
+        #line 65 "cxcore/src/System/IO/StreamReader.cx"
+        return first;
+    }
+    #line 67 "cxcore/src/System/IO/StreamReader.cx"
+    cx_uint codePoint;
+    #line 68 "cxcore/src/System/IO/StreamReader.cx"
+    cx_uint continuationCount;
+    #line 69 "cxcore/src/System/IO/StreamReader.cx"
+    cx_uint minimum;
+    #line 70 "cxcore/src/System/IO/StreamReader.cx"
+    if (((((cx_uint)(first)) & 0xE0u) == 0xC0u))
+    #line 70 "cxcore/src/System/IO/StreamReader.cx"
+    {
+        #line 71 "cxcore/src/System/IO/StreamReader.cx"
+        codePoint = (((cx_uint)(first)) & 0x1Fu);
+        #line 72 "cxcore/src/System/IO/StreamReader.cx"
+        continuationCount = 1u;
+        #line 73 "cxcore/src/System/IO/StreamReader.cx"
+        minimum = 0x80u;
+    }
+    else
+    {
+        #line 74 "cxcore/src/System/IO/StreamReader.cx"
+        if (((((cx_uint)(first)) & 0xF0u) == 0xE0u))
+        #line 74 "cxcore/src/System/IO/StreamReader.cx"
+        {
+            #line 75 "cxcore/src/System/IO/StreamReader.cx"
+            codePoint = (((cx_uint)(first)) & 0x0Fu);
+            #line 76 "cxcore/src/System/IO/StreamReader.cx"
+            continuationCount = 2u;
+            #line 77 "cxcore/src/System/IO/StreamReader.cx"
+            minimum = 0x800u;
+        }
+        else
+        {
+            #line 78 "cxcore/src/System/IO/StreamReader.cx"
+            if (((((cx_uint)(first)) & 0xF8u) == 0xF0u))
+            #line 78 "cxcore/src/System/IO/StreamReader.cx"
+            {
+                #line 79 "cxcore/src/System/IO/StreamReader.cx"
+                codePoint = (((cx_uint)(first)) & 0x07u);
+                #line 80 "cxcore/src/System/IO/StreamReader.cx"
+                continuationCount = 3u;
+                #line 81 "cxcore/src/System/IO/StreamReader.cx"
+                minimum = 0x10000u;
+            }
+            else
+            #line 82 "cxcore/src/System/IO/StreamReader.cx"
+            {
+                #line 83 "cxcore/src/System/IO/StreamReader.cx"
+                struct cxcore_System_EncodingException* __cx_new_0;
+                CX_THROW((cxcore_System_EncodingException___constructor__5(__cx_new_0 = (struct cxcore_System_EncodingException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_EncodingException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_DF1468C0DF1C7FEA)) }, start), __cx_new_0));
+            }
+        }
+    }
+    #line 85 "cxcore/src/System/IO/StreamReader.cx"
+    for (cx_uint index = 0u; (index < continuationCount); index += 1u)
+    {
+        cx_gc_safepoint();
+        #line 85 "cxcore/src/System/IO/StreamReader.cx"
+        {
+            #line 86 "cxcore/src/System/IO/StreamReader.cx"
+            cx_int next = cxcore_System_IO_StreamReader_ReadByteCore(__this);
+            #line 87 "cxcore/src/System/IO/StreamReader.cx"
+            if ((next < 0))
+            #line 87 "cxcore/src/System/IO/StreamReader.cx"
+            {
+                #line 88 "cxcore/src/System/IO/StreamReader.cx"
+                struct cxcore_System_EncodingException* __cx_new_1;
+                CX_THROW((cxcore_System_EncodingException___constructor__5(__cx_new_1 = (struct cxcore_System_EncodingException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_EncodingException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_4C8CDD04D415743B)) }, start), __cx_new_1));
+            }
+            #line 90 "cxcore/src/System/IO/StreamReader.cx"
+            if (((((cx_uint)(next)) & 0xC0u) != 0x80u))
+            #line 90 "cxcore/src/System/IO/StreamReader.cx"
+            {
+                #line 91 "cxcore/src/System/IO/StreamReader.cx"
+                struct cxcore_System_EncodingException* __cx_new_2;
+                CX_THROW((cxcore_System_EncodingException___constructor__5(__cx_new_2 = (struct cxcore_System_EncodingException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_EncodingException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_F70F37F148304768)) }, (__this->_bytePosition - 1u)), __cx_new_2));
+            }
+            #line 94 "cxcore/src/System/IO/StreamReader.cx"
+            codePoint = ((codePoint << 6u) | (((cx_uint)(next)) & 0x3Fu));
+        }
+    }
+    #line 96 "cxcore/src/System/IO/StreamReader.cx"
+    if ((((codePoint < minimum) || (codePoint > 0x10FFFFu)) || ((codePoint >= 0xD800u) && (codePoint <= 0xDFFFu))))
+    #line 97 "cxcore/src/System/IO/StreamReader.cx"
+    {
+        #line 98 "cxcore/src/System/IO/StreamReader.cx"
+        struct cxcore_System_EncodingException* __cx_new_3;
+        CX_THROW((cxcore_System_EncodingException___constructor__5(__cx_new_3 = (struct cxcore_System_EncodingException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_EncodingException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_33D64FE1DC4C5FC1)) }, start), __cx_new_3));
+    }
+    #line 100 "cxcore/src/System/IO/StreamReader.cx"
+    return ((cx_int)(codePoint));
+}
+
+#line 103 "cxcore/src/System/IO/StreamReader.cx"
+void cxcore_System_IO_StreamReader_InitializeDecoder(struct cxcore_System_IO_StreamReader* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 104 "cxcore/src/System/IO/StreamReader.cx"
+    if (__this->_initialized)
+    #line 104 "cxcore/src/System/IO/StreamReader.cx"
+    {
+        #line 105 "cxcore/src/System/IO/StreamReader.cx"
+        return;
+    }
+    #line 107 "cxcore/src/System/IO/StreamReader.cx"
+    __this->_initialized = CX_TRUE;
+    #line 108 "cxcore/src/System/IO/StreamReader.cx"
+    cx_int value = cxcore_System_IO_StreamReader_DecodeScalar(__this);
+    #line 109 "cxcore/src/System/IO/StreamReader.cx"
+    if (((value >= 0) && (value != 0xFEFF)))
+    #line 109 "cxcore/src/System/IO/StreamReader.cx"
+    {
+        #line 110 "cxcore/src/System/IO/StreamReader.cx"
+        __this->_prefetched = value;
+        #line 111 "cxcore/src/System/IO/StreamReader.cx"
+        __this->_hasPrefetched = CX_TRUE;
+    }
+}
+
+#line 115 "cxcore/src/System/IO/StreamReader.cx"
+cx_int cxcore_System_IO_StreamReader_Read(struct cxcore_System_IO_StreamReader* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_int __cx_return_value;
+    (void)&__cx_return_value;
+    #line 116 "cxcore/src/System/IO/StreamReader.cx"
+    cxcore_System_IO_StreamReader_EnsureOpen(__this);
+    #line 117 "cxcore/src/System/IO/StreamReader.cx"
+    cxcore_System_IO_StreamReader_InitializeDecoder(__this);
+    #line 118 "cxcore/src/System/IO/StreamReader.cx"
+    if (__this->_hasPrefetched)
+    #line 118 "cxcore/src/System/IO/StreamReader.cx"
+    {
+        #line 119 "cxcore/src/System/IO/StreamReader.cx"
+        __this->_hasPrefetched = CX_FALSE;
+        #line 120 "cxcore/src/System/IO/StreamReader.cx"
+        return __this->_prefetched;
+    }
+    #line 122 "cxcore/src/System/IO/StreamReader.cx"
+    return cxcore_System_IO_StreamReader_DecodeScalar(__this);
+}
+
+#line 125 "cxcore/src/System/IO/StreamReader.cx"
+void cxcore_System_IO_StreamReader_Dispose(struct cxcore_System_IO_StreamReader* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 126 "cxcore/src/System/IO/StreamReader.cx"
+    if (__this->_disposed)
+    #line 126 "cxcore/src/System/IO/StreamReader.cx"
+    {
+        #line 127 "cxcore/src/System/IO/StreamReader.cx"
+        return;
+    }
+    #line 129 "cxcore/src/System/IO/StreamReader.cx"
+    __this->_disposed = CX_TRUE;
+    #line 130 "cxcore/src/System/IO/StreamReader.cx"
+    if ((!__this->_leaveOpen))
+    #line 130 "cxcore/src/System/IO/StreamReader.cx"
+    {
+        #line 131 "cxcore/src/System/IO/StreamReader.cx"
+        ((void (*)(struct cxcore_System_IO_Stream*))((union cx_vtable_entry*)CX_GET_VTABLE(__this->_stream))[9].function)(__this->_stream);
+    }
+}
+
+#line 10 "cxcore/src/System/IO/StreamWriter.cx"
+void cxcore_System_IO_StreamWriter___constructor(struct cxcore_System_IO_StreamWriter* __this, struct cxcore_System_IO_Stream* stream) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(stream != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_IO_StreamWriter___constructor__2(__this, stream, CX_FALSE);
+}
+
+#line 12 "cxcore/src/System/IO/StreamWriter.cx"
+void cxcore_System_IO_StreamWriter___constructor__2(struct cxcore_System_IO_StreamWriter* __this, struct cxcore_System_IO_Stream* stream, cx_bool leaveOpen) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(stream != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_IO_TextWriter___constructor(&__this->__base);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_StreamWriter);
+    #line 13 "cxcore/src/System/IO/StreamWriter.cx"
+    if ((stream == CX_NULL))
+    #line 13 "cxcore/src/System/IO/StreamWriter.cx"
+    {
+        #line 14 "cxcore/src/System/IO/StreamWriter.cx"
+        struct cxcore_System_ArgumentNullException* __cx_new_0;
+        CX_THROW((cxcore_System_ArgumentNullException___constructor__2(__cx_new_0 = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_8C84653FCBDF66D7)) }), __cx_new_0));
+    }
+    #line 16 "cxcore/src/System/IO/StreamWriter.cx"
+    if ((!((cx_bool (*)(struct cxcore_System_IO_Stream*))((union cx_vtable_entry*)CX_GET_VTABLE((struct cxcore_System_IO_Stream*)(stream)))[11].function)((struct cxcore_System_IO_Stream*)(stream))))
+    #line 16 "cxcore/src/System/IO/StreamWriter.cx"
+    {
+        #line 17 "cxcore/src/System/IO/StreamWriter.cx"
+        struct cxcore_System_ArgumentException* __cx_new_1;
+        CX_THROW((cxcore_System_ArgumentException___constructor__3(__cx_new_1 = (struct cxcore_System_ArgumentException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_70DA53F10A852390)) }, (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_8C84653FCBDF66D7)) }), __cx_new_1));
+    }
+    #line 19 "cxcore/src/System/IO/StreamWriter.cx"
+    ((struct cxcore_System_IO_Stream*)cx_gc_store_reference((cx_ptr*)&(__this->_stream), (cx_ptr)(stream)));
+    #line 20 "cxcore/src/System/IO/StreamWriter.cx"
+    __this->_leaveOpen = leaveOpen;
+    #line 21 "cxcore/src/System/IO/StreamWriter.cx"
+    cx_uint __cx_array_length_58;
+    CX_FN_9CEE2C7DD9EC429B __cx_array_initializer_59;
+    void *__cx_lambda_environment_57;
+    ((struct cxcore_System_Collections_Array*)cx_gc_store_reference((cx_ptr*)&(__this->_buffer), (cx_ptr)(((__cx_array_length_58 = (cx_uint)(4096u)), (__cx_array_initializer_59 = (__cx_lambda_environment_57 = NULL, ((CX_FN_9CEE2C7DD9EC429B){ .__function = &cxcore___cx_lambda_47D27ADF16_21_35, .__environment = __cx_lambda_environment_57, .__target = CX_NULL, .__method = __cx_function_reflection_1A995C11048AF786_get() }))), __cx_array_create_60(__cx_array_length_58, __cx_array_initializer_59)))));
+    #line 22 "cxcore/src/System/IO/StreamWriter.cx"
+    __this->_bufferCount = 0u;
+    #line 23 "cxcore/src/System/IO/StreamWriter.cx"
+    __this->_disposed = CX_FALSE;
+}
+
+struct cxcore_System_IO_Stream* cxcore_System_IO_StreamWriter_BaseStream___const_get(const struct cxcore_System_IO_StreamWriter* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_IO_Stream* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 26 "cxcore/src/System/IO/StreamWriter.cx"
+    return __this->_stream;
+}
+
+#line 28 "cxcore/src/System/IO/StreamWriter.cx"
+void cxcore_System_IO_StreamWriter_EnsureOpen(struct cxcore_System_IO_StreamWriter* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 29 "cxcore/src/System/IO/StreamWriter.cx"
+    if (__this->_disposed)
+    #line 29 "cxcore/src/System/IO/StreamWriter.cx"
+    {
+        #line 30 "cxcore/src/System/IO/StreamWriter.cx"
+        struct cxcore_System_ObjectDisposedException* __cx_new_0;
+        CX_THROW((cxcore_System_ObjectDisposedException___constructor__2(__cx_new_0 = (struct cxcore_System_ObjectDisposedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ObjectDisposedException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_2A7AA0EB25BD20B5)) }), __cx_new_0));
+    }
+}
+
+#line 34 "cxcore/src/System/IO/StreamWriter.cx"
+void cxcore_System_IO_StreamWriter_FlushBuffer(struct cxcore_System_IO_StreamWriter* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 35 "cxcore/src/System/IO/StreamWriter.cx"
+    if ((__this->_bufferCount != 0u))
+    #line 35 "cxcore/src/System/IO/StreamWriter.cx"
+    {
+        #line 36 "cxcore/src/System/IO/StreamWriter.cx"
+        ((void (*)(struct cxcore_System_IO_Stream*, struct cxcore_System_Collections_Array*, cx_uint, cx_uint))((union cx_vtable_entry*)CX_GET_VTABLE(__this->_stream))[6].function)(__this->_stream, __this->_buffer, 0u, __this->_bufferCount);
+        #line 37 "cxcore/src/System/IO/StreamWriter.cx"
+        __this->_bufferCount = 0u;
+    }
+}
+
+#line 41 "cxcore/src/System/IO/StreamWriter.cx"
+void cxcore_System_IO_StreamWriter_WriteByteCore(struct cxcore_System_IO_StreamWriter* __this, cx_byte value) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 42 "cxcore/src/System/IO/StreamWriter.cx"
+    if ((__this->_bufferCount == cxcore_System_Collections_Array_Length___const_get(__this->_buffer)))
+    #line 42 "cxcore/src/System/IO/StreamWriter.cx"
+    {
+        #line 43 "cxcore/src/System/IO/StreamWriter.cx"
+        cxcore_System_IO_StreamWriter_FlushBuffer(__this);
+    }
+    #line 45 "cxcore/src/System/IO/StreamWriter.cx"
+    (*(cx_byte*)cx_array_at_checked(((struct cxcore_System_Collections_Array*)(__this->_buffer)), (cx_uint)(__this->_bufferCount), (cx_uint)sizeof(cx_byte), __FILE__, __LINE__)) = value;
+    #line 46 "cxcore/src/System/IO/StreamWriter.cx"
+    __this->_bufferCount += 1u;
+}
+
+#line 49 "cxcore/src/System/IO/StreamWriter.cx"
+void cxcore_System_IO_StreamWriter_Write(struct cxcore_System_IO_StreamWriter* __this, cx_char value) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 50 "cxcore/src/System/IO/StreamWriter.cx"
+    cxcore_System_IO_StreamWriter_EnsureOpen(__this);
+    #line 51 "cxcore/src/System/IO/StreamWriter.cx"
+    cx_uint codePoint = ((cx_uint)(value));
+    #line 52 "cxcore/src/System/IO/StreamWriter.cx"
+    if (((codePoint >= 0xD800u) && (codePoint <= 0xDFFFu)))
+    #line 52 "cxcore/src/System/IO/StreamWriter.cx"
+    {
+        #line 53 "cxcore/src/System/IO/StreamWriter.cx"
+        struct cxcore_System_EncodingException* __cx_new_0;
+        CX_THROW((cxcore_System_EncodingException___constructor__3(__cx_new_0 = (struct cxcore_System_EncodingException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_EncodingException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_7119FF4585BC386A)) }), __cx_new_0));
+    }
+    #line 55 "cxcore/src/System/IO/StreamWriter.cx"
+    if ((codePoint < 0x80u))
+    #line 55 "cxcore/src/System/IO/StreamWriter.cx"
+    {
+        #line 56 "cxcore/src/System/IO/StreamWriter.cx"
+        cxcore_System_IO_StreamWriter_WriteByteCore(__this, ((cx_byte)(codePoint)));
+    }
+    else
+    {
+        #line 57 "cxcore/src/System/IO/StreamWriter.cx"
+        if ((codePoint < 0x800u))
+        #line 57 "cxcore/src/System/IO/StreamWriter.cx"
+        {
+            #line 58 "cxcore/src/System/IO/StreamWriter.cx"
+            cxcore_System_IO_StreamWriter_WriteByteCore(__this, ((cx_byte)((0xC0u | (codePoint >> 6u)))));
+            #line 59 "cxcore/src/System/IO/StreamWriter.cx"
+            cxcore_System_IO_StreamWriter_WriteByteCore(__this, ((cx_byte)((0x80u | (codePoint & 0x3Fu)))));
+        }
+        else
+        {
+            #line 60 "cxcore/src/System/IO/StreamWriter.cx"
+            if ((codePoint < 0x10000u))
+            #line 60 "cxcore/src/System/IO/StreamWriter.cx"
+            {
+                #line 61 "cxcore/src/System/IO/StreamWriter.cx"
+                cxcore_System_IO_StreamWriter_WriteByteCore(__this, ((cx_byte)((0xE0u | (codePoint >> 12u)))));
+                #line 62 "cxcore/src/System/IO/StreamWriter.cx"
+                cxcore_System_IO_StreamWriter_WriteByteCore(__this, ((cx_byte)((0x80u | ((codePoint >> 6u) & 0x3Fu)))));
+                #line 63 "cxcore/src/System/IO/StreamWriter.cx"
+                cxcore_System_IO_StreamWriter_WriteByteCore(__this, ((cx_byte)((0x80u | (codePoint & 0x3Fu)))));
+            }
+            else
+            #line 64 "cxcore/src/System/IO/StreamWriter.cx"
+            {
+                #line 65 "cxcore/src/System/IO/StreamWriter.cx"
+                cxcore_System_IO_StreamWriter_WriteByteCore(__this, ((cx_byte)((0xF0u | (codePoint >> 18u)))));
+                #line 66 "cxcore/src/System/IO/StreamWriter.cx"
+                cxcore_System_IO_StreamWriter_WriteByteCore(__this, ((cx_byte)((0x80u | ((codePoint >> 12u) & 0x3Fu)))));
+                #line 67 "cxcore/src/System/IO/StreamWriter.cx"
+                cxcore_System_IO_StreamWriter_WriteByteCore(__this, ((cx_byte)((0x80u | ((codePoint >> 6u) & 0x3Fu)))));
+                #line 68 "cxcore/src/System/IO/StreamWriter.cx"
+                cxcore_System_IO_StreamWriter_WriteByteCore(__this, ((cx_byte)((0x80u | (codePoint & 0x3Fu)))));
+            }
+        }
+    }
+}
+
+#line 72 "cxcore/src/System/IO/StreamWriter.cx"
+void cxcore_System_IO_StreamWriter_Flush(struct cxcore_System_IO_StreamWriter* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 73 "cxcore/src/System/IO/StreamWriter.cx"
+    cxcore_System_IO_StreamWriter_EnsureOpen(__this);
+    #line 74 "cxcore/src/System/IO/StreamWriter.cx"
+    cxcore_System_IO_StreamWriter_FlushBuffer(__this);
+    #line 75 "cxcore/src/System/IO/StreamWriter.cx"
+    ((void (*)(struct cxcore_System_IO_Stream*))((union cx_vtable_entry*)CX_GET_VTABLE(__this->_stream))[4].function)(__this->_stream);
+}
+
+#line 78 "cxcore/src/System/IO/StreamWriter.cx"
+void cxcore_System_IO_StreamWriter_Dispose(struct cxcore_System_IO_StreamWriter* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 79 "cxcore/src/System/IO/StreamWriter.cx"
+    if (__this->_disposed)
+    #line 79 "cxcore/src/System/IO/StreamWriter.cx"
+    {
+        #line 80 "cxcore/src/System/IO/StreamWriter.cx"
+        return;
+    }
+    #line 82 "cxcore/src/System/IO/StreamWriter.cx"
+    {
+        struct cx_exception __cx_finally_exception_2 = {0};
+        struct cx_exception_frame __cx_finally_frame_2;
+        cx_exception_push(&__cx_finally_frame_2);
+        if (setjmp(__cx_finally_frame_2.environment) == 0)
+        {
+            struct cx_exception_frame __cx_exception_frame_3;
+            cx_exception_push(&__cx_exception_frame_3);
+            if (setjmp(__cx_exception_frame_3.environment) == 0)
+            {
+                #line 82 "cxcore/src/System/IO/StreamWriter.cx"
+                {
+                    #line 83 "cxcore/src/System/IO/StreamWriter.cx"
+                    ((void (*)(struct cxcore_System_IO_TextWriter*))((union cx_vtable_entry*)CX_GET_VTABLE(__this))[6].function)((struct cxcore_System_IO_TextWriter*)(__this));
+                }
+                cx_exception_pop(&__cx_exception_frame_3);
+            }
+            else
+            {
+                cx_exception_pop(&__cx_exception_frame_3);
+                if (cx_exception_pending())
+                {
+                    CX_RETHROW();
+                }
+            }
+            cx_exception_pop(&__cx_finally_frame_2);
+        }
+        else
+        {
+            cx_exception_pop(&__cx_finally_frame_2);
+        }
+        cx_exception_suspend(&__cx_finally_exception_2);
+        #line 84 "cxcore/src/System/IO/StreamWriter.cx"
+        {
+            #line 85 "cxcore/src/System/IO/StreamWriter.cx"
+            __this->_disposed = CX_TRUE;
+            #line 86 "cxcore/src/System/IO/StreamWriter.cx"
+            if ((!__this->_leaveOpen))
+            #line 86 "cxcore/src/System/IO/StreamWriter.cx"
+            {
+                #line 87 "cxcore/src/System/IO/StreamWriter.cx"
+                ((void (*)(struct cxcore_System_IO_Stream*))((union cx_vtable_entry*)CX_GET_VTABLE(__this->_stream))[9].function)(__this->_stream);
+            }
+        }
+        cx_exception_restore_if_clear(&__cx_finally_exception_2);
+        if (cx_exception_pending())
+        {
+            CX_RETHROW();
+        }
+    }
+}
+
+#line 8 "cxcore/src/System/IO/StringReader.cx"
+void cxcore_System_IO_StringReader___constructor(struct cxcore_System_IO_StringReader* __this, struct cxcore_System_String* text) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(text != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_IO_TextReader___constructor(&__this->__base);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_StringReader);
+    #line 9 "cxcore/src/System/IO/StringReader.cx"
+    if ((text == CX_NULL))
+    #line 9 "cxcore/src/System/IO/StringReader.cx"
+    {
+        #line 10 "cxcore/src/System/IO/StringReader.cx"
+        struct cxcore_System_ArgumentNullException* __cx_new_0;
+        CX_THROW((cxcore_System_ArgumentNullException___constructor__2(__cx_new_0 = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_1E1D0F251D3A76FA)) }), __cx_new_0));
+    }
+    #line 12 "cxcore/src/System/IO/StringReader.cx"
+    ((struct cxcore_System_String*)cx_gc_store_reference((cx_ptr*)&(__this->_text), (cx_ptr)(text)));
+    #line 13 "cxcore/src/System/IO/StringReader.cx"
+    __this->_position = 0u;
+    #line 14 "cxcore/src/System/IO/StringReader.cx"
+    __this->_disposed = CX_FALSE;
+}
+
+#line 17 "cxcore/src/System/IO/StringReader.cx"
+void cxcore_System_IO_StringReader_EnsureOpen(struct cxcore_System_IO_StringReader* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 18 "cxcore/src/System/IO/StringReader.cx"
+    if (__this->_disposed)
+    #line 18 "cxcore/src/System/IO/StringReader.cx"
+    {
+        #line 19 "cxcore/src/System/IO/StringReader.cx"
+        struct cxcore_System_ObjectDisposedException* __cx_new_0;
+        CX_THROW((cxcore_System_ObjectDisposedException___constructor__2(__cx_new_0 = (struct cxcore_System_ObjectDisposedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ObjectDisposedException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_FDE730C12916645B)) }), __cx_new_0));
+    }
+}
+
+#line 23 "cxcore/src/System/IO/StringReader.cx"
+cx_int cxcore_System_IO_StringReader_Read(struct cxcore_System_IO_StringReader* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cx_int __cx_return_value;
+    (void)&__cx_return_value;
+    #line 24 "cxcore/src/System/IO/StringReader.cx"
+    cxcore_System_IO_StringReader_EnsureOpen(__this);
+    #line 25 "cxcore/src/System/IO/StringReader.cx"
+    if ((__this->_position >= cxcore_System_String_Length___const_get(__this->_text)))
+    #line 25 "cxcore/src/System/IO/StringReader.cx"
+    {
+        #line 26 "cxcore/src/System/IO/StringReader.cx"
+        return (-1);
+    }
+    #line 28 "cxcore/src/System/IO/StringReader.cx"
+    cx_int value = ((cx_int)(cxcore_System_String_Item___const_get(__this->_text, __this->_position)));
+    #line 29 "cxcore/src/System/IO/StringReader.cx"
+    __this->_position += 1u;
+    #line 30 "cxcore/src/System/IO/StringReader.cx"
+    return value;
+}
+
+#line 33 "cxcore/src/System/IO/StringReader.cx"
+struct cxcore_System_String* cxcore_System_IO_StringReader_ReadToEnd(struct cxcore_System_IO_StringReader* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_String* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 34 "cxcore/src/System/IO/StringReader.cx"
+    cxcore_System_IO_StringReader_EnsureOpen(__this);
+    #line 35 "cxcore/src/System/IO/StringReader.cx"
+    struct cxcore_System_StringBuilder* __cx_new_0;
+    struct cxcore_System_StringBuilder* result;
+    ((struct cxcore_System_StringBuilder*)cx_gc_store_reference((cx_ptr*)&(result), (cx_ptr)((cxcore_System_StringBuilder___constructor(__cx_new_0 = (struct cxcore_System_StringBuilder*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_StringBuilder))), __cx_new_0))));
+    #line 36 "cxcore/src/System/IO/StringReader.cx"
+    while ((__this->_position < cxcore_System_String_Length___const_get(__this->_text)))
+    {
+        cx_gc_safepoint();
+        #line 36 "cxcore/src/System/IO/StringReader.cx"
+        {
+            #line 37 "cxcore/src/System/IO/StringReader.cx"
+            ((struct cxcore_System_StringBuilder*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_StringBuilder_Append__2(result, cxcore_System_String_Item___const_get(__this->_text, __this->_position)))));
+            #line 38 "cxcore/src/System/IO/StringReader.cx"
+            __this->_position += 1u;
+        }
+    }
+    #line 40 "cxcore/src/System/IO/StringReader.cx"
+    return ((struct cxcore_System_String*)cx_interop_require_nonnull_result((cx_ptr)(((struct cxcore_System_String* (*)(const struct cxcore_System_Object*))((union cx_vtable_entry*)CX_GET_VTABLE(result))[1].function)((const struct cxcore_System_Object*)(result)))));
+}
+
+#line 43 "cxcore/src/System/IO/StringReader.cx"
+void cxcore_System_IO_StringReader_Dispose(struct cxcore_System_IO_StringReader* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 44 "cxcore/src/System/IO/StringReader.cx"
+    __this->_disposed = CX_TRUE;
+}
+
+#line 7 "cxcore/src/System/IO/StringWriter.cx"
+void cxcore_System_IO_StringWriter___constructor(struct cxcore_System_IO_StringWriter* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_IO_TextWriter___constructor(&__this->__base);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_StringWriter);
+    #line 8 "cxcore/src/System/IO/StringWriter.cx"
+    struct cxcore_System_StringBuilder* __cx_new_0;
+    ((struct cxcore_System_StringBuilder*)cx_gc_store_reference((cx_ptr*)&(__this->_builder), (cx_ptr)((cxcore_System_StringBuilder___constructor(__cx_new_0 = (struct cxcore_System_StringBuilder*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_StringBuilder))), __cx_new_0))));
+    #line 9 "cxcore/src/System/IO/StringWriter.cx"
+    __this->_disposed = CX_FALSE;
+}
+
+#line 12 "cxcore/src/System/IO/StringWriter.cx"
+void cxcore_System_IO_StringWriter___constructor__2(struct cxcore_System_IO_StringWriter* __this, cx_uint capacity) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_IO_TextWriter___constructor(&__this->__base);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_StringWriter);
+    #line 13 "cxcore/src/System/IO/StringWriter.cx"
+    struct cxcore_System_StringBuilder* __cx_new_0;
+    ((struct cxcore_System_StringBuilder*)cx_gc_store_reference((cx_ptr*)&(__this->_builder), (cx_ptr)((cxcore_System_StringBuilder___constructor__2(__cx_new_0 = (struct cxcore_System_StringBuilder*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_StringBuilder)), capacity), __cx_new_0))));
+    #line 14 "cxcore/src/System/IO/StringWriter.cx"
+    __this->_disposed = CX_FALSE;
+}
+
+#line 17 "cxcore/src/System/IO/StringWriter.cx"
+void cxcore_System_IO_StringWriter_EnsureOpen(struct cxcore_System_IO_StringWriter* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 18 "cxcore/src/System/IO/StringWriter.cx"
+    if (__this->_disposed)
+    #line 18 "cxcore/src/System/IO/StringWriter.cx"
+    {
+        #line 19 "cxcore/src/System/IO/StringWriter.cx"
+        struct cxcore_System_ObjectDisposedException* __cx_new_0;
+        CX_THROW((cxcore_System_ObjectDisposedException___constructor__2(__cx_new_0 = (struct cxcore_System_ObjectDisposedException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ObjectDisposedException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_B31F053B08010F6A)) }), __cx_new_0));
+    }
+}
+
+#line 23 "cxcore/src/System/IO/StringWriter.cx"
+void cxcore_System_IO_StringWriter_Write(struct cxcore_System_IO_StringWriter* __this, cx_char value) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 24 "cxcore/src/System/IO/StringWriter.cx"
+    cxcore_System_IO_StringWriter_EnsureOpen(__this);
+    #line 25 "cxcore/src/System/IO/StringWriter.cx"
+    ((struct cxcore_System_StringBuilder*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_StringBuilder_Append__2(__this->_builder, value))));
+}
+
+#line 28 "cxcore/src/System/IO/StringWriter.cx"
+void cxcore_System_IO_StringWriter_Write__2(struct cxcore_System_IO_StringWriter* __this, struct cxcore_System_String* value) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(value != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 29 "cxcore/src/System/IO/StringWriter.cx"
+    cxcore_System_IO_StringWriter_EnsureOpen(__this);
+    #line 30 "cxcore/src/System/IO/StringWriter.cx"
+    if ((value == CX_NULL))
+    {
+        #line 30 "cxcore/src/System/IO/StringWriter.cx"
+        struct cxcore_System_ArgumentNullException* __cx_new_0;
+        CX_THROW((cxcore_System_ArgumentNullException___constructor__2(__cx_new_0 = (struct cxcore_System_ArgumentNullException*)cxcore_System_Memory_Alloc((cx_uint)sizeof(struct cxcore_System_ArgumentNullException)), (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_A0B7821A11DB5319)) }), __cx_new_0));
+    }
+    #line 31 "cxcore/src/System/IO/StringWriter.cx"
+    ((struct cxcore_System_StringBuilder*)cx_interop_require_nonnull_result((cx_ptr)(cxcore_System_StringBuilder_Append(__this->_builder, value))));
+}
+
+#line 34 "cxcore/src/System/IO/StringWriter.cx"
+void cxcore_System_IO_StringWriter_Flush(struct cxcore_System_IO_StringWriter* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 35 "cxcore/src/System/IO/StringWriter.cx"
+    cxcore_System_IO_StringWriter_EnsureOpen(__this);
+}
+
+#line 38 "cxcore/src/System/IO/StringWriter.cx"
+struct cxcore_System_String* cxcore_System_IO_StringWriter_ToString(struct cxcore_System_IO_StringWriter* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_String* __cx_return_value;
+    (void)&__cx_return_value;
+    #line 39 "cxcore/src/System/IO/StringWriter.cx"
+    cxcore_System_IO_StringWriter_EnsureOpen(__this);
+    #line 40 "cxcore/src/System/IO/StringWriter.cx"
+    return ((struct cxcore_System_String*)cx_interop_require_nonnull_result((cx_ptr)(((struct cxcore_System_String* (*)(const struct cxcore_System_Object*))((union cx_vtable_entry*)CX_GET_VTABLE(__this->_builder))[1].function)((const struct cxcore_System_Object*)(__this->_builder)))));
+}
+
+#line 43 "cxcore/src/System/IO/StringWriter.cx"
+void cxcore_System_IO_StringWriter_Dispose(struct cxcore_System_IO_StringWriter* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    #line 44 "cxcore/src/System/IO/StringWriter.cx"
+    __this->_disposed = CX_TRUE;
+}
+
+#line 3 "cxcore/src/System/IndexOutOfRangeException.cx"
+void cxcore_System_IndexOutOfRangeException___constructor(struct cxcore_System_IndexOutOfRangeException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_IndexOutOfRangeException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "cxcore/src/System/IndexOutOfRangeException.cx"
+void cxcore_System_IndexOutOfRangeException___constructor__2(struct cxcore_System_IndexOutOfRangeException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_27;
+    cxcore_System_Exception___constructor(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_27 = message), (__cx_coalesce_left_27._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_27._obj : &cxcore___string_BF48B7609ED5103D)))));
+    CX_INIT_VTABLE(__this, cxcore_System_IndexOutOfRangeException);
+}
+
+#line 6 "cxcore/src/System/IndexOutOfRangeException.cx"
+void cxcore_System_IndexOutOfRangeException___constructor__3(struct cxcore_System_IndexOutOfRangeException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_28;
+    cxcore_System_Exception___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_28 = message), (__cx_coalesce_left_28._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_28._obj : &cxcore___string_BF48B7609ED5103D)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_IndexOutOfRangeException);
+}
+
+#line 3 "cxcore/src/System/InvalidCastException.cx"
+void cxcore_System_InvalidCastException___constructor(struct cxcore_System_InvalidCastException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_InvalidCastException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "cxcore/src/System/InvalidCastException.cx"
+void cxcore_System_InvalidCastException___constructor__2(struct cxcore_System_InvalidCastException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_29;
+    cxcore_System_Exception___constructor(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_29 = message), (__cx_coalesce_left_29._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_29._obj : &cxcore___string_7225F438547E1E33)))));
+    CX_INIT_VTABLE(__this, cxcore_System_InvalidCastException);
+}
+
+#line 6 "cxcore/src/System/InvalidCastException.cx"
+void cxcore_System_InvalidCastException___constructor__3(struct cxcore_System_InvalidCastException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_30;
+    cxcore_System_Exception___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_30 = message), (__cx_coalesce_left_30._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_30._obj : &cxcore___string_7225F438547E1E33)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_InvalidCastException);
+}
+
+#line 3 "cxcore/src/System/InvalidOperationException.cx"
+void cxcore_System_InvalidOperationException___constructor(struct cxcore_System_InvalidOperationException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_InvalidOperationException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "cxcore/src/System/InvalidOperationException.cx"
+void cxcore_System_InvalidOperationException___constructor__2(struct cxcore_System_InvalidOperationException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_33;
+    cxcore_System_Exception___constructor(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_33 = message), (__cx_coalesce_left_33._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_33._obj : &cxcore___string_2A8424626ECE14FB)))));
+    CX_INIT_VTABLE(__this, cxcore_System_InvalidOperationException);
+}
+
+#line 5 "cxcore/src/System/InvalidOperationException.cx"
+void cxcore_System_InvalidOperationException___constructor__3(struct cxcore_System_InvalidOperationException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_34;
+    cxcore_System_Exception___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_34 = message), (__cx_coalesce_left_34._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_34._obj : &cxcore___string_2A8424626ECE14FB)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_InvalidOperationException);
+}
+
+#line 3 "cxcore/src/System/NotImplementedException.cx"
+void cxcore_System_NotImplementedException___constructor(struct cxcore_System_NotImplementedException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_NotImplementedException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "cxcore/src/System/NotImplementedException.cx"
+void cxcore_System_NotImplementedException___constructor__2(struct cxcore_System_NotImplementedException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_37;
+    cxcore_System_Exception___constructor(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_37 = message), (__cx_coalesce_left_37._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_37._obj : &cxcore___string_522A218DA628B7B1)))));
+    CX_INIT_VTABLE(__this, cxcore_System_NotImplementedException);
+}
+
+#line 6 "cxcore/src/System/NotImplementedException.cx"
+void cxcore_System_NotImplementedException___constructor__3(struct cxcore_System_NotImplementedException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_38;
+    cxcore_System_Exception___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_38 = message), (__cx_coalesce_left_38._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_38._obj : &cxcore___string_522A218DA628B7B1)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_NotImplementedException);
+}
+
+#line 3 "cxcore/src/System/NotSupportedException.cx"
+void cxcore_System_NotSupportedException___constructor(struct cxcore_System_NotSupportedException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_NotSupportedException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "cxcore/src/System/NotSupportedException.cx"
+void cxcore_System_NotSupportedException___constructor__2(struct cxcore_System_NotSupportedException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_39;
+    cxcore_System_Exception___constructor(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_39 = message), (__cx_coalesce_left_39._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_39._obj : &cxcore___string_6CAF65D39F8A45E3)))));
+    CX_INIT_VTABLE(__this, cxcore_System_NotSupportedException);
+}
+
+#line 6 "cxcore/src/System/NotSupportedException.cx"
+void cxcore_System_NotSupportedException___constructor__3(struct cxcore_System_NotSupportedException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_40;
+    cxcore_System_Exception___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_40 = message), (__cx_coalesce_left_40._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_40._obj : &cxcore___string_6CAF65D39F8A45E3)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_NotSupportedException);
+}
+
+#line 3 "cxcore/src/System/NullReferenceException.cx"
+void cxcore_System_NullReferenceException___constructor(struct cxcore_System_NullReferenceException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_NullReferenceException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "cxcore/src/System/NullReferenceException.cx"
+void cxcore_System_NullReferenceException___constructor__2(struct cxcore_System_NullReferenceException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_41;
+    cxcore_System_Exception___constructor(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_41 = message), (__cx_coalesce_left_41._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_41._obj : &cxcore___string_AF586845D6EE7204)))));
+    CX_INIT_VTABLE(__this, cxcore_System_NullReferenceException);
+}
+
+#line 6 "cxcore/src/System/NullReferenceException.cx"
+void cxcore_System_NullReferenceException___constructor__3(struct cxcore_System_NullReferenceException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_42;
+    cxcore_System_Exception___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_42 = message), (__cx_coalesce_left_42._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_42._obj : &cxcore___string_AF586845D6EE7204)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_NullReferenceException);
+}
+
+#line 3 "cxcore/src/System/OutOfMemoryException.cx"
+void cxcore_System_OutOfMemoryException___constructor(struct cxcore_System_OutOfMemoryException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_OutOfMemoryException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "cxcore/src/System/OutOfMemoryException.cx"
+void cxcore_System_OutOfMemoryException___constructor__2(struct cxcore_System_OutOfMemoryException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_45;
+    cxcore_System_Exception___constructor(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_45 = message), (__cx_coalesce_left_45._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_45._obj : &cxcore___string_21B2C7447A189475)))));
+    CX_INIT_VTABLE(__this, cxcore_System_OutOfMemoryException);
+}
+
+#line 6 "cxcore/src/System/OutOfMemoryException.cx"
+void cxcore_System_OutOfMemoryException___constructor__3(struct cxcore_System_OutOfMemoryException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_46;
+    cxcore_System_Exception___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_46 = message), (__cx_coalesce_left_46._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_46._obj : &cxcore___string_21B2C7447A189475)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_OutOfMemoryException);
+}
+
+#line 3 "cxcore/src/System/TimeoutException.cx"
+void cxcore_System_TimeoutException___constructor(struct cxcore_System_TimeoutException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_TimeoutException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "cxcore/src/System/TimeoutException.cx"
+void cxcore_System_TimeoutException___constructor__2(struct cxcore_System_TimeoutException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_61;
+    cxcore_System_Exception___constructor(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_61 = message), (__cx_coalesce_left_61._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_61._obj : &cxcore___string_D3D9917729AE64EF)))));
+    CX_INIT_VTABLE(__this, cxcore_System_TimeoutException);
+}
+
+#line 6 "cxcore/src/System/TimeoutException.cx"
+void cxcore_System_TimeoutException___constructor__3(struct cxcore_System_TimeoutException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_62;
+    cxcore_System_Exception___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_62 = message), (__cx_coalesce_left_62._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_62._obj : &cxcore___string_D3D9917729AE64EF)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_TimeoutException);
+}
+
+#line 3 "cxcore/src/System/UnauthorizedAccessException.cx"
+void cxcore_System_UnauthorizedAccessException___constructor(struct cxcore_System_UnauthorizedAccessException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_UnauthorizedAccessException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "cxcore/src/System/UnauthorizedAccessException.cx"
+void cxcore_System_UnauthorizedAccessException___constructor__2(struct cxcore_System_UnauthorizedAccessException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_63;
+    cxcore_System_Exception___constructor(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_63 = message), (__cx_coalesce_left_63._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_63._obj : &cxcore___string_214DE6C28355691C)))));
+    CX_INIT_VTABLE(__this, cxcore_System_UnauthorizedAccessException);
+}
+
+#line 6 "cxcore/src/System/UnauthorizedAccessException.cx"
+void cxcore_System_UnauthorizedAccessException___constructor__3(struct cxcore_System_UnauthorizedAccessException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_64;
+    cxcore_System_Exception___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_64 = message), (__cx_coalesce_left_64._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_64._obj : &cxcore___string_214DE6C28355691C)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_UnauthorizedAccessException);
+}
+
+#line 3 "cxcore/src/System/ArgumentNullException.cx"
+void cxcore_System_ArgumentNullException___constructor(struct cxcore_System_ArgumentNullException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_ArgumentNullException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 5 "cxcore/src/System/ArgumentNullException.cx"
+void cxcore_System_ArgumentNullException___constructor__2(struct cxcore_System_ArgumentNullException* __this, const struct cxcore_System_Nullable paramName) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_ArgumentException___constructor__3(&__this->__base, (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_6370F156F0C0525E)) }, paramName);
+    CX_INIT_VTABLE(__this, cxcore_System_ArgumentNullException);
+}
+
+#line 8 "cxcore/src/System/ArgumentNullException.cx"
+void cxcore_System_ArgumentNullException___constructor__3(struct cxcore_System_ArgumentNullException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable paramName) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_1;
+    cxcore_System_ArgumentException___constructor__3(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_1 = message), (__cx_coalesce_left_1._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_1._obj : &cxcore___string_6370F156F0C0525E)))), paramName);
+    CX_INIT_VTABLE(__this, cxcore_System_ArgumentNullException);
+}
+
+#line 11 "cxcore/src/System/ArgumentNullException.cx"
+void cxcore_System_ArgumentNullException___constructor__4(struct cxcore_System_ArgumentNullException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable paramName, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_2;
+    cxcore_System_ArgumentException___constructor__4(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_2 = message), (__cx_coalesce_left_2._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_2._obj : &cxcore___string_6370F156F0C0525E)))), paramName, innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_ArgumentNullException);
+}
+
+struct cxcore_System_Nullable cxcore_System_ArgumentOutOfRangeException_ActualValue___const_get(const struct cxcore_System_ArgumentOutOfRangeException* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_return_value;
+    (void)&__cx_return_value;
+    #line 5 "cxcore/src/System/ArgumentOutOfRangeException.cx"
+    return __this->_actualValue;
+}
+
+#line 7 "cxcore/src/System/ArgumentOutOfRangeException.cx"
+void cxcore_System_ArgumentOutOfRangeException___constructor(struct cxcore_System_ArgumentOutOfRangeException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_ArgumentOutOfRangeException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 9 "cxcore/src/System/ArgumentOutOfRangeException.cx"
+void cxcore_System_ArgumentOutOfRangeException___constructor__2(struct cxcore_System_ArgumentOutOfRangeException* __this, const struct cxcore_System_Nullable paramName) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_ArgumentOutOfRangeException___constructor__4(__this, (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_77039C802F3616E5)) }, paramName, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 12 "cxcore/src/System/ArgumentOutOfRangeException.cx"
+void cxcore_System_ArgumentOutOfRangeException___constructor__3(struct cxcore_System_ArgumentOutOfRangeException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable paramName) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_ArgumentOutOfRangeException___constructor__4(__this, message, paramName, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 15 "cxcore/src/System/ArgumentOutOfRangeException.cx"
+void cxcore_System_ArgumentOutOfRangeException___constructor__4(struct cxcore_System_ArgumentOutOfRangeException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable paramName, const struct cxcore_System_Nullable actualValue) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_3;
+    cxcore_System_ArgumentException___constructor__3(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_3 = message), (__cx_coalesce_left_3._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_3._obj : &cxcore___string_77039C802F3616E5)))), paramName);
+    CX_INIT_VTABLE(__this, cxcore_System_ArgumentOutOfRangeException);
+    #line 18 "cxcore/src/System/ArgumentOutOfRangeException.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_actualValue), (const void*)&((struct cxcore_System_Nullable[]){ actualValue })[0])));
+}
+
+#line 21 "cxcore/src/System/ArgumentOutOfRangeException.cx"
+void cxcore_System_ArgumentOutOfRangeException___constructor__5(struct cxcore_System_ArgumentOutOfRangeException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable paramName, const struct cxcore_System_Nullable actualValue, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_4;
+    cxcore_System_ArgumentException___constructor__4(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_4 = message), (__cx_coalesce_left_4._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_4._obj : &cxcore___string_77039C802F3616E5)))), paramName, innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_ArgumentOutOfRangeException);
+    #line 24 "cxcore/src/System/ArgumentOutOfRangeException.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_actualValue), (const void*)&((struct cxcore_System_Nullable[]){ actualValue })[0])));
+}
+
+#line 3 "cxcore/src/System/DivideByZeroException.cx"
+void cxcore_System_DivideByZeroException___constructor(struct cxcore_System_DivideByZeroException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_DivideByZeroException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "cxcore/src/System/DivideByZeroException.cx"
+void cxcore_System_DivideByZeroException___constructor__2(struct cxcore_System_DivideByZeroException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_11;
+    cxcore_System_ArithmeticException___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_11 = message), (__cx_coalesce_left_11._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_11._obj : &cxcore___string_00E0166CD767704E)))));
+    CX_INIT_VTABLE(__this, cxcore_System_DivideByZeroException);
+}
+
+#line 6 "cxcore/src/System/DivideByZeroException.cx"
+void cxcore_System_DivideByZeroException___constructor__3(struct cxcore_System_DivideByZeroException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_12;
+    cxcore_System_ArithmeticException___constructor__3(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_12 = message), (__cx_coalesce_left_12._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_12._obj : &cxcore___string_00E0166CD767704E)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_DivideByZeroException);
+}
+
+#line 3 "cxcore/src/System/IO/DirectoryNotFoundException.cx"
+void cxcore_System_IO_DirectoryNotFoundException___constructor(struct cxcore_System_IO_DirectoryNotFoundException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_IO_DirectoryNotFoundException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "cxcore/src/System/IO/DirectoryNotFoundException.cx"
+void cxcore_System_IO_DirectoryNotFoundException___constructor__2(struct cxcore_System_IO_DirectoryNotFoundException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_7;
+    cxcore_System_IO_IOException___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_7 = message), (__cx_coalesce_left_7._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_7._obj : &cxcore___string_B00F6C20B7593BB7)))));
+    CX_INIT_VTABLE(__this, cxcore_System_IO_DirectoryNotFoundException);
+}
+
+#line 6 "cxcore/src/System/IO/DirectoryNotFoundException.cx"
+void cxcore_System_IO_DirectoryNotFoundException___constructor__3(struct cxcore_System_IO_DirectoryNotFoundException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_8;
+    cxcore_System_IO_IOException___constructor__3(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_8 = message), (__cx_coalesce_left_8._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_8._obj : &cxcore___string_B00F6C20B7593BB7)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_DirectoryNotFoundException);
+}
+
+#line 8 "cxcore/src/System/IO/DirectoryNotFoundException.cx"
+void cxcore_System_IO_DirectoryNotFoundException___constructor__4(struct cxcore_System_IO_DirectoryNotFoundException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable path) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_9;
+    cxcore_System_IO_IOException___constructor__5(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_9 = message), (__cx_coalesce_left_9._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_9._obj : &cxcore___string_B00F6C20B7593BB7)))), ((struct cxcore_System_Nullable){ 0 }), path, ((struct cxcore_System_Nullable){ 0 }), 0);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_DirectoryNotFoundException);
+}
+
+#line 11 "cxcore/src/System/IO/DirectoryNotFoundException.cx"
+void cxcore_System_IO_DirectoryNotFoundException___constructor__5(struct cxcore_System_IO_DirectoryNotFoundException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable path, const struct cxcore_System_Nullable operation, const struct cxcore_System_Nullable nativeErrorDomain, cx_int nativeErrorCode) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_10;
+    cxcore_System_IO_IOException___constructor__5(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_10 = message), (__cx_coalesce_left_10._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_10._obj : &cxcore___string_B00F6C20B7593BB7)))), operation, path, nativeErrorDomain, nativeErrorCode);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_DirectoryNotFoundException);
+}
+
+#line 3 "cxcore/src/System/IO/DriveNotFoundException.cx"
+void cxcore_System_IO_DriveNotFoundException___constructor(struct cxcore_System_IO_DriveNotFoundException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_IO_DriveNotFoundException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "cxcore/src/System/IO/DriveNotFoundException.cx"
+void cxcore_System_IO_DriveNotFoundException___constructor__2(struct cxcore_System_IO_DriveNotFoundException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_13;
+    cxcore_System_IO_IOException___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_13 = message), (__cx_coalesce_left_13._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_13._obj : &cxcore___string_DD865ED40EBEF19B)))));
+    CX_INIT_VTABLE(__this, cxcore_System_IO_DriveNotFoundException);
+}
+
+#line 6 "cxcore/src/System/IO/DriveNotFoundException.cx"
+void cxcore_System_IO_DriveNotFoundException___constructor__3(struct cxcore_System_IO_DriveNotFoundException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_14;
+    cxcore_System_IO_IOException___constructor__3(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_14 = message), (__cx_coalesce_left_14._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_14._obj : &cxcore___string_DD865ED40EBEF19B)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_DriveNotFoundException);
+}
+
+#line 8 "cxcore/src/System/IO/DriveNotFoundException.cx"
+void cxcore_System_IO_DriveNotFoundException___constructor__4(struct cxcore_System_IO_DriveNotFoundException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_String* path) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_15;
+    cxcore_System_IO_IOException___constructor__5(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_15 = message), (__cx_coalesce_left_15._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_15._obj : &cxcore___string_DD865ED40EBEF19B)))), ((struct cxcore_System_Nullable){ 0 }), cx_nullable_wrap_payload((cx_ptr)((struct cxcore_System_String*)(path))), ((struct cxcore_System_Nullable){ 0 }), 0);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_DriveNotFoundException);
+}
+
+#line 3 "cxcore/src/System/IO/EndOfStreamException.cx"
+void cxcore_System_IO_EndOfStreamException___constructor(struct cxcore_System_IO_EndOfStreamException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_IO_EndOfStreamException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "cxcore/src/System/IO/EndOfStreamException.cx"
+void cxcore_System_IO_EndOfStreamException___constructor__2(struct cxcore_System_IO_EndOfStreamException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_16;
+    cxcore_System_IO_IOException___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_16 = message), (__cx_coalesce_left_16._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_16._obj : &cxcore___string_EF9C79C5832E99B3)))));
+    CX_INIT_VTABLE(__this, cxcore_System_IO_EndOfStreamException);
+}
+
+#line 6 "cxcore/src/System/IO/EndOfStreamException.cx"
+void cxcore_System_IO_EndOfStreamException___constructor__3(struct cxcore_System_IO_EndOfStreamException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_17;
+    cxcore_System_IO_IOException___constructor__3(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_17 = message), (__cx_coalesce_left_17._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_17._obj : &cxcore___string_EF9C79C5832E99B3)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_EndOfStreamException);
+}
+
+struct cxcore_System_Nullable cxcore_System_IO_FileNotFoundException_FileName___const_get(const struct cxcore_System_IO_FileNotFoundException* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_return_value;
+    (void)&__cx_return_value;
+    #line 4 "cxcore/src/System/IO/FileNotFoundException.cx"
+    return __this->_fileName;
+}
+
+#line 6 "cxcore/src/System/IO/FileNotFoundException.cx"
+void cxcore_System_IO_FileNotFoundException___constructor(struct cxcore_System_IO_FileNotFoundException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_IO_FileNotFoundException___constructor__5(__this, ((struct cxcore_System_Nullable){ 0 }), ((struct cxcore_System_Nullable){ 0 }), ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 7 "cxcore/src/System/IO/FileNotFoundException.cx"
+void cxcore_System_IO_FileNotFoundException___constructor__2(struct cxcore_System_IO_FileNotFoundException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_IO_FileNotFoundException___constructor__5(__this, message, ((struct cxcore_System_Nullable){ 0 }), ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 8 "cxcore/src/System/IO/FileNotFoundException.cx"
+void cxcore_System_IO_FileNotFoundException___constructor__3(struct cxcore_System_IO_FileNotFoundException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_18;
+    cxcore_System_IO_IOException___constructor__3(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_18 = message), (__cx_coalesce_left_18._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_18._obj : &cxcore___string_E5A2DA128CBE55A7)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_FileNotFoundException);
+}
+
+#line 10 "cxcore/src/System/IO/FileNotFoundException.cx"
+void cxcore_System_IO_FileNotFoundException___constructor__4(struct cxcore_System_IO_FileNotFoundException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable fileName) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_19;
+    cxcore_System_IO_IOException___constructor__5(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_19 = message), (__cx_coalesce_left_19._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_19._obj : &cxcore___string_E5A2DA128CBE55A7)))), ((struct cxcore_System_Nullable){ 0 }), fileName, ((struct cxcore_System_Nullable){ 0 }), 0);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_FileNotFoundException);
+    #line 13 "cxcore/src/System/IO/FileNotFoundException.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_fileName), (const void*)&((struct cxcore_System_Nullable[]){ fileName })[0])));
+}
+
+#line 15 "cxcore/src/System/IO/FileNotFoundException.cx"
+void cxcore_System_IO_FileNotFoundException___constructor__5(struct cxcore_System_IO_FileNotFoundException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable fileName, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_20;
+    cxcore_System_IO_IOException___constructor__3(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_20 = message), (__cx_coalesce_left_20._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_20._obj : &cxcore___string_E5A2DA128CBE55A7)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_FileNotFoundException);
+    #line 18 "cxcore/src/System/IO/FileNotFoundException.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_fileName), (const void*)&((struct cxcore_System_Nullable[]){ fileName })[0])));
+}
+
+#line 20 "cxcore/src/System/IO/FileNotFoundException.cx"
+void cxcore_System_IO_FileNotFoundException___constructor__6(struct cxcore_System_IO_FileNotFoundException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable fileName, const struct cxcore_System_Nullable operation, const struct cxcore_System_Nullable nativeErrorDomain, cx_int nativeErrorCode) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_21;
+    cxcore_System_IO_IOException___constructor__5(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_21 = message), (__cx_coalesce_left_21._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_21._obj : &cxcore___string_E5A2DA128CBE55A7)))), operation, fileName, nativeErrorDomain, nativeErrorCode);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_FileNotFoundException);
+    #line 24 "cxcore/src/System/IO/FileNotFoundException.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_fileName), (const void*)&((struct cxcore_System_Nullable[]){ fileName })[0])));
+}
+
+#line 3 "cxcore/src/System/IO/PathTooLongException.cx"
+void cxcore_System_IO_PathTooLongException___constructor(struct cxcore_System_IO_PathTooLongException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_IO_PathTooLongException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "cxcore/src/System/IO/PathTooLongException.cx"
+void cxcore_System_IO_PathTooLongException___constructor__2(struct cxcore_System_IO_PathTooLongException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_49;
+    cxcore_System_IO_IOException___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_49 = message), (__cx_coalesce_left_49._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_49._obj : &cxcore___string_C69B926EDF0761B9)))));
+    CX_INIT_VTABLE(__this, cxcore_System_IO_PathTooLongException);
+}
+
+#line 6 "cxcore/src/System/IO/PathTooLongException.cx"
+void cxcore_System_IO_PathTooLongException___constructor__3(struct cxcore_System_IO_PathTooLongException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_50;
+    cxcore_System_IO_IOException___constructor__3(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_50 = message), (__cx_coalesce_left_50._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_50._obj : &cxcore___string_C69B926EDF0761B9)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_PathTooLongException);
+}
+
+#line 8 "cxcore/src/System/IO/PathTooLongException.cx"
+void cxcore_System_IO_PathTooLongException___constructor__4(struct cxcore_System_IO_PathTooLongException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_String* path) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_51;
+    cxcore_System_IO_IOException___constructor__5(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_51 = message), (__cx_coalesce_left_51._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_51._obj : &cxcore___string_C69B926EDF0761B9)))), ((struct cxcore_System_Nullable){ 0 }), cx_nullable_wrap_payload((cx_ptr)((struct cxcore_System_String*)(path))), ((struct cxcore_System_Nullable){ 0 }), 0);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_PathTooLongException);
+}
+
+#line 11 "cxcore/src/System/IO/PathTooLongException.cx"
+void cxcore_System_IO_PathTooLongException___constructor__5(struct cxcore_System_IO_PathTooLongException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_String* path, const struct cxcore_System_String* operation, const struct cxcore_System_String* nativeErrorDomain, cx_int nativeErrorCode) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_interop_require_nonnull_argument(path != CX_NULL);
+    cx_interop_require_nonnull_argument(operation != CX_NULL);
+    cx_interop_require_nonnull_argument(nativeErrorDomain != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_52;
+    cxcore_System_IO_IOException___constructor__5(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_52 = message), (__cx_coalesce_left_52._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_52._obj : &cxcore___string_C69B926EDF0761B9)))), cx_nullable_wrap_payload((cx_ptr)((struct cxcore_System_String*)(operation))), cx_nullable_wrap_payload((cx_ptr)((struct cxcore_System_String*)(path))), cx_nullable_wrap_payload((cx_ptr)((struct cxcore_System_String*)(nativeErrorDomain))), nativeErrorCode);
+    CX_INIT_VTABLE(__this, cxcore_System_IO_PathTooLongException);
+}
+
+struct cxcore_System_Nullable cxcore_System_ObjectDisposedException_ObjectName___const_get(const struct cxcore_System_ObjectDisposedException* __this) {
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_return_value;
+    (void)&__cx_return_value;
+    #line 5 "cxcore/src/System/ObjectDisposedException.cx"
+    return __this->_objectName;
+}
+
+#line 7 "cxcore/src/System/ObjectDisposedException.cx"
+void cxcore_System_ObjectDisposedException___constructor(struct cxcore_System_ObjectDisposedException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_ObjectDisposedException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 9 "cxcore/src/System/ObjectDisposedException.cx"
+void cxcore_System_ObjectDisposedException___constructor__2(struct cxcore_System_ObjectDisposedException* __this, const struct cxcore_System_Nullable objectName) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_ObjectDisposedException___constructor__3(__this, (struct cxcore_System_Nullable){ ._hasValue = (1), ._obj = (cx_ptr)((cx_ptr)(&cxcore___string_EFABC936F4D00D46)) }, objectName);
+}
+
+#line 12 "cxcore/src/System/ObjectDisposedException.cx"
+void cxcore_System_ObjectDisposedException___constructor__3(struct cxcore_System_ObjectDisposedException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable objectName) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_43;
+    cxcore_System_InvalidOperationException___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_43 = message), (__cx_coalesce_left_43._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_43._obj : &cxcore___string_EFABC936F4D00D46)))));
+    CX_INIT_VTABLE(__this, cxcore_System_ObjectDisposedException);
+    #line 14 "cxcore/src/System/ObjectDisposedException.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_objectName), (const void*)&((struct cxcore_System_Nullable[]){ objectName })[0])));
+}
+
+#line 17 "cxcore/src/System/ObjectDisposedException.cx"
+void cxcore_System_ObjectDisposedException___constructor__4(struct cxcore_System_ObjectDisposedException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable objectName, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_44;
+    cxcore_System_InvalidOperationException___constructor__3(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_44 = message), (__cx_coalesce_left_44._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_44._obj : &cxcore___string_EFABC936F4D00D46)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_ObjectDisposedException);
+    #line 20 "cxcore/src/System/ObjectDisposedException.cx"
+    (*((struct cxcore_System_Nullable*)cx_nullable_assign((cx_ptr)&(__this->_objectName), (const void*)&((struct cxcore_System_Nullable[]){ objectName })[0])));
+}
+
+#line 3 "cxcore/src/System/OverflowException.cx"
+void cxcore_System_OverflowException___constructor(struct cxcore_System_OverflowException* __this) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    cxcore_System_OverflowException___constructor__2(__this, ((struct cxcore_System_Nullable){ 0 }));
+}
+
+#line 4 "cxcore/src/System/OverflowException.cx"
+void cxcore_System_OverflowException___constructor__2(struct cxcore_System_OverflowException* __this, const struct cxcore_System_Nullable message) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_47;
+    cxcore_System_ArithmeticException___constructor__2(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_47 = message), (__cx_coalesce_left_47._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_47._obj : &cxcore___string_7F55C7ECAB3B91F1)))));
+    CX_INIT_VTABLE(__this, cxcore_System_OverflowException);
+}
+
+#line 6 "cxcore/src/System/OverflowException.cx"
+void cxcore_System_OverflowException___constructor__3(struct cxcore_System_OverflowException* __this, const struct cxcore_System_Nullable message, const struct cxcore_System_Nullable innerException) {
+    __cx_register_static_roots_CXCORE();
+    __cx_io_init_CXCORE();
+    cx_interop_require_nonnull_argument(__this != CX_NULL);
+    cx_int __cx_transfer = 0;
+    (void)&__cx_transfer;
+    struct cxcore_System_Nullable __cx_coalesce_left_48;
+    cxcore_System_ArithmeticException___constructor__3(&__this->__base, cx_nullable_wrap_payload((cx_ptr)(((__cx_coalesce_left_48 = message), (__cx_coalesce_left_48._hasValue != 0 ? (struct cxcore_System_String*)__cx_coalesce_left_48._obj : &cxcore___string_7F55C7ECAB3B91F1)))), innerException);
+    CX_INIT_VTABLE(__this, cxcore_System_OverflowException);
 }
 

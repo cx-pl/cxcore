@@ -1,6 +1,7 @@
 #include "../../platform.h"
 #ifdef CX_PLATFORM_WIN
 
+
 CX_NORETURN void cx_platform_exception_jump(jmp_buf environment) {
 #if defined(_MSC_VER) && defined(_M_X64)
     // CX emits its own catch/finally transfers. CRT SEH unwinding is neither

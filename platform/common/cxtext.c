@@ -4,14 +4,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-extern CX_API void cxcore_System_IO_IOException___constructor__5(
-    struct cxcore_System_IO_IOException *self,
-    const struct cxcore_System_String *message,
-    const struct cxcore_System_String *operation,
-    const struct cxcore_System_String *path,
-    const struct cxcore_System_String *nativeErrorDomain,
-    cx_int nativeErrorCode);
-
 static struct cxcore_System_String *cx_text_string(const char *text) {
     size_t length;
     struct cxcore_System_String *value;
@@ -46,6 +38,10 @@ CX_TEXT_THROW_DEFAULT(cx_text_overflow_at,
     struct cxcore_System_OverflowException,
     cxcore_System_OverflowException___typeinfo,
     cxcore_System_OverflowException___constructor)
+CX_TEXT_THROW_DEFAULT(cx_text_out_of_memory_at,
+    struct cxcore_System_OutOfMemoryException,
+    cxcore_System_OutOfMemoryException___typeinfo,
+    cxcore_System_OutOfMemoryException___constructor)
 CX_TEXT_THROW_DEFAULT(cx_text_format_at,
     struct cxcore_System_FormatException,
     cxcore_System_FormatException___typeinfo,
@@ -55,7 +51,8 @@ CX_NORETURN void cx_text_object_disposed_at(const char *fileName, int line) {
         cx_exception_allocate_durable(
             cxcore_System_ObjectDisposedException___typeinfo.Size);
     cxcore_System_ObjectDisposedException___constructor__3(
-        error, CX_NULL, CX_NULL);
+        error, cx_nullable_wrap_payload(CX_NULL),
+        cx_nullable_wrap_payload(CX_NULL));
     cx_exception_throw((struct cxcore_System_Exception *)error, fileName, line);
 }
 
@@ -65,7 +62,8 @@ CX_NORETURN void cx_text_argument_null_at(
         cx_exception_allocate_durable(
             cxcore_System_ArgumentNullException___typeinfo.Size);
     cxcore_System_ArgumentNullException___constructor__3(
-        error, CX_NULL, cx_text_string(parameterName));
+        error, cx_nullable_wrap_payload(CX_NULL),
+        cx_nullable_wrap_payload((cx_ptr)cx_text_string(parameterName)));
     cx_exception_throw((struct cxcore_System_Exception *)error, fileName, line);
 }
 
@@ -75,7 +73,8 @@ CX_NORETURN void cx_text_argument_range_at(
         cx_exception_allocate_durable(
             cxcore_System_ArgumentOutOfRangeException___typeinfo.Size);
     cxcore_System_ArgumentOutOfRangeException___constructor__3(
-        error, CX_NULL, cx_text_string(parameterName));
+        error, cx_nullable_wrap_payload(CX_NULL),
+        cx_nullable_wrap_payload((cx_ptr)cx_text_string(parameterName)));
     cx_exception_throw((struct cxcore_System_Exception *)error, fileName, line);
 }
 
@@ -85,7 +84,10 @@ CX_NORETURN void cx_text_io_at(
     struct cxcore_System_IO_IOException *error =
         cx_exception_allocate_durable(cxcore_System_IO_IOException___typeinfo.Size);
     cxcore_System_IO_IOException___constructor__5(
-        error, CX_NULL, cx_text_string(operation), CX_NULL,
-        cx_text_string(errorDomain), (cx_int)errorCode);
+        error, cx_nullable_wrap_payload(CX_NULL),
+        cx_nullable_wrap_payload((cx_ptr)cx_text_string(operation)),
+        cx_nullable_wrap_payload(CX_NULL),
+        cx_nullable_wrap_payload((cx_ptr)cx_text_string(errorDomain)),
+        (cx_int)errorCode);
     cx_exception_throw((struct cxcore_System_Exception *)error, fileName, line);
 }

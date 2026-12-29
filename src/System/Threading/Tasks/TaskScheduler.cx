@@ -5,21 +5,46 @@ namespace System.Threading.Tasks;
 // operations must use that thread; an attached worker may use PostFromThread
 // to enqueue work for the owner. Callbacks may post work, but may not call Run
 // or RunOne recursively; nested loop entry raises System.Exception.
+/// summary: "Provides a cooperative scheduler for queued callbacks and timers."
+/// remarks: |
+///   The first thread to use the scheduler becomes its owner. Owner-only
+///   operations must run on that thread; worker threads can enqueue work with
+///   PostFromThread.
 public static class TaskScheduler {
+    /// summary: "Queues a callback for execution by the scheduler."
+    /// params: { continuation: "The callback to enqueue." }
     public static extern void Post(delegate() => void continuation);
+    /// summary: "Queues a callback to run after a delay."
+    /// params:
+    ///   milliseconds: "The delay duration in milliseconds."
+    ///   continuation: "The callback to enqueue after the delay."
     public static extern void PostAfter(uint milliseconds, delegate() => void continuation);
     // Check whether task completion can run directly on this thread. Otherwise,
     // PostFromThread queues it for the owner and retains its logical context.
+    /// summary: "Checks whether continuations can run directly on the current thread."
+    /// returns: "True when the current thread is the scheduler owner; otherwise false."
     public static extern bool CanRunContinuationsOnCurrentThread();
+    /// summary: "Queues a callback from a thread that is not the scheduler owner."
+    /// params: { continuation: "The callback to enqueue on the owner thread." }
     public static extern void PostFromThread(delegate() => void continuation);
+    /// summary: "Runs one queued callback when work is available."
+    /// returns: "True when one callback ran; otherwise false when the queue is empty."
     public static extern bool RunOne();
+    /// summary: "Runs queued callbacks until no work remains."
+    /// returns: "The number of callbacks run."
     public static extern uint Run();
     // Cancel pending external waits and future timers, invoke registered
     // shutdown callbacks, drain ready work, then report the first unobserved fault.
+    /// summary: "Stops pending waits and timers, drains queued work, and reports an unobserved fault."
     public static extern void Shutdown();
 
     // Retain and drive one explicitly owned task on the scheduler owner thread.
     // A pending task with no queued/timer/I/O completion path raises an exception.
+    /// summary: "Runs scheduler work until an explicitly owned task completes."
+    /// params: { task: "The task whose completion is awaited." }
+    /// exceptions:
+    ///   - type: System.Exception
+    ///     when: The task has no remaining completion path or scheduler execution fails.
     public static extern void RunUntil(object task);
 
 }

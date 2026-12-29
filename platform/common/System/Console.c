@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "../../platform.h"
+#include "Text.internal.h"
 #include "../../../src/cxcore.h"
 #include "../../../include/cxruntime.h"
 
@@ -43,12 +44,13 @@ static struct cxcore_System_String *
     return result;
 }
 
-struct cxcore_System_String * cxcore_System_Console_Read(cx_uint length) {
+struct cxcore_System_Nullable cxcore_System_Console_Read(cx_uint length) {
     char *input;
     cx_uint count = 0;
 
     if (length == 0) {
-        return cx_console_string_from_buffer(NULL, 0);
+        return cx_nullable_wrap_payload(
+            (cx_ptr)cx_console_string_from_buffer(NULL, 0));
     }
     input = (char *)cxcore_System_Memory_Alloc(length);
     while (count < length) {
@@ -61,18 +63,24 @@ struct cxcore_System_String * cxcore_System_Console_Read(cx_uint length) {
     if (count == 0) {
         if (cx_gc_is_durable_reference((cx_ptr)input))
             cxcore_System_Memory_Free(input);
-        input = NULL;
+        return (struct cxcore_System_Nullable){0};
     }
-    return cx_console_string_from_buffer(input, count);
+    return cx_nullable_wrap_payload(
+        (cx_ptr)cx_console_string_from_buffer(input, count));
 }
 
-struct cxcore_System_String * cxcore_System_Console_ReadLine() {
+struct cxcore_System_Nullable cxcore_System_Console_ReadLine() {
     char *input = (char *)cxcore_System_Memory_Alloc(INITIAL_READ_CAPACITY);
     cx_uint capacity = INITIAL_READ_CAPACITY;
     cx_uint count = 0;
+    int sawNewline = 0;
     int ch;
 
-    while ((ch = cx_console_getchar()) != '\n' && ch != EOF) {
+    while ((ch = cx_console_getchar()) != EOF) {
+        if (ch == '\n') {
+            sawNewline = 1;
+            break;
+        }
         if (count == capacity) {
             cx_uint newCapacity;
             if (capacity > UINT_MAX / 2U) {
@@ -87,20 +95,20 @@ struct cxcore_System_String * cxcore_System_Console_ReadLine() {
         input[count++] = (char)ch;
     }
 
-    if (count == 0) {
+    if (count == 0 && !sawNewline) {
         if (cx_gc_is_durable_reference((cx_ptr)input))
             cxcore_System_Memory_Free(input);
-        input = NULL;
+        return (struct cxcore_System_Nullable){0};
     }
-    return cx_console_string_from_buffer(input, count);
+    return cx_nullable_wrap_payload(
+        (cx_ptr)cx_console_string_from_buffer(input, count));
 }
 
 cx_uint cxcore_System_Console_Write(const struct cxcore_System_String * str) {
     size_t written;
     char *copy;
-    if (str == NULL || (str->_length != 0 && str->_data == NULL)) {
-        return 0;
-    }
+    if (str == NULL) cx_text_argument_null("str");
+    if (str->_length != 0 && str->_data == NULL) cx_text_argument_range("str");
     // The parked native callback must not read managed storage. Its private
     // copy and writable wait state live outside the scanned managed stack.
     copy = (char *)malloc(str->_length == 0 ? 1 : str->_length);

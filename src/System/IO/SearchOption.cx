@@ -1,3 +1,9 @@
 namespace System.IO;
 
-public enum SearchOption { TopDirectoryOnly, AllDirectories }
+/// summary: "Specifies whether a directory search includes nested directories."
+public enum SearchOption {
+    /// summary: "Searches only the specified directory."
+    TopDirectoryOnly,
+    /// summary: "Searches the specified directory and its descendants."
+    AllDirectories
+}

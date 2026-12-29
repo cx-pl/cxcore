@@ -1,17 +1,70 @@
 namespace FileIoSmoke;
 
 public static class FileIoSmoke {
+    private static bool CurrentThrows(
+        System.Collections.IEnumerator<string> iterator) {
+        try {
+            string value = iterator.Current;
+            return false;
+        } catch (System.InvalidOperationException) {
+            return true;
+        }
+    }
+
     public static int Run() {
+        byte[] copyInput = new byte[4u](index => (byte)0);
+        copyInput[0u] = (byte)0x43u;
+        copyInput[1u] = (byte)0x58u;
+        copyInput[2u] = (byte)0x2Du;
+        copyInput[3u] = (byte)0x50u;
+        System.IO.MemoryStream copySource =
+            new System.IO.MemoryStream(copyInput);
+        System.IO.MemoryStream copyDestination =
+            new System.IO.MemoryStream();
+        System.Threading.Tasks.Task copyCompletion =
+            copySource.CopyToAsync(copyDestination);
+        System.Threading.Tasks.TaskScheduler.RunUntil(copyCompletion);
+        copyCompletion.GetResult();
+        if (copyDestination.Length != 4) {
+            return 57;
+        }
+        copyDestination.Position = 0;
+        byte[] copiedBytes = new byte[4u](index => (byte)0);
+        if (copyDestination.Read(copiedBytes, 0u, copiedBytes.Length) != 4 ||
+            copiedBytes[0u] != (byte)0x43u ||
+            copiedBytes[1u] != (byte)0x58u ||
+            copiedBytes[2u] != (byte)0x2Du ||
+            copiedBytes[3u] != (byte)0x50u) {
+            return 58;
+        }
+        copySource.Dispose();
+        copyDestination.Dispose();
+
+        System.IO.StringReader emptyTextReader =
+            new System.IO.StringReader("");
+        string? emptyTextReaderLine = emptyTextReader.ReadLine();
+        emptyTextReader.Dispose();
+        if (emptyTextReaderLine.HasValue) {
+            return 73;
+        }
+
         System.IO.StringReader textReader =
             new System.IO.StringReader("one\rtwo\r\n\nlast");
-        if (textReader.ReadLine() != "one" || textReader.ReadLine() != "two" ||
-            textReader.ReadLine() != "" || textReader.ReadLine() != "last" ||
-            textReader.ReadLine() != null) {
+        string? firstLine = textReader.ReadLine();
+        string? secondLine = textReader.ReadLine();
+        string? emptyLine = textReader.ReadLine();
+        string? lastLine = textReader.ReadLine();
+        string? endOfInput = textReader.ReadLine();
+        if (!firstLine.HasValue || firstLine.Value != "one" ||
+            !secondLine.HasValue || secondLine.Value != "two" ||
+            !emptyLine.HasValue || emptyLine.Value != "" ||
+            !lastLine.HasValue || lastLine.Value != "last" ||
+            endOfInput.HasValue) {
             return 17;
         }
         textReader.Dispose();
 
-        char[] readCharacters = new char[4u];
+        char[] readCharacters = new char[4u](index => (char)0);
         System.StringBuilder characterInput = new System.StringBuilder();
         characterInput.Append('A');
         characterInput.Append((char)0x1F603u);
@@ -30,14 +83,8 @@ public static class FileIoSmoke {
         } catch (System.ArgumentOutOfRangeException) {
             rejectedReaderRange = true;
         }
-        bool rejectedReaderNull = false;
-        try {
-            characterReader.Read(null, 0u, 0u);
-        } catch (System.ArgumentNullException) {
-            rejectedReaderNull = true;
-        }
         characterReader.Dispose();
-        if (!rejectedReaderRange || !rejectedReaderNull) {
+        if (!rejectedReaderRange) {
             return 55;
         }
 
@@ -49,7 +96,7 @@ public static class FileIoSmoke {
         if (textWriter.ToString() != "AB\n\n") {
             return 18;
         }
-        char[] writeCharacters = new char[3u];
+        char[] writeCharacters = new char[3u](index => (char)0);
         writeCharacters[0u] = 'C';
         writeCharacters[1u] = (char)0x1F603u;
         writeCharacters[2u] = 'D';
@@ -65,19 +112,13 @@ public static class FileIoSmoke {
         } catch (System.ArgumentOutOfRangeException) {
             rejectedWriterRange = true;
         }
-        bool rejectedWriterNull = false;
-        try {
-            textWriter.Write(null, 0u, 0u);
-        } catch (System.ArgumentNullException) {
-            rejectedWriterNull = true;
-        }
-        if (!rejectedWriterRange || !rejectedWriterNull ||
+        if (!rejectedWriterRange ||
             textWriter.ToString() != expectedWrittenText.ToString()) {
             return 56;
         }
         textWriter.Dispose();
 
-        byte[] retainedData = new byte[8u];
+        byte[] retainedData = new byte[8u](index => (byte)0);
         retainedData[0u] = (byte)0x72u;
         retainedData[1u] = (byte)0x65u;
         retainedData[2u] = (byte)0x74u;
@@ -86,12 +127,13 @@ public static class FileIoSmoke {
         retainedData[5u] = (byte)0x6Eu;
         retainedData[6u] = (byte)0x65u;
         retainedData[7u] = (byte)0x64u;
-        System.IDisposable streamLease =
+        System.IDisposable? streamLease =
             new System.IO.MemoryStream(retainedData);
         System.GC.Collect();
-        System.IO.Stream retainedStream = (System.IO.Stream)streamLease;
+        System.IO.Stream? retainedStream =
+            (System.IO.Stream)streamLease.Value;
         System.IO.StreamReader retainedReader =
-            new System.IO.StreamReader(retainedStream);
+            new System.IO.StreamReader(retainedStream.Value);
         streamLease = null;
         retainedStream = null;
         System.GC.Collect();
@@ -152,7 +194,7 @@ public static class FileIoSmoke {
         arrayWriter.Dispose();
         arrayBytes.Dispose();
 
-        byte[] invalidStreamUtf8 = new byte[1u];
+        byte[] invalidStreamUtf8 = new byte[1u](index => (byte)0);
         invalidStreamUtf8[0u] = (byte)0xC0u;
         System.IO.MemoryStream invalidStream =
             new System.IO.MemoryStream(invalidStreamUtf8);
@@ -171,14 +213,14 @@ public static class FileIoSmoke {
 
         string path = System.IO.Path.GetTempFileName();
         try {
-            System.IO.DirectoryInfo parent = System.IO.Directory.GetParent(path);
-            if (parent == null || !parent.Exists ||
-                parent.Name != System.IO.Path.GetFileName(parent.FullName)) {
+            System.IO.DirectoryInfo? parent = System.IO.Directory.GetParent(path);
+            if (!parent.HasValue || !parent.Value.Exists ||
+                parent.Value.Name != System.IO.Path.GetFileName(parent.Value.FullName)) {
                 return 12;
             }
             System.IO.DirectoryInfo recreated =
-                System.IO.Directory.CreateDirectory(parent.FullName);
-            if (!recreated.Exists || recreated.FullName != parent.FullName) {
+                System.IO.Directory.CreateDirectory(parent.Value.FullName);
+            if (!recreated.Exists || recreated.FullName != parent.Value.FullName) {
                 return 13;
             }
             System.IO.FileInfo fileInfo = new System.IO.FileInfo(path);
@@ -222,8 +264,9 @@ public static class FileIoSmoke {
                     return 35;
                 }
             } catch (System.IO.FileNotFoundException error) {
-                missingFileAttributesMapped = error.FileName == missingFilePath &&
-                    error.Path == missingFilePath;
+                missingFileAttributesMapped = error.FileName.HasValue &&
+                    error.FileName.Value == missingFilePath && error.Path.HasValue &&
+                    error.Path.Value == missingFilePath;
             }
             if (!missingFileAttributesMapped) {
                 return 35;
@@ -235,8 +278,9 @@ public static class FileIoSmoke {
                     return 36;
                 }
             } catch (System.IO.FileNotFoundException error) {
-                missingFileLengthMapped = error.FileName == missingFilePath &&
-                    error.Path == missingFilePath;
+                missingFileLengthMapped = error.FileName.HasValue &&
+                    error.FileName.Value == missingFilePath && error.Path.HasValue &&
+                    error.Path.Value == missingFilePath;
             }
             if (!missingFileLengthMapped) {
                 return 36;
@@ -256,8 +300,8 @@ public static class FileIoSmoke {
                     return 38;
                 }
             } catch (System.IO.DirectoryNotFoundException error) {
-                missingDirectoryAttributesMapped =
-                    error.Path == missingDirectoryPath;
+                missingDirectoryAttributesMapped = error.Path.HasValue &&
+                    error.Path.Value == missingDirectoryPath;
             }
             if (!missingDirectoryAttributesMapped) {
                 return 38;
@@ -351,7 +395,7 @@ public static class FileIoSmoke {
                 return 3;
             }
 
-            byte[] bomText = new byte[5u];
+            byte[] bomText = new byte[5u](index => (byte)0);
             bomText[0u] = (byte)0xEFu;
             bomText[1u] = (byte)0xBBu;
             bomText[2u] = (byte)0xBFu;
@@ -363,24 +407,33 @@ public static class FileIoSmoke {
             }
             System.Collections.IEnumerator<string> iterator =
                 System.IO.File.ReadLines(path).GetEnumerator();
-            if (!iterator.MoveNext() || iterator.Current != "ok" || iterator.MoveNext()) {
+            if (!CurrentThrows(iterator)) {
+                return 67;
+            }
+            if (!iterator.MoveNext() || iterator.Current != "ok" ||
+                iterator.MoveNext() || !CurrentThrows(iterator)) {
                 return 10;
             }
             iterator.Dispose();
 
-            string[] inputLines = new string[3u];
-            inputLines[0u] = "first";
-            inputLines[1u] = "";
-            inputLines[2u] = "last";
+            string[] inputLines = new string[3u](index =>
+                index == 0u ? "first" : index == 1u ? "" : "last");
             System.IO.File.WriteAllLines(path, inputLines);
             string[] lines = System.IO.File.ReadAllLines(path);
             if (lines.Length != 3u || lines[0u] != "first" ||
                 lines[1u] != "" || lines[2u] != "last") {
                 return 4;
             }
+            iterator = System.IO.File.ReadLines(path).GetEnumerator();
+            if (!iterator.MoveNext() || iterator.Current != "first" ||
+                !iterator.MoveNext() || iterator.Current != "" ||
+                !iterator.MoveNext() || iterator.Current != "last" ||
+                iterator.MoveNext() || !CurrentThrows(iterator)) {
+                return 72;
+            }
+            iterator.Dispose();
 
-            string[] extraLines = new string[1u];
-            extraLines[0u] = "tail";
+            string[] extraLines = new string[1u](index => "tail");
             System.IO.File.AppendAllLines(path, extraLines);
             lines = System.IO.File.ReadAllLines(path);
             if (lines.Length != 4u || lines[3u] != "tail") {
@@ -392,6 +445,9 @@ public static class FileIoSmoke {
                 return 8;
             }
             iterator.Dispose();
+            if (!CurrentThrows(iterator)) {
+                return 68;
+            }
             System.IO.FileStream exclusiveProbe = System.IO.File.Open(
                 path, System.IO.FileMode.Open, System.IO.FileAccess.Read,
                 System.IO.FileShare.None);
@@ -411,15 +467,16 @@ public static class FileIoSmoke {
             try {
                 System.IO.File.OpenRead(path + ".missing");
             } catch (System.IO.FileNotFoundException error) {
-                mappedMissingFile = error.FileName != null &&
-                    error.Operation == "FileStream.Open" &&
-                    error.NativeErrorDomain != null && error.NativeErrorCode != 0;
+                mappedMissingFile = error.FileName.HasValue &&
+                    error.Operation.HasValue &&
+                    error.Operation.Value == "FileStream.Open" &&
+                    error.NativeErrorDomain.HasValue && error.NativeErrorCode != 0;
             }
             if (!mappedMissingFile) {
                 return 11;
             }
 
-            byte[] invalidUtf8 = new byte[1u];
+            byte[] invalidUtf8 = new byte[1u](index => (byte)0);
             invalidUtf8[0u] = (byte)0xC0u;
             System.IO.File.WriteAllBytes(path, invalidUtf8);
             bool rejectedInvalidUtf8 = false;
@@ -431,6 +488,21 @@ public static class FileIoSmoke {
             if (!rejectedInvalidUtf8) {
                 return 6;
             }
+            System.Collections.IEnumerator<string> invalidLineIterator =
+                System.IO.File.ReadLines(path).GetEnumerator();
+            bool rejectedInvalidUtf8Line = false;
+            try {
+                invalidLineIterator.MoveNext();
+            } catch (System.EncodingException) {
+                rejectedInvalidUtf8Line = true;
+            }
+            invalidLineIterator.Dispose();
+            if (!rejectedInvalidUtf8Line) {
+                return 69;
+            }
+            System.IO.FileStream reopenedAfterDecodeFailure =
+                System.IO.File.OpenRead(path);
+            reopenedAfterDecodeFailure.Dispose();
 
             string tree = path + ".tree";
             string nested = System.IO.Path.Combine(tree, "subdir");
@@ -441,7 +513,9 @@ public static class FileIoSmoke {
                 System.IO.DirectoryInfo nestedInfo =
                     new System.IO.DirectoryInfo(nested);
                 nestedInfo.Create();
-                if (!nestedInfo.Exists || nestedInfo.Parent.FullName != tree) {
+                System.IO.DirectoryInfo? nestedParent = nestedInfo.Parent;
+                if (!nestedInfo.Exists || !nestedParent.HasValue ||
+                    nestedParent.Value.FullName != tree) {
                     return 62;
                 }
                 System.IO.File.WriteAllText(
@@ -511,10 +585,16 @@ public static class FileIoSmoke {
                     System.IO.Directory.EnumerateFiles(
                         tree, "*.txt", System.IO.SearchOption.AllDirectories)
                         .GetEnumerator();
+                if (!CurrentThrows(entries)) {
+                    return 69;
+                }
                 if (!entries.MoveNext()) {
                     return 26;
                 }
                 entries.Dispose();
+                if (!CurrentThrows(entries)) {
+                    return 70;
+                }
                 bool rejectedDisposedEnumerator = false;
                 try {
                     entries.MoveNext();
@@ -530,6 +610,9 @@ public static class FileIoSmoke {
                 uint entryCount = 0u;
                 while (entries.MoveNext()) {
                     entryCount += 1u;
+                }
+                if (!CurrentThrows(entries)) {
+                    return 71;
                 }
                 entries.Dispose();
                 if (entryCount != 3u) {

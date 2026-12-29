@@ -1,38 +1,52 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "Enumerates up to a requested count of mapped array values."
+/// typeparams:
+///   T: "The source element type."
+///   TResult: "The mapped result type."
 public final class IndexedMapTakeEnumerator<T, TResult>
     : IEnumerator<TResult> {
-    private Array<T> _source;
+    private Array<T>? _source;
     private delegate(T) => TResult _selector;
     private uint _index;
-    private uint _length;
     private uint _remaining;
+    private bool _hasCurrent;
     private TResult _current;
-    private bool _disposed;
 
-    public TResult Current { const get { return _current; } }
+    /// summary: "Gets the current mapped value."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The enumerator is not positioned on a value.
+    public TResult Current { const get {
+        if (!_hasCurrent) throw new System.InvalidOperationException();
+        return _current;
+    } }
 
     internal constructor(
         Array<T> source,
         delegate(T) => TResult selector,
-        uint length,
         uint count) {
         _source = source;
         _selector = selector;
-        _length = length;
         _remaining = count;
+        _hasCurrent = false;
     }
 
+    /// summary: "Maps and advances to the next value while the requested count remains."
+    /// returns: "True when a mapped value is available; otherwise false."
     public bool MoveNext() {
-        if (_disposed || _remaining == 0u || _index >= _length) {
+        _hasCurrent = false;
+        if (_source == null || _remaining == 0u ||
+            _index >= _source.Value.Length) {
             Dispose();
             return false;
         }
         try {
-            T value = _source.Get(_index);
+            T value = _source.Value.Get(_index);
             _index += 1u;
             _current = _selector(value);
+            _hasCurrent = true;
             _remaining -= 1u;
             if (_remaining == 0u) { ReleaseSource(); }
             return true;
@@ -43,15 +57,16 @@ public final class IndexedMapTakeEnumerator<T, TResult>
     }
 
     private void ReleaseSource() {
-        if (!_disposed) {
-            _disposed = true;
+        if (_source != null) {
             _source = null;
-            _selector = default;
+            System.Memory.ClearField(this, "_selector");
         }
     }
 
+    /// summary: "Releases the source, selector, and current value."
     public void Dispose() {
         ReleaseSource();
-        _current = default;
+        _hasCurrent = false;
+        System.Memory.ClearField(this, "_current", typeof(TResult));
     }
 }

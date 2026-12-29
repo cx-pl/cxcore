@@ -4,9 +4,68 @@
 #include <stddef.h>
 
 #include "cxcore.h"
+#include "cxruntime.h"
+#include "cxarena.h"
 #include "cxgc.h"
 
 typedef struct cxcore_System_Reflection_TypeInfo cx_type_info;
+
+struct cx_array_reflection_key {
+    cx_ulong hash;
+    const char *key;
+    struct cx_array_reflection_key *next;
+};
+
+static struct cx_array_reflection_key *cx_array_reflection_keys;
+
+static void cx_array_register_reflection_key(cx_ulong hash, const char *key) {
+    struct cx_array_reflection_key *entry;
+    if (key == CX_NULL) return;
+    entry = malloc(sizeof(*entry));
+    if (entry == CX_NULL) abort();
+    entry->hash = hash;
+    entry->key = key;
+    cx_gc_runtime_lock();
+    for (struct cx_array_reflection_key *current = cx_array_reflection_keys;
+         current != CX_NULL; current = current->next) {
+        if (current->hash != hash) continue;
+        if (strcmp(current->key, key) != 0) {
+            cx_gc_runtime_unlock();
+            free(entry);
+            abort();
+        }
+        cx_gc_runtime_unlock();
+        free(entry);
+        return;
+    }
+    entry->next = cx_array_reflection_keys;
+    cx_array_reflection_keys = entry;
+    cx_gc_runtime_unlock();
+}
+
+const char *cx_array_type_key(cx_ulong arrayTypeHash) {
+    const char *result = CX_NULL;
+    cx_gc_runtime_lock();
+    for (struct cx_array_reflection_key *current = cx_array_reflection_keys;
+         current != CX_NULL; current = current->next) {
+        if (current->hash == arrayTypeHash) {
+            result = current->key;
+            break;
+        }
+    }
+    cx_gc_runtime_unlock();
+    return result;
+}
+
+static const cx_type_info *cx_gc_generic_argument(
+    const cx_type_info *typeInfo,
+    cx_uint index,
+    struct cxcore_System_Collections_Array **resolvedArguments) {
+    *resolvedArguments = CX_NULL;
+    if (typeInfo == CX_NULL || index >= typeInfo->GenericArity) return CX_NULL;
+    return cx_module_get_generic_argument(
+        (const struct cx_module_info *)typeInfo->_module, typeInfo, index);
+}
 
 void cx_reflection_copy_type_info(cx_type_info *destination, const cx_type_info *source) {
     cx_type_info empty = {0};
@@ -22,7 +81,7 @@ void cx_reflection_copy_type_info(cx_type_info *destination, const cx_type_info 
     cx_gc_store_reference((cx_ptr *)&destination->Name, (cx_ptr)source->Name);
     cx_gc_store_reference((cx_ptr *)&destination->Namespace, (cx_ptr)source->Namespace);
     cx_gc_store_reference((cx_ptr *)&destination->GenericParams, (cx_ptr)source->GenericParams);
-    cx_gc_store_reference(&destination->BaseType._obj, source->BaseType._obj);
+    (void)cx_nullable_assign((cx_ptr)&destination->BaseType, &source->BaseType);
     cx_gc_store_reference((cx_ptr *)&destination->Interfaces, (cx_ptr)source->Interfaces);
     destination->GenericArity = source->GenericArity;
     cx_gc_store_reference((cx_ptr *)&destination->Fields, (cx_ptr)source->Fields);
@@ -62,8 +121,107 @@ cx_type_info cx_typeof_array(cx_type_info elementType) {
     return result;
 }
 
+cx_type_info cx_typeof_array_with_key(cx_type_info elementType,
+                                      const char *typeKey) {
+    cx_type_info result = cx_typeof_array(elementType);
+    cx_array_register_reflection_key(result.Hash, typeKey);
+    return result;
+}
+
 cx_type_info cx_typeof_nullable(cx_type_info underlyingType) {
-    return cx_constructed_storage_type(cxcore_System_Nullable___typeinfo, underlyingType);
+    enum { CX_NULLABLE_TYPE_CACHE_CAPACITY = 128 };
+    static cx_type_info cache[CX_NULLABLE_TYPE_CACHE_CAPACITY];
+    static cx_bool occupied[CX_NULLABLE_TYPE_CACHE_CAPACITY];
+    static cx_ulong keyHashes[CX_NULLABLE_TYPE_CACHE_CAPACITY];
+    static cx_uint keySizes[CX_NULLABLE_TYPE_CACHE_CAPACITY];
+    static cx_uint keyFlags[CX_NULLABLE_TYPE_CACHE_CAPACITY];
+    static cx_ptr keyRuntimeTypeInfos[CX_NULLABLE_TYPE_CACHE_CAPACITY];
+    static cx_uint cacheCount;
+    static const struct cx_gc_root_region roots[] = {
+        {cache, (cx_uint)sizeof(cache)},
+    };
+    cx_uint index;
+    cx_type_info result;
+
+    // Closed Nullable<T> metadata is immutable. Keep a bounded cache of the
+    // constructed generic argument arrays so repeated nullable field copies
+    // do not allocate reflection arrays on the hot path.
+    cx_gc_register_static_roots(roots, (cx_uint)(sizeof(roots) / sizeof(roots[0])));
+    cx_gc_runtime_lock();
+    for (index = 0u; index < CX_NULLABLE_TYPE_CACHE_CAPACITY; ++index) {
+        if (occupied[index] &&
+            keyHashes[index] == underlyingType.Hash &&
+            keySizes[index] == underlyingType.Size &&
+            keyFlags[index] == underlyingType.Flags &&
+            keyRuntimeTypeInfos[index] == underlyingType.RuntimeTypeInfo) {
+            result = cache[index];
+            cx_gc_runtime_unlock();
+            return result;
+        }
+    }
+    cx_gc_runtime_unlock();
+
+    result = cx_constructed_storage_type(
+        cxcore_System_Nullable___typeinfo, underlyingType);
+    // The constructed Nullable<T> owns a fresh GenericParams array. When
+    // construction happens in a scoped arena, caching that result would leave
+    // the static cache pointing into reclaimed arena storage even when T's
+    // own metadata is durable.
+    if (result.GenericParams != CX_NULL &&
+        !cx_gc_is_durable_reference((cx_ptr)result.GenericParams)) {
+        return result;
+    }
+    if (underlyingType._module == CX_NULL) {
+        return result;
+    }
+    if (underlyingType.GenericParams != CX_NULL &&
+        !cx_gc_is_durable_reference((cx_ptr)underlyingType.GenericParams)) {
+        return result;
+    }
+    if (underlyingType.BaseType._obj != CX_NULL &&
+        !cx_gc_is_durable_reference(underlyingType.BaseType._obj)) {
+        return result;
+    }
+    if (underlyingType.Interfaces != CX_NULL &&
+        !cx_gc_is_durable_reference((cx_ptr)underlyingType.Interfaces)) {
+        return result;
+    }
+    if (underlyingType.Fields != CX_NULL &&
+        !cx_gc_is_durable_reference((cx_ptr)underlyingType.Fields)) {
+        return result;
+    }
+    if (underlyingType.Functions != CX_NULL &&
+        !cx_gc_is_durable_reference((cx_ptr)underlyingType.Functions)) {
+        return result;
+    }
+
+    cx_gc_runtime_lock();
+    for (index = 0u; index < CX_NULLABLE_TYPE_CACHE_CAPACITY; ++index) {
+        if (occupied[index] &&
+            keyHashes[index] == underlyingType.Hash &&
+            keySizes[index] == underlyingType.Size &&
+            keyFlags[index] == underlyingType.Flags &&
+            keyRuntimeTypeInfos[index] == underlyingType.RuntimeTypeInfo) {
+            result = cache[index];
+            cx_gc_runtime_unlock();
+            return result;
+        }
+    }
+    if (cacheCount < CX_NULLABLE_TYPE_CACHE_CAPACITY) {
+        for (index = 0u; index < CX_NULLABLE_TYPE_CACHE_CAPACITY; ++index) {
+            if (occupied[index]) continue;
+            cache[index] = result;
+            keyHashes[index] = underlyingType.Hash;
+            keySizes[index] = underlyingType.Size;
+            keyFlags[index] = underlyingType.Flags;
+            keyRuntimeTypeInfos[index] = underlyingType.RuntimeTypeInfo;
+            occupied[index] = CX_TRUE;
+            cacheCount += 1u;
+            break;
+        }
+    }
+    cx_gc_runtime_unlock();
+    return result;
 }
 
 #define CX_BOXED_VALUE_MAGIC ((cx_ulong)0x4358424f58454431ULL)
@@ -221,6 +379,10 @@ static int cx_gc_value_layout_is_complete(
     }
     if ((typeInfo->Flags & CX_REFLECTION_FLAG_TYPE_STRUCT) == 0u) return 0;
     fields = cx_reflection_fields(typeInfo, &fieldCount);
+    // A type with valid runtime metadata and no reflected fields is an empty
+    // value type. It contains no managed references, so copying its bytes is
+    // safe even when the runtime field table is represented by CX_NULL.
+    if (typeInfo->RuntimeTypeInfo != CX_NULL && fieldCount == 0u) return 1;
     return fields != CX_NULL && fieldCount != 0u &&
         cx_gc_value_fields_are_complete(typeInfo, fields, fieldCount, depth);
 }
@@ -237,6 +399,18 @@ static int cx_gc_value_fields_are_complete(
             field->offset > typeInfo->Size || field->size == 0u ||
             field->size > typeInfo->Size - field->offset) {
             return 0;
+        }
+        if ((field->flags & (CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE |
+                             CX_REFLECTION_FLAG_FIELD_NULLABLE_INTERFACE)) != 0u) {
+            if ((field->flags & (CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE |
+                                 CX_REFLECTION_FLAG_FIELD_NULLABLE_INTERFACE)) ==
+                    (CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE |
+                     CX_REFLECTION_FLAG_FIELD_NULLABLE_INTERFACE) ||
+                (field->flags & CX_REFLECTION_FLAG_FIELD_NULLABLE) == 0u ||
+                field->size != sizeof(struct cxcore_System_Nullable)) {
+                return 0;
+            }
+            continue;
         }
         if ((field->flags & CX_REFLECTION_FLAG_FIELD_NATIVE_LAYOUT) != 0u) {
             const struct cx_native_value_layout *layout =
@@ -261,6 +435,19 @@ static int cx_gc_value_fields_are_complete(
             }
         }
         if (fieldType == CX_NULL) {
+            if ((field->flags & CX_REFLECTION_FLAG_FIELD_NULLABLE) != 0u &&
+                field->size == sizeof(struct cxcore_System_Nullable)) {
+                struct cxcore_System_Collections_Array *resolvedArguments;
+                const cx_type_info *argument =
+                    cx_gc_generic_argument(typeInfo, field->genericParameterIndex,
+                                           &resolvedArguments);
+                (void)resolvedArguments;
+                if (argument != CX_NULL &&
+                    (argument->Flags & CX_REFLECTION_FLAG_TYPE_GENERIC) == 0u) {
+                    continue;
+                }
+                return 0;
+            }
             if ((field->flags & CX_REFLECTION_FLAG_FIELD_POINTER) != 0u) {
                 if (field->size != sizeof(cx_ptr)) return 0;
                 continue;
@@ -301,11 +488,52 @@ static void cx_gc_copy_value_recursive(
         memcpy(destination, source, typeInfo->Size);
         return;
     }
-    if (typeInfo->Hash == cxcore_System_Nullable___typeinfo.Hash) {
+    if (typeInfo->Hash == cxcore_System_Nullable___typeinfo.Hash ||
+        typeInfo->RuntimeTypeInfo ==
+            cxcore_System_Nullable___typeinfo.RuntimeTypeInfo) {
         if (typeInfo->Size != sizeof(struct cxcore_System_Nullable)) abort();
-        cx_gc_store_reference(
-            &((struct cxcore_System_Nullable *)destination)->_obj,
-            ((const struct cxcore_System_Nullable *)source)->_obj);
+        const struct cxcore_System_Nullable *sourceNullable = source;
+        struct cxcore_System_Nullable *destinationNullable = destination;
+        struct cxcore_System_Collections_Array *resolvedArguments = CX_NULL;
+        const cx_type_info *underlyingType;
+        cx_bool sourceHasValue;
+        cx_ptr sourcePayload;
+        cx_ptr payload = CX_NULL;
+        if ((unsigned char)sourceNullable->_hasValue > 1u ||
+            (sourceNullable->_hasValue == 0u && sourceNullable->_obj != CX_NULL) ||
+            (sourceNullable->_hasValue == 1u && sourceNullable->_obj == CX_NULL)) abort();
+        sourceHasValue = sourceNullable->_hasValue;
+        sourcePayload = sourceNullable->_obj;
+        destinationNullable->_hasValue = 0u;
+        if (sourceHasValue == 0u) {
+            (void)cx_gc_store_reference(&destinationNullable->_obj, CX_NULL);
+            return;
+        }
+        if (typeInfo->GenericArity != 1u) abort();
+        underlyingType = cx_gc_generic_argument(
+            typeInfo, 0u, &resolvedArguments);
+        if (underlyingType == CX_NULL) abort();
+        if ((underlyingType->Flags & CX_REFLECTION_FLAG_TYPE_CLASS) != 0u) {
+            payload = sourcePayload;
+        } else if ((underlyingType->Flags & CX_REFLECTION_FLAG_TYPE_INTERFACE) != 0u) {
+            const struct cx_iface_ref *sourceInterface =
+                (const struct cx_iface_ref *)sourcePayload;
+            if (sourceInterface->instance == CX_NULL ||
+                sourceInterface->vtable == CX_NULL) abort();
+            struct cx_iface_ref *interfaceCopy = cx_gc_alloc_for_owner(
+                destination, sizeof(*interfaceCopy),
+                cx_arena_maximum_alignment());
+            (void)cx_gc_store_interface_reference(interfaceCopy, *sourceInterface);
+            payload = interfaceCopy;
+        } else {
+            if (underlyingType->Size == 0u) abort();
+            payload = cx_gc_alloc_for_owner(
+                destination, underlyingType->Size,
+                cx_arena_maximum_alignment());
+            cx_gc_copy_value(payload, sourcePayload, underlyingType);
+        }
+        (void)cx_gc_store_reference(&destinationNullable->_obj, payload);
+        destinationNullable->_hasValue = 1u;
         return;
     }
     if ((typeInfo->Flags & (CX_REFLECTION_FLAG_TYPE_STRUCT |
@@ -319,6 +547,10 @@ static void cx_gc_copy_value_recursive(
         return;
     }
     if (fields == CX_NULL || fieldCount == 0u) {
+        if (typeInfo->RuntimeTypeInfo != CX_NULL && fieldCount == 0u) {
+            memcpy(destination, source, typeInfo->Size);
+            return;
+        }
         abort();
     }
     for (fieldIndex = 0u; fieldIndex < fieldCount; ++fieldIndex) {
@@ -354,6 +586,20 @@ static void cx_gc_copy_value_recursive(
             }
             continue;
         }
+        if ((field->flags & CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE) != 0u) {
+            if (field->size != sizeof(struct cxcore_System_Nullable)) abort();
+            (void)cx_gc_copy_nullable_reference(
+                (unsigned char *)destination + fieldOffset,
+                (const unsigned char *)source + fieldOffset, CX_FALSE);
+            continue;
+        }
+        if ((field->flags & CX_REFLECTION_FLAG_FIELD_NULLABLE_INTERFACE) != 0u) {
+            if (field->size != sizeof(struct cxcore_System_Nullable)) abort();
+            (void)cx_gc_copy_nullable_reference(
+                (unsigned char *)destination + fieldOffset,
+                (const unsigned char *)source + fieldOffset, CX_TRUE);
+            continue;
+        }
         if ((field->flags & CX_REFLECTION_FLAG_FIELD_RAW_BYTES) != 0u &&
             fieldType == CX_NULL) {
             if (fieldOffset > typeInfo->Size || field->size == 0u ||
@@ -386,6 +632,23 @@ static void cx_gc_copy_value_recursive(
                 cx_gc_store_reference(
                     (cx_ptr *)((unsigned char *)destination + fieldOffset),
                     *(cx_ptr const *)((const unsigned char *)source + fieldOffset));
+                continue;
+            }
+            if ((field->flags & CX_REFLECTION_FLAG_FIELD_NULLABLE) != 0u &&
+                field->size == sizeof(struct cxcore_System_Nullable)) {
+                struct cxcore_System_Collections_Array *resolvedArguments;
+                const cx_type_info *argument =
+                    cx_gc_generic_argument(typeInfo, field->genericParameterIndex,
+                                           &resolvedArguments);
+                if (argument == CX_NULL ||
+                    (argument->Flags & CX_REFLECTION_FLAG_TYPE_GENERIC) != 0u) {
+                    abort();
+                }
+                cx_type_info nullableType = cx_typeof_nullable(*argument);
+                cx_gc_copy_value_recursive(
+                    (unsigned char *)destination + fieldOffset,
+                    (const unsigned char *)source + fieldOffset,
+                    &nullableType, depth + 1u);
                 continue;
             }
             if ((field->flags & CX_REFLECTION_FLAG_FIELD_FUNCTION_VALUE) != 0u) {
@@ -442,6 +705,61 @@ static void cx_gc_copy_value_recursive(
     }
 }
 
+cx_ptr cx_gc_copy_nullable_reference(void *destination, const void *source,
+                                     cx_bool interfacePayload) {
+    const struct cxcore_System_Nullable *sourceValue = source;
+    struct cxcore_System_Nullable *destinationValue = destination;
+    cx_ptr payload = CX_NULL;
+    if (sourceValue == CX_NULL || destinationValue == CX_NULL ||
+        (unsigned char)sourceValue->_hasValue > 1u ||
+        (sourceValue->_hasValue == 0u && sourceValue->_obj != CX_NULL) ||
+        (sourceValue->_hasValue == 1u && sourceValue->_obj == CX_NULL)) {
+        abort();
+    }
+    destinationValue->_hasValue = 0u;
+    (void)cx_gc_store_reference(&destinationValue->_obj, CX_NULL);
+    if (sourceValue->_hasValue == 0u) return destination;
+    if (interfacePayload != CX_FALSE) {
+        const struct cx_iface_ref *sourceInterface =
+            (const struct cx_iface_ref *)sourceValue->_obj;
+        struct cx_iface_ref *interfaceCopy;
+        if (sourceInterface->instance == CX_NULL || sourceInterface->vtable == CX_NULL) {
+            abort();
+        }
+        interfaceCopy = cx_gc_alloc_for_owner(destinationValue,
+            sizeof(*interfaceCopy), cx_arena_maximum_alignment());
+        (void)cx_gc_store_interface_reference(interfaceCopy, *sourceInterface);
+        payload = (cx_ptr)interfaceCopy;
+    } else {
+        payload = sourceValue->_obj;
+    }
+    (void)cx_gc_store_reference(&destinationValue->_obj, payload);
+    destinationValue->_hasValue = 1u;
+    return destination;
+}
+
+cx_bool cx_gc_nullable_reference_is_durable(const void *value,
+                                            cx_bool interfacePayload) {
+    const struct cxcore_System_Nullable *nullableValue = value;
+    if (nullableValue == CX_NULL ||
+        (unsigned char)nullableValue->_hasValue > 1u ||
+        (nullableValue->_hasValue == 0u && nullableValue->_obj != CX_NULL) ||
+        (nullableValue->_hasValue == 1u && nullableValue->_obj == CX_NULL)) {
+        return CX_FALSE;
+    }
+    if (nullableValue->_hasValue == 0u) return CX_TRUE;
+    if (!cx_gc_is_durable_reference(nullableValue->_obj)) return CX_FALSE;
+    if (interfacePayload != CX_FALSE) {
+        const struct cx_iface_ref *interfaceValue =
+            (const struct cx_iface_ref *)nullableValue->_obj;
+        return interfaceValue->instance != CX_NULL &&
+            interfaceValue->vtable != CX_NULL &&
+            cx_gc_is_durable_reference(interfaceValue->instance) &&
+            cx_gc_is_durable_reference(interfaceValue->owner);
+    }
+    return CX_TRUE;
+}
+
 cx_ptr cx_gc_copy_value(void *destination, const void *source,
                         const cx_type_info *typeInfo) {
     if (destination == CX_NULL || source == CX_NULL || typeInfo == CX_NULL) {
@@ -462,6 +780,8 @@ cx_ptr cx_gc_copy_value(void *destination, const void *source,
 cx_ptr cx_box_value(const void *value, cx_uint valueSize, const cx_type_info *valueType) {
     struct cxcore_System_Object *object;
     struct cx_boxed_value *boxed;
+    cx_type_info *durableValueType;
+    const cx_type_info *retainedValueType;
     const size_t payloadOffset = offsetof(struct cx_boxed_value, payload);
     if (value == CX_NULL || valueType == CX_NULL || valueSize == 0 ||
         valueType->Size != valueSize || (size_t)valueSize > SIZE_MAX - payloadOffset) {
@@ -479,11 +799,21 @@ cx_ptr cx_box_value(const void *value, cx_uint valueSize, const cx_type_info *va
     if (boxed == CX_NULL) {
         return CX_NULL;
     }
+    retainedValueType = valueType;
+    if (!cx_gc_is_durable_reference((cx_ptr)valueType)) {
+        durableValueType = (cx_type_info *)cxcore_System_Memory_Alloc(
+            (cx_uint)sizeof(*durableValueType));
+        if (durableValueType == CX_NULL) {
+            return CX_NULL;
+        }
+        cx_reflection_copy_type_info(durableValueType, valueType);
+        retainedValueType = durableValueType;
+    }
     boxed->magic = CX_BOXED_VALUE_MAGIC;
     (void)cx_gc_store_reference(
-        (cx_ptr *)&boxed->typeInfo, (cx_ptr)valueType);
+        (cx_ptr *)&boxed->typeInfo, (cx_ptr)retainedValueType);
     boxed->valueSize = valueSize;
-    cx_gc_copy_value(boxed->payload, value, valueType);
+    cx_gc_copy_value(boxed->payload, value, retainedValueType);
     cx_gc_store_reference(&object->_box, boxed);
     return object;
 }
@@ -500,8 +830,91 @@ cx_ptr cx_box_generic_value(const void *value, cx_uint valueSize,
     return cx_box_value(value, valueSize, valueType);
 }
 
-cx_ptr cx_box_nullable_value(const void *value, cx_uint valueSize, const cx_type_info *valueType) {
-    return value == CX_NULL ? CX_NULL : cx_box_value(value, valueSize, valueType);
+cx_ptr cx_box_nullable_value(const struct cxcore_System_Nullable *value,
+                             cx_uint valueSize, const cx_type_info *valueType) {
+    if (value == CX_NULL) return CX_NULL;
+    if ((unsigned char)value->_hasValue > 1u ||
+        (value->_hasValue == 0u && value->_obj != CX_NULL) ||
+        (value->_hasValue == 1u && value->_obj == CX_NULL)) abort();
+    if (value->_hasValue == 0u) return CX_NULL;
+    return cx_box_value(value->_obj, valueSize, valueType);
+}
+
+struct cxcore_System_Nullable cx_nullable_wrap_payload(cx_ptr payload) {
+    struct cxcore_System_Nullable result = {0};
+    if (payload != CX_NULL) {
+        result._hasValue = CX_TRUE;
+        result._obj = payload;
+    }
+    return result;
+}
+
+cx_ptr cx_nullable_assign(cx_ptr destination, const void *source) {
+    struct cxcore_System_Nullable *destinationNullable = destination;
+    const struct cxcore_System_Nullable *sourceNullable = source;
+    cx_bool sourceHasValue;
+    cx_ptr sourcePayload;
+    if (destinationNullable == NULL || sourceNullable == NULL ||
+        (unsigned char)sourceNullable->_hasValue > 1u ||
+        (sourceNullable->_hasValue == 0u && sourceNullable->_obj != CX_NULL) ||
+        (sourceNullable->_hasValue == 1u && sourceNullable->_obj == CX_NULL)) abort();
+    sourceHasValue = sourceNullable->_hasValue;
+    sourcePayload = sourceNullable->_obj;
+    destinationNullable->_hasValue = 0u;
+    (void)cx_gc_store_reference(&destinationNullable->_obj,
+        sourceHasValue != 0u ? sourcePayload : CX_NULL);
+    destinationNullable->_hasValue = sourceHasValue;
+    return destination;
+}
+
+cx_ptr cx_nullable_assign_delegate(
+    cx_ptr destination, const void *source, cx_uint size) {
+    struct cxcore_System_Nullable *destinationNullable = destination;
+    const struct cxcore_System_Nullable *sourceNullable = source;
+    cx_ptr payload;
+    if (destinationNullable == NULL || sourceNullable == NULL ||
+        size == 0u ||
+        (unsigned char)sourceNullable->_hasValue > 1u ||
+        (sourceNullable->_hasValue == 0u && sourceNullable->_obj != CX_NULL) ||
+        (sourceNullable->_hasValue == 1u && sourceNullable->_obj == CX_NULL)) {
+        abort();
+    }
+    destinationNullable->_hasValue = 0u;
+    (void)cx_gc_store_reference(&destinationNullable->_obj, CX_NULL);
+    if (sourceNullable->_hasValue == 0u) return destination;
+    payload = cx_gc_alloc_for_owner(
+        destinationNullable, size, cx_arena_maximum_alignment());
+    cx_gc_copy_function_value(payload, sourceNullable->_obj, size);
+    (void)cx_gc_store_reference(&destinationNullable->_obj, payload);
+    destinationNullable->_hasValue = 1u;
+    return destination;
+}
+
+cx_ptr cx_nullable_store_primitive(
+    cx_ptr destination, const void *value, cx_uint size,
+    const cx_type_info *typeInfo) {
+    struct cxcore_System_Nullable *nullable = destination;
+    cx_ptr payload;
+    if (nullable == NULL || value == NULL || typeInfo == NULL || size == 0u ||
+        typeInfo->Size != size ||
+        (typeInfo->Flags & (CX_REFLECTION_FLAG_TYPE_CLASS |
+                            CX_REFLECTION_FLAG_TYPE_INTERFACE |
+                            CX_REFLECTION_FLAG_TYPE_DELEGATE)) != 0u ||
+        (unsigned char)nullable->_hasValue > 1u ||
+        (nullable->_hasValue == 0u && nullable->_obj != CX_NULL) ||
+        (nullable->_hasValue == 1u && nullable->_obj == CX_NULL)) {
+        abort();
+    }
+    if (nullable->_hasValue != 0u) {
+        memcpy(nullable->_obj, value, size);
+        return destination;
+    }
+    payload = cxcore_System_Nullable_CreateTypedValueStorage(
+        (cx_ptr)value, size, (cx_ptr)typeInfo);
+    if (payload == CX_NULL) abort();
+    (void)cx_gc_store_reference(&nullable->_obj, payload);
+    nullable->_hasValue = 1u;
+    return destination;
 }
 
 cx_ptr cx_unbox_value(cx_ptr instance, const cx_type_info *valueType) {
@@ -538,6 +951,124 @@ static const cx_type_info *cx_interface_type(struct cx_iface_ref source) {
         return CX_NULL;
     }
     return (const cx_type_info *)((union cx_vtable_entry *)source.vtable)[0].data;
+}
+
+static cx_ptr cx_nullable_create_generic_storage(
+    cx_ptr owner, cx_uint genericArgumentIndex, cx_ptr value) {
+    const cx_type_info *ownerType = cx_object_type(owner);
+    struct cxcore_System_Collections_Array *resolvedArguments;
+    const cx_type_info *argumentType = cx_gc_generic_argument(
+        ownerType, genericArgumentIndex, &resolvedArguments);
+    (void)resolvedArguments;
+    if (argumentType == CX_NULL ||
+        (argumentType->Flags & CX_REFLECTION_FLAG_TYPE_GENERIC) != 0u) {
+        abort();
+    }
+    if (value == CX_NULL) return CX_NULL;
+    if ((argumentType->Flags & CX_REFLECTION_FLAG_TYPE_CLASS) != 0u) {
+        return value;
+    }
+    if ((argumentType->Flags & CX_REFLECTION_FLAG_TYPE_INTERFACE) != 0u) {
+        const struct cx_iface_ref *interfaceValue =
+            (const struct cx_iface_ref *)value;
+        if (argumentType->Size != sizeof(*interfaceValue)) abort();
+        if (interfaceValue->instance == CX_NULL &&
+            interfaceValue->vtable == CX_NULL) {
+            return CX_NULL;
+        }
+    }
+    return cxcore_System_Nullable_CreateTypedValueStorage(
+        value, argumentType->Size, (cx_ptr)argumentType);
+}
+
+cx_ptr cx_nullable_store_generic(
+    cx_ptr destination, cx_ptr owner, cx_uint genericArgumentIndex,
+    cx_ptr value) {
+    struct cxcore_System_Nullable *nullable = destination;
+    const cx_type_info *ownerType = cx_object_type(owner);
+    struct cxcore_System_Collections_Array *resolvedArguments;
+    const cx_type_info *argumentType = cx_gc_generic_argument(
+        ownerType, genericArgumentIndex, &resolvedArguments);
+    cx_ptr payload;
+    (void)resolvedArguments;
+    if (nullable == NULL || argumentType == CX_NULL ||
+        (argumentType->Flags & CX_REFLECTION_FLAG_TYPE_GENERIC) != 0u ||
+        (unsigned char)nullable->_hasValue > 1u ||
+        (nullable->_hasValue == 0u && nullable->_obj != CX_NULL) ||
+        (nullable->_hasValue == 1u && nullable->_obj == CX_NULL)) {
+        abort();
+    }
+    if ((argumentType->Flags & CX_REFLECTION_FLAG_TYPE_CLASS) != 0u) {
+        (void)cx_gc_store_reference(&nullable->_obj, value);
+        nullable->_hasValue = value != CX_NULL ? 1u : 0u;
+        return destination;
+    }
+    if (value == CX_NULL || argumentType->Size == 0u) abort();
+    if ((argumentType->Flags & CX_REFLECTION_FLAG_TYPE_INTERFACE) != 0u) {
+        const struct cx_iface_ref *interfaceValue =
+            (const struct cx_iface_ref *)value;
+        if (argumentType->Size != sizeof(*interfaceValue)) abort();
+        if (interfaceValue->instance == CX_NULL &&
+            interfaceValue->vtable == CX_NULL) {
+            (void)cx_gc_store_reference(&nullable->_obj, CX_NULL);
+            nullable->_hasValue = 0u;
+            return destination;
+        }
+        if (interfaceValue->instance == CX_NULL ||
+            interfaceValue->vtable == CX_NULL) abort();
+        if (nullable->_hasValue != 0u) {
+            (void)cx_gc_store_interface_reference(
+                (struct cx_iface_ref *)nullable->_obj, *interfaceValue);
+            return destination;
+        }
+    } else if (nullable->_hasValue != 0u) {
+        payload = nullable->_obj;
+        if (payload != value) {
+            cx_gc_copy_value(payload, (const void *)value, argumentType);
+        }
+        return destination;
+    }
+    payload = cxcore_System_Nullable_CreateTypedValueStorage(
+        value, argumentType->Size, (cx_ptr)argumentType);
+    if (payload == CX_NULL) abort();
+    (void)cx_gc_store_reference(&nullable->_obj, payload);
+    nullable->_hasValue = 1u;
+    return destination;
+}
+
+struct cxcore_System_Nullable cx_nullable_create_generic_value(
+    cx_ptr owner, cx_uint genericArgumentIndex, cx_ptr value) {
+    struct cxcore_System_Nullable result = {0};
+    if (value == CX_NULL) return result;
+    result._obj = cx_nullable_create_generic_storage(
+        owner, genericArgumentIndex, value);
+    if (result._obj != CX_NULL) result._hasValue = 1u;
+    return result;
+}
+
+struct cxcore_System_Nullable cx_nullable_create_generic_nested_value(
+    cx_ptr owner, cx_uint genericArgumentIndex, cx_uint nullableDepth,
+    cx_ptr value) {
+    struct cxcore_System_Nullable result = {0};
+    const cx_type_info *ownerType = cx_object_type(owner);
+    struct cxcore_System_Collections_Array *resolvedArguments;
+    const cx_type_info *argumentType = cx_gc_generic_argument(
+        ownerType, genericArgumentIndex, &resolvedArguments);
+    cx_type_info payloadType;
+    (void)resolvedArguments;
+    if (nullableDepth == 0u || argumentType == CX_NULL ||
+        (argumentType->Flags & CX_REFLECTION_FLAG_TYPE_GENERIC) != 0u ||
+        value == CX_NULL) {
+        abort();
+    }
+    payloadType = *argumentType;
+    for (cx_uint depth = 0u; depth < nullableDepth; ++depth) {
+        payloadType = cx_typeof_nullable(payloadType);
+    }
+    result._obj = cxcore_System_Nullable_CreateTypedValueStorage(
+        value, payloadType.Size, (cx_ptr)&payloadType);
+    if (result._obj != CX_NULL) result._hasValue = 1u;
+    return result;
 }
 
 static struct cx_iface_ref cx_find_interface(cx_ptr instance, const cx_type_info *actualType,
@@ -621,7 +1152,35 @@ cx_ptr cx_safe_cast_interface_to_array(struct cx_iface_ref source, const char *t
 
 cx_ptr cx_safe_cast_interface(struct cx_iface_ref source, const cx_type_info *targetType) {
     if (source.owner != CX_NULL) return cx_safe_cast_object(source.owner, targetType);
+    const cx_type_info *actualType = cx_interface_type(source);
+    if (targetType != CX_NULL &&
+        targetType->Hash == cxcore_System_Object___typeinfo.Hash &&
+        actualType != CX_NULL &&
+        (actualType->Flags & (CX_REFLECTION_FLAG_TYPE_STRUCT |
+                              CX_REFLECTION_FLAG_TYPE_ENUM)) != 0u) {
+        return cx_box_value(source.instance, actualType->Size, actualType);
+    }
     return cx_is_interface(source, targetType) ? source.instance : CX_NULL;
+}
+
+struct cxcore_System_Nullable cx_nullable_interface_to_object(
+    const struct cxcore_System_Nullable *source) {
+    struct cxcore_System_Nullable result = {0};
+    const struct cx_iface_ref *interfaceValue;
+    cx_ptr object;
+    if (source == CX_NULL || (unsigned char)source->_hasValue > 1u ||
+        (source->_hasValue == 0u && source->_obj != CX_NULL) ||
+        (source->_hasValue == 1u && source->_obj == CX_NULL)) abort();
+    if (source->_hasValue == 0u) return result;
+    interfaceValue = (const struct cx_iface_ref *)source->_obj;
+    if (interfaceValue->instance == CX_NULL || interfaceValue->vtable == CX_NULL)
+        abort();
+    object = cx_safe_cast_interface(*interfaceValue,
+        &cxcore_System_Object___typeinfo);
+    if (object == CX_NULL) abort();
+    result._obj = object;
+    result._hasValue = 1u;
+    return result;
 }
 
 struct cx_iface_ref cx_safe_cast_object_to_interface(cx_ptr instance, const cx_type_info *targetType) {
@@ -641,12 +1200,134 @@ struct cx_iface_ref cx_safe_cast_interface_to_interface(struct cx_iface_ref sour
     return result;
 }
 
+static void cx_validate_nullable_cast_source(
+    const struct cxcore_System_Nullable *source,
+    const cx_type_info *sourceType) {
+    if (source == CX_NULL || sourceType == CX_NULL ||
+        (unsigned char)source->_hasValue > 1u ||
+        (source->_hasValue == 0u && source->_obj != CX_NULL) ||
+        (source->_hasValue == 1u && source->_obj == CX_NULL)) abort();
+}
+
+struct cxcore_System_Nullable cx_nullable_safe_cast_reference(
+    const struct cxcore_System_Nullable *source,
+    const cx_type_info *sourceType,
+    const cx_type_info *targetType,
+    const char *targetArrayKey) {
+    struct cxcore_System_Nullable result = {0};
+    cx_ptr convertedObject = CX_NULL;
+    struct cx_iface_ref convertedInterface = {0};
+    cx_bool targetIsInterface;
+    cx_bool sourceIsInterface;
+    cx_validate_nullable_cast_source(source, sourceType);
+    if (targetType == CX_NULL) abort();
+    if (source->_hasValue == 0u) return result;
+
+    sourceIsInterface =
+        (sourceType->Flags & CX_REFLECTION_FLAG_TYPE_INTERFACE) != 0u;
+    targetIsInterface =
+        (targetType->Flags & CX_REFLECTION_FLAG_TYPE_INTERFACE) != 0u;
+    if (sourceIsInterface) {
+        const struct cx_iface_ref *interfaceValue =
+            (const struct cx_iface_ref *)source->_obj;
+        if (interfaceValue->instance == CX_NULL || interfaceValue->vtable == CX_NULL)
+            abort();
+        if (targetArrayKey != CX_NULL) {
+            convertedObject = cx_safe_cast_interface_to_array(
+                *interfaceValue, targetArrayKey);
+        } else if (targetIsInterface) {
+            convertedInterface = cx_safe_cast_interface_to_interface(
+                *interfaceValue, targetType);
+        } else {
+            convertedObject = cx_safe_cast_interface(*interfaceValue, targetType);
+        }
+    } else if (targetArrayKey != CX_NULL) {
+        convertedObject = cx_safe_cast_array(source->_obj, targetArrayKey);
+    } else if (targetIsInterface) {
+        convertedInterface = cx_safe_cast_object_to_interface(
+            source->_obj, targetType);
+    } else {
+        convertedObject = cx_safe_cast_object(source->_obj, targetType);
+    }
+
+    if (targetIsInterface && targetArrayKey == CX_NULL) {
+        if (convertedInterface.instance == CX_NULL ||
+            convertedInterface.vtable == CX_NULL) return result;
+        result._obj = cx_nullable_create_interface_storage(&convertedInterface);
+    } else {
+        if (convertedObject == CX_NULL) return result;
+        result._obj = convertedObject;
+    }
+    result._hasValue = 1u;
+    return result;
+}
+
+struct cxcore_System_Nullable cx_nullable_checked_cast_reference(
+    const struct cxcore_System_Nullable *source,
+    const cx_type_info *sourceType,
+    const cx_type_info *targetType) {
+    struct cxcore_System_Nullable result = {0};
+    cx_bool sourceIsInterface;
+    cx_bool targetIsInterface;
+    cx_validate_nullable_cast_source(source, sourceType);
+    if (targetType == CX_NULL) abort();
+    if (source->_hasValue == 0u) return result;
+
+    sourceIsInterface =
+        (sourceType->Flags & CX_REFLECTION_FLAG_TYPE_INTERFACE) != 0u;
+    targetIsInterface =
+        (targetType->Flags & CX_REFLECTION_FLAG_TYPE_INTERFACE) != 0u;
+    if (targetIsInterface) {
+        struct cx_iface_ref converted = sourceIsInterface
+            ? cx_checked_cast_interface_to_interface(
+                  *(const struct cx_iface_ref *)source->_obj, targetType)
+            : cx_checked_cast_object_to_interface(source->_obj, targetType);
+        result._obj = cx_nullable_create_interface_storage(&converted);
+    } else {
+        result._obj = sourceIsInterface
+            ? cx_checked_cast_interface(
+                  *(const struct cx_iface_ref *)source->_obj, targetType)
+            : cx_checked_cast_object(source->_obj, targetType);
+    }
+    result._hasValue = 1u;
+    return result;
+}
+
+struct cxcore_System_Nullable cx_nullable_safe_unbox(
+    const struct cxcore_System_Nullable *source,
+    const cx_type_info *sourceType,
+    const cx_type_info *targetType) {
+    struct cxcore_System_Nullable result = {0};
+    cx_ptr boxed = CX_NULL;
+    cx_ptr payload;
+    cx_validate_nullable_cast_source(source, sourceType);
+    if (targetType == CX_NULL) abort();
+    if (source->_hasValue == 0u) return result;
+    if ((sourceType->Flags & CX_REFLECTION_FLAG_TYPE_INTERFACE) != 0u) {
+        const struct cx_iface_ref *interfaceValue =
+            (const struct cx_iface_ref *)source->_obj;
+        if (interfaceValue->instance == CX_NULL || interfaceValue->vtable == CX_NULL)
+            abort();
+        boxed = interfaceValue->owner != CX_NULL
+            ? interfaceValue->owner : interfaceValue->instance;
+    } else {
+        boxed = source->_obj;
+    }
+    payload = cx_safe_unbox_nullable(boxed, targetType);
+    if (payload != CX_NULL) {
+        result._obj = payload;
+        result._hasValue = 1u;
+    }
+    return result;
+}
+
 cx_ptr cx_safe_unbox_nullable(cx_ptr instance, const cx_type_info *valueType) {
     struct cx_boxed_value *boxed = cx_get_boxed_value(instance);
     if (boxed == CX_NULL || valueType == CX_NULL || boxed->typeInfo->Hash != valueType->Hash ||
         boxed->valueSize != valueType->Size) return CX_NULL;
-    return cxcore_System_Nullable_CreateValueStorage(
-        cx_unbox_value(instance, valueType), valueType->Size);
+    return cxcore_System_Nullable_CreateTypedValueStorage(
+        cx_unbox_value(instance, valueType), valueType->Size,
+        (cx_ptr)valueType);
 }
 
 cx_ptr cx_checked_cast_interface(struct cx_iface_ref source, const cx_type_info *targetType) {
@@ -655,6 +1336,14 @@ cx_ptr cx_checked_cast_interface(struct cx_iface_ref source, const cx_type_info 
     }
     if (source.owner != CX_NULL) {
         return cx_checked_cast_object(source.owner, targetType);
+    }
+    const cx_type_info *actualType = cx_interface_type(source);
+    if (targetType != CX_NULL &&
+        targetType->Hash == cxcore_System_Object___typeinfo.Hash &&
+        actualType != CX_NULL &&
+        (actualType->Flags & (CX_REFLECTION_FLAG_TYPE_STRUCT |
+                              CX_REFLECTION_FLAG_TYPE_ENUM)) != 0u) {
+        return cx_box_value(source.instance, actualType->Size, actualType);
     }
     if (cx_is_interface(source, targetType)) {
         return source.instance;
@@ -764,7 +1453,7 @@ const struct cx_reflection_function *cx_reflection_find_function(
     return CX_NULL;
 }
 
-static struct cxcore_System_String *cx_reflection_copy_name(const char *name) {
+struct cxcore_System_String *cx_reflection_copy_name(const char *name) {
     struct cxcore_System_String *result;
     size_t byteLength;
     cx_ptr data;
@@ -804,11 +1493,9 @@ cx_reflection_get_function_info(const struct cx_reflection_function *function) {
         cx_reflection_copy_type_info(&returnType, function->returnTypeInfo);
     }
     name = cx_reflection_copy_name(function->name);
-    if (function->parameterCount != 0) {
-        parameters = cx_array_new(
-            function->parameterCount,
-            (cx_uint)sizeof(struct cxcore_System_Reflection_FunctionParamInfo));
-    }
+    parameters = cx_array_new(
+        function->parameterCount,
+        (cx_uint)sizeof(struct cxcore_System_Reflection_FunctionParamInfo));
     for (parameterIndex = 0; parameterIndex < function->parameterCount; ++parameterIndex) {
         const struct cx_reflection_parameter *source = &function->parameters[parameterIndex];
         struct cxcore_System_Reflection_FunctionParamInfo *destination =

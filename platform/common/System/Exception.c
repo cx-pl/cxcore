@@ -2,6 +2,7 @@
 #include "cxruntime.h"
 #include "cxgc.h"
 #include "../../platform.h"
+#include "Text.internal.h"
 #include "../cxarena.h"
 
 #include <stdio.h>
@@ -112,10 +113,11 @@ cx_bool cx_exception_thread_detach(void) {
     return CX_TRUE;
 }
 
-struct cxcore_System_String *
+struct cxcore_System_Nullable
 cxcore_System_Exception_StackTrace___const_get(
     const struct cxcore_System_Exception *self) {
-    return self == CX_NULL ? CX_NULL : self->_stackTrace;
+    if (self == CX_NULL) cx_text_null_reference();
+    return self->_stackTrace;
 }
 
 static CX_NORETURN void cx_exception_dispatch(void) {
@@ -127,15 +129,18 @@ static CX_NORETURN void cx_exception_dispatch(void) {
     cx_exception_write_description(
         (const struct cxcore_System_Exception *)cx_current_exception.exceptionObject);
     {
-        const struct cxcore_System_Exception *inner =
+        const struct cxcore_System_Exception *thrown =
             (const struct cxcore_System_Exception *)
-                ((const struct cxcore_System_Exception *)
-                    cx_current_exception.exceptionObject)->_innerException._obj;
+                cx_current_exception.exceptionObject;
+        const struct cxcore_System_Exception *inner =
+            (const struct cxcore_System_Exception *)cx_nullable_get_reference(
+                &thrown->_innerException);
         cx_uint depth = 0;
         while (inner != CX_NULL && depth < 16) {
             fputs("\n  caused by ", stderr);
             cx_exception_write_description(inner);
-            inner = (const struct cxcore_System_Exception *)inner->_innerException._obj;
+            inner = (const struct cxcore_System_Exception *)
+                cx_nullable_get_reference(&inner->_innerException);
             ++depth;
         }
         if (inner != CX_NULL) {
@@ -178,11 +183,12 @@ void cx_exception_throw(cx_ptr exceptionObject, const char *fileName, int line) 
     exception = (struct cxcore_System_Exception *)exceptionObject;
     if (cxcore_System_Exception_Matches(
             exception, cxcore_System_Exception___typeinfo)) {
-        if (exception->_stackTrace == CX_NULL) {
+        if (cx_nullable_get_reference(&exception->_stackTrace) == CX_NULL) {
             stackTrace = cx_exception_make_stack_trace(fileName, line);
             if (stackTrace != CX_NULL) {
-                (void)cx_gc_store_reference((cx_ptr *)&exception->_stackTrace,
-                                            (cx_ptr)stackTrace);
+                struct cxcore_System_Nullable value =
+                    cx_nullable_wrap_payload((cx_ptr)stackTrace);
+                (void)cx_nullable_assign((cx_ptr)&exception->_stackTrace, &value);
             }
         }
     }
@@ -331,6 +337,21 @@ static cx_bool cx_exception_is_inline_value_type(
     return CX_FALSE;
 }
 
+static const struct cxcore_System_Reflection_TypeInfo *
+cx_exception_nullable_underlying_type(
+    const struct cxcore_System_Reflection_TypeInfo *typeInfo) {
+    const struct cxcore_System_Collections_Array *arguments;
+    if (typeInfo == NULL ||
+        typeInfo->RuntimeTypeInfo !=
+            cxcore_System_Nullable___typeinfo.RuntimeTypeInfo ||
+        typeInfo->GenericArity != 1u || typeInfo->GenericParams == NULL) {
+        return NULL;
+    }
+    arguments = typeInfo->GenericParams;
+    if (arguments->_length != 1u || arguments->_data == NULL) return NULL;
+    return (const struct cxcore_System_Reflection_TypeInfo *)arguments->_data;
+}
+
 static cx_bool cx_exception_value_fields_are_durable(
     const void *source, const struct cxcore_System_Reflection_TypeInfo *typeInfo,
     unsigned depth) {
@@ -352,7 +373,7 @@ static cx_bool cx_exception_value_fields_are_durable(
             return CX_TRUE;
         if (!cx_exception_is_inline_value_type(typeInfo)) {
             baseType = (const struct cxcore_System_Reflection_TypeInfo *)
-                typeInfo->BaseType._obj;
+                cx_nullable_get_reference(&typeInfo->BaseType);
             if (baseType == NULL ||
                 !cx_exception_value_fields_are_durable(
                     source, baseType, depth + 1u)) {
@@ -376,7 +397,50 @@ static cx_bool cx_exception_value_fields_are_durable(
             return CX_FALSE;
         }
         value = (const unsigned char *)source + field->offset;
-        if (fieldType == NULL) {
+        if ((field->flags & CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE) != 0u) {
+            if (field->size != sizeof(struct cxcore_System_Nullable) ||
+                !cx_gc_nullable_reference_is_durable(value, CX_FALSE)) {
+                return CX_FALSE;
+            }
+        } else if ((field->flags & CX_REFLECTION_FLAG_FIELD_NULLABLE_INTERFACE) != 0u) {
+            if (field->size != sizeof(struct cxcore_System_Nullable) ||
+                !cx_gc_nullable_reference_is_durable(value, CX_TRUE)) {
+                return CX_FALSE;
+            }
+        } else if ((field->flags & CX_REFLECTION_FLAG_FIELD_NULLABLE) != 0u) {
+            const struct cxcore_System_Reflection_TypeInfo *underlyingType =
+                cx_exception_nullable_underlying_type(fieldType);
+            const struct cxcore_System_Nullable *nullable =
+                (const struct cxcore_System_Nullable *)value;
+            if (field->size != sizeof(*nullable) || underlyingType == NULL ||
+                (unsigned char)nullable->_hasValue > 1u ||
+                (nullable->_hasValue == 0u && nullable->_obj != CX_NULL) ||
+                (nullable->_hasValue != 0u && nullable->_obj == CX_NULL)) {
+                return CX_FALSE;
+            }
+            if (nullable->_hasValue != 0u) {
+                if ((underlyingType->Flags & CX_REFLECTION_FLAG_TYPE_CLASS) != 0u &&
+                    !cx_exception_is_inline_value_type(underlyingType)) {
+                    if (!cx_gc_is_durable_reference(nullable->_obj))
+                        return CX_FALSE;
+                } else if ((underlyingType->Flags &
+                            CX_REFLECTION_FLAG_TYPE_INTERFACE) != 0u) {
+                    struct cx_iface_ref reference;
+                    if (underlyingType->Size != sizeof(reference))
+                        return CX_FALSE;
+                    memcpy(&reference, nullable->_obj, sizeof(reference));
+                    if (reference.instance == CX_NULL ||
+                        reference.vtable == CX_NULL ||
+                        !cx_gc_is_durable_reference(reference.instance) ||
+                        !cx_gc_is_durable_reference(reference.owner)) {
+                        return CX_FALSE;
+                    }
+                } else if (!cx_exception_value_fields_are_durable(
+                               nullable->_obj, underlyingType, depth + 1u)) {
+                    return CX_FALSE;
+                }
+            }
+        } else if (fieldType == NULL) {
             if ((field->flags & CX_REFLECTION_FLAG_FIELD_POINTER) != 0u) {
                 cx_ptr pointer;
                 if (field->size != sizeof(pointer)) return CX_FALSE;
@@ -440,29 +504,35 @@ static cx_bool cx_exception_copy_class_fields(
         const struct cxcore_System_Exception *sourceException = source;
         struct cxcore_System_Exception *destinationException = destination;
         const struct cxcore_System_Exception *innerSource =
-            (const struct cxcore_System_Exception *)sourceException->_innerException._obj;
+            (const struct cxcore_System_Exception *)cx_nullable_get_reference(
+                &sourceException->_innerException);
         struct cxcore_System_Exception *innerCopy =
             cx_exception_copy_durable_inner(innerSource, depth + 1u);
         const struct cxcore_System_String *message =
             cx_exception_make_message_durable(sourceException->_message);
         const struct cxcore_System_String *stackTrace =
-            cx_exception_make_message_durable(sourceException->_stackTrace);
-        cxcore_System_Exception___constructor(destinationException, message);
+            cx_exception_make_message_durable(
+                (const struct cxcore_System_String *)cx_nullable_get_reference(
+                    &sourceException->_stackTrace));
+        cxcore_System_Exception___constructor(destinationException,
+            cx_nullable_wrap_payload((cx_ptr)message));
         if (stackTrace != NULL) {
-            (void)cx_gc_store_reference(
-                (cx_ptr *)&destinationException->_stackTrace,
-                (cx_ptr)stackTrace);
+            struct cxcore_System_Nullable value =
+                cx_nullable_wrap_payload((cx_ptr)stackTrace);
+            (void)cx_nullable_assign(
+                (cx_ptr)&destinationException->_stackTrace, &value);
         }
         if (innerCopy != NULL) {
-            (void)cx_gc_store_reference(
-                (cx_ptr *)&destinationException->_innerException._obj,
-                (cx_ptr)innerCopy);
+            struct cxcore_System_Nullable value =
+                cx_nullable_wrap_payload((cx_ptr)innerCopy);
+            (void)cx_nullable_assign(
+                (cx_ptr)&destinationException->_innerException, &value);
         }
         return CX_TRUE;
     }
 
     baseType = (const struct cxcore_System_Reflection_TypeInfo *)
-        typeInfo->BaseType._obj;
+        cx_nullable_get_reference(&typeInfo->BaseType);
     if (baseType == NULL ||
         (baseType->Flags & CX_REFLECTION_FLAG_TYPE_CLASS) == 0u ||
         !cx_exception_copy_class_fields(
@@ -486,7 +556,15 @@ static cx_bool cx_exception_copy_class_fields(
         }
         sourceField = (const unsigned char *)source + field->offset;
         destinationField = (unsigned char *)destination + field->offset;
-        if (fieldType == NULL) {
+        if ((field->flags & CX_REFLECTION_FLAG_FIELD_NULLABLE_REFERENCE) != 0u) {
+            if (field->size != sizeof(struct cxcore_System_Nullable)) return CX_FALSE;
+            (void)cx_gc_copy_nullable_reference(
+                destinationField, sourceField, CX_FALSE);
+        } else if ((field->flags & CX_REFLECTION_FLAG_FIELD_NULLABLE_INTERFACE) != 0u) {
+            if (field->size != sizeof(struct cxcore_System_Nullable)) return CX_FALSE;
+            (void)cx_gc_copy_nullable_reference(
+                destinationField, sourceField, CX_TRUE);
+        } else if (fieldType == NULL) {
             if ((field->flags & CX_REFLECTION_FLAG_FIELD_POINTER) != 0u) {
                 cx_ptr pointer;
                 if (field->size != sizeof(pointer)) return CX_FALSE;
@@ -540,7 +618,7 @@ static cx_bool cx_exception_has_exception_base(
     if (typeInfo->Hash == cxcore_System_Exception___typeinfo.Hash)
         return CX_TRUE;
     baseType = (const struct cxcore_System_Reflection_TypeInfo *)
-        typeInfo->BaseType._obj;
+        cx_nullable_get_reference(&typeInfo->BaseType);
     return cx_exception_has_exception_base(baseType, depth + 1u);
 }
 
@@ -574,13 +652,15 @@ static struct cxcore_System_Exception *cx_exception_copy_durable_inner(
     message = cx_exception_make_message_durable(source->_message);
     copy = (struct cxcore_System_Exception *)cxcore_System_Memory_Alloc(
         (cx_uint)sizeof(*copy));
-    cxcore_System_Exception___constructor(copy, message);
+    cxcore_System_Exception___constructor(copy,
+        cx_nullable_wrap_payload((cx_ptr)message));
     innerSource = (const struct cxcore_System_Exception *)
-        source->_innerException._obj;
+        cx_nullable_get_reference(&source->_innerException);
     innerCopy = cx_exception_copy_durable_inner(innerSource, depth + 1u);
     if (innerCopy != NULL) {
-        (void)cx_gc_store_reference((cx_ptr *)&copy->_innerException._obj,
-                                    (cx_ptr)innerCopy);
+        struct cxcore_System_Nullable value =
+            cx_nullable_wrap_payload((cx_ptr)innerCopy);
+        (void)cx_nullable_assign((cx_ptr)&copy->_innerException, &value);
     }
     return copy;
 }
@@ -607,7 +687,8 @@ CX_NORETURN void cx_exception_raise_message(
     durable_message = cx_exception_make_message_durable(message);
     exception = (struct cxcore_System_Exception *)cxcore_System_Memory_Alloc(
         (cx_uint)sizeof(*exception));
-    cxcore_System_Exception___constructor(exception, durable_message);
+    cxcore_System_Exception___constructor(exception,
+        cx_nullable_wrap_payload((cx_ptr)durable_message));
     cx_arena_leave_durable(&scope);
     cx_exception_throw(exception, fileName, line);
 }
@@ -615,7 +696,7 @@ CX_NORETURN void cx_exception_raise_message(
 #if !defined(CX_USE_GENERATED_CORE)
 void cxcore_System_Exception___constructor__3(
     struct cxcore_System_Exception *self) {
-    cxcore_System_Exception___constructor(self, CX_NULL);
+    cxcore_System_Exception___constructor(self, cx_nullable_wrap_payload(CX_NULL));
 }
 #endif
 

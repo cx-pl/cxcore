@@ -3,27 +3,43 @@ import System.Reflection;
 import System;
 
 namespace System.DependencyInjection;
+/// summary: "Resolves registered services and owns their scoped and singleton instances."
+/// remarks: |
+///   A root provider creates singleton instances and tracks active scopes.
+///   Disposing a provider disposes instances it owns and releases its caches.
 public final class ServiceProvider : IServiceProvider, IServiceScopeFactory, IDisposable {
     private List<ServiceDescriptor> _descriptors;
     private ptr _providerRoot;
     private ServiceProviderOptions _options;
-    private ServiceProvider _root;
+    private ServiceProvider? _root;
     private bool _isRoot;
     private bool _disposed;
     private bool _disposing;
-    private Array<object> _scopedInstances;
+    private Array<object?> _scopedInstances;
     private Array<bool> _scopedCreated;
-    private Array<object> _singletonInstances;
+    private Array<object?> _singletonInstances;
     private Array<bool> _singletonCreated;
-    private Array<ActivationPlan> _activationPlans;
+    private Array<ActivationPlan?> _activationPlans;
     private Array<bool> _activationPlanCreated;
     private List<object> _owned;
     private List<ServiceProvider> _activeScopes;
-    private ResolutionContext _activeContext;
+    private ResolutionContext? _activeContext;
 
+    /// summary: "Creates a provider from a service collection using default options."
+    /// params: { services: "The registrations used to resolve services." }
+    /// exceptions:
+    ///   - type: System.DependencyInjection.ServiceResolutionException
+    ///     when: The collection is null, contains invalid registrations, or validation fails.
     public constructor(IServiceCollection services)
         : this(services, new ServiceProviderOptions()) { }
 
+    /// summary: "Creates a provider from a service collection and options."
+    /// params:
+    ///   services: "The registrations used to resolve services."
+    ///   options: "Provider validation and scope behavior options."
+    /// exceptions:
+    ///   - type: System.DependencyInjection.ServiceResolutionException
+    ///     when: An input is null, a registration is invalid, or configured validation fails.
     public constructor(IServiceCollection services, ServiceProviderOptions options) {
         if (services == null) {
             throw new ServiceResolutionException("The service collection cannot be null.");
@@ -48,12 +64,12 @@ public final class ServiceProvider : IServiceProvider, IServiceScopeFactory, IDi
         _options.ValidateOnBuild = options.ValidateOnBuild;
         _root = this;
         _isRoot = true;
-        _scopedInstances = new Array<object>(_descriptors.Count);
-        _scopedCreated = new Array<bool>(_descriptors.Count);
-        _singletonInstances = new Array<object>(_descriptors.Count);
-        _singletonCreated = new Array<bool>(_descriptors.Count);
-        _activationPlans = new Array<ActivationPlan>(_descriptors.Count);
-        _activationPlanCreated = new Array<bool>(_descriptors.Count);
+        _scopedInstances = new object?[_descriptors.Count];
+        _scopedCreated = new bool[_descriptors.Count](index => false);
+        _singletonInstances = new object?[_descriptors.Count];
+        _singletonCreated = new bool[_descriptors.Count](index => false);
+        _activationPlans = new ActivationPlan?[_descriptors.Count];
+        _activationPlanCreated = new bool[_descriptors.Count](index => false);
         _owned = new List<object>();
         _activeScopes = new List<ServiceProvider>();
         if (_options.ValidateOnBuild) {
@@ -67,40 +83,80 @@ public final class ServiceProvider : IServiceProvider, IServiceScopeFactory, IDi
         _options = root._options;
         _root = root;
         _isRoot = false;
-        _scopedInstances = new Array<object>(_descriptors.Count);
-        _scopedCreated = new Array<bool>(_descriptors.Count);
+        _scopedInstances = new object?[_descriptors.Count];
+        _scopedCreated = new bool[_descriptors.Count](index => false);
+        _singletonInstances = root._singletonInstances;
+        _singletonCreated = root._singletonCreated;
         _activationPlans = root._activationPlans;
         _activationPlanCreated = root._activationPlanCreated;
         _owned = new List<object>();
+        _activeScopes = new List<ServiceProvider>();
         RootProvider();
     }
 
-    public object GetService(TypeInfo serviceType) {
+    /// summary: "Resolves a service by runtime type, returning null when no registration matches."
+    /// params: { serviceType: "The runtime type of the requested service." }
+    /// returns: "The resolved service instance, or null when the type is not registered."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The provider has been disposed.
+    ///   - type: System.DependencyInjection.ServiceResolutionException
+    ///     when: The type cannot be resolved or an activation fails.
+    public object? GetService(TypeInfo serviceType) {
         EnsureUsable();
-        ResolutionContext context = _root._activeContext;
-        bool isTopLevel = context == null;
+        ResolutionContext? activeContext = RootProviderInstance()._activeContext;
+        bool isTopLevel = !activeContext.HasValue;
+        ResolutionContext context;
         if (isTopLevel) {
             context = CreateResolutionContext();
-            _root._activeContext = context;
+            RootProviderInstance()._activeContext = context;
+        } else {
+            context = activeContext.Value;
         }
 
         try {
             return Resolve(serviceType, context);
         } finally {
             if (isTopLevel) {
-                _root._activeContext = null;
+                RootProviderInstance()._activeContext = null;
             }
         }
     }
 
-    public TService GetService<TService>() where TService : class {
-        return (TService)GetService(typeof(TService));
+    /// summary: "Resolves a class service, returning null when it is not registered."
+    /// typeparams: { TService: "The class type of the requested service." }
+    /// returns: "The resolved service instance, or null when the type is not registered."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The provider has been disposed.
+    ///   - type: System.DependencyInjection.ServiceResolutionException
+    ///     when: The service cannot be activated.
+    public TService? GetService<TService>() where TService : class {
+        object? service = GetService(typeof(TService));
+        if (!service.HasValue) { return null; }
+        return (TService)service.Value;
     }
 
+    /// summary: "Resolves a required class service."
+    /// typeparams: { TService: "The class type of the requested service." }
+    /// returns: "The resolved service instance."
+    /// exceptions:
+    ///   - type: System.DependencyInjection.ServiceResolutionException
+    ///     when: The type is not registered or cannot be activated.
+    ///   - type: System.ObjectDisposedException
+    ///     when: The provider has been disposed.
     public TService GetRequiredService<TService>() where TService : class {
         return (TService)GetRequiredService(typeof(TService));
     }
 
+    /// summary: "Resolves all registered services for a class type."
+    /// typeparams: { TService: "The class type of the requested services." }
+    /// returns: "The resolved instances in registration order."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The provider has been disposed.
+    ///   - type: System.DependencyInjection.ServiceResolutionException
+    ///     when: A matching registration cannot be activated.
     public IEnumerable<TService> GetServices<TService>() where TService : class {
         List<object> services = GetServices(typeof(TService));
         List<TService> result = new List<TService>();
@@ -110,25 +166,44 @@ public final class ServiceProvider : IServiceProvider, IServiceScopeFactory, IDi
         return result;
     }
 
+    /// summary: "Resolves a required service by runtime type."
+    /// params: { serviceType: "The runtime type of the requested service." }
+    /// returns: "The resolved service instance."
+    /// exceptions:
+    ///   - type: System.DependencyInjection.ServiceResolutionException
+    ///     when: The type is not registered or cannot be activated.
+    ///   - type: System.ObjectDisposedException
+    ///     when: The provider has been disposed.
     public object GetRequiredService(TypeInfo serviceType) {
-        object service = GetService(serviceType);
-        if (service == null) {
+        object? service = GetService(serviceType);
+        if (!service.HasValue) {
             StringBuilder message = new StringBuilder();
             message.Append("No service is registered for '");
             message.Append(TypeName(serviceType));
             message.Append("'.");
             throw new ServiceResolutionException(message.ToString());
         }
-        return service;
+        return service.Value;
     }
 
+    /// summary: "Resolves all registrations matching a runtime service type."
+    /// params: { serviceType: "The runtime type of the requested services." }
+    /// returns: "The resolved instances in registration order."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The provider has been disposed.
+    ///   - type: System.DependencyInjection.ServiceResolutionException
+    ///     when: A matching registration cannot be activated.
     public List<object> GetServices(TypeInfo serviceType) {
         EnsureUsable();
-        ResolutionContext context = _root._activeContext;
-        bool isTopLevel = context == null;
+        ResolutionContext? activeContext = RootProviderInstance()._activeContext;
+        bool isTopLevel = !activeContext.HasValue;
+        ResolutionContext context;
         if (isTopLevel) {
             context = CreateResolutionContext();
-            _root._activeContext = context;
+            RootProviderInstance()._activeContext = context;
+        } else {
+            context = activeContext.Value;
         }
 
         try {
@@ -142,18 +217,27 @@ public final class ServiceProvider : IServiceProvider, IServiceScopeFactory, IDi
             return result;
         } finally {
             if (isTopLevel) {
-                _root._activeContext = null;
+                RootProviderInstance()._activeContext = null;
             }
         }
     }
 
+    /// summary: "Creates a child scope with its own scoped service instances."
+    /// returns: "A scope that resolves scoped services independently and disposes its owned instances."
+    /// exceptions:
+    ///   - type: System.ObjectDisposedException
+    ///     when: The provider has been disposed.
     public IServiceScope CreateScope() {
         EnsureUsable();
-        ServiceProvider scopeProvider = new ServiceProvider(_root);
-        _root._activeScopes.Add(scopeProvider);
+        ServiceProvider scopeProvider = new ServiceProvider(RootProviderInstance());
+        RootProviderInstance()._activeScopes.Add(scopeProvider);
         return new ServiceScope(scopeProvider);
     }
 
+    /// summary: "Disposes active scopes and instances owned by this provider."
+    /// exceptions:
+    ///   - type: System.DependencyInjection.ServiceProviderDisposalException
+    ///     when: One or more owned instances fail during disposal.
     public void Dispose() {
         if (_disposed || _disposing) {
             return;
@@ -183,25 +267,29 @@ public final class ServiceProvider : IServiceProvider, IServiceScopeFactory, IDi
             _providerRoot = null;
         }
         ClearProviderState();
+        _root = null;
         if (errors.Count > 0u) {
             throw new ServiceProviderDisposalException(errors);
         }
     }
 
-    private object Resolve(TypeInfo serviceType, ResolutionContext context) {
+    private object? Resolve(TypeInfo serviceType, ResolutionContext context) {
         if (!IsServiceType(serviceType)) {
             throw new ServiceResolutionException("A requested service key must be a class or interface type.");
         }
 
         if (serviceType.IsSameType(typeof(IServiceProvider))) {
-            return _isRoot ? _root : this;
+            return _isRoot ? RootProviderInstance() : this;
         }
         if (serviceType.IsSameType(typeof(IServiceScopeFactory))) {
-            return _root;
+            return RootProviderInstance();
         }
 
         int slot = FindLastRegistration(serviceType);
-        return slot < 0 ? null : ResolveSlot((uint)slot, context);
+        if (slot < 0) {
+            return null;
+        }
+        return ResolveSlot((uint)slot, context);
     }
 
     private void RootProvider() {
@@ -209,26 +297,26 @@ public final class ServiceProvider : IServiceProvider, IServiceScopeFactory, IDi
     }
 
     private ResolutionContext CreateResolutionContext() {
-        ResolutionContext context = null;
+        ResolutionContext? context = null;
         Memory.WithDurable(() => {
             context = new ResolutionContext();
         });
-        return context;
+        return context.Value;
     }
 
     private object ResolveSlot(uint slot, ResolutionContext context) {
         ServiceDescriptor descriptor = _descriptors.Get(slot);
         if (descriptor.HasImplementationType == false && descriptor.Instance != null) {
-            return descriptor.Instance;
+            return descriptor.Instance.Value;
         }
 
         ServiceProvider owner;
         ServiceProvider activationProvider;
         if (descriptor.Lifetime == ServiceLifetime.Singleton) {
-            owner = _root;
-            activationProvider = _root;
-            if (_root._singletonCreated.Get(slot)) {
-                return _root._singletonInstances.Get(slot);
+            owner = RootProviderInstance();
+            activationProvider = RootProviderInstance();
+            if (RootProviderInstance()._singletonCreated.Get(slot)) {
+                return RootProviderInstance()._singletonInstances.Get(slot).Value;
             }
         } else if (descriptor.Lifetime == ServiceLifetime.Scoped) {
             if (_isRoot && _options.ValidateScopes) {
@@ -245,14 +333,14 @@ public final class ServiceProvider : IServiceProvider, IServiceScopeFactory, IDi
                 message.Append("'.");
                 throw new ServiceResolutionException(message.ToString());
             }
-            owner = _isRoot ? _root : this;
+            owner = _isRoot ? RootProviderInstance() : this;
             activationProvider = owner;
             if (owner._scopedCreated.Get(slot)) {
-                return owner._scopedInstances.Get(slot);
+                return owner._scopedInstances.Get(slot).Value;
             }
         } else {
-            owner = context.SingletonDepth > 0u ? _root : this;
-            activationProvider = context.SingletonDepth > 0u ? _root : this;
+            owner = context.SingletonDepth > 0u ? RootProviderInstance() : this;
+            activationProvider = context.SingletonDepth > 0u ? RootProviderInstance() : this;
         }
 
         int cycleIndex = FindActiveSlot(context, slot);
@@ -267,11 +355,11 @@ public final class ServiceProvider : IServiceProvider, IServiceScopeFactory, IDi
             context.SingletonDepth += 1u;
         }
 
-        object instance = null;
+        object? instance = null;
         ServiceProvider currentProvider = this;
         Memory.WithDurable(() => {
             try {
-                if (descriptor.Factory != null) {
+                if (descriptor.HasFactory) {
                     delegate(IServiceProvider) => object factory = descriptor.Factory;
                     instance = factory(activationProvider);
                 } else {
@@ -286,18 +374,20 @@ public final class ServiceProvider : IServiceProvider, IServiceScopeFactory, IDi
                 context.Keys.RemoveAt(context.Keys.Count - 1u);
             }
 
-            currentProvider.ValidateActivationResult(descriptor, instance);
-            owner.TrackOwned(instance);
+        });
+        currentProvider.ValidateActivationResult(descriptor, instance);
+        Memory.WithDurable(() => {
+            owner.TrackOwned(instance.Value);
         });
 
         if (descriptor.Lifetime == ServiceLifetime.Singleton) {
-            _root._singletonInstances.Set(slot, instance);
-            _root._singletonCreated.Set(slot, true);
+            RootProviderInstance()._singletonInstances.Set(slot, instance.Value);
+            RootProviderInstance()._singletonCreated.Set(slot, true);
         } else if (descriptor.Lifetime == ServiceLifetime.Scoped) {
-            owner._scopedInstances.Set(slot, instance);
+            owner._scopedInstances.Set(slot, instance.Value);
             owner._scopedCreated.Set(slot, true);
         }
-        return instance;
+        return instance.Value;
     }
 
     private object ActivateImplementation(
@@ -305,7 +395,7 @@ public final class ServiceProvider : IServiceProvider, IServiceScopeFactory, IDi
         TypeInfo implementationType,
         ServiceProvider activationProvider,
         ResolutionContext context) {
-        ActivationPlan plan = _root.GetActivationPlan(slot);
+        ActivationPlan plan = RootProviderInstance().GetActivationPlan(slot);
         if (!plan.HasFunction) {
             if (HasDeclaredConstructor(implementationType)) {
                 StringBuilder message = new StringBuilder();
@@ -314,52 +404,35 @@ public final class ServiceProvider : IServiceProvider, IServiceScopeFactory, IDi
                 message.Append("' has resolvable parameters.");
                 throw new ServiceResolutionException(message.ToString());
             }
-            object defaultInstance = implementationType.CreateInstance();
-            if (defaultInstance == null) {
+            object? defaultInstance = implementationType.CreateInstance();
+            if (!defaultInstance.HasValue) {
                 StringBuilder message = new StringBuilder();
                 message.Append("Type '");
                 message.Append(TypeName(implementationType));
                 message.Append("' has no usable public constructor.");
                 throw new ServiceResolutionException(message.ToString());
             }
-            return defaultInstance;
+            return defaultInstance.Value;
         }
 
         uint parameterCount = plan.ParameterTypes.Length;
-        Array<object> arguments = new Array<object>(parameterCount);
-        for (uint index = 0u; index < parameterCount; index += 1u) {
-            TypeInfo parameterType = plan.ParameterTypes.Get(index).GetValue();
-            TypeInfo enumerableElementType = GetEnumerableElementType(
-                parameterType, plan.ImplementationType.GetModule());
-            object dependency = enumerableElementType.Hash != 0uL
-                ? (object)new ServiceSequence(activationProvider.GetServices(enumerableElementType))
-                : activationProvider.Resolve(parameterType, context);
-            if (dependency == null) {
-                StringBuilder message = new StringBuilder();
-                message.Append("No service is registered for constructor parameter '");
-                message.Append(TypeName(parameterType));
-                message.Append("' of '");
-                message.Append(TypeName(implementationType));
-                message.Append("'.");
-                throw new ServiceResolutionException(message.ToString());
-            }
-            arguments.Set(index, dependency);
-        }
-
-        object instance = plan.ImplementationType.InvokeConstructor(plan.FunctionIndex, arguments);
-        if (instance == null) {
+        Array<object> arguments = new object[parameterCount](index =>
+            ResolveConstructorArgument(
+                plan, implementationType, activationProvider, context, index));
+        object? instance = plan.ImplementationType.InvokeConstructor(plan.FunctionIndex, arguments);
+        if (!instance.HasValue) {
             StringBuilder message = new StringBuilder();
             message.Append("Constructor invocation failed for '");
             message.Append(TypeName(implementationType));
             message.Append("'.");
             throw new ServiceResolutionException(message.ToString());
         }
-        return instance;
+        return instance.Value;
     }
 
     private ActivationPlan GetActivationPlan(uint slot) {
         if (_activationPlanCreated.Get(slot)) {
-            return _activationPlans.Get(slot);
+            return _activationPlans.Get(slot).Value;
         }
 
         ServiceDescriptor descriptor = _descriptors.Get(slot);
@@ -373,13 +446,41 @@ public final class ServiceProvider : IServiceProvider, IServiceScopeFactory, IDi
         ConstructorSelection selection = SelectConstructor(
             descriptor.ImplementationType, context, singletonPath);
         if (!selection.HasFunction && context.CyclePath != null) {
-            throw new ServiceResolutionException(context.CyclePath);
+            throw new ServiceResolutionException(context.CyclePath.Value);
         }
         ActivationPlan plan = new ActivationPlan(
             slot, descriptor.Lifetime, descriptor.ImplementationType, selection);
         _activationPlans.Set(slot, plan);
         _activationPlanCreated.Set(slot, true);
         return plan;
+    }
+
+    private static object ResolveConstructorArgument(
+        ActivationPlan plan,
+        TypeInfo implementationType,
+        ServiceProvider activationProvider,
+        ResolutionContext context,
+        uint index) {
+        TypeInfo parameterType = plan.ParameterTypes.Get(index).GetValue();
+        TypeInfo enumerableElementType = GetEnumerableElementType(
+            parameterType, plan.ImplementationType.GetModule());
+        object? dependency;
+        if (enumerableElementType.Hash != 0uL) {
+            dependency = new ServiceSequence(
+                activationProvider.GetServices(enumerableElementType));
+        } else {
+            dependency = activationProvider.Resolve(parameterType, context);
+        }
+        if (!dependency.HasValue) {
+            StringBuilder message = new StringBuilder();
+            message.Append("No service is registered for constructor parameter '");
+            message.Append(TypeName(parameterType));
+            message.Append("' of '");
+            message.Append(TypeName(implementationType));
+            message.Append("'.");
+            throw new ServiceResolutionException(message.ToString());
+        }
+        return dependency.Value;
     }
 
     private ConstructorSelection SelectConstructor(
@@ -494,7 +595,7 @@ public final class ServiceProvider : IServiceProvider, IServiceScopeFactory, IDi
         if (singletonPath && descriptor.Lifetime == ServiceLifetime.Scoped && _options.ValidateScopes) {
             return false;
         }
-        if (descriptor.Factory != null || descriptor.Instance != null) {
+        if (descriptor.HasFactory || descriptor.Instance != null) {
             return true;
         }
         int cycleIndex = FindActiveSlot(context, slot);
@@ -530,7 +631,7 @@ public final class ServiceProvider : IServiceProvider, IServiceScopeFactory, IDi
         for (uint slot = 0u; slot < _descriptors.Count; slot += 1u) {
             ServiceDescriptor descriptor = _descriptors.Get(slot);
             descriptor.Validate();
-            if (descriptor.HasImplementationType && descriptor.Factory == null && descriptor.Instance == null) {
+            if (descriptor.HasImplementationType && !descriptor.HasFactory && descriptor.Instance == null) {
                 ActivationPlan plan = GetActivationPlan(slot);
                 if (!plan.HasFunction && HasDeclaredConstructor(descriptor.ImplementationType)) {
                     StringBuilder message = new StringBuilder();
@@ -543,25 +644,28 @@ public final class ServiceProvider : IServiceProvider, IServiceScopeFactory, IDi
         }
     }
 
-    private void ValidateActivationResult(ServiceDescriptor descriptor, object instance) {
-        if (instance == null) {
+    private void ValidateActivationResult(ServiceDescriptor descriptor, object? instance) {
+        if (!instance.HasValue) {
             StringBuilder message = new StringBuilder();
             message.Append("Activation for '");
             message.Append(TypeName(descriptor.ServiceType));
             message.Append("' returned null.");
             throw new ServiceResolutionException(message.ToString());
         }
-        if (!descriptor.ServiceType.IsAssignableFrom(instance.Type)) {
+        bool assignable = descriptor.ServiceType.IsInstanceOf(instance.Value);
+        if (!assignable) {
             StringBuilder message = new StringBuilder();
             message.Append("Activation result is not assignable to service '");
             message.Append(TypeName(descriptor.ServiceType));
             message.Append("'.");
-            throw new ServiceResolutionException(message.ToString());
+            string errorMessage = message.ToString();
+            ServiceResolutionException error = new ServiceResolutionException(errorMessage);
+            throw error;
         }
     }
 
     private void TrackOwned(object instance) {
-        if (!typeof(IDisposable).IsAssignableFrom(instance.Type)) {
+        if (!(instance is IDisposable)) {
             return;
         }
         for (uint index = 0u; index < _owned.Count; index += 1u) {
@@ -585,58 +689,48 @@ public final class ServiceProvider : IServiceProvider, IServiceScopeFactory, IDi
     }
 
     private void ClearCaches() {
-        if (_scopedInstances != null) {
-            for (uint index = 0u; index < _scopedInstances.Length; index += 1u) {
-                _scopedInstances.Set(index, null);
-                _scopedCreated.Set(index, false);
-            }
-        }
-        if (_isRoot) {
-            for (uint index = 0u; index < _singletonInstances.Length; index += 1u) {
-                _singletonInstances.Set(index, null);
-                _singletonCreated.Set(index, false);
-            }
-        }
+        _scopedInstances = new Array<object?>(0u);
+        _scopedCreated = new Array<bool>(0u);
+        _singletonInstances = new Array<object?>(0u);
+        _singletonCreated = new Array<bool>(0u);
+        _activationPlans = new Array<ActivationPlan?>(0u);
+        _activationPlanCreated = new Array<bool>(0u);
     }
 
     private void ClearProviderState() {
         if (_isRoot) {
-            for (uint index = 0u; index < _activationPlans.Length; index += 1u) {
-                _activationPlans.Set(index, null);
-                _activationPlanCreated.Set(index, false);
-            }
+            _activationPlans = new Array<ActivationPlan?>(0u);
+            _activationPlanCreated = new Array<bool>(0u);
             _descriptors.Clear();
             _activeScopes.Clear();
             _activeContext = null;
         }
 
-        _descriptors = null;
-        _options = null;
-        _root = null;
-        _scopedInstances = null;
-        _scopedCreated = null;
-        _singletonInstances = null;
-        _singletonCreated = null;
-        _activationPlans = null;
-        _activationPlanCreated = null;
-        _owned = null;
-        _activeScopes = null;
         _activeContext = null;
     }
 
     private void RemoveActiveScope() {
-        for (uint index = 0u; index < _root._activeScopes.Count; index += 1u) {
-            if (Object.ReferenceEquals(_root._activeScopes.Get(index), this)) {
-                _root._activeScopes.RemoveAt(index);
+        ServiceProvider root = RootProviderInstance();
+        for (uint index = 0u; index < root._activeScopes.Count; index += 1u) {
+            if (Object.ReferenceEquals(root._activeScopes.Get(index), this)) {
+                root._activeScopes.RemoveAt(index);
                 return;
             }
         }
     }
 
     private void EnsureUsable() {
-        if (_disposed || _disposing || _root._disposed || _root._disposing) {
+        if (_disposed || _disposing || ! _root.HasValue ||
+            _root.Value._disposed || _root.Value._disposing) {
             throw new ServiceResolutionException("The service provider or scope has been disposed.");
         }
+    }
+
+    private ServiceProvider RootProviderInstance() {
+        if (!_root.HasValue) {
+            throw new ServiceResolutionException("The service provider has been disposed.");
+        }
+        return _root.Value;
     }
 
     private int FindLastRegistration(TypeInfo serviceType) {

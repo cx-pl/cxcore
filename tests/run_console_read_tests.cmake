@@ -1,6 +1,6 @@
 string(REPEAT "a" 300 input_line)
 set(input_path "${CMAKE_CURRENT_BINARY_DIR}/cxcore_console_input.txt")
-file(WRITE "${input_path}" "${input_line}\n\nxyzRAW")
+file(WRITE "${input_path}" "${input_line}\n\nxyzRAWtail")
 
 execute_process(
     COMMAND "${TEST_EXECUTABLE}"

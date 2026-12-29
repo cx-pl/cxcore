@@ -2,26 +2,77 @@ import System.Interop;
 
 namespace System.Interop;
 
-// Owns malloc storage. Dispose is explicit and idempotent; GC timing does not
-// release it. Do not dispose while foreign code still borrows Data.
+/// summary: Owns native byte storage that must be released explicitly with Dispose.
+/// remarks: Garbage collection does not release the native allocation. Do not dispose while foreign code borrows Data.
 public final class NativeBuffer {
     private ptr _data;
     private ulong _byteLength;
     private ptr _allocation;
+    /// summary: Gets the pointer to the owned native storage, or null after disposal.
     public ptr Data { extern const get; }
+    /// summary: Gets the number of bytes in the owned storage, or zero after disposal.
     public ulong ByteLength { extern const get; }
+    /// summary: Allocates native storage with the requested byte length.
+    /// params:
+    ///   byteLength: The number of bytes to allocate.
     public static extern NativeBuffer Allocate(ulong byteLength);
+    /// summary: Allocates native storage aligned to a power-of-two boundary.
+    /// remarks: Alignment must be nonzero, a power of two, and no greater than one mebibyte.
+    /// params:
+    ///   byteLength: The number of usable bytes to allocate.
+    ///   alignment: The required address alignment in bytes.
     public static extern NativeBuffer AllocateAligned(ulong byteLength, uint alignment);
+    /// summary: Copies UTF-8 bytes into owned native storage, optionally adding a zero terminator.
+    /// params:
+    ///   value: The string to copy.
+    ///   terminated: True to append a zero byte after the string data.
     @NoEscape public static extern NativeBuffer FromUtf8(string value, bool terminated = true);
+    /// summary: Copies UTF-16 code units into owned native storage, optionally adding a zero terminator.
+    /// params:
+    ///   value: The wide string to copy.
+    ///   terminated: True to append a zero code unit after the string data.
     @NoEscape public static extern NativeBuffer FromUtf16(System.WideString value, bool terminated = true);
+    /// summary: Reads one byte at a zero-based byte offset.
+    /// params:
+    ///   byteOffset: The index of the byte to read.
     public extern byte ReadByte(ulong byteOffset) const;
+    /// summary: Writes one byte at a zero-based byte offset.
+    /// params:
+    ///   byteOffset: The index of the byte to write.
+    ///   value: The byte to store.
     @NoEscape public extern void WriteByte(ulong byteOffset, byte value);
+    /// summary: Reads up to the requested byte count from standard input into this buffer.
+    /// params:
+    ///   byteOffset: The buffer offset where input is stored.
+    ///   length: The maximum number of bytes to read.
     public extern uint ReadFromStandardInput(ulong byteOffset, uint length);
+    /// summary: Writes the requested buffer range to standard output.
+    /// params:
+    ///   byteOffset: The buffer offset where output begins.
+    ///   length: The number of bytes to write.
     public extern uint WriteToStandardOutput(ulong byteOffset, uint length);
+    /// summary: Copies a byte range to another native buffer, allowing overlapping ranges.
+    /// params:
+    ///   destination: The buffer receiving the copied bytes.
+    ///   sourceOffset: The starting byte offset in this buffer.
+    ///   destinationOffset: The starting byte offset in the destination buffer.
+    ///   byteLength: The number of bytes to copy.
     public extern void CopyTo(NativeBuffer destination, ulong sourceOffset,
         ulong destinationOffset, ulong byteLength) const;
+    /// summary: Copies and validates a UTF-8 byte prefix as a managed string.
+    /// params:
+    ///   byteLength: The number of leading bytes to decode.
     @NoEscape public extern string ToUtf8String(uint byteLength) const;
+    /// summary: Copies a prefix of UTF-16 code units as a managed wide string.
+    /// params:
+    ///   codeUnitLength: The number of leading code units to copy.
     @NoEscape public extern System.WideString ToWideString(uint codeUnitLength) const;
+    /// summary: Releases the owned native allocation; repeated calls are safe.
     @NoEscape public extern void Dispose();
+    /// summary: Copies bytes between raw pointers, allowing overlapping ranges.
+    /// params:
+    ///   destination: The destination memory address.
+    ///   source: The source memory address.
+    ///   byteLength: The number of bytes to copy.
     @NoEscape public static unsafe extern void Copy(ptr destination, ptr source, ulong byteLength);
 }

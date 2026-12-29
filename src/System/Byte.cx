@@ -1,10 +1,16 @@
 namespace System;
 
+/** summary: Represents an unsigned 8-bit integer. */
 public struct Byte {
+    /// summary: Parses an unsigned byte from text when the text contains an in-range integer.
+    /// params: { text: Text containing the integer to parse. }
+    /// returns: The parsed byte, or null when the text is invalid or outside the byte range.
     public static extern byte? TryParse(string text);
 
     private byte _value;
 
+    /// summary: Gets the smallest value of the byte type.
     public static extern const byte MinValue;
+    /// summary: Gets the largest value of the byte type.
     public static extern const byte MaxValue;
 }

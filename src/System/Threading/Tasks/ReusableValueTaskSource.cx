@@ -1,6 +1,11 @@
 import System;
 
 namespace System.Threading.Tasks;
+/// summary: "Provides reusable, versioned completion state for value tasks."
+/// typeparams: { T: "The result type produced by the source." }
+/// remarks: |
+///   A completed result can be consumed once. Reset starts the next generation
+///   only after that result has been consumed and pending callbacks have finished.
 public final class ReusableValueTaskSource<T> {
     private uint _version;
     private bool _isCompleted;
@@ -8,12 +13,15 @@ public final class ReusableValueTaskSource<T> {
     private bool _isRetired;
     private uint _pendingCallbacks;
     private bool _continuationRegistered;
-    private ReusableValueTaskContinuationState _continuationState;
+    private ReusableValueTaskContinuationState? _continuationState;
     // A library can retain opaque native wait state across source generations.
     // It is shared with the source owner, not a single native operation.
-    private object _nativeWaitState;
+    private object? _nativeWaitState;
+    // State-tagged storage: only the successful completed state exposes the
+    // result. Fault, cancellation, and reset clear inactive storage.
+    private bool _hasResult;
     private T _result;
-    private Exception _exception;
+    private Exception? _exception;
     private bool _isFaulted;
     private bool _isCanceled;
 
@@ -21,6 +29,16 @@ public final class ReusableValueTaskSource<T> {
         TaskState.ThrowIfAlreadyCompleted(_isRetired || version != _version);
     }
 
+    /// summary: "Consumes the result for a completed source generation."
+    /// params: { version: "The generation version associated with the operation." }
+    /// returns: "The result produced by the completed generation."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The version is stale, the source is incomplete, or the result was already consumed.
+    ///   - type: System.Threading.Tasks.OperationCanceledException
+    ///     when: The generation was canceled.
+    ///   - type: System.Exception
+    ///     when: The generation faulted.
     public T GetResult(uint version) {
         ThrowIfStale(version);
         TaskState.ThrowIfNotCompleted(_isCompleted);
@@ -28,12 +46,21 @@ public final class ReusableValueTaskSource<T> {
         _isConsumed = true;
         OperationCanceledException.ThrowIfCanceled(
             _isCanceled, CancellationToken.None);
-        VoidTask.ThrowIfFaulted(_isFaulted, _exception);
+        if (_isFaulted) {
+            VoidTask.ThrowIfFaulted(true, _exception.Value);
+        }
+        if (!_hasResult) throw new System.InvalidOperationException();
         return _result;
     }
 
+    /// summary: "Gets whether the current generation has completed."
     public bool IsCompleted { const get => _isCompleted; }
 
+    /// summary: "Completes the current generation successfully with a result."
+    /// params: { result: "The result produced by the current generation." }
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The current generation is stale or already completed.
     public void SetResult(T result) {
         SetResult(_version, result);
     }
@@ -41,10 +68,18 @@ public final class ReusableValueTaskSource<T> {
     // Native callbacks capture their generation when the operation is armed.
     // They must complete that generation rather than whichever operation now
     // occupies this reusable source.
+    /// summary: "Completes a specified generation successfully with a result."
+    /// params:
+    ///   version: "The generation version captured when the operation started."
+    ///   result: "The result produced by that generation."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The version is stale or that generation has already completed.
     public void SetResult(uint version, T result) {
         ThrowIfStale(version);
         TaskState.ThrowIfAlreadyCompleted(_isRetired || _isCompleted);
         _result = result;
+        _hasResult = true;
         _exception = null;
         _isFaulted = false;
         _isCanceled = false;
@@ -52,14 +87,27 @@ public final class ReusableValueTaskSource<T> {
         TaskRuntime.ScheduleReusableSourceContinuation(this, _version);
     }
 
+    /// summary: "Completes the current generation with a fault."
+    /// params: { exception: "The exception stored as the generation fault." }
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The current generation is stale or already completed.
     public void SetException(Exception exception) {
         SetException(_version, exception);
     }
 
+    /// summary: "Completes a specified generation with a fault."
+    /// params:
+    ///   version: "The generation version captured when the operation started."
+    ///   exception: "The exception stored as the generation fault."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The version is stale or that generation has already completed.
     public void SetException(uint version, Exception exception) {
         ThrowIfStale(version);
         TaskState.ThrowIfAlreadyCompleted(_isRetired || _isCompleted);
-        _result = default;
+        _hasResult = false;
+        TaskRuntime.ClearResult(this);
         _exception = exception;
         _isFaulted = true;
         _isCanceled = false;
@@ -67,14 +115,24 @@ public final class ReusableValueTaskSource<T> {
         TaskRuntime.ScheduleReusableSourceContinuation(this, _version);
     }
 
+    /// summary: "Completes the current generation as canceled."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The current generation is stale or already completed.
     public void SetCanceled() {
         SetCanceled(_version);
     }
 
+    /// summary: "Completes a specified generation as canceled."
+    /// params: { version: "The generation version captured when the operation started." }
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The version is stale or that generation has already completed.
     public void SetCanceled(uint version) {
         ThrowIfStale(version);
         TaskState.ThrowIfAlreadyCompleted(_isRetired || _isCompleted);
-        _result = default;
+        _hasResult = false;
+        TaskRuntime.ClearResult(this);
         _exception = null;
         _isFaulted = false;
         _isCanceled = true;
@@ -82,26 +140,38 @@ public final class ReusableValueTaskSource<T> {
         TaskRuntime.ScheduleReusableSourceContinuation(this, _version);
     }
 
+    /// summary: "Registers a single callback for a source generation."
+    /// params:
+    ///   version: "The generation version associated with the callback."
+    ///   continuation: "The callback invoked when the generation completes."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The version is stale or a callback was already registered or consumed.
     public void OnCompleted(uint version, delegate() => void continuation) {
         ThrowIfStale(version);
         TaskState.ThrowIfAlreadyCompleted(_isConsumed || _continuationRegistered);
-        if (_continuationState == null) {
+        if (!_continuationState.HasValue) {
             _continuationState = new ReusableValueTaskContinuationState();
         }
         TaskRuntime.RegisterReusableSourceContinuation(this, version, continuation);
     }
 
+    /// summary: "Resets the source for another generation after the result is consumed."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The current generation is not complete and consumed, callbacks remain pending, or the source is retired.
     public void Reset() {
         TaskState.ThrowIfAlreadyCompleted(
             _isRetired || !_isCompleted || !_isConsumed || _pendingCallbacks != 0u);
-        _result = default;
+        _hasResult = false;
+        TaskRuntime.ClearResult(this);
         _exception = null;
         _isFaulted = false;
         _isCanceled = false;
         _isCompleted = false;
         _isConsumed = false;
         _continuationRegistered = false;
-        if (_continuationState != null) { _continuationState.Clear(); }
+        if (_continuationState.HasValue) { _continuationState.Value.Clear(); }
         if (_version == 4294967295u) {
             _isRetired = true;
             return;
@@ -109,7 +179,10 @@ public final class ReusableValueTaskSource<T> {
         _version += 1u;
     }
 
+    /// summary: "Gets the version of the current source generation."
+    /// returns: "The generation version used to validate completion and result access."
     public uint GetVersion() { return _version; }
 
+    /// summary: "Creates a reusable source with an initial generation."
     public constructor() { }
 }

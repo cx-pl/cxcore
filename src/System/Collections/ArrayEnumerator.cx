@@ -1,40 +1,74 @@
 namespace System.Collections;
+/**
+ * summary: Enumerates a fixed prefix of an array in forward or reverse order.
+ * typeparams: { T: Element type stored in the array. }
+ */
 public final class ArrayEnumerator<T> : IEnumerator<T> {
-    private T[] _items;
+    private Array<T> _items;
     private uint _count;
     private uint _nextIndex;
     private bool _reverse;
+    private T? _current;
+    private bool _hasCurrent;
 
+    /// summary: Gets the current element after a successful MoveNext call.
     public T Current {
-        const get { return _items[_reverse ? _nextIndex : _nextIndex - 1u]; }
+        const get {
+            if (!_hasCurrent) throw new System.InvalidOperationException();
+            return _current.Value;
+        }
     }
 
-    public constructor(T[] items, uint count) {
+    internal constructor(Array<T> items, uint count) {
         _items = items;
         _count = count;
         _nextIndex = 0u;
         _reverse = false;
+        _hasCurrent = false;
     }
 
+    /// summary: Switches enumeration to reverse order and restarts it at the last included element.
     public void Reverse() {
         _reverse = true;
         _nextIndex = _count;
     }
 
+    /// summary: Advances to the next element in the current direction.
+    /// returns: True when an element is available as Current; otherwise false.
     public bool MoveNext() {
-        if (_reverse) {
-            if (_nextIndex == 0u) {
+        _hasCurrent = false;
+        _current = null;
+        try {
+            if (_reverse) {
+                if (_nextIndex == 0u) {
+                    _current = null;
+                    return false;
+                }
+                _nextIndex -= 1u;
+                _current = _items.Get(_nextIndex);
+                _hasCurrent = true;
+                return true;
+            }
+            if (_nextIndex >= _count) {
+                _current = null;
                 return false;
             }
-            _nextIndex -= 1u;
+            _nextIndex += 1u;
+            _current = _items.Get(_nextIndex - 1u);
+            _hasCurrent = true;
             return true;
+        } catch (System.Exception) {
+            Dispose();
+            throw;
         }
-        if (_nextIndex >= _count) {
-            return false;
-        }
-        _nextIndex += 1u;
-        return true;
     }
 
-    public void Dispose() {}
+    /// summary: Releases the current element and resets the enumerator to an empty state.
+    public void Dispose() {
+        _hasCurrent = false;
+        _current = null;
+        _items = new Array<T>(0u);
+        _count = 0u;
+        _nextIndex = 0u;
+    }
 }

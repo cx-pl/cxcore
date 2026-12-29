@@ -2,16 +2,37 @@ import System;
 
 namespace System.Threading.Tasks;
 // Shared failure behavior keeps original exception identity across task types.
+/// summary: "Stores the completion and fault state for a void task."
 public struct VoidTask {
     private ptr _value;
     private bool _isCompleted;
     private bool _isFaulted;
-    private Exception _exception;
+    private Exception? _exception;
 
+    /// summary: "Gets whether the task has completed."
     public bool IsCompleted { const get => _isCompleted; }
+    /// summary: "Throws the supplied exception when the task is faulted."
+    /// params:
+    ///   isFaulted: "Whether the task faulted."
+    ///   exception: "The exception stored by the task."
+    /// exceptions:
+    ///   - type: System.Exception
+    ///     when: isFaulted is true.
     public static extern void ThrowIfFaulted(bool isFaulted, Exception exception);
-    public void GetResult() const { ThrowIfFaulted(_isFaulted, _exception); }
+    /// summary: "Observes successful completion or throws the stored task fault."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The task has not completed.
+    ///   - type: System.Exception
+    ///     when: The task faulted.
+    public void GetResult() const {
+        TaskState.ThrowIfNotCompleted(_isCompleted);
+        if (_isFaulted) { ThrowIfFaulted(true, _exception.Value); }
+    }
 
+    /// summary: "Creates a completed task that stores a fault."
+    /// params: { exception: "The exception stored as the fault." }
+    /// returns: "A completed void task that throws the supplied exception from GetResult."
     public static VoidTask Faulted(Exception exception) {
         var task = new VoidTask();
         task._isFaulted = true;
@@ -19,6 +40,7 @@ public struct VoidTask {
         return task;
     }
 
+    /// summary: "Creates a void task that is completed successfully."
     public constructor() {
         _value = null;
         _isCompleted = true;

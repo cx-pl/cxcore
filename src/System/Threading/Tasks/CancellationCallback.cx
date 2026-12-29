@@ -1,4 +1,5 @@
 import System;
 
 namespace System.Threading.Tasks;
+/// summary: "Callback invoked when a cancellation token is canceled."
 public delegate void CancellationCallback();

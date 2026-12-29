@@ -1,15 +1,26 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "Enumerates mapped values from a selected array range."
+/// typeparams:
+///   T: "The source element type."
+///   TResult: "The mapped result type."
 public final class IndexedPageMapEnumerator<T, TResult> : IEnumerator<TResult> {
-    private Array<T> _source;
+    private Array<T>? _source;
     private delegate(T) => TResult _selector;
     private uint _index;
     private uint _end;
+    private bool _hasCurrent;
     private TResult _current;
-    private bool _disposed;
 
-    public TResult Current { const get { return _current; } }
+    /// summary: "Gets the current mapped value."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: The enumerator is not positioned on a value.
+    public TResult Current { const get {
+        if (!_hasCurrent) throw new System.InvalidOperationException();
+        return _current;
+    } }
 
     internal constructor(
         Array<T> source,
@@ -20,17 +31,22 @@ public final class IndexedPageMapEnumerator<T, TResult> : IEnumerator<TResult> {
         _selector = selector;
         _index = start;
         _end = end;
+        _hasCurrent = false;
     }
 
+    /// summary: "Maps and advances to the next value in the selected range."
+    /// returns: "True when a mapped value is available; otherwise false."
     public bool MoveNext() {
-        if (_disposed || _index >= _end) {
+        _hasCurrent = false;
+        if (_source == null || _index >= _end) {
             Dispose();
             return false;
         }
         try {
-            T value = _source.Get(_index);
+            T value = _source.Value.Get(_index);
             _index += 1u;
             _current = _selector(value);
+            _hasCurrent = true;
             return true;
         } catch (System.Exception) {
             Dispose();
@@ -38,12 +54,17 @@ public final class IndexedPageMapEnumerator<T, TResult> : IEnumerator<TResult> {
         }
     }
 
-    public void Dispose() {
-        if (!_disposed) {
-            _disposed = true;
+    private void ReleaseSource() {
+        if (_source != null) {
             _source = null;
-            _selector = default;
-            _current = default;
+            System.Memory.ClearField(this, "_selector");
         }
+    }
+
+    /// summary: "Releases the source, selector, and current value."
+    public void Dispose() {
+        ReleaseSource();
+        System.Memory.ClearField(this, "_current", typeof(TResult));
+        _hasCurrent = false;
     }
 }

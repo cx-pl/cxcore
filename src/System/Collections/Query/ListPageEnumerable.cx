@@ -1,7 +1,8 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>A deferred page over a captured list storage snapshot.</summary>
+/// summary: "A deferred page over a captured list storage snapshot."
+/// typeparams: { T: "The list element type." }
 public final class ListPageEnumerable<T> : IEnumerable<T> {
     internal List<T> _source;
     internal uint _offset;
@@ -13,6 +14,7 @@ public final class ListPageEnumerable<T> : IEnumerable<T> {
         _pageSize = pageSize;
     }
 
+    /// summary: "Creates an enumerator over the bounded list page."
     public IEnumerator<T> GetEnumerator() const {
         return new ArrayRangeEnumerator<T>(
             _source.GetQueryStorage(),

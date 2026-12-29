@@ -5,6 +5,18 @@
 
 typedef CX_FN_136FFEE706DF35B2
 cxcore_System_Threading_Tasks_CancellationCallback;
+#ifndef CX_FUNCTION_TYPE_CX_FN_625ECEEF1946654C
+#define CX_FUNCTION_TYPE_CX_FN_625ECEEF1946654C
+struct CX_FN_625ECEEF1946654C_invocation;
+typedef struct CX_FN_625ECEEF1946654C {
+    struct cxcore_System_Threading_Tasks_TaskHandle* (*__function)(void *__environment, cx_uint);
+    void *__environment;
+    cx_ptr __target;
+    const struct cx_reflection_function *__method;
+    struct CX_FN_625ECEEF1946654C_invocation *__invocation_list;
+} CX_FN_625ECEEF1946654C;
+#endif
+
 
 // Memory.WithArenaAsync uses a task-returning callback. This delegate type is
 // shared with the generated core module API.
@@ -20,23 +32,29 @@ typedef struct CX_FN_6FE0127D873E5D22 {
 } CX_FN_6FE0127D873E5D22;
 #endif
 
-CX_TYPE_DEF(cxcore_System_Threading_Thread) { cx_ptr _state; };
-CX_TYPE_DEF(cxcore_System_Threading_Mutex) { cx_ptr _state; };
-CX_TYPE_DEF(cxcore_System_Threading_AtomicInt) { cx_ptr _state; };
+CX_TYPE_DEF(cxcore_System_Threading_Thread) {
+    cx_ptr _state;
+};
+CX_TYPE_DEF(cxcore_System_Threading_Mutex) {
+    cx_ptr _state;
+};
+CX_TYPE_DEF(cxcore_System_Threading_AtomicInt) {
+    cx_ptr _state;
+};
 CX_TYPE_DEF(cxcore_System_Threading_Tasks_CancellationTokenSource) {
     struct cxcore_System_Object __base;
     cx_bool _isCancellationRequested;
-    struct cxcore_System_Collections_Array *_callbacks;
-    struct cxcore_System_Collections_Array *_callbackIds;
-    struct cxcore_System_Collections_Array *_callbackArenas;
+    struct cxcore_System_Collections_Array* _callbacks;
+    struct cxcore_System_Collections_Array* _callbackIds;
+    struct cxcore_System_Collections_Array* _callbackArenas;
     cx_uint _callbackCount;
     cx_uint _nextCallbackId;
 };
 CX_TYPE_DEF(cxcore_System_Threading_Tasks_CancellationToken) {
-    struct cxcore_System_Threading_Tasks_CancellationTokenSource *_source;
+    struct cxcore_System_Nullable _source;
 };
 CX_TYPE_DEF(cxcore_System_Threading_Tasks_CancellationTokenRegistration) {
-    struct cxcore_System_Threading_Tasks_CancellationTokenSource *_source;
+    struct cxcore_System_Nullable _source;
     cx_uint _registrationId;
 };
 struct cxcore_System_Threading_Tasks_OperationCanceledException;
@@ -45,36 +63,37 @@ CX_TYPE_DEF(cxcore_System_Threading_Tasks_VoidTask) {
     cx_ptr _value;
     cx_bool _isCompleted;
     cx_bool _isFaulted;
-    struct cxcore_System_Exception *_exception;
+    struct cxcore_System_Nullable _exception;
 };
 CX_TYPE_DEF(cxcore_System_Threading_Tasks_Task) {
     struct cxcore_System_Object __base;
     cx_bool _isCompleted;
     cx_bool _isFaulted;
     cx_bool _isCanceled;
-    struct cxcore_System_Exception *_exception;
-    cx_ptr _continuations;
+    cx_ptr _exceptionOrContinuations;
+    cx_bool _hasResult;
     cx_ptr _result;
 };
 /* Open generic ValueTask<T> placeholder used by reflection metadata. */
 CX_TYPE_DEF(cxcore_System_Threading_Tasks_ValueTask) {
     struct cxcore_System_Object __base;
-    struct cxcore_System_Threading_Tasks_Task *_task;
-    struct cxcore_System_Threading_Tasks_ReusableValueTaskSource *_source;
+    struct cxcore_System_Nullable _task;
+    struct cxcore_System_Nullable _source;
     cx_uint _version;
     cx_bool _hasSource;
     cx_bool _consumed;
+    cx_bool _hasResult;
     cx_ptr _result;
 };
 CX_TYPE_DEF(cxcore_System_Threading_Tasks_ReusableValueTask) {
     struct cxcore_System_Object __base;
-    struct cxcore_System_Threading_Tasks_ReusableValueTaskSource *_source;
+    struct cxcore_System_Nullable _source;
     cx_uint _version;
 };
 CX_TYPE_DEF(cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState) {
     struct cxcore_System_Object __base;
-    cx_action _continuation;
-    struct cxcore_System_Object *_schedulerItem;
+    CX_FN_136FFEE706DF35B2 _continuation;
+    struct cxcore_System_Object* _schedulerItem;
     cx_ptr _logicalArena;
 };
 CX_API void cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState_Clear(
@@ -89,38 +108,39 @@ CX_TYPE_DEF(cxcore_System_Threading_Tasks_ReusableValueTaskSource) {
     cx_bool _isRetired;
     cx_uint _pendingCallbacks;
     cx_bool _continuationRegistered;
-    struct cxcore_System_Threading_Tasks_ReusableValueTaskContinuationState *_continuationState;
-    cx_ptr _nativeWaitState;
+    struct cxcore_System_Nullable _continuationState;
+    struct cxcore_System_Nullable _nativeWaitState;
+    cx_bool _hasResult;
     cx_ptr _result;
-    struct cxcore_System_Exception *_exception;
+    struct cxcore_System_Nullable _exception;
     cx_bool _isFaulted;
     cx_bool _isCanceled;
 };
 CX_TYPE_DEF(cxcore_System_Threading_Tasks_TaskHandle) {
     struct cxcore_System_Object __base;
-    struct cxcore_System_Threading_Tasks_TaskState *_state;
+    struct cxcore_System_Threading_Tasks_TaskState* _state;
 };
 CX_TYPE_DEF(cxcore_System_Threading_Tasks_ValueTaskHandle) {
-    struct cxcore_System_Threading_Tasks_TaskHandle *_task;
+    struct cxcore_System_Nullable _task;
     cx_bool _hasTask;
     cx_bool _consumed;
 };
 CX_TYPE_DEF(cxcore_System_Threading_Tasks_TaskState) {
     struct cxcore_System_Object __base;
-    struct cxcore_System_Object *_value;
+    struct cxcore_System_Nullable _value;
     cx_bool _isCompleted;
     cx_bool _isFaulted;
     cx_bool _isCanceled;
-    struct cxcore_System_Exception *_exception;
+    struct cxcore_System_Nullable _exception;
     cx_ptr _continuations;
 };
 CX_TYPE_DEF(cxcore_System_Threading_Tasks_TaskCompletionSource) {
     struct cxcore_System_Object __base;
-    struct cxcore_System_Threading_Tasks_Task *_task;
+    struct cxcore_System_Threading_Tasks_Task* _task;
 };
 CX_TYPE_DEF(cxcore_System_Threading_Tasks_TaskCompletionSourceVoid) {
     struct cxcore_System_Object __base;
-    struct cxcore_System_Threading_Tasks_TaskHandle *_task;
+    struct cxcore_System_Threading_Tasks_TaskHandle* _task;
 };
 
 CX_API void cxcore_System_Threading_Tasks_TaskScheduler_Post(
@@ -140,9 +160,10 @@ CX_API struct cxcore_System_Threading_Tasks_CancellationTokenRegistration
 cxcore_System_Threading_Tasks_CancellationToken_Register(
     struct cxcore_System_Threading_Tasks_CancellationToken *self,
     cxcore_System_Threading_Tasks_CancellationCallback callback);
-CX_API void cxcore_System_Threading_Tasks_CancellationToken___constructor(
-    struct cxcore_System_Threading_Tasks_CancellationToken *self,
-    struct cxcore_System_Threading_Tasks_CancellationTokenSource *source);
+extern void cxcore_System_Threading_Tasks_CancellationToken___constructor(
+    struct cxcore_System_Threading_Tasks_CancellationToken* __this,
+    struct cxcore_System_Nullable source
+);
 CX_API cx_bool cxcore_System_Threading_Tasks_CancellationTokenSource_IsCancellationRequested___const_get(
     const struct cxcore_System_Threading_Tasks_CancellationTokenSource *self);
 CX_API struct cxcore_System_Threading_Tasks_CancellationToken
@@ -161,10 +182,11 @@ CX_API struct cxcore_System_Threading_Tasks_CancellationTokenRegistration
 cxcore_System_Threading_Tasks_CancellationTokenRegistration_None___const_get(void);
 CX_API void cxcore_System_Threading_Tasks_CancellationTokenRegistration_Dispose(
     struct cxcore_System_Threading_Tasks_CancellationTokenRegistration *self);
-CX_API void cxcore_System_Threading_Tasks_CancellationTokenRegistration___constructor(
-    struct cxcore_System_Threading_Tasks_CancellationTokenRegistration *self,
-    struct cxcore_System_Threading_Tasks_CancellationTokenSource *source,
-    cx_uint registrationId);
+extern void cxcore_System_Threading_Tasks_CancellationTokenRegistration___constructor(
+    struct cxcore_System_Threading_Tasks_CancellationTokenRegistration* __this,
+    struct cxcore_System_Nullable source,
+    cx_uint registrationId
+);
 CX_API void cxcore_System_Threading_Tasks_CancellationTokenSource___constructor(
     struct cxcore_System_Threading_Tasks_CancellationTokenSource *self);
 CX_API struct cxcore_System_Threading_Tasks_CancellationToken
@@ -188,6 +210,7 @@ CX_API cx_ptr cxcore_System_Threading_Tasks_TaskRuntime_CaptureCancellationCallb
 CX_API void cxcore_System_Threading_Tasks_TaskRuntime_StoreCancellationCallback(
     struct cxcore_System_Collections_Array *callbacks,
     cx_uint index,
+    cx_bool hasCallback,
     cxcore_System_Threading_Tasks_CancellationCallback callback,
     cx_ptr logicalArena);
 CX_API void cxcore_System_Threading_Tasks_TaskRuntime_InvokeCancellationCallback(
@@ -354,9 +377,10 @@ CX_API void cxcore_System_Threading_Tasks_TaskState_ThrowIfNotCompleted(
     cx_bool isCompleted);
 CX_API void cxcore_System_Threading_Tasks_TaskState_ThrowIfAlreadyCompleted(
     cx_bool isCompleted);
-CX_API void cxcore_System_Threading_Tasks_TaskState_SetResult(
-    struct cxcore_System_Threading_Tasks_TaskState *self,
-    struct cxcore_System_Object *value);
+extern CX_API void cxcore_System_Threading_Tasks_TaskState_SetResult(
+    struct cxcore_System_Threading_Tasks_TaskState* __this,
+    struct cxcore_System_Nullable value
+);
 CX_API void cxcore_System_Threading_Tasks_TaskState_SetFault(
     struct cxcore_System_Threading_Tasks_TaskState *self,
     struct cxcore_System_Exception *exception);
@@ -375,16 +399,16 @@ CX_API void cxcore_System_Threading_Tasks_TaskState___constructor(
     struct cxcore_System_Threading_Tasks_TaskState *self);
 CX_API cx_bool cxcore_System_Threading_Tasks_TaskState_IsCompleted___const_get(
     const struct cxcore_System_Threading_Tasks_TaskState *self);
-CX_API struct cxcore_System_Object *
-cxcore_System_Threading_Tasks_TaskState_Value___const_get(
-    const struct cxcore_System_Threading_Tasks_TaskState *self);
+extern CX_API struct cxcore_System_Nullable cxcore_System_Threading_Tasks_TaskState_Value___const_get(
+    const struct cxcore_System_Threading_Tasks_TaskState* __this
+);
 CX_API cx_bool cxcore_System_Threading_Tasks_TaskState_IsFaulted___const_get(
     const struct cxcore_System_Threading_Tasks_TaskState *self);
 CX_API cx_bool cxcore_System_Threading_Tasks_TaskState_IsCanceled___const_get(
     const struct cxcore_System_Threading_Tasks_TaskState *self);
-CX_API struct cxcore_System_Exception *
-cxcore_System_Threading_Tasks_TaskState_Exception___const_get(
-    const struct cxcore_System_Threading_Tasks_TaskState *self);
+extern CX_API struct cxcore_System_Nullable cxcore_System_Threading_Tasks_TaskState_Exception___const_get(
+    const struct cxcore_System_Threading_Tasks_TaskState* __this
+);
 CX_API void cxcore_System_Threading_Tasks_TaskCompletionSource___constructor(
     struct cxcore_System_Threading_Tasks_TaskCompletionSource *self);
 CX_API struct cxcore_System_Threading_Tasks_Task *
@@ -413,10 +437,9 @@ CX_TYPE_DEF(cxcore_System_Threading_Tasks_TaskHandleWhenAllState) {
     struct cxcore_System_Collections_Array* _children;
     struct cxcore_System_Threading_Tasks_TaskHandle* _completion;
     cx_uint _remaining;
-    struct cxcore_System_Exception* _firstException;
+    struct cxcore_System_Nullable _firstException;
     cx_bool _wasCanceled;
 };
-
 extern CX_API struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_Threading_Tasks_TaskHandle_WhenAll(
     struct cxcore_System_Threading_Tasks_TaskHandle* first,
     struct cxcore_System_Threading_Tasks_TaskHandle* second
@@ -435,7 +458,6 @@ extern void cxcore_System_Threading_Tasks_TaskHandleWhenAllState_Complete(
     struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState* __this,
     cx_uint index
 );
-
 extern CX_API struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_Threading_Tasks_TaskHandle_WhenAll__2(
     struct cxcore_System_Collections_Array* children
 );
@@ -443,5 +465,44 @@ extern void cxcore_System_Threading_Tasks_TaskHandleWhenAllState_RegisterChild(
     struct cxcore_System_Threading_Tasks_TaskHandleWhenAllState* __this,
     cx_uint index
 );
+extern CX_API struct cxcore_System_Threading_Tasks_TaskHandle* cxcore_System_Threading_Tasks_TaskHandle_WhenAll__3(
+    struct cxcore_System_Collections_Array* children
+);
+
+#ifndef CX_FUNCTION_TYPE_CX_FN_06E791FCC8D39321
+#define CX_FUNCTION_TYPE_CX_FN_06E791FCC8D39321
+struct CX_FN_06E791FCC8D39321_invocation;
+typedef struct CX_FN_06E791FCC8D39321 {
+    cxcore_System_Threading_Tasks_CancellationCallback (*__function)(void *__environment, cx_uint);
+    void *__environment;
+    cx_ptr __target;
+    const struct cx_reflection_function *__method;
+    struct CX_FN_06E791FCC8D39321_invocation *__invocation_list;
+} CX_FN_06E791FCC8D39321;
+#endif
+#ifndef CX_FUNCTION_TYPE_CX_FN_16A524A33D079FA6
+#define CX_FUNCTION_TYPE_CX_FN_16A524A33D079FA6
+struct CX_FN_16A524A33D079FA6_invocation;
+typedef struct CX_FN_16A524A33D079FA6 {
+    cx_uint (*__function)(void *__environment, cx_uint);
+    void *__environment;
+    cx_ptr __target;
+    const struct cx_reflection_function *__method;
+    struct CX_FN_16A524A33D079FA6_invocation *__invocation_list;
+} CX_FN_16A524A33D079FA6;
+#endif
+#ifndef CX_FUNCTION_TYPE_CX_FN_179BE1751F4F3CB3
+#define CX_FUNCTION_TYPE_CX_FN_179BE1751F4F3CB3
+struct CX_FN_179BE1751F4F3CB3_invocation;
+typedef struct CX_FN_179BE1751F4F3CB3 {
+    cx_ptr (*__function)(void *__environment, cx_uint);
+    void *__environment;
+    cx_ptr __target;
+    const struct cx_reflection_function *__method;
+    struct CX_FN_179BE1751F4F3CB3_invocation *__invocation_list;
+} CX_FN_179BE1751F4F3CB3;
+#endif
+
+CX_API void cxcore_System_Threading_Tasks_CancellationTokenSource_NoopCancellationCallback(void);
 
 #endif // __CX_THREADING_H__

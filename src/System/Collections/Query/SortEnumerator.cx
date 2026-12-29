@@ -1,19 +1,32 @@
 import System.Collections;
 
 namespace System.Collections.Query;
+/// summary: "Buffers a source, computes one key per item, and yields items in sorted order."
+/// typeparams:
+///   T: The source element type.
+///   TKey: The type of key used to order source elements.
 public final class SortEnumerator<T, TKey> : IEnumerator<T> {
-    private IEnumerable<T> _source;
+    private IEnumerable<T>? _source;
     private delegate(T) => TKey _keySelector;
+    private bool _hasKeySelector;
     private delegate(TKey, TKey) => int _comparer;
+    private bool _hasComparer;
     private bool _descending;
     private List<T> _items;
+    private bool _hasItems;
     private List<TKey> _keys;
+    private bool _hasKeys;
     private uint _index;
-    private T _current;
+    private T? _current;
+    private bool _hasCurrent;
     private bool _started;
     private bool _disposed;
 
-    public T Current { const get { return _current; } }
+    /// summary: "Gets the current sorted item; requires a successful MoveNext call."
+    public T Current { const get {
+        if (!_hasCurrent) throw new System.InvalidOperationException();
+        return _current.Value;
+    } }
 
     internal constructor(
         IEnumerable<T> source,
@@ -22,17 +35,27 @@ public final class SortEnumerator<T, TKey> : IEnumerator<T> {
         bool descending) {
         _source = source;
         _keySelector = keySelector;
+        _hasKeySelector = true;
         _comparer = comparer;
+        _hasComparer = true;
         _descending = descending;
         _items = new List<T>();
+        _hasItems = true;
         _keys = new List<TKey>();
+        _hasKeys = true;
         _index = 0u;
         _started = false;
         _disposed = false;
     }
 
+    /// summary: "Loads and sorts the source on first use, then advances through the sorted items."
     public bool MoveNext() {
+        _hasCurrent = false;
+        _current = null;
         if (_disposed) {
+            return false;
+        }
+        if (!_hasItems || !_hasKeys) {
             return false;
         }
         if (!_started) {
@@ -49,33 +72,37 @@ public final class SortEnumerator<T, TKey> : IEnumerator<T> {
             return false;
         }
         _current = _items.Get(_index);
+        _hasCurrent = true;
         _index += 1u;
         return true;
     }
 
     private void LoadAndSort() {
-        Array<T> arraySource = _source as Array<T>;
-        List<T> listSource = _source as List<T>;
-        ArrayEnumerator<T> indexedEnumerator = default;
-        if (arraySource != null) {
-            indexedEnumerator = arraySource.GetEnumerator(arraySource.Length);
-        } else if (listSource != null) {
-            Array<T> listStorage = listSource.GetQueryStorage();
-            indexedEnumerator = listStorage.GetEnumerator(listSource.Count);
+        if (!_hasKeySelector || !_hasComparer || !_hasItems || !_hasKeys) {
+            throw new System.InvalidOperationException();
         }
-        if (indexedEnumerator != null) {
+        Array<T>? arraySource = _source.Value as Array<T>;
+        List<T>? listSource = _source.Value as List<T>;
+        ArrayEnumerator<T>? indexedEnumerator = null;
+        if (arraySource.HasValue) {
+            indexedEnumerator = arraySource.Value.GetEnumerator(arraySource.Value.Length);
+        } else if (listSource.HasValue) {
+            Array<T> listStorage = listSource.Value.GetQueryStorage();
+            indexedEnumerator = listStorage.GetEnumerator(listSource.Value.Count);
+        }
+        if (indexedEnumerator.HasValue) {
             try {
-                while (indexedEnumerator.MoveNext()) {
-                    T item = indexedEnumerator.Current;
+                while (indexedEnumerator.Value.MoveNext()) {
+                    T item = indexedEnumerator.Value.Current;
                     TKey key = _keySelector(item);
                     _items.Add(item);
                     _keys.Add(key);
                 }
             } finally {
-                indexedEnumerator.Dispose();
+                indexedEnumerator.Value.Dispose();
             }
         } else {
-            IEnumerator<T> enumerator = _source.GetEnumerator();
+            IEnumerator<T> enumerator = _source.Value.GetEnumerator();
             try {
                 while (enumerator.MoveNext()) {
                     T item = enumerator.Current;
@@ -91,17 +118,18 @@ public final class SortEnumerator<T, TKey> : IEnumerator<T> {
     }
 
     private void SortBufferedItems() {
+        if (!_hasComparer || !_hasItems || !_hasKeys) {
+            throw new System.InvalidOperationException();
+        }
         uint count = _items.Count;
         if (count < 2u) {
             return;
         }
         List<T> scratchItems = new List<T>();
         List<TKey> scratchKeys = new List<TKey>();
-        T emptyItem = default;
-        TKey emptyKey = default;
         for (uint index = 0u; index < count; index += 1u) {
-            scratchItems.Add(emptyItem);
-            scratchKeys.Add(emptyKey);
+            scratchItems.Add(_items.Get(index));
+            scratchKeys.Add(_keys.Get(index));
         }
         uint width = 1u;
         while (width < count) {
@@ -146,7 +174,9 @@ public final class SortEnumerator<T, TKey> : IEnumerator<T> {
             List<T> previousItems = _items;
             List<TKey> previousKeys = _keys;
             _items = scratchItems;
+            _hasItems = true;
             _keys = scratchKeys;
+            _hasKeys = true;
             scratchItems = previousItems;
             scratchKeys = previousKeys;
             if (width > count - width) {
@@ -157,15 +187,21 @@ public final class SortEnumerator<T, TKey> : IEnumerator<T> {
         }
     }
 
+    /// summary: "Releases the source, selectors, comparer, buffered items, and current value."
     public void Dispose() {
         if (!_disposed) {
             _disposed = true;
-            _source = default;
+            _source = null;
+            _hasKeySelector = false;
             _keySelector = default;
+            _hasComparer = false;
             _comparer = default;
+            _hasItems = false;
             _items = default;
+            _hasKeys = false;
             _keys = default;
-            _current = default;
+            _hasCurrent = false;
+            _current = null;
         }
     }
 }

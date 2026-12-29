@@ -1,7 +1,10 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>A deferred indexed map over a concrete array.</summary>
+/// summary: "A deferred indexed map over a concrete array."
+/// typeparams:
+///   T: "The source element type."
+///   TResult: "The mapped result type."
 public final class ArrayMapEnumerable<T, TResult> : IEnumerable<TResult> {
     internal Array<T> _source;
     internal delegate(T) => TResult _selector;
@@ -13,11 +16,19 @@ public final class ArrayMapEnumerable<T, TResult> : IEnumerable<TResult> {
         _selector = selector;
     }
 
+    /// summary: "Creates an enumerator that maps the array elements."
+    /// returns: "An enumerator over the mapped results."
     public IEnumerator<TResult> GetEnumerator() const {
         return new IndexedMapEnumerator<T, TResult>(
             _source, _selector, _source.Length);
     }
 
+    /// summary: "Filters mapped array results with a predicate."
+    /// params: { predicate: "Returns true for mapped values to include." }
+    /// returns: "A deferred sequence of mapped values accepted by the predicate."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The sequence or predicate is null.
     public ArrayMapFilterEnumerable<T, TResult> Filter(
         delegate(TResult) => bool predicate) const {
         if (this == null) {
@@ -30,6 +41,9 @@ public final class ArrayMapEnumerable<T, TResult> : IEnumerable<TResult> {
             this, predicate);
     }
 
+    /// summary: "Limits the mapped sequence to a number of elements."
+    /// params: { count: "The maximum number of mapped values to include." }
+    /// returns: "A deferred sequence containing at most count mapped values."
     public ArrayMapTakeEnumerable<T, TResult> Take(uint count) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -37,6 +51,9 @@ public final class ArrayMapEnumerable<T, TResult> : IEnumerable<TResult> {
         return new ArrayMapTakeEnumerable<T, TResult>(this, count);
     }
 
+    /// summary: "Skips a number of mapped values from the beginning."
+    /// params: { count: "The number of mapped values to skip." }
+    /// returns: "A deferred sequence over the remaining mapped values."
     public ArrayMapSkipEnumerable<T, TResult> Skip(uint count) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");

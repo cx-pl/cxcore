@@ -3,40 +3,60 @@ import System;
 namespace System.Threading.Tasks;
 // Default(ValueTask) is an inline successful completion. Exceptional,
 // canceled, and pending operations use a persistent TaskHandle.
+/// summary: "Represents a single-consumption asynchronous operation without a result."
 public struct ValueTaskHandle {
-    private TaskHandle _task;
+    private TaskHandle? _task;
     private bool _hasTask;
     private bool _consumed;
 
-    public bool IsCompleted { const get => !_hasTask || _task.IsCompleted; }
+    /// summary: "Gets whether the represented operation has completed."
+    public bool IsCompleted { const get => !_hasTask || _task.Value.IsCompleted; }
 
+    /// summary: "Consumes the operation and observes its fault or cancellation."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: This value task was already consumed or is incomplete.
+    ///   - type: System.Threading.Tasks.OperationCanceledException
+    ///     when: The operation was canceled.
+    ///   - type: System.Exception
+    ///     when: The operation faulted.
     public void GetResult() {
         TaskState.ThrowIfAlreadyCompleted(_consumed);
         _consumed = true;
         if (_hasTask) {
-            _task.GetResult();
+            _task.Value.GetResult();
         }
     }
 
+    /// summary: "Consumes this value task and returns a TaskHandle for its operation."
+    /// returns: "A task handle that represents the operation's completion."
+    /// exceptions:
+    ///   - type: System.InvalidOperationException
+    ///     when: This value task was already consumed.
     public TaskHandle AsTask() {
         TaskState.ThrowIfAlreadyCompleted(_consumed);
         _consumed = true;
         if (_hasTask) {
-            return _task;
+            return _task.Value;
         }
         return new TaskHandle();
     }
 
+    /// summary: "Registers a callback with the underlying task when one is present."
+    /// params: { continuation: "The callback invoked by the underlying task." }
     public void OnCompleted(delegate() => void continuation) {
-        if (_hasTask) { _task.OnCompleted(continuation); }
+        if (_hasTask) { _task.Value.OnCompleted(continuation); }
     }
 
+    /// summary: "Creates a value task that is already complete successfully."
     public constructor() {
         _task = null;
         _hasTask = false;
         _consumed = false;
     }
 
+    /// summary: "Creates a value task that wraps a task handle."
+    /// params: { task: "The task handle represented by this value task." }
     public constructor(TaskHandle task) {
         _task = task;
         _hasTask = true;

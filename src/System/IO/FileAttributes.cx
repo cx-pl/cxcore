@@ -1,17 +1,31 @@
 namespace System.IO;
 
+/// summary: "Describes metadata flags associated with a file or directory."
 public enum FileAttributes {
+    /// summary: "The file is read-only."
     ReadOnly = 1,
+    /// summary: "The file is hidden from ordinary directory listings."
     Hidden = 2,
+    /// summary: "The file is marked as a system file."
     System = 4,
+    /// summary: "The value is reserved for device-specific use."
     Device = 64,
+    /// summary: "The path identifies a directory."
     Directory = 16,
+    /// summary: "The file is marked for backup or archival."
     Archive = 32,
+    /// summary: "No other file attribute flags are set."
     Normal = 128,
+    /// summary: "The file is temporary."
     Temporary = 256,
+    /// summary: "The file is a reparse point."
     ReparsePoint = 1024,
+    /// summary: "The file is stored using compression."
     Compressed = 2048,
+    /// summary: "The file data is not immediately available locally."
     Offline = 4096,
+    /// summary: "The file is excluded from content indexing."
     NotContentIndexed = 8192,
+    /// summary: "The file is stored using encryption."
     Encrypted = 16384
 }

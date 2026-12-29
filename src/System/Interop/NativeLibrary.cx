@@ -2,9 +2,20 @@ namespace System.Interop;
 
 // Loaded native libraries remain loaded until process exit. Resolved typed
 // functions therefore remain valid even after this managed wrapper is collected.
+/// summary: "Loads a native library and resolves typed function pointers from it."
+/// remarks: |
+///   Loaded libraries remain available until process exit, so function pointers
+///   resolved from a library remain valid after this wrapper is collected.
 public final class NativeLibrary {
     private ptr _handle;
     private extern constructor();
+    /// summary: "Loads a native library from a path."
+    /// params: { path: "The library path to load." }
+    /// returns: "A handle used to resolve native functions."
     public static extern NativeLibrary Load(string path);
+    /// summary: "Resolves a named export as a typed function pointer."
+    /// typeparams: { T: "The native function pointer type matching the export." }
+    /// params: { name: "The exported symbol name." }
+    /// returns: "The typed function pointer for the export."
     public unsafe extern T Resolve<T>(string name) const;
 }

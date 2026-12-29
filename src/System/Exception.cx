@@ -2,40 +2,70 @@ import System.Reflection;
 
 namespace System;
 
+/**
+ * summary: Represents an error that can be thrown and handled by CX code.
+ * remarks: The message is always available; an inner exception and stack trace may be absent.
+ */
 public class Exception {
     private string _message;
     private Exception? _innerException;
-    private string _stackTrace;
+    private string? _stackTrace;
 
+    /// summary: Gets the message describing this exception.
     public string Message {
         const get {
             return _message;
         }
     }
 
+    /// summary: Gets the exception that caused this exception, when available.
     public Exception? InnerException {
         const get {
             return _innerException;
         }
     }
 
-    public TypeInfo RuntimeType { extern const get; }
-    public string StackTrace { extern const get; }
+    internal static string NormalizeMessage(
+        const string? message, const string fallback) {
+        if (message.HasValue) {
+            return message.Value;
+        }
+        return fallback;
+    }
 
-    public constructor(const string message) {
+    /// summary: Gets the runtime type information for this exception.
+    public TypeInfo RuntimeType { extern const get; }
+    /// summary: Gets the stack trace when one is available.
+    public string? StackTrace { extern const get; }
+
+    /// summary: Creates an exception with a message.
+    /// params: { message: Description of the error; null selects the default message. }
+    public constructor(const string? message) {
         _message = message ?? "An exception occurred.";
         _stackTrace = null;
     }
 
-    public constructor(const string message, const Exception innerException) {
+    /// summary: Creates an exception with a message and inner cause.
+    /// params:
+    ///   message: Description of the error; null selects the default message.
+    ///   innerException: Exception that caused this error, when available.
+    public constructor(const string? message, const Exception? innerException) {
         _message = message ?? "An exception occurred.";
         _innerException = innerException;
         _stackTrace = null;
     }
 
+    /// summary: Creates an exception with the default message.
     public constructor() : this(null) { }
 
+    /// summary: Throws the supplied exception.
+    /// params: { exception: Exception instance to throw. }
     public static extern void Throw(const Exception exception);
 
+    /// summary: Checks whether an exception's runtime type is the requested type or a derived type.
+    /// params:
+    ///   exception: Exception instance to inspect.
+    ///   typeInfo: Runtime type to test against the exception type hierarchy.
+    /// returns: True when the requested type occurs in the exception's runtime base-type chain.
     public static extern bool Matches(const Exception exception, const TypeInfo typeInfo);
 }

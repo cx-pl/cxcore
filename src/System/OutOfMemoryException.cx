@@ -1,0 +1,16 @@
+namespace System;
+/** summary: Reports that the program could not obtain sufficient memory to continue. */
+public class OutOfMemoryException : Exception {
+    /// summary: Creates an out-of-memory exception with the default message.
+    public constructor() : this(null) { }
+    /// summary: Creates an out-of-memory exception with a message.
+    /// params: { message: Description of the memory failure; null selects the default message. }
+    public constructor(const string? message)
+        : base(message ?? "Insufficient memory to continue the execution of the program.") { }
+    /// summary: Creates an out-of-memory exception with an inner cause.
+    /// params:
+    ///   message: Description of the memory failure; null selects the default message.
+    ///   innerException: Exception that caused this error, when available.
+    public constructor(const string? message, const Exception? innerException)
+        : base(message ?? "Insufficient memory to continue the execution of the program.", innerException) { }
+}

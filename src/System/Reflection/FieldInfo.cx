@@ -1,8 +1,13 @@
 namespace System.Reflection;
 
+/// summary: "Describes the name, flags, offset, and optional type of a reflected field."
 public struct FieldInfo {
+    /// summary: "Field flags recorded by the reflection metadata."
     public const uint Flags;
+    /// summary: "Field offset in its containing layout."
     public const uint Offset;
-    public const TypeInfo Type;
+    /// summary: "Absent when this is a native-layout field with no CX TypeInfo descriptor."
+    public const TypeInfo? Type;
+    /// summary: "Declared field name."
     public const string Name;
 }

@@ -1,5 +1,7 @@
 namespace System.Collections;
 
+/// summary: "Provides a sequence with a count of its values."
+/// typeparams: { T: "The element type stored by the collection." }
 public interface ICollection<T> : IEnumerable<T> {
     uint Count { const get; }
 }

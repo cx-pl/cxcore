@@ -1,12 +1,23 @@
 import System;
 
 namespace System.Threading.Tasks;
+/// summary: "Provides a task whose completion is controlled by its producer."
+/// typeparams: { T: "The result type produced by the task." }
 public struct TaskCompletionSource<T> {
     private Task<T> _task;
+    /// summary: "Gets the task that consumers observe."
     public Task<T> Task { const get => _task; }
+    /// summary: "Gets the task that consumers observe."
+    /// returns: "The task controlled by this completion source."
     public Task<T> GetTask() { return _task; }
+    /// summary: "Completes the task successfully with a result."
+    /// params: { result: "The result produced by the task." }
     public void SetResult(T result) { _task.SetResult(result); }
+    /// summary: "Completes the task with a fault."
+    /// params: { exception: "The exception stored as the task fault." }
     public void SetException(Exception exception) { _task.SetFault(exception); }
+    /// summary: "Completes the task as canceled."
     public void SetCanceled() { _task.SetCanceled(); }
+    /// summary: "Creates a completion source with an incomplete task."
     public constructor() { _task = new Task<T>(); }
 }

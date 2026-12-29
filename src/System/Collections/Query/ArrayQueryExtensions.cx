@@ -1,8 +1,16 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>Uses direct indexed reads for skips and pages over concrete arrays.</summary>
+/// summary: "Uses direct indexed reads for skips and pages over concrete arrays."
+/// typeparams: { T: "The element type in the source array." }
 public extension ArrayQueryExtensions<T> : Array<T> {
+    /// summary: "Maps each array element with a selector."
+    /// typeparams: { TResult: "The type produced by the selector." }
+    /// params: { selector: "Transforms each source element into a result." }
+    /// returns: "A deferred sequence of mapped values."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The array or selector is null.
     public ArrayMapEnumerable<T, TResult> Map<TResult>(
         delegate(T) => TResult selector) const {
         if (this == null) {
@@ -14,6 +22,12 @@ public extension ArrayQueryExtensions<T> : Array<T> {
         return new ArrayMapEnumerable<T, TResult>(this, selector);
     }
 
+    /// summary: "Filters array elements using a predicate."
+    /// params: { predicate: "Returns true for elements to include." }
+    /// returns: "A deferred sequence containing elements accepted by the predicate."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The array or predicate is null.
     public ArrayWhereEnumerable<T> Filter(
         delegate(T) => bool predicate) const {
         if (this == null) {
@@ -25,6 +39,12 @@ public extension ArrayQueryExtensions<T> : Array<T> {
         return new ArrayWhereEnumerable<T>(this, predicate);
     }
 
+    /// summary: "Skips a number of elements from the beginning of an array."
+    /// params: { count: "The number of elements to skip." }
+    /// returns: "A deferred sequence over the remaining elements."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The array is null.
     public ArraySkipEnumerable<T> Skip(uint count) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");
@@ -32,6 +52,16 @@ public extension ArrayQueryExtensions<T> : Array<T> {
         return new ArraySkipEnumerable<T>(this, count);
     }
 
+    /// summary: "Selects a zero-based page from an array."
+    /// params:
+    ///   pageIndex: "The zero-based page number."
+    ///   pageSize: "The maximum number of elements in the page."
+    /// returns: "A deferred sequence containing the selected page."
+    /// exceptions:
+    ///   - type: System.ArgumentNullException
+    ///     when: The array is null.
+    ///   - type: System.ArgumentOutOfRangeException
+    ///     when: The page offset cannot be represented.
     public ArrayPageEnumerable<T> Page(uint pageIndex, uint pageSize) const {
         if (this == null) {
             throw new System.ArgumentNullException("source");

@@ -1,0 +1,326 @@
+import System;
+import System.Collections;
+import System.Collections.Query;
+import System.Threading.Tasks;
+
+async Task<int> ReturnValueAfterTask(Task pending, int value) {
+    await pending;
+    return value;
+}
+
+async Task<T> ReturnGenericValueAfterTask<T>(Task pending, T value) {
+    await pending;
+    return value;
+}
+
+async Task<T> ReturnGenericLocalCopyAfterTask<T>(Task pending, T value) {
+    T captured = value;
+    await pending;
+    return captured;
+}
+
+public final class TaskPayload {
+    public int Value;
+
+    public constructor(int value) { Value = value; }
+}
+
+Task WaitAfterDelay(uint delay) { return TaskHandle.Delay(delay); }
+
+async Task<int> ReturnValueAfterTaskCall(uint delay, int value) {
+    await WaitAfterDelay(delay);
+    return value;
+}
+
+async Task<int> ReturnValueAfterExplicitTaskLocal(uint delay, int value) {
+    Task pending = WaitAfterDelay(delay);
+    await pending;
+    return value;
+}
+
+async Task<int> ReturnValueAfterInferredTaskLocal(uint delay, int value) {
+    var pending = WaitAfterDelay(delay);
+    await pending;
+    return value;
+}
+
+async Task<int> ReturnValueAfterAssignedTaskLocal(uint delay, int value) {
+    Task pending;
+    pending = WaitAfterDelay(delay);
+    await pending;
+    return value;
+}
+
+public final class CountSequence : IAsyncEnumerable<uint>, IAsyncEnumerator<uint> {
+    private uint _current;
+
+    public uint Current { const get => _current; }
+
+    public IAsyncEnumerator<uint> GetAsyncEnumerator(
+        CancellationToken cancellationToken) {
+        _current = 0u;
+        return this;
+    }
+
+    public ValueTask<bool> MoveNextAsync() {
+        if (_current >= 3u) { return new ValueTask<bool>(false); }
+        _current += 1u;
+        return new ValueTask<bool>(true);
+    }
+
+    public ValueTask DisposeAsync() { return new ValueTask(); }
+}
+
+public int Main() {
+    VoidTask incompleteVoidTask = default;
+    var incompleteVoidTaskRejected = false;
+    try { incompleteVoidTask.GetResult(); }
+    catch (InvalidOperationException) { incompleteVoidTaskRejected = true; }
+    if (!incompleteVoidTaskRejected) return 16;
+
+    var completedVoidValue = new VoidTask();
+    completedVoidValue.GetResult();
+    var voidFault = VoidTask.Faulted(new InvalidOperationException());
+    var voidFaultObserved = false;
+    try { voidFault.GetResult(); }
+    catch (InvalidOperationException) { voidFaultObserved = true; }
+    if (!voidFaultObserved) return 17;
+
+    var pendingVoidTask = new TaskCompletionSource();
+    Task<int> resumedResult = ReturnValueAfterTask(pendingVoidTask.Task, 91);
+    if (resumedResult.IsCompleted) return 20;
+    pendingVoidTask.SetResult();
+    TaskScheduler.Run();
+    if (!resumedResult.IsCompleted || resumedResult.GetResult() != 91) return 21;
+
+    var pendingGenericVoidTask = new TaskCompletionSource();
+    Task<int> resumedGenericResult = ReturnGenericValueAfterTask<int>(
+        pendingGenericVoidTask.Task, 101);
+    if (resumedGenericResult.IsCompleted) return 34;
+    pendingGenericVoidTask.SetResult();
+    TaskScheduler.Run();
+    if (!resumedGenericResult.IsCompleted ||
+        resumedGenericResult.GetResult() != 101) return 35;
+
+    var pendingGenericFaultSource = new TaskCompletionSource();
+    Task<int> pendingGenericFault = ReturnGenericValueAfterTask<int>(
+        pendingGenericFaultSource.Task, 103);
+    pendingGenericFaultSource.SetException(new InvalidOperationException());
+    TaskScheduler.RunUntil(pendingGenericFault);
+    if (!pendingGenericFault.IsCompleted || !pendingGenericFault.IsFaulted) return 37;
+    var pendingGenericFaultObserved = false;
+    try { pendingGenericFault.GetResult(); }
+    catch (InvalidOperationException) { pendingGenericFaultObserved = true; }
+    if (!pendingGenericFaultObserved) return 38;
+
+    var pendingGenericCancellationSource = new TaskCompletionSource();
+    Task<int> pendingGenericCancellation = ReturnGenericValueAfterTask<int>(
+        pendingGenericCancellationSource.Task, 104);
+    pendingGenericCancellationSource.SetCanceled();
+    TaskScheduler.RunUntil(pendingGenericCancellation);
+    if (!pendingGenericCancellation.IsCompleted ||
+        !pendingGenericCancellation.IsCanceled) return 39;
+    var pendingGenericCancellationObserved = false;
+    try { pendingGenericCancellation.GetResult(); }
+    catch (OperationCanceledException) { pendingGenericCancellationObserved = true; }
+    if (!pendingGenericCancellationObserved) return 40;
+
+    var completedGenericVoidTask = new TaskCompletionSource();
+    completedGenericVoidTask.SetResult();
+    Task<int> inlineGenericResult = ReturnGenericValueAfterTask<int>(
+        completedGenericVoidTask.Task, 102);
+    if (!inlineGenericResult.IsCompleted ||
+        inlineGenericResult.GetResult() != 102) return 36;
+
+    var pendingGenericLocalVoidTask = new TaskCompletionSource();
+    Task<int> resumedGenericLocalResult =
+        ReturnGenericLocalCopyAfterTask<int>(pendingGenericLocalVoidTask.Task, 105);
+    if (resumedGenericLocalResult.IsCompleted) return 41;
+    pendingGenericLocalVoidTask.SetResult();
+    TaskScheduler.RunUntil(resumedGenericLocalResult);
+    if (!resumedGenericLocalResult.IsCompleted ||
+        resumedGenericLocalResult.GetResult() != 105) return 42;
+
+    var pendingGenericReferenceSource = new TaskCompletionSource();
+    TaskPayload? callerPayload = new TaskPayload(106);
+    Task<TaskPayload> retainedGenericReference =
+        ReturnGenericLocalCopyAfterTask<TaskPayload>(
+            pendingGenericReferenceSource.Task, callerPayload.Value);
+    callerPayload = null;
+    GC.Collect();
+    pendingGenericReferenceSource.SetResult();
+    TaskScheduler.RunUntil(retainedGenericReference);
+    if (!retainedGenericReference.IsCompleted ||
+        retainedGenericReference.GetResult().Value != 106) return 43;
+
+    Task<int> callResult = ReturnValueAfterTaskCall(1u, 97);
+    TaskScheduler.RunUntil(callResult);
+    if (!callResult.IsCompleted || callResult.GetResult() != 97) return 30;
+
+    Task<int> explicitLocalResult = ReturnValueAfterExplicitTaskLocal(1u, 98);
+    TaskScheduler.RunUntil(explicitLocalResult);
+    if (!explicitLocalResult.IsCompleted || explicitLocalResult.GetResult() != 98) return 31;
+
+    Task<int> inferredLocalResult = ReturnValueAfterInferredTaskLocal(1u, 99);
+    TaskScheduler.RunUntil(inferredLocalResult);
+    if (!inferredLocalResult.IsCompleted || inferredLocalResult.GetResult() != 99) return 32;
+
+    Task<int> assignedLocalResult = ReturnValueAfterAssignedTaskLocal(1u, 100);
+    TaskScheduler.RunUntil(assignedLocalResult);
+    if (!assignedLocalResult.IsCompleted || assignedLocalResult.GetResult() != 100) return 33;
+
+    var completedVoidTask = new TaskCompletionSource();
+    completedVoidTask.SetResult();
+    Task<int> inlineResult = ReturnValueAfterTask(completedVoidTask.Task, 92);
+    if (!inlineResult.IsCompleted || inlineResult.GetResult() != 92) return 22;
+
+    var pendingFaultSource = new TaskCompletionSource();
+    Task<int> pendingFault = ReturnValueAfterTask(pendingFaultSource.Task, 93);
+    pendingFaultSource.SetException(new InvalidOperationException());
+    TaskScheduler.RunUntil(pendingFault);
+    if (!pendingFault.IsCompleted || !pendingFault.IsFaulted) return 23;
+    var pendingFaultObserved = false;
+    try { pendingFault.GetResult(); }
+    catch (InvalidOperationException) { pendingFaultObserved = true; }
+    if (!pendingFaultObserved) return 24;
+
+    var pendingCancellationSource = new TaskCompletionSource();
+    Task<int> pendingCancellation = ReturnValueAfterTask(
+        pendingCancellationSource.Task, 94);
+    pendingCancellationSource.SetCanceled();
+    TaskScheduler.Run();
+    if (!pendingCancellation.IsCompleted || !pendingCancellation.IsCanceled) return 25;
+    var pendingCancellationObserved = false;
+    try { pendingCancellation.GetResult(); }
+    catch (OperationCanceledException) { pendingCancellationObserved = true; }
+    if (!pendingCancellationObserved) return 26;
+
+    var inlineFaultSource = new TaskCompletionSource();
+    inlineFaultSource.SetException(new InvalidOperationException());
+    Task<int> inlineFault = ReturnValueAfterTask(inlineFaultSource.Task, 95);
+    if (!inlineFault.IsCompleted || !inlineFault.IsFaulted) return 27;
+    var inlineFaultObserved = false;
+    try { inlineFault.GetResult(); }
+    catch (InvalidOperationException) { inlineFaultObserved = true; }
+    if (!inlineFaultObserved) return 29;
+
+    var inlineCancellationSource = new TaskCompletionSource();
+    inlineCancellationSource.SetCanceled();
+    Task<int> inlineCancellation = ReturnValueAfterTask(
+        inlineCancellationSource.Task, 96);
+    if (!inlineCancellation.IsCompleted || !inlineCancellation.IsCanceled) return 28;
+
+    ValueTask<string> empty = new ValueTask<string>();
+    if (empty.IsCompleted) return 1;
+
+    var missingResultRejected = false;
+    try {
+        empty.GetResult();
+    } catch (InvalidOperationException) {
+        missingResultRejected = true;
+    }
+    if (!missingResultRejected) return 2;
+
+    var missingTaskConversionRejected = false;
+    try {
+        empty.AsTask();
+    } catch (InvalidOperationException) {
+        missingTaskConversionRejected = true;
+    }
+    if (!missingTaskConversionRejected) return 3;
+
+    ReusableValueTask<int> emptyReusable = new ReusableValueTask<int>();
+    if (emptyReusable.IsCompleted) return 16;
+    var missingReusableResultRejected = false;
+    try {
+        emptyReusable.GetResult();
+    } catch (InvalidOperationException) {
+        missingReusableResultRejected = true;
+    }
+    if (!missingReusableResultRejected) return 17;
+    var missingReusableTaskRejected = false;
+    try {
+        emptyReusable.AsTask();
+    } catch (InvalidOperationException) {
+        missingReusableTaskRejected = true;
+    }
+    if (!missingReusableTaskRejected) return 18;
+    var missingReusableContinuationRejected = false;
+    try {
+        emptyReusable.OnCompleted(() => { });
+    } catch (InvalidOperationException) {
+        missingReusableContinuationRejected = true;
+    }
+    if (!missingReusableContinuationRejected) return 19;
+
+    ValueTask<string> inlineText = new ValueTask<string>("inline result");
+    if (!inlineText.IsCompleted || inlineText.GetResult() != "inline result") return 4;
+
+    ValueTask<int> inlineNumber = new ValueTask<int>(42);
+    if (!inlineNumber.IsCompleted || inlineNumber.GetResult() != 42) return 5;
+
+    var completion = new TaskCompletionSource<string>();
+    completion.SetResult("task result");
+    ValueTask<string> taskBacked = new ValueTask<string>();
+    taskBacked.SetTask(completion.GetTask());
+    if (!taskBacked.IsCompleted || taskBacked.GetResult() != "task result") return 6;
+
+    var source = new ReusableValueTaskSource<string>();
+    var version = source.GetVersion();
+    source.SetResult(version, "source result");
+    ValueTask<string> sourceBacked = new ValueTask<string>();
+    sourceBacked.SetSource(source, version);
+    if (!sourceBacked.IsCompleted || sourceBacked.GetResult() != "source result") return 7;
+
+    var pendingSource = new ReusableValueTaskSource<int>();
+    var pendingVersion = pendingSource.GetVersion();
+    ValueTask<int> sourceBackedPending = new ValueTask<int>();
+    sourceBackedPending.SetSource(pendingSource, pendingVersion);
+    Task<int> convertedPending = sourceBackedPending.AsTask();
+    if (convertedPending.IsCompleted) return 12;
+    pendingSource.SetResult(pendingVersion, 73);
+    TaskScheduler.Run();
+    if (!convertedPending.IsCompleted || convertedPending.GetResult() != 73) return 13;
+
+    var completedTransitionRejected = false;
+    var completed = new Task<string>("preserved result");
+    try {
+        completed.SetFault(new InvalidOperationException());
+    } catch (InvalidOperationException) {
+        completedTransitionRejected = true;
+    }
+    if (!completedTransitionRejected || completed.GetResult() != "preserved result") return 8;
+
+    var faulted = new Task<string>();
+    faulted.SetFault(new InvalidOperationException());
+    var stagedResultRejected = false;
+    try {
+        faulted.GetResult();
+    } catch (InvalidOperationException) {
+        stagedResultRejected = true;
+    }
+    if (!faulted.IsFaulted || !stagedResultRejected) return 9;
+
+    var canceled = new Task<string>();
+    canceled.SetCanceled();
+    var canceledResultRejected = false;
+    try {
+        canceled.GetResult();
+    } catch (OperationCanceledException) {
+        canceledResultRejected = true;
+    }
+    if (!canceled.IsCanceled || !canceledResultRejected) return 10;
+
+    var absentNullableResult = new Task<string?>(null);
+    if (absentNullableResult.GetResult().HasValue) return 11;
+
+    var countSequence = new CountSequence();
+    Task<uint> count = countSequence.CountAsync(CancellationToken.None);
+    if (!count.IsCompleted || count.GetResult() != 3u) return 14;
+    Task<uint> matchingCount = countSequence.CountAsync(
+        (uint value) => value % 2u == 0u,
+        CancellationToken.None);
+    if (!matchingCount.IsCompleted || matchingCount.GetResult() != 1u) return 15;
+
+    return 0;
+}

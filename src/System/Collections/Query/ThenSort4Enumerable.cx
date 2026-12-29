@@ -1,7 +1,13 @@
 import System.Collections;
 
 namespace System.Collections.Query;
-/// <summary>A deferred stable four-key ordering.</summary>
+/// summary: "A deferred stable four-key ordering."
+/// typeparams:
+///   T: "The element type in the ordered sequence."
+///   TKey: "The first ordering key type."
+///   TNextKey: "The second ordering key type."
+///   TThirdKey: "The third ordering key type."
+///   TFourthKey: "The fourth ordering key type."
 public final class ThenSort4Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey>
     : IEnumerable<T> {
     internal IEnumerable<T> _source;
@@ -47,6 +53,8 @@ public final class ThenSort4Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey>
         _fourthDescending = fourthDescending;
     }
 
+    /// summary: "Creates an enumerator that orders elements by all four keys."
+    /// returns: "An enumerator over the ordered elements."
     public IEnumerator<T> GetEnumerator() const {
         return new ThenSort4Enumerator<T, TKey, TNextKey, TThirdKey, TFourthKey>(
             _source, _keySelector, _comparer, _descending,
@@ -55,7 +63,12 @@ public final class ThenSort4Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey>
             _fourthKeySelector, _fourthComparer, _fourthDescending);
     }
 
-    /// <summary>Adds a stable fifth ordering key after the first four keys.</summary>
+    /// summary: "Adds an ascending fifth key after the first four keys."
+    /// typeparams: { TFifthKey: "The fifth ordering key type." }
+    /// params:
+    ///   keySelector: "Selects the fifth key from an element."
+    ///   comparer: "Compares two fifth-key values."
+    /// returns: "A deferred ordering that compares the fifth key after the first four keys."
     public ThenSort5Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey, TFifthKey>
     ThenSort<TFifthKey>(
         delegate(T) => TFifthKey keySelector,
@@ -70,7 +83,12 @@ public final class ThenSort4Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey>
             this, keySelector, comparer, false);
     }
 
-    /// <summary>Adds a stable descending fifth ordering key after the first four keys.</summary>
+    /// summary: "Adds a descending fifth key after the first four keys."
+    /// typeparams: { TFifthKey: "The fifth ordering key type." }
+    /// params:
+    ///   keySelector: "Selects the fifth key from an element."
+    ///   comparer: "Compares two fifth-key values."
+    /// returns: "A deferred ordering that compares the fifth key in descending order after the first four keys."
     public ThenSort5Enumerable<T, TKey, TNextKey, TThirdKey, TFourthKey, TFifthKey>
     ThenSortDescending<TFifthKey>(
         delegate(T) => TFifthKey keySelector,

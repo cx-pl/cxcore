@@ -1,26 +1,46 @@
 namespace System;
+/** summary: Reports that an argument value was outside its allowed range. */
 public class ArgumentOutOfRangeException : ArgumentException {
     private object? _actualValue;
 
+    /// summary: Gets the value that was outside the allowed range, when available.
     public object? ActualValue { const get { return _actualValue; } }
 
+    /// summary: Creates an argument-range exception with the default message.
     public constructor() : this(null) { }
 
-    public constructor(const string paramName)
+    /// summary: Creates an argument-range exception for a named parameter.
+    /// params: { paramName: Name of the parameter whose value was outside the allowed range. }
+    public constructor(const string? paramName)
         : this("Value was outside the valid range.", paramName, null) { }
 
-    public constructor(const string message, const string paramName)
+    /// summary: Creates an argument-range exception with a message and parameter name.
+    /// params:
+    ///   message: Description of the invalid range; null selects the default message.
+    ///   paramName: Name of the parameter whose value was outside the allowed range, when available.
+    public constructor(const string? message, const string? paramName)
         : this(message, paramName, null) { }
 
-    public constructor(const string message, const string paramName,
-        const object actualValue)
-        : base(message ?? "Value was outside the valid range.", paramName) {
+    /// summary: Creates an argument-range exception with the rejected value.
+    /// params:
+    ///   message: Description of the invalid range; null selects the default message.
+    ///   paramName: Name of the parameter whose value was outside the allowed range, when available.
+    ///   actualValue: Value that was outside the allowed range, when available.
+    public constructor(const string? message, const string? paramName,
+        const object? actualValue)
+        : base(System.Exception.NormalizeMessage(message, "Value was outside the valid range."), paramName) {
         _actualValue = actualValue;
     }
 
-    public constructor(const string message, const string paramName,
-        const object actualValue, const Exception innerException)
-        : base(message ?? "Value was outside the valid range.", paramName, innerException) {
+    /// summary: Creates an argument-range exception with the rejected value and cause.
+    /// params:
+    ///   message: Description of the invalid range; null selects the default message.
+    ///   paramName: Name of the parameter whose value was outside the allowed range, when available.
+    ///   actualValue: Value that was outside the allowed range, when available.
+    ///   innerException: Exception that caused this error, when available.
+    public constructor(const string? message, const string? paramName,
+        const object? actualValue, const Exception? innerException)
+        : base(System.Exception.NormalizeMessage(message, "Value was outside the valid range."), paramName, innerException) {
         _actualValue = actualValue;
     }
 }

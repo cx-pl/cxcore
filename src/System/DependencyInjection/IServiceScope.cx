@@ -2,6 +2,7 @@ import System;
 
 namespace System.DependencyInjection;
 
+/// summary: "Groups scoped services and controls their disposal lifetime."
 public interface IServiceScope : IDisposable {
     IServiceProvider ServiceProvider { const get; }
 }

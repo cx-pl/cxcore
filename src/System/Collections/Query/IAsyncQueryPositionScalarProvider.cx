@@ -2,12 +2,17 @@ import System.Collections;
 import System.Threading.Tasks;
 
 namespace System.Collections.Query;
-/// <summary>Optional task-based execution for value-returning scalar terminals.</summary>
-/// <remarks>
-/// Implementations observe cancellation until the operation settles and
-/// validate terminal-specific empty, bounds, and cardinality behavior.
-/// </remarks>
+/// summary: "Optional task-based execution for value-returning scalar terminals."
+/// remarks: |
+///   Implementations observe cancellation until the operation settles and
+///   validate terminal-specific empty, bounds, and cardinality behavior.
+/// typeparams: { T: "The scalar result type." }
 public interface IAsyncQueryPositionScalarProvider<T> {
+    /// summary: "Asynchronously executes a validated positional scalar plan."
+    /// params:
+    ///   plan: The scalar plan to execute.
+    ///   cancellationToken: The token used to cancel execution.
+    /// returns: "A task containing the value selected by the positional terminal."
     public Task<T> ExecutePositionAsync(
         IQueryScalarPlanNode plan,
         CancellationToken cancellationToken);

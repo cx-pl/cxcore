@@ -1,5 +1,6 @@
 namespace System;
 
+/// summary: "Reads a specified number of bytes into a pointer."
 public interface IReader {
     uint Read(uint length, ptr buf);
 }

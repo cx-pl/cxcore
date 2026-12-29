@@ -2,7 +2,9 @@ import System;
 
 namespace System.Threading.Tasks;
 // Shared native plumbing keeps forwarding independent of the generic result ABI.
+/// summary: "Provides runtime operations used by task and reusable value-task implementations."
 public static class TaskRuntime {
+    /// summary: "Checks whether task-based asynchronous use is allowed in the current context."
     public static extern void RequireAsyncUseAllowed();
     internal static extern void WithDurable(delegate() => void action);
     internal static extern void RequireCancellationRegistrationAllowed();
@@ -10,24 +12,66 @@ public static class TaskRuntime {
     internal static extern void StoreCancellationCallback(
         CancellationCallback[] callbacks,
         uint index,
+        bool hasCallback,
         CancellationCallback callback,
         ptr logicalArena);
     internal static extern void InvokeCancellationCallback(
         CancellationCallback callback,
         ptr logicalArena);
     internal static extern void ReleaseCancellationCallbackArena(ptr logicalArena);
+    /// summary: "Registers a continuation to run when a task completes."
+    /// params:
+    ///   task: "The task whose completion is observed."
+    ///   continuation: "The callback invoked after task completion."
     public static extern void OnCompleted(object task, delegate() => void continuation);
+    /// summary: "Rejects completion when a task has already completed."
+    /// params: { task: "The task whose completion state is checked." }
     public static extern void ThrowIfAlreadyCompleted(object task);
+    /// summary: "Schedules the continuations registered on a completed task."
+    /// params: { task: "The completed task whose continuations are scheduled." }
     public static extern void ScheduleContinuations(object task);
+    /// summary: "Marks a task's fault as observed."
+    /// params: { task: "The faulted task whose exception is being observed." }
     public static extern void MarkFaultObserved(object task);
+    /// summary: "Gets the exception stored for a faulted task."
+    /// params: { task: "The task that stores the fault." }
+    /// returns: "The exception associated with the task's fault."
+    public static extern Exception GetFaultException(object task);
+    /// summary: "Stores a fault exception on a task."
+    /// params:
+    ///   task: "The task to mark as faulted."
+    ///   exception: "The exception stored as the task fault."
     public static extern void SetFault(object task, Exception exception);
+    /// summary: "Marks a task as canceled."
+    /// params: { task: "The task to mark as canceled." }
     public static extern void SetCanceled(object task);
+    /// summary: "Clears result storage that is inactive for the task's current state."
+    /// params: { task: "The task whose inactive result storage is cleared." }
+    public static extern void ClearResult(object task);
+    /// summary: "Forwards completion state from a source task to a destination task."
+    /// params:
+    ///   source: "The task whose completion state is forwarded."
+    ///   destination: "The task that receives the completion state."
     public static extern void ForwardVoid(object source, object destination);
+    /// summary: "Checks whether a reusable source has completed for a version."
+    /// params:
+    ///   source: "The reusable value-task source to inspect."
+    ///   version: "The source generation to check."
+    /// returns: "True when the requested source generation has completed."
     public static extern bool ReusableSourceIsCompleted(object source, uint version);
+    /// summary: "Registers a continuation for a reusable source generation."
+    /// params:
+    ///   source: "The reusable value-task source being observed."
+    ///   version: "The source generation associated with the continuation."
+    ///   continuation: "The callback invoked when that generation completes."
     public static extern void RegisterReusableSourceContinuation(
         object source,
         uint version,
         delegate() => void continuation);
+    /// summary: "Schedules the continuation registered for a reusable source generation."
+    /// params:
+    ///   source: "The reusable value-task source that completed."
+    ///   version: "The completed source generation."
     public static extern void ScheduleReusableSourceContinuation(
         object source,
         uint version);
@@ -35,6 +79,9 @@ public static class TaskRuntime {
     internal static extern void SetReusableSourceNativeWaitState(
         object source,
         object item);
+    /// summary: "Gets the void-task view associated with a source object."
+    /// params: { source: "The task source whose void-task view is requested." }
+    /// returns: "The void-task object associated with the source."
     public static extern object GetVoidTask(object source);
 
 }

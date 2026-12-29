@@ -1,5 +1,6 @@
 namespace System;
 
+/// summary: "Writes a specified number of bytes from a pointer."
 public interface IWriter {
     uint Write(uint length, const ptr buf);
 }

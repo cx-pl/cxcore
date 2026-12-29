@@ -2,43 +2,59 @@ import System.Collections;
 
 namespace System;
 
-// Per-operation source-to-copy map. Keys use object identity, independent of
-// user-defined Equals and GetHashCode implementations.
+/**
+ * summary: Tracks source objects and their clones during one graph-copy operation.
+ * remarks: Source keys use reference identity, independent of user-defined equality and hash-code implementations.
+ */
 public final class CloneContext {
     private Dictionary<object, object> _copies;
-    private Dictionary<object, bool> _constructing;
+    private Dictionary<object, bool> _constructing = new Dictionary<object, bool>(new ReferenceIdentityComparer());
     private uint _depth;
     private uint _objectLimit;
     private uint _depthLimit;
 
+    /// summary: Creates a clone context with the default object and depth limits.
     public constructor() {
         _copies = new Dictionary<object, object>(new ReferenceIdentityComparer());
-        this._constructing = new Dictionary<object, bool>(new ReferenceIdentityComparer());
         _depth = 0u;
         _objectLimit = 65536u;
-        _depthLimit = 1024u;
+        _depthLimit = 128u;
     }
 
+    /// summary: Creates a clone context with explicit graph-size limits.
+    /// params:
+    ///   objectLimit: Maximum number of distinct source objects that can be registered; must be greater than zero.
+    ///   depthLimit: Maximum nested construction depth; must be between one and 128 inclusive.
     public constructor(uint objectLimit, uint depthLimit) {
-        if (objectLimit == 0u || depthLimit == 0u)
-            throw new ArgumentOutOfRangeException("limits");
+        if (objectLimit == 0u)
+            throw new ArgumentOutOfRangeException("objectLimit");
+        if (depthLimit == 0u || depthLimit > 128u)
+            throw new ArgumentOutOfRangeException("depthLimit");
         _copies = new Dictionary<object, object>(new ReferenceIdentityComparer());
-        this._constructing = new Dictionary<object, bool>(new ReferenceIdentityComparer());
         _depth = 0u;
         _objectLimit = objectLimit;
         _depthLimit = depthLimit;
     }
 
-    public object Find(object source) {
-        if (source == null) return null;
+    /// summary: Finds the clone already registered for a source object.
+    /// params: { source: Source object to look up by reference identity. }
+    /// returns: The registered clone, or null when no clone has been registered.
+    public object? Find(object source) {
         return _copies.GetValueOrDefault(source);
     }
 
+    /// summary: Returns a required object value or throws when it is null.
+    /// params: { value: Object value that must be present. }
+    /// returns: The same object value when it is non-null.
     public object RequireNonNull(object? value) {
         if (value == null) throw new ArgumentNullException("value");
         return value ?? new ReferenceIdentityComparer();
     }
 
+    /// summary: Registers the completed clone for a source object.
+    /// params:
+    ///   source: Source object identified by reference identity.
+    ///   copy: Clone associated with the source object.
     public void Register(object source, object copy) {
         if (source == null) throw new ArgumentNullException("source");
         if (copy == null) throw new ArgumentNullException("copy");
@@ -48,6 +64,9 @@ public final class CloneContext {
         this._constructing.Remove(source);
     }
 
+    /// summary: Marks a source object as currently being constructed.
+    /// params: { source: Source object whose clone construction is starting. }
+    /// remarks: Re-entering construction for the same unregistered source throws because it indicates a constructor-bound cycle.
     public void BeginConstruction(object source) {
         if (source == null) throw new ArgumentNullException("source");
         if (_copies.ContainsKey(source)) return;
@@ -56,16 +75,22 @@ public final class CloneContext {
         this._constructing.Set(source, true);
     }
 
+    /// summary: Removes the in-progress construction marker for a source object.
+    /// params: { source: Source object whose clone construction was abandoned. }
     public void CancelConstruction(object source) {
         if (source != null) this._constructing.Remove(source);
     }
 
+    /// summary: Enters one nested clone-construction level.
+    /// remarks: Throws when the configured depth limit has already been reached.
     public void Enter() {
         if (_depth >= _depthLimit)
             throw new InvalidOperationException(CreateLimitError(_depthLimit, "object depth limit."));
         _depth += 1u;
     }
 
+    /// summary: Leaves one nested clone-construction level.
+    /// remarks: Throws when no matching Enter call is active.
     public void Exit() {
         if (_depth == 0u) throw new InvalidOperationException("Clone context depth is unbalanced.");
         _depth -= 1u;

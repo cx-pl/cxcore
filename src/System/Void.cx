@@ -1,5 +1,7 @@
 namespace System;
 
+/// summary: "Represents the absence of a value in CX declarations."
 public struct Void {
+    /// summary: "Gets the unit value used for void results."
     public static extern Void Unit;
 }

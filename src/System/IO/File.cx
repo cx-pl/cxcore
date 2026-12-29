@@ -2,38 +2,85 @@ import System.Collections;
 
 namespace System.IO;
 
+/// summary: Static operations for inspecting, opening, reading, and writing files.
 public static class File {
+    /// summary: Reports whether a file exists at the specified path.
+    /// params:
+    ///   path: The file path to check.
     public static extern bool Exists(string path);
+    /// summary: Deletes the file at the specified path.
+    /// params:
+    ///   path: The file path to delete.
     public static extern void Delete(string path);
+    /// summary: Copies a file and fails if the destination already exists.
+    /// params:
+    ///   source: The existing file path.
+    ///   destination: The path to create for the copy.
     public static extern void Copy(string source, string destination);
+    /// summary: Copies a file, optionally replacing an existing destination.
+    /// params:
+    ///   source: The existing file path.
+    ///   destination: The path to create or replace.
+    ///   overwrite: True to replace an existing destination; otherwise, fail if it exists.
     public static extern void Copy(string source, string destination, bool overwrite);
+    /// summary: Moves a file to a new path.
+    /// params:
+    ///   source: The existing file path.
+    ///   destination: The new file path.
     public static extern void Move(string source, string destination);
 
+    /// summary: Creates or replaces a file and opens it for reading and writing.
+    /// params:
+    ///   path: The file path to create.
     public static FileStream Create(string path) {
         return new FileStream(path, FileMode.Create, FileAccess.ReadWrite);
     }
 
+    /// summary: Opens a file with the specified mode for reading and writing.
+    /// params:
+    ///   path: The file path to open.
+    ///   mode: The file creation or opening behavior.
     public static FileStream Open(string path, FileMode mode) {
         return new FileStream(path, mode, FileAccess.ReadWrite);
     }
 
+    /// summary: Opens a file with the specified mode and access.
+    /// params:
+    ///   path: The file path to open.
+    ///   mode: The file creation or opening behavior.
+    ///   access: The permitted read and write operations.
     public static FileStream Open(string path, FileMode mode, FileAccess access) {
         return new FileStream(path, mode, access);
     }
 
+    /// summary: Opens a file with the specified mode, access, and sharing policy.
+    /// params:
+    ///   path: The file path to open.
+    ///   mode: The file creation or opening behavior.
+    ///   access: The permitted read and write operations.
+    ///   share: The access that other file handles may request while this stream is open.
     public static FileStream Open(
         string path, FileMode mode, FileAccess access, FileShare share) {
         return new FileStream(path, mode, access, share);
     }
 
+    /// summary: Opens an existing file for reading and permits other readers.
+    /// params:
+    ///   path: The file path to open.
     public static FileStream OpenRead(string path) {
         return new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
     }
 
+    /// summary: Opens a file for writing, creating it if needed without truncating existing contents.
+    /// params:
+    ///   path: The file path to open.
     public static FileStream OpenWrite(string path) {
         return new FileStream(path, FileMode.OpenOrCreate, FileAccess.Write);
     }
 
+    /// summary: Reads the complete contents of a file into a byte array.
+    /// params:
+    ///   path: The file path to read.
     public static byte[] ReadAllBytes(string path) {
         FileStream stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
         try {
@@ -41,7 +88,7 @@ public static class File {
             if (length > 0xFFFFFFFFL) {
                 throw new System.IO.IOException("The file is too large to fit in a byte array.");
             }
-            byte[] result = new byte[(uint)length];
+            byte[] result = new byte[(uint)length](index => default);
             stream.ReadExactly(result, 0u, result.Length);
             return result;
         } finally {
@@ -49,6 +96,10 @@ public static class File {
         }
     }
 
+    /// summary: Replaces a file's contents with the supplied bytes.
+    /// params:
+    ///   path: The file path to write.
+    ///   bytes: The bytes to write.
     public static void WriteAllBytes(string path, byte[] bytes) {
         if (bytes == null) {
             throw new System.ArgumentNullException("bytes");
@@ -61,10 +112,17 @@ public static class File {
         }
     }
 
+    /// summary: Reads and UTF-8 decodes the complete contents of a file.
+    /// params:
+    ///   path: The file path to read.
     public static string ReadAllText(string path) {
         return Utf8FileCodec.Decode(ReadAllBytes(path));
     }
 
+    /// summary: UTF-8 encodes text and replaces a file's contents.
+    /// params:
+    ///   path: The file path to write.
+    ///   contents: The text to encode and write.
     public static void WriteAllText(string path, string contents) {
         if (contents == null) {
             throw new System.ArgumentNullException("contents");
@@ -72,6 +130,10 @@ public static class File {
         WriteAllBytes(path, Utf8FileCodec.Encode(contents));
     }
 
+    /// summary: UTF-8 encodes text and appends it to a file, creating the file if needed.
+    /// params:
+    ///   path: The file path to append to.
+    ///   contents: The text to encode and append.
     public static void AppendAllText(string path, string contents) {
         if (contents == null) {
             throw new System.ArgumentNullException("contents");
@@ -85,10 +147,14 @@ public static class File {
         }
     }
 
+    /// summary: Reads a file as UTF-8 and returns its lines without line-ending characters.
+    /// remarks: CRLF is treated as one line ending. A final line ending does not add an extra empty line.
+    /// params:
+    ///   path: The file path to read.
     public static string[] ReadAllLines(string path) {
         string contents = ReadAllText(path);
         if (contents.Length == 0u) {
-            return new string[0u];
+            return new string[0u](index => "");
         }
 
         uint lineCount = 1u;
@@ -108,7 +174,7 @@ public static class File {
             lineCount -= 1u;
         }
 
-        string[] lines = new string[lineCount];
+        string[] lines = new string[lineCount](index => "");
         uint lineStart = 0u;
         uint line = 0u;
         for (uint index = 0u; index < contents.Length; index += 1u) {
@@ -138,14 +204,26 @@ public static class File {
         return result.ToString();
     }
 
+    /// summary: Writes each supplied line followed by the platform newline, replacing the file.
+    /// params:
+    ///   path: The file path to write.
+    ///   lines: The lines to write; entries cannot be null.
     public static void WriteAllLines(string path, string[] lines) {
         WriteLines(path, lines, false);
     }
 
+    /// summary: Appends each supplied line followed by the platform newline.
+    /// params:
+    ///   path: The file path to append to.
+    ///   lines: The lines to append; entries cannot be null.
     public static void AppendAllLines(string path, string[] lines) {
         WriteLines(path, lines, true);
     }
 
+    /// summary: Creates a lazy sequence that reads a file's lines as UTF-8.
+    /// remarks: The file is read during enumeration, and each line excludes its line-ending characters.
+    /// params:
+    ///   path: The file path to read.
     public static IEnumerable<string> ReadLines(string path) {
         if (path == null) {
             throw new System.ArgumentNullException("path");
@@ -173,3 +251,4 @@ public static class File {
         }
     }
 }
+

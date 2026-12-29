@@ -2,6 +2,7 @@ import System.Collections;
 
 namespace System.DependencyInjection;
 
+/// summary: "Stores service descriptors used to configure a service provider."
 public interface IServiceCollection : IEnumerable<ServiceDescriptor> {
     IEnumerator<ServiceDescriptor> GetEnumerator() const;
     uint Count { const get; }

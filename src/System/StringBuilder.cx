@@ -2,33 +2,91 @@ import System.Interop;
 
 namespace System;
 
+/// summary: Mutable text buffer that supports appending values and producing immutable string snapshots.
 public final class StringBuilder : Object {
     private uint _length;
     private uint _capacity;
     private uint _characters;
     private ptr _data;
 
+    /// summary: Creates a builder with its default initial capacity.
     public extern constructor();
+    /// summary: Creates a builder with at least the requested byte capacity.
+    /// params:
+    ///   capacity: The initial storage capacity in UTF-8 bytes.
     public extern constructor(uint capacity);
+    /// summary: Gets the number of Unicode characters currently stored.
     public uint Length { extern const get; }
+    /// summary: Gets the current storage capacity in UTF-8 bytes.
     public uint Capacity { extern const get; }
+    /// summary: Ensures that storage can hold at least the requested number of UTF-8 bytes and returns the resulting capacity.
+    /// params:
+    ///   capacity: The minimum byte capacity to provide.
     public extern uint EnsureCapacity(uint capacity);
+    /// summary: Appends a string to the end of the buffer; a null string appends nothing.
+    /// params:
+    ///   value: The string to append.
     public extern StringBuilder Append(string value);
+    /// summary: Appends a Unicode character to the end of the buffer.
+    /// params:
+    ///   value: The character to append.
     public extern StringBuilder Append(char value);
+    /// summary: Appends `True` or `False` for a boolean value.
+    /// params:
+    ///   value: The boolean value to append.
     public extern StringBuilder Append(bool value);
+    /// summary: Appends the decimal representation of a signed integer.
+    /// params:
+    ///   value: The integer value to append.
     public extern StringBuilder Append(int value);
+    /// summary: Appends the decimal representation of an unsigned integer.
+    /// params:
+    ///   value: The integer value to append.
     public extern StringBuilder Append(uint value);
+    /// summary: Appends the decimal representation of a signed long integer.
+    /// params:
+    ///   value: The long integer value to append.
     public extern StringBuilder Append(long value);
+    /// summary: Appends the decimal representation of an unsigned long integer.
+    /// params:
+    ///   value: The long integer value to append.
     public extern StringBuilder Append(ulong value);
+    /// summary: Appends the platform-formatted representation of a single-precision value.
+    /// params:
+    ///   value: The value to append.
     public extern StringBuilder Append(float value);
+    /// summary: Appends the platform-formatted representation of a double-precision value.
+    /// params:
+    ///   value: The value to append.
     public extern StringBuilder Append(double value);
+    /// summary: Appends the decimal representation of a decimal value.
+    /// params:
+    ///   value: The value to append.
     public extern StringBuilder Append(decimal value);
+    /// summary: Appends the decimal representation of an unsigned byte.
+    /// params:
+    ///   value: The byte value to append.
     public extern StringBuilder Append(byte value);
+    /// summary: Appends the decimal representation of a signed byte.
+    /// params:
+    ///   value: The byte value to append.
     public extern StringBuilder Append(sbyte value);
+    /// summary: Appends the decimal representation of a signed short integer.
+    /// params:
+    ///   value: The short integer value to append.
     public extern StringBuilder Append(short value);
+    /// summary: Appends the decimal representation of an unsigned short integer.
+    /// params:
+    ///   value: The short integer value to append.
     public extern StringBuilder Append(ushort value);
+    /// summary: Appends the platform's newline sequence.
     public extern StringBuilder AppendLine();
+    /// summary: Appends a string followed by the platform's newline sequence.
+    /// params:
+    ///   value: The string to append before the newline; a null string appends only the newline.
     public extern StringBuilder AppendLine(string value);
+    /// summary: Removes all characters while retaining the allocated capacity.
     public extern StringBuilder Clear();
+    /// summary: Creates an immutable string snapshot of the current contents.
     @NoEscape public override extern string ToString() const;
 }
